@@ -51,7 +51,7 @@ class QuestionInput(Contract):
 class ResearchReplay(Contract):
     search_results: dict[str, object]
     pages: dict[str, str]
-    clinical_table_response: bytes
+    clinical_table_response: bytes | dict[ResearchTopic, bytes]
 
     def page_client(self) -> httpx.Client:
         def respond(request: httpx.Request) -> httpx.Response:
@@ -119,10 +119,12 @@ def _research(
         if replay is None:
             matches = clinical_tables.search("conditions", topic)
         else:
-            matches = clinical_tables.search(
-                "conditions", topic, fetch=lambda url, timeout: replay.clinical_table_response,
-                use_cache=False,
-            )
+            response = replay.clinical_table_response
+            if isinstance(response, dict):
+                if topic not in response:
+                    raise ValueError(f"No clinical table replay for topic {topic}")
+                response = response[topic]
+            matches = clinical_tables.search("conditions", topic, fetch=lambda url, timeout: response, use_cache=False)
     except clinical_tables.ClinicalTableError:
         logger.warning("Question research clinical table lookup failed")
         matches = ()
