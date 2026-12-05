@@ -169,10 +169,20 @@ class GapReason(StrEnum):
     CONTRADICTORY = "contradictory"
 
 
+class AnswerStatus(StrEnum):
+    ANSWERED = "answered"
+    PREFER_NOT_TO_SAY = "prefer_not_to_say"
+    DONT_KNOW = "dont_know"
+    NOT_APPLICABLE = "not_applicable"
+
+
 class Gap(Contract):
     field_id: FieldId
     reason: GapReason
     current_evidence: list[FactEvidence]
+    terminal_answer_status: Literal[
+        AnswerStatus.PREFER_NOT_TO_SAY, AnswerStatus.DONT_KNOW, AnswerStatus.NOT_APPLICABLE
+    ] | None = None
 
 
 class ExternalSourceSnippet(Contract):
@@ -205,13 +215,6 @@ class FollowUpQuestion(Contract):
     evidence_snippets: list[tuple[PatientTranscriptSnippet, ExternalSourceSnippet]]
     sources: list[HttpUrl]
     priority: Annotated[int, Field(strict=True, ge=1, le=5)]
-
-
-class AnswerStatus(StrEnum):
-    ANSWERED = "answered"
-    PREFER_NOT_TO_SAY = "prefer_not_to_say"
-    DONT_KNOW = "dont_know"
-    NOT_APPLICABLE = "not_applicable"
 
 
 class Answer(Contract):

@@ -1,5 +1,6 @@
 """Find open intake fields while retaining the evidence that informs each gap."""
 
+import logging
 from collections import defaultdict
 from pathlib import Path
 from typing import Literal
@@ -27,12 +28,17 @@ from ..models import (
 )
 
 
+logger = logging.getLogger(__name__)
+_AI_CONTEXT_FIELD = "patient_notes.conditions_researched_or_ai_suggested"
+
+
 class CompletenessInput(Contract):
     facts: list[ClinicalFact]
     contradictions: list[tuple[FactId, FactId]] = Field(default_factory=list)
     questions: list[FollowUpQuestion] = Field(default_factory=list)
     answers: list[Answer] = Field(default_factory=list)
     messages: list[SourceMessage] = Field(default_factory=list)
+    transcript: list[SourceMessage] = Field(default_factory=list)
 
 
 class MappedFact(Contract):
@@ -53,11 +59,13 @@ class FieldCandidates(Contract):
 
 class SpecificityInput(Contract):
     fields: list[FieldCandidates]
+    transcript: list[SourceMessage]
 
 
 class FieldVerdict(Contract):
     field_id: FieldId
-    status: Literal["sufficient", "vague", "contradictory"]
+    status: Literal["sufficient", "missing", "vague", "contradictory"]
+    evidence: list[FactEvidence] = Field(default_factory=list)
 
 
 class SpecificityResult(Contract):
@@ -77,7 +85,7 @@ def run_completeness(
     max_input_tokens: int | None = None,
     max_output_tokens: int = 4096,
 ) -> list[Gap]:
-    """Check grounded facts and follow-up answers. Gap IDs are the form's field IDs."""
+    """Check mapped facts, follow-up answers and the selected source transcript."""
     form = load_intake_form(form_path)
     mapping = load_fact_field_map(form, map_path)
     targets = form.target_fields
@@ -87,6 +95,8 @@ def run_completeness(
     }
     for fact in input.facts:
         if fact.asserted_by == AssertedBy.AI_SUGGESTION:
+            if _AI_CONTEXT_FIELD in candidates:
+                candidates[_AI_CONTEXT_FIELD].facts.append(MappedFact(mapping_key=fact.category, fact=fact))
             continue
         if fact.subject != "self" and not (
             fact.category == "family_history" and fact.subject.startswith("family:")
@@ -105,51 +115,97 @@ def run_completeness(
     messages = defaultdict(list)
     for message in input.messages:
         messages[message.id].append(message)
-    terminal = set()
+    terminal: dict[FieldId, FieldAnswer] = {}
     for answer in input.answers:
         question = questions.get(answer.question_id)
         if question is None:
-            raise ValueError("Answer must reference a known question")
+            logger.warning("Skipping answer to an unknown question")
+            continue
         if question.kind != QuestionKind.FORM_FILLING:
             continue
         matches = messages[answer.message_id]
         if len(matches) != 1 or matches[0].role != Role.USER:
-            raise ValueError("Form answer must reference one patient message")
+            logger.warning("Skipping form answer without a unique patient message")
+            continue
         message = matches[0]
         evidence = FactEvidence(chat_id=message.chat_id, message_id=message.id, quote=message.text)
         for field_id in dict.fromkeys(question.target_field_ids):
             if field_id not in targets:
                 continue
             if answer.status != AnswerStatus.ANSWERED:
-                terminal.add(field_id)
+                terminal[field_id] = FieldAnswer(answer=answer, evidence=evidence)
             else:
                 candidates[field_id].answers.append(FieldAnswer(answer=answer, evidence=evidence))
 
+    # Transcripts can contain overlapping provider exports, so ambiguous citations cannot ground a verdict.
+    by_ref: dict[tuple[str, str], list[SourceMessage]] = defaultdict(list)
+    for message in input.transcript:
+        by_ref[message.chat_id, message.id].append(message)
+    transcript = [
+        matches[0] for matches in by_ref.values()
+        if len(matches) == 1 and matches[0].role in (Role.USER, Role.ASSISTANT)
+    ]
+
     reasons: dict[str, GapReason] = {}
+    citations: dict[str, list[FactEvidence]] = {}
     pending = []
     for field_id, field in candidates.items():
-        if field_id in terminal:
-            continue
-        ids = {item.fact.id for item in field.facts}
-        if any(left != right and left in ids and right in ids for left, right in input.contradictions):
+        by_key: dict[str, dict[FactId, object]] = defaultdict(dict)
+        for mapped in field.facts:
+            _, _, attribute = mapped.mapping_key.partition(".")
+            if attribute:
+                by_key[attribute][mapped.fact.id] = mapped.fact.attributes.model_dump()[attribute]
+        if any(
+            left in values and right in values and values[left] != values[right]
+            for values in by_key.values()
+            for left, right in input.contradictions
+        ):
             reasons[field_id] = GapReason.CONTRADICTORY
-        elif field.facts or field.answers:
+        elif terminal.get(field_id) and not (field.facts or field.answers):
+            reasons[field_id] = GapReason.MISSING
+        elif field.facts or field.answers or transcript:
             pending.append(field)
         else:
             reasons[field_id] = GapReason.MISSING
 
     if pending:
         result = llm.complete(
-            "completeness", SpecificityInput(fields=pending), SpecificityResult,
+            "completeness", SpecificityInput(fields=pending, transcript=transcript), SpecificityResult,
             settings=settings, replay=replay, record=record, synthetic=synthetic,
             budget=budget, max_input_tokens=max_input_tokens, max_output_tokens=max_output_tokens,
         )
-        statuses = {field.field_id: field.status for field in result.fields}
-        if len(statuses) != len(result.fields) or statuses.keys() != {field.field_id for field in pending}:
+        verdicts = {field.field_id: field for field in result.fields}
+        if len(verdicts) != len(result.fields) or verdicts.keys() != {field.field_id for field in pending}:
             raise llm.CompletionError("Specificity result must cover each submitted field exactly once")
-        reasons.update({
-            field_id: GapReason(status) for field_id, status in statuses.items() if status != "sufficient"
-        })
+        for field in pending:
+            verdict = verdicts[field.field_id]
+            supplied = {
+                (item.chat_id, item.message_id, item.quote)
+                for mapped in field.facts for item in mapped.fact.evidence
+            }
+            supplied.update(
+                (item.evidence.chat_id, item.evidence.message_id, item.evidence.quote)
+                for item in field.answers
+            )
+            verified = []
+            for item in verdict.evidence:
+                matches = by_ref.get((item.chat_id, item.message_id), [])
+                if (item.chat_id, item.message_id, item.quote) in supplied or (
+                    len(matches) == 1 and item.quote in matches[0].text and (
+                        matches[0].role == Role.USER
+                        or (field.field_id == _AI_CONTEXT_FIELD and matches[0].role == Role.ASSISTANT)
+                    )
+                ):
+                    verified.append(item)
+            status = verdict.status
+            if status != "missing" and (
+                len(verified) != len(verdict.evidence)
+                or (not verified and (transcript or not supplied))
+            ):
+                status = "missing"
+            if status != "sufficient":
+                reasons[field.field_id] = GapReason(status)
+                citations[field.field_id] = verified
 
     gaps = []
     for field_id, field in candidates.items():
@@ -157,6 +213,13 @@ def run_completeness(
             continue
         evidence = [item for mapped in field.facts for item in mapped.fact.evidence]
         evidence.extend(item.evidence for item in field.answers)
+        evidence.extend(citations.get(field_id, []))
+        terminal_answer = terminal.get(field_id)
+        if terminal_answer:
+            evidence.append(terminal_answer.evidence)
         by_source = {(item.chat_id, item.message_id, item.quote): item for item in evidence}
-        gaps.append(Gap(field_id=field_id, reason=reasons[field_id], current_evidence=list(by_source.values())))
+        gaps.append(Gap(
+            field_id=field_id, reason=reasons[field_id], current_evidence=list(by_source.values()),
+            terminal_answer_status=terminal_answer.answer.status if terminal_answer else None,
+        ))
     return gaps
