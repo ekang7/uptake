@@ -3,7 +3,11 @@ import json
 import pytest
 
 from app import llm
-from app.agents.completeness import CompletenessInput, IndexedSpecificityResult, SpecificityInput, SpecificityResult, run_completeness
+from app.agents.completeness import (
+    CompletenessInput, FieldCandidates, IndexedEvidence, IndexedField,
+    IndexedSpecificityInput, IndexedSpecificityResult, MappedFact, MappedSpecificityResult,
+    SpecificityInput, SpecificityResult, run_completeness,
+)
 from app.eval_completeness import score_completeness
 from app.intake_form import load_intake_form
 from app.models import Answer, ClinicalFact, FollowUpQuestion, Gap, SourceMessage
@@ -39,7 +43,7 @@ def message(id, text, *, role="user"):
 
 
 def verdict(i, s, e):
-    return {"i": i, "s": s, "e": e}
+    return str(i), {"s": s, "e": e}
 
 
 def test_missing_and_irrelevant_facts_skip_model(monkeypatch):
@@ -59,19 +63,23 @@ def test_missing_and_irrelevant_facts_skip_model(monkeypatch):
 def test_specificity_retains_mapped_fact_and_answer_quotes(monkeypatch):
     def complete(agent, request, output, **kwargs):
         assert agent == "completeness"
-        assert output is IndexedSpecificityResult
+        assert output is MappedSpecificityResult
         assert kwargs["strict_tool"] is True
+        shape = llm.transform_schema(kwargs["tool_schema"])["properties"]["fields"]
+        assert shape["required"] == ["0", "1", "2"]
+        assert shape["additionalProperties"] is False
+        assert shape["properties"] == dict.fromkeys(shape["required"], {"$ref": "#/$defs/MappedVerdict"})
         fields = {field.field_id: field for field in request.fields}
         assert fields.keys() == {HPI, FAMILY, NAME}
         assert fields[HPI].facts[0].mapping_key == "symptom.onset"
         assert fields[FAMILY].facts[0].fact.subject == "family:mother"
         assert fields[NAME].answers[0].evidence.quote == "People call me J."
         evidence = {item.quote: item.index for item in request.evidence}
-        return output(fields=[
+        return output(fields=dict([
             verdict(fields[NAME].index, 2, [evidence["People call me J."]]),
             verdict(fields[FAMILY].index, 1, [evidence["Report relative"]]),
             verdict(fields[HPI].index, 2, [evidence["Report early"]]),
-        ])
+        ]))
 
     monkeypatch.setattr(llm, "complete", complete)
     gaps = {
@@ -113,10 +121,10 @@ def test_reconciled_contradiction_and_terminal_answer_skip_model(monkeypatch, st
     assert askable.isdisjoint({HPI, NAME})
 
 
-@pytest.mark.parametrize("ids", [[], [0, 0], [-1], [1]])
-def test_rejects_incomplete_duplicate_or_unknown_model_fields(monkeypatch, ids):
-    monkeypatch.setattr(llm, "complete", lambda *args, **kwargs: IndexedSpecificityResult(
-        fields=[verdict(index, 1, [0]) for index in ids]
+@pytest.mark.parametrize("ids", [[], [0, 1], [-1], [1]])
+def test_rejects_incomplete_extra_or_unknown_model_fields(monkeypatch, ids):
+    monkeypatch.setattr(llm, "complete", lambda *args, **kwargs: MappedSpecificityResult(
+        fields=dict([verdict(index, 1, [0]) for index in ids])
     ))
     with pytest.raises(llm.CompletionError, match="each submitted field exactly once"):
         run_completeness(CompletenessInput(facts=[fact("early", onset="May")]))
@@ -153,7 +161,7 @@ def test_contradiction_only_marks_fields_mapped_to_conflicting_attribute(tmp_pat
 
     def complete(agent, request, output, **kwargs):
         assert [field.field_id for field in request.fields] == [NAME]
-        return output(fields=[verdict(request.fields[0].index, 2, [0])])
+        return output(fields=dict([verdict(request.fields[0].index, 2, [0])]))
 
     monkeypatch.setattr(llm, "complete", complete)
     gaps = {gap.field_id: gap for gap in run_completeness(CompletenessInput(
@@ -179,10 +187,10 @@ def test_transcript_uses_literal_role_checked_quotes(monkeypatch, field_id, evid
         assert [(item.quote, item.role) for item in request.evidence] == [
             ("My name is Jane.", "user"), ("Your name is Jane.", "assistant"), ("Consider eczema.", "assistant"),
         ]
-        return output(fields=[
+        return output(fields=dict([
             verdict(field.index, 1, evidence_ids) if field.field_id == field_id else verdict(field.index, 0, [])
             for field in request.fields
-        ])
+        ]))
 
     monkeypatch.setattr(llm, "complete", complete)
     evidence = {}
@@ -201,7 +209,7 @@ def test_bad_answer_reference_does_not_discard_valid_answers(monkeypatch):
     def complete(agent, request, output, **kwargs):
         assert [field.field_id for field in request.fields] == [NAME]
         assert len(request.fields[0].answers) == 1
-        return output(fields=[verdict(request.fields[0].index, 1, [0])])
+        return output(fields=dict([verdict(request.fields[0].index, 1, [0])]))
 
     monkeypatch.setattr(llm, "complete", complete)
     gaps = run_completeness(CompletenessInput(
@@ -222,7 +230,7 @@ def test_real_answer_after_opt_out_is_scored(monkeypatch):
         answer, = field.answers
         assert field.field_id == NAME
         assert answer.evidence.quote == "A later answer"
-        return output(fields=[verdict(field.index, 2, [0])])
+        return output(fields=dict([verdict(field.index, 2, [0])]))
 
     monkeypatch.setattr(llm, "complete", complete)
     gaps = run_completeness(CompletenessInput(
@@ -241,8 +249,6 @@ def test_real_answer_after_opt_out_is_scored(monkeypatch):
 
 
 def test_completeness_replays_exact_legacy_key(tmp_path, monkeypatch):
-    from app.agents.completeness import FieldCandidates, MappedFact
-
     detail = fact("early", onset="May")
     request = SpecificityInput(
         fields=[FieldCandidates(field_id=HPI, facts=[MappedFact(mapping_key="symptom.onset", fact=detail)], answers=[])],
@@ -269,7 +275,7 @@ def test_indexed_verdict_cannot_borrow_another_fields_direct_answer(monkeypatch)
     def complete(agent, request, output, **kwargs):
         answer, = [item for item in request.evidence if item.quote == "My name is Jane."]
         assert answer.role == "user"
-        return output(fields=[verdict(field.index, 1, [answer.index]) for field in request.fields])
+        return output(fields=dict([verdict(field.index, 1, [answer.index]) for field in request.fields]))
 
     monkeypatch.setattr(llm, "complete", complete)
     evidence = {}
@@ -290,10 +296,10 @@ def test_indexed_verdict_cannot_borrow_another_fields_direct_answer(monkeypatch)
 @pytest.mark.parametrize(("ids", "reason"), [([0, 1], "contradictory"), ([0, 99], "missing")])
 def test_indexed_contradiction_requires_valid_references(monkeypatch, ids, reason):
     def complete(agent, request, output, **kwargs):
-        return output(fields=[
+        return output(fields=dict([
             verdict(field.index, 3, ids) if field.field_id == HPI else verdict(field.index, 0, [])
             for field in request.fields
-        ])
+        ]))
 
     monkeypatch.setattr(llm, "complete", complete)
     transcript = [message("early", "This rash started last year."), message("late", "This same rash started today.")]
@@ -304,3 +310,29 @@ def test_indexed_contradiction_requires_valid_references(monkeypatch, ids, reaso
     assert gap.reason == reason
     expected = transcript if reason == "contradictory" else transcript[:1]
     assert [item.quote for item in gap.current_evidence] == [item.text for item in expected]
+
+
+
+def test_completeness_replays_exact_indexed_array_key(tmp_path, monkeypatch):
+    detail = fact("early", onset="May")
+    request = IndexedSpecificityInput(
+        fields=[IndexedField(
+            index=0, field_id=HPI, facts=[MappedFact(mapping_key="symptom.onset", fact=detail)], answers=[],
+        )],
+        evidence=[IndexedEvidence(index=0, quote="Report early", role="user", timestamp=None)],
+    )
+    prompt = (llm.ROOT / "prompts" / "completeness_indexed.md").read_text(encoding="utf-8")
+    key = llm._replay_key(
+        "completeness", llm._hash(prompt), llm._hash(llm._json(request.model_dump(mode="json"))),
+        IndexedSpecificityResult.model_json_schema(),
+    )
+    (tmp_path / f"{key}.json").write_text(json.dumps({
+        "model": "synthetic", "output": {"fields": [{"i": 0, "s": 1, "e": [0]}]},
+    }), encoding="utf-8")
+    monkeypatch.setattr(llm, "Anthropic", lambda **kwargs: pytest.fail("Indexed replay must stay offline"))
+    evidence = {}
+
+    gaps = run_completeness(CompletenessInput(facts=[detail]), replay=tmp_path, sufficient_evidence=evidence)
+
+    assert HPI not in {gap.field_id for gap in gaps}
+    assert evidence == {HPI: detail.evidence}

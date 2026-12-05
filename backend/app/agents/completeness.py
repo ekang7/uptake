@@ -99,6 +99,26 @@ class IndexedSpecificityResult(Contract):
     fields: list[IndexedVerdict]
 
 
+class MappedVerdict(Contract):
+    s: Literal[0, 1, 2, 3]
+    e: list[StrictInt]
+
+
+class MappedSpecificityResult(Contract):
+    fields: dict[str, MappedVerdict]
+
+
+def _field_map_schema(keys: list[str]) -> dict:
+    schema = MappedSpecificityResult.model_json_schema()
+    schema["properties"]["fields"] = {
+        "type": "object",
+        "properties": {key: {"$ref": "#/$defs/MappedVerdict"} for key in keys},
+        "required": keys,
+        "additionalProperties": False,
+    }
+    return schema
+
+
 def _specificity_result(
     request: SpecificityInput, *, replay: Path | None, **options: Any,
 ) -> SpecificityResult:
@@ -141,15 +161,28 @@ def _specificity_result(
         fields=[IndexedField(index=index, **field.model_dump()) for index, field in enumerate(request.fields)],
         evidence=evidence,
     )
-    result = llm.complete(
-        "completeness", wire, IndexedSpecificityResult, replay=replay,
-        prompt_name="completeness_indexed", strict_tool=True, **options,
-    )
-    if sorted(verdict.i for verdict in result.fields) != list(range(len(request.fields))):
-        raise llm.CompletionError("Specificity result must cover each submitted field exactly once")
+    indexes = range(len(request.fields))
+    if replay is not None and llm.has_replay_fixture(
+        "completeness", wire, IndexedSpecificityResult, replay, prompt_name="completeness_indexed",
+    ):
+        result = llm.complete(
+            "completeness", wire, IndexedSpecificityResult, replay=replay, prompt_name="completeness_indexed", **options,
+        )
+        if sorted(verdict.i for verdict in result.fields) != list(indexes):
+            raise llm.CompletionError("Specificity result must cover each submitted field exactly once")
+        indexed = result.fields
+    else:
+        keys = [str(index) for index in indexes]
+        mapped = llm.complete(
+            "completeness", wire, MappedSpecificityResult, replay=replay, prompt_name="completeness_map",
+            strict_tool=True, tool_schema=_field_map_schema(keys), **options,
+        )
+        if mapped.fields.keys() != set(keys):
+            raise llm.CompletionError("Specificity result must cover each submitted field exactly once")
+        indexed = [IndexedVerdict(i=index, **mapped.fields[str(index)].model_dump()) for index in indexes]
     statuses = ("missing", "sufficient", "vague", "contradictory")
     verdicts = []
-    for verdict in result.fields:
+    for verdict in indexed:
         field_id = request.fields[verdict.i].field_id
         valid_ids = [
             evidence_id for evidence_id in verdict.e

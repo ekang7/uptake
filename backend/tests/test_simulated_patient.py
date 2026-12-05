@@ -60,11 +60,11 @@ def test_score_recorded_loop_with_frozen_patient(tmp_path, monkeypatch):
         if model == "completeness":
             assert kwargs["max_tokens"] == 8192
             indexes = {item["quote"]: item["index"] for item in payload["evidence"]}
-            output = {"fields": [
-                {"i": field["index"], "s": int(bool(field["answers"])),
-                 "e": [indexes[item["evidence"]["quote"]] for item in field["answers"]]}
+            output = {"fields": {
+                str(field["index"]): {"s": int(bool(field["answers"])),
+                                      "e": [indexes[item["evidence"]["quote"]] for item in field["answers"]]}
                 for field in payload["fields"]
-            ]}
+            }}
         elif model == "question_generation":
             asked = NAME in {gap["field_id"] for gap in payload["gaps"]}
             output = {"questions": [
