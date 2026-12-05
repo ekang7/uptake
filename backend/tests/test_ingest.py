@@ -52,6 +52,45 @@ def test_paste_unlabelled_is_one_user_message():
     assert [(m.role, m.text) for m in msgs] == [("user", "just a note about my knee\n")]
 
 
+def _chatgpt(mapping, current):
+    return json.dumps([{"conversation_id": "c", "title": "t", "current_node": current, "mapping": mapping}]).encode()
+
+
+def _node(parent, message=None):
+    return {"parent": parent, "message": message}
+
+
+def test_chatgpt_rejects_cycle():
+    data = _chatgpt({"a": _node("b"), "b": _node("a")}, "a")
+    with pytest.raises(ValueError, match="cycle"):
+        chatgpt.parse(data)
+
+
+def test_chatgpt_rejects_broken_parent():
+    data = _chatgpt({"a": _node("gone")}, "a")
+    with pytest.raises(ValueError, match="missing node"):
+        chatgpt.parse(data)
+
+
+def test_chatgpt_zip_member_size_limit(monkeypatch):
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as z:
+        z.write(GOLDEN / "chatgpt_conversations.json", "conversations.json")
+    monkeypatch.setattr(chatgpt, "MAX_EXPORT_BYTES", 100)
+    with pytest.raises(ValueError, match="too large"):
+        chatgpt.parse(buf.getvalue())
+
+
+@pytest.mark.parametrize("data", [
+    b'[{"uuid": "u", "chat_messages": null}]',  # was detected as claude, then crashed
+    b"[]",  # matches both formats
+    b'[{"conversation_id": "c", "current_node": null, "mapping": {}, "uuid": "u", "chat_messages": []}]',
+])
+def test_detect_rejects_bad_or_ambiguous(data):
+    with pytest.raises(ValueError, match="unrecognized export"):
+        ingest.detect(data)
+
+
 def test_detect():
     assert ingest.detect((GOLDEN / "chatgpt_conversations.json").read_bytes()) == "chatgpt"
     assert ingest.detect((GOLDEN / "claude_conversations.json").read_bytes()) == "claude"
