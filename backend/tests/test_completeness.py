@@ -77,6 +77,29 @@ def test_contradiction_and_terminal_answer(monkeypatch):
     assert HPI not in closed and NAIL not in closed
 
 
+@pytest.mark.parametrize("value", ["", "  \n", [], [" "]])
+def test_blank_answer_does_not_cover_a_field(monkeypatch, value):
+    monkeypatch.setattr(completeness, "complete", lambda *a: pytest.fail("model called"))
+    assert reasons(facts=[], answers=[answer(RASH, value=value)])[RASH] == "missing"
+
+
+@pytest.mark.parametrize("value", [False, 0])
+def test_false_and_zero_are_answers(monkeypatch, value):
+    seen = model_says(monkeypatch)
+    assert RASH not in reasons(facts=[], answers=[answer(RASH, value=value)])
+    assert seen == [RASH]
+
+
+def test_contradiction_evidence_is_the_conflicting_facts(monkeypatch):
+    model_says(monkeypatch)
+    got = run_completeness(CompletenessIn(
+        facts=[fact("a", HPI), fact("b", RASH), fact("unrelated", HPI)],
+        contradictions=[Contradiction(fact_ids=["a", "b"], field_ids=[HPI], description="onset")],
+    ))
+    gap = next(g for g in got.gaps if g.field_id == HPI)
+    assert [e.message_id for e in gap.current_evidence] == ["a", "b"]
+
+
 @pytest.mark.parametrize("patient", ["p01", "p02"])
 def test_recorded_gaps_match_labels(patient, monkeypatch):
     monkeypatch.syspath_prepend(str(llm.ROOT))

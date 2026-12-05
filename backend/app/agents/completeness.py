@@ -2,7 +2,7 @@
 from app.intake_form import target_field_ids
 from app.llm import complete
 from app.models import (
-    Answer, ClinicalFact, CompletenessIn, CompletenessOut, Evidence, Gap, Model,
+    Answer, ClinicalFact, CompletenessIn, CompletenessOut, Gap, Model,
 )
 
 # Supplied by the patient profile, so never a gap and never asked.
@@ -26,8 +26,14 @@ class VaguenessOut(Model):
     vague_field_ids: list[str]
 
 
+def _blank(answer: Answer) -> bool:
+    """An empty string or list says nothing; False and 0 are real answers."""
+    value = [answer.value] if isinstance(answer.value, str) else answer.value
+    return isinstance(value, list) and not any(v.strip() for v in value)
+
+
 def run_completeness(input: CompletenessIn) -> CompletenessOut:
-    contradictory = {f for c in input.contradictions for f in c.field_ids}
+    by_id = {f.id: f for f in input.facts}
     current = [f for f in input.facts if f.superseded_by is None]
 
     gaps: dict[str, Gap | None] = {}  # form order
@@ -36,11 +42,14 @@ def run_completeness(input: CompletenessIn) -> CompletenessOut:
         if field_id in PROFILE_FIELDS:
             continue
         facts = [f for f in current if field_id in f.field_ids]
-        answers = [a for a in input.answers if field_id in a.field_ids]
+        answers = [a for a in input.answers if field_id in a.field_ids and not _blank(a)]
         if any(a.terminal for a in answers):
             continue
-        evidence: list[Evidence] = [e for f in facts for e in f.evidence]
-        if field_id in contradictory:
+        conflicts = [c for c in input.contradictions if field_id in c.field_ids]
+        if conflicts:
+            # The conflicting facts may be filed under other fields.
+            ids = dict.fromkeys(i for c in conflicts for i in c.fact_ids)
+            evidence = [e for i in ids if i in by_id for e in by_id[i].evidence]
             gaps[field_id] = Gap(field_id=field_id, reason="contradictory", current_evidence=evidence)
         elif not facts and not answers:
             gaps[field_id] = Gap(field_id=field_id, reason="missing")
