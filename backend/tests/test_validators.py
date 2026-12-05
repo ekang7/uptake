@@ -1,0 +1,143 @@
+from datetime import UTC, datetime
+
+from app import validators as v
+from app.models import (
+    ClinicalFact,
+    Evidence,
+    ExternalSourceSnippet,
+    FetchedPage,
+    FollowUpQuestion,
+    PatientTranscriptSnippet,
+    SourceMessage,
+)
+
+NOW = datetime(2026, 12, 5, tzinfo=UTC)
+MSG = SourceMessage(
+    id="m1", source="paste", chat_id="c1", chat_title="t", role="user", timestamp=None,
+    text="I have an itchy rash on my elbow.",
+)
+MESSAGES = {"m1": MSG}
+PAGE = FetchedPage(
+    url="https://www.nhs.uk/conditions/rash/", text="Rashes can be worse at night.", fetched_at=NOW,
+)
+OPEN = {"subjective.presenting_concern.rash_history"}
+
+
+def fact(**kw):
+    base = {
+        "id": "f1", "category": "symptom", "name": "rash", "subject": "self", "asserted_by": "patient",
+        "certainty": "confirmed", "negated": False,
+        "evidence": [Evidence(chat_id="c1", message_id="m1", quote="itchy rash")],
+    }
+    return ClinicalFact(**base | kw)
+
+
+def ctx_question(**kw):
+    base = {
+        "id": "q1", "kind": "context_enriching", "text": "Is it worse at night?", "answer_type": "yes_no",
+        "clinical_rationale": "Timing helps separate causes.", "priority": 2,
+        "evidence_snippets": [(
+            PatientTranscriptSnippet(quote="itchy rash", message_id="m1"),
+            ExternalSourceSnippet(quote="worse at night", source_url=PAGE.url),
+        )],
+    }
+    return FollowUpQuestion(**base | kw)
+
+
+def form_question(**kw):
+    base = {
+        "id": "q2", "kind": "form_filling", "text": "When did the rash start?", "answer_type": "free_text",
+        "target_field_ids": ["subjective.presenting_concern.rash_history"],
+        "clinical_rationale": "Fills an open gap.", "priority": 1,
+    }
+    return FollowUpQuestion(**base | kw)
+
+
+def check(q):
+    return v.check_question(q, OPEN, MESSAGES, [PAGE])
+
+
+def test_fact_grounded():
+    assert v.check_fact(fact(), MESSAGES) == []
+
+
+def test_fact_quote_must_be_in_message():
+    assert "quote not in message" in v.check_fact(fact(evidence=[Evidence(chat_id="c1", message_id="m1", quote="sore knee")]), MESSAGES)[0]
+
+
+def test_fact_evidence_chat_must_match_message():
+    assert "not in chat" in v.check_fact(fact(evidence=[Evidence(chat_id="c9", message_id="m1", quote="itchy rash")]), MESSAGES)[0]
+
+
+def test_fact_message_must_exist():
+    assert "not found" in v.check_fact(fact(evidence=[Evidence(chat_id="c1", message_id="m9", quote="itchy rash")]), MESSAGES)[0]
+
+
+def test_grounded_context_question_passes():
+    assert check(ctx_question()) == []
+
+
+def test_grounded_form_question_passes():
+    assert check(form_question()) == []
+
+
+def test_form_question_needs_targets():
+    assert "needs target_field_ids" in check(form_question(target_field_ids=[]))[0]
+
+
+def test_form_question_target_must_be_open_gap():
+    assert "not an open gap" in check(form_question(target_field_ids=["subjective.other"]))[0]
+
+
+def test_context_question_needs_evidence_pair():
+    assert "needs at least one evidence pair" in check(ctx_question(evidence_snippets=[]))[0]
+
+
+def test_rationale_required():
+    assert "clinical_rationale is empty" in check(ctx_question(clinical_rationale=" "))[0]
+
+
+def test_patient_quote_must_be_in_message():
+    q = ctx_question(evidence_snippets=[(PatientTranscriptSnippet(quote="sore knee", message_id="m1"), ExternalSourceSnippet(quote="worse at night", source_url=PAGE.url))])
+    assert "patient quote not in message" in check(q)[0]
+
+
+def test_source_must_be_on_allowlist():
+    q = ctx_question(evidence_snippets=[(PatientTranscriptSnippet(quote="itchy rash", message_id="m1"), ExternalSourceSnippet(quote="worse at night", source_url="https://example.com/rash"))])
+    assert "not on the allowlist" in check(q)[0]
+
+
+def test_lookalike_domain_is_not_allowlisted():
+    q = ctx_question(evidence_snippets=[(PatientTranscriptSnippet(quote="itchy rash", message_id="m1"), ExternalSourceSnippet(quote="worse at night", source_url="https://evilnhs.uk/rash"))])
+    assert "not on the allowlist" in check(q)[0]
+
+
+def test_external_quote_must_be_in_fetched_page():
+    q = ctx_question(evidence_snippets=[(PatientTranscriptSnippet(quote="itchy rash", message_id="m1"), ExternalSourceSnippet(quote="worse in summer", source_url=PAGE.url))])
+    assert "external quote not in fetched page" in check(q)[0]
+
+
+def test_external_source_must_have_been_fetched():
+    q = ctx_question(evidence_snippets=[(PatientTranscriptSnippet(quote="itchy rash", message_id="m1"), ExternalSourceSnippet(quote="worse at night", source_url="https://www.cdc.gov/rash"))])
+    assert "not in fetched page" in check(q)[0]
+
+
+def test_choice_needs_opt_out_choices():
+    q = ctx_question(answer_type="choice", choices=["Yes", "No"])
+    assert "needs 'Not sure' and 'Prefer not to say'" in check(q)[0]
+
+
+def test_choice_with_opt_outs_passes():
+    q = ctx_question(answer_type="choice", choices=["Yes", "No", "Not sure", "Prefer not to say"])
+    assert check(q) == []
+
+
+def test_question_must_not_name_a_diagnosis():
+    assert "names a diagnosis" in check(ctx_question(text="Could this be psoriasis?"))[0]
+
+
+def test_order_batch_puts_sensitive_last():
+    easy = ctx_question(id="easy", text="Is the rash itchy?", priority=3)
+    sensitive = ctx_question(id="sens", text="Do you smoke or vape?", priority=1)
+    urgent = ctx_question(id="urgent", text="Any fever?", priority=1)
+    assert [q.id for q in v.order_batch([sensitive, easy, urgent])] == ["urgent", "easy", "sens"]
