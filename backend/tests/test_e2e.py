@@ -29,6 +29,13 @@ def test_p01(client, repo, monkeypatch):  # noqa: F811
     if find_spec("app.ingest") is None or find_spec("app.ingest.claude") is None:
         monkeypatch.setitem(sys.modules, "app.ingest.claude", NS(parse=_claude))
     data = (P01 / "claude" / "conversations.json").read_bytes()
+    # Twice on one app: a finished intake must not get in the way of the next.
+    first = _intake(client, stubs, data)
+    assert _intake(client, stubs, data) != first
+
+
+def _intake(client, stubs, data) -> str:
+    stubs.calls.clear()
     res = client.post("/sessions", data={"source": "claude"}, files={"file": ("c.json", data)})
     at = f"/sessions/{res.json()['session_id']}"
     chats = client.get(f"{at}/conversations").json()["conversations"]
@@ -51,3 +58,4 @@ def test_p01(client, repo, monkeypatch):  # noqa: F811
     assert len(view["questions"]) == len(view["answers"]) == 20
     texts = {m["id"]: m["text"] for m in view["messages"]}
     assert all(e["quote"] in texts[e["message_id"]] for f in view["facts"] for e in f["evidence"])
+    return at

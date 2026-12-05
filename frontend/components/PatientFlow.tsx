@@ -25,17 +25,34 @@ export function PatientFlow() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
+  // Bumped by every run and by reset, so a request the user walked away from cannot change the page.
+  const generation = useRef(0);
+
   const run = async (action: () => Promise<Step>) => {
+    const mine = ++generation.current;
     setBusy(true);
     setError("");
     try {
-      setStep(await action());
+      const step = await action();
+      if (mine === generation.current) setStep(step);
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Something went wrong");
+      if (mine === generation.current) setError(e instanceof Error ? e.message : "Something went wrong");
     } finally {
-      setBusy(false);
+      if (mine === generation.current) setBusy(false);
     }
   };
+
+  // Always available after the upload step, even mid-request: a new intake never needs a restart.
+  const reset = () => {
+    generation.current++;
+    sessionStorage.removeItem(SESSION_KEY);
+    setBusy(false);
+    setError("");
+    setStep({ name: "upload" });
+  };
+  const startOver = (
+    <button type="button" className={button} onClick={reset}>Start a new upload</button>
+  );
 
   // Where the session stands, read from the API. Used after every transition and after a reload.
   const next = async (sessionId: string, resume = true): Promise<Step> => {
@@ -76,7 +93,14 @@ export function PatientFlow() {
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once per page load
   }, []);
 
-  if (step.name === "escalated") return <Escalation message={step.escalation.message} />;
+  if (step.name === "escalated") {
+    return (
+      <div className="space-y-4">
+        <Escalation message={step.escalation.message} />
+        {startOver}
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-4">
@@ -119,17 +143,10 @@ export function PatientFlow() {
         />
       )}
       {step.name === "summary" && (
-        <>
-          <PlainSummary {...step.data} />
-          <button
-            type="button" className={button}
-            onClick={() => { sessionStorage.removeItem(SESSION_KEY); setStep({ name: "upload" }); }}
-          >
-            Start a new upload
-          </button>
-        </>
+        <PlainSummary {...step.data} />
       )}
       {busy && <p role="status">Working…</p>}
+      {step.name !== "upload" && startOver}
     </div>
   );
 }
