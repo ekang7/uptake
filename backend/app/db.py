@@ -1,5 +1,6 @@
 """All data access goes through Repo. Rows are pydantic models with a str `id`."""
 
+from copy import deepcopy
 from typing import Any, Protocol, TypeVar
 
 from pydantic import BaseModel
@@ -29,8 +30,6 @@ def _check_update(table: str, fields: dict) -> None:
     _check(table)
     if table == "facts" and set(fields) != {"superseded_by"}:
         raise ValueError("facts are append-only: only superseded_by can be updated")
-    if "id" in fields:
-        raise ValueError("id cannot be updated")
 
 
 class InMemoryRepo:
@@ -47,13 +46,13 @@ class InMemoryRepo:
     def get(self, table, id, type):
         _check(table)
         data = self._tables[table].get(id)
-        return None if data is None else type.model_validate(data)
+        return None if data is None else type.model_validate(deepcopy(data))
 
     def query(self, table, type, **equals):
         _check(table)
         want = to_jsonable_python(equals)
         return [
-            type.model_validate(d)
+            type.model_validate(deepcopy(d))
             for d in self._tables[table].values()
             if all(d.get(k) == v for k, v in want.items())
         ]

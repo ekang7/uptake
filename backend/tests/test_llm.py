@@ -79,6 +79,19 @@ def test_spend_cap_refuses(env):
     assert client.calls == []
 
 
+def test_interrupted_ledger_write_keeps_total(env, monkeypatch):
+    path = env.settings.spend_ledger_path
+    llm._ledger(path, 5)
+
+    def interrupt(*a):
+        raise KeyboardInterrupt
+
+    monkeypatch.setattr(llm.os, "replace", interrupt)
+    with pytest.raises(KeyboardInterrupt):
+        llm._ledger(path, 1)
+    assert llm._ledger(path) == 5
+
+
 def test_tool_loop(env):
     client = env.start(
         "live",

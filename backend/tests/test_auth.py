@@ -21,13 +21,19 @@ def x(user: str = Depends(auth.require_user)):
         ("secret", None, 401),
         ("secret", "Bearer wrong", 401),
         ("secret", "Bearer secret", 200),
-        ("", "Bearer ", 401),
     ],
 )
 def test_require_user(monkeypatch, token, header, status):
     monkeypatch.setattr(auth, "_settings", lambda: NS(api_token=token))
     headers = {"Authorization": header} if header else {}
     assert TestClient(app).get("/x", headers=headers).status_code == status
+
+
+@pytest.mark.parametrize("header", [None, "Bearer ", "Bearer dev-token", "Bearer secret"])
+def test_empty_token_rejects_everything(monkeypatch, header):
+    monkeypatch.setattr(auth, "_settings", lambda: NS(api_token=""))
+    headers = {"Authorization": header} if header else {}
+    assert TestClient(app).get("/x", headers=headers).status_code == 401
 
 
 def test_audit():

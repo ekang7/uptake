@@ -68,14 +68,14 @@ def _ledger(path: Path, add: float = 0.0) -> float:
     """Add to the spend total under an exclusive lock and return the new total."""
     path = Path(path).expanduser()
     path.parent.mkdir(parents=True, exist_ok=True)
-    with os.fdopen(os.open(path, os.O_RDWR | os.O_CREAT, 0o600), "r+") as f:
-        fcntl.flock(f, fcntl.LOCK_EX)
-        text = f.read()
-        total = (json.loads(text)["total_usd"] if text else 0.0) + add
+    # The lock file is never replaced; the ledger is, atomically, so a killed write keeps the total.
+    with open(f"{path}.lock", "a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        total = (json.loads(path.read_text())["total_usd"] if path.exists() else 0.0) + add
         if add:
-            f.seek(0)
-            f.truncate()
-            json.dump({"total_usd": total}, f)
+            tmp = Path(f"{path}.tmp")
+            tmp.write_text(json.dumps({"total_usd": total}))
+            os.replace(tmp, path)
     return total
 
 

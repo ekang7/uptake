@@ -1,4 +1,5 @@
 from pathlib import Path
+from typing import Any
 
 import pytest
 from pydantic import BaseModel
@@ -26,6 +27,18 @@ def test_add_get_query_update():
         repo.add("gaps", Row(id="a"))
     with pytest.raises(ValueError, match="unknown table"):
         repo.add("nope", Row(id="a"))
+
+
+def test_returned_rows_do_not_alias_storage():
+    class Nested(BaseModel):
+        id: str
+        data: dict[str, Any]
+
+    repo = InMemoryRepo()
+    repo.add("facts", Nested(id="f1", data={"a": {"b": 1}}))
+    repo.get("facts", "f1", Nested).data["a"]["b"] = 2
+    repo.query("facts", Nested)[0].data["a"]["b"] = 3
+    assert repo.get("facts", "f1", Nested).data == {"a": {"b": 1}}
 
 
 def test_facts_are_append_only():
