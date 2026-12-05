@@ -1,6 +1,7 @@
 """Generate a grounded intake question round from selected, validated input."""
 
 import logging
+import re
 from collections import Counter
 from contextlib import nullcontext
 from pathlib import Path
@@ -10,14 +11,33 @@ import httpx2 as httpx
 
 from .. import llm
 from ..config import Settings
-from ..models import AnswerStatus, ClinicalFact, Contract, FollowUpQuestion, Gap, Role, SourceMessage
+from ..models import (
+    AnswerStatus, ClinicalFact, Contract, FactCategory, FollowUpQuestion, Gap, Role, SourceMessage,
+)
 from ..tools import clinical_tables, web_search
 from ..validators.grounding import validate_questions
 
 logger = logging.getLogger(__name__)
 
 # shortcut: use fixed public terms until a reviewed clinical topic vocabulary is available.
-ResearchTopic = Literal["headache", "cough", "dizziness", "fatigue", "abdominal pain", "back pain"]
+ResearchTopic = Literal[
+    "rash", "itching", "skin lesions", "acne",
+    "headache", "cough", "dizziness", "fatigue", "abdominal pain", "back pain",
+]
+
+# shortcut: block common unsafe phrasing and known condition names until clinician-reviewed language checks exist.
+_UNSAFE_WORDING = (
+    r"diagnos(?:e|es|ed|ing|is|tic)|prescrib(?:e|es|ed|ing)|prescription|"
+    r"(?:might|may|could) (?:have|be|indicate|suggest)|"
+    r"(?:you should|i recommend|try|consider) (?:take|taking|start|starting|use|using|apply|applying)|"
+    r"(?:should|need to) (?:stop|increase|reduce|decrease)|"
+    r"recommended (?:treatment|medication|dose)|tumou?r|melanoma|cancer"
+)
+
+
+def _words(text: str) -> str:
+    return " ".join(re.findall(r"[^\W_]+", text.casefold()))
+
 
 
 class QuestionInput(Contract):
@@ -63,6 +83,10 @@ class QuestionRound(Contract):
         AnswerStatus.DONT_KNOW: "Not sure",
         AnswerStatus.PREFER_NOT_TO_SAY: "Prefer not to say",
     }
+
+    @property
+    def rejected_count(self) -> int:
+        return self.raw_count - len(self.questions)
 
 
 def _research(
@@ -130,8 +154,8 @@ def run_question_generation(
 
     pages, terms = {}, []
     if excerpts and input.research_topic is not None:
-        if replay is not None and research_replay is None:
-            raise ValueError("Question completion replay requires offline research responses")
+        if research_replay is None and (replay is not None or (synthetic and budget is None)):
+            raise ValueError("Question generation requires offline research responses in replay or unbudgeted synthetic mode")
         pages, terms = _research(
             input.research_topic, settings=settings, budget=budget, replay=research_replay,
         )
@@ -147,9 +171,16 @@ def run_question_generation(
         settings=settings, replay=replay, record=record, synthetic=synthetic, budget=budget,
         max_input_tokens=max_input_tokens, max_output_tokens=max_output_tokens,
     )
-    questions, _ = validate_questions(
+    conditions = {
+        _words(term) for term in [
+            *terms, *(fact.name for fact in input.facts if fact.category == FactCategory.CONDITION),
+        ]
+    }
+    blocked = [_UNSAFE_WORDING, *(re.escape(term) for term in sorted(conditions - {""}))]
+    unsafe_patient_text = re.compile(r"\b(?:" + "|".join(blocked) + r")\b")
+    questions, rejected = validate_questions(
         candidates.questions, open_gaps={gap.field_id for gap in gaps},
-        messages={key: message.text for key, message in messages.items()},
-        fetched_pages=pages, is_allowed_url=web_search.is_allowed_url,
+        messages=excerpts, fetched_pages=pages, is_allowed_url=web_search.is_allowed_url,
+        is_allowed_patient_text=lambda text: unsafe_patient_text.search(_words(text)) is None,
     )
-    return QuestionRound(questions=questions, raw_count=len(candidates.questions))
+    return QuestionRound(questions=questions, raw_count=len(questions) + len(rejected))
