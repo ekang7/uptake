@@ -14,7 +14,10 @@
     "chief_complaint.primary_dermatology_concern",
     "subjective.condition_specific_history.psoriasis_history",
     "subjective.condition_specific_history.hair_and_scalp_symptoms",
-    "review_of_systems.pertinent_positives_and_negatives.rash_itching_burning_pain_swelling_drainage_scaling_crusting_blistering_ulceration"
+    "review_of_systems.pertinent_positives_and_negatives.rash_itching_burning_pain_swelling_drainage_scaling_crusting_blistering_ulceration",
+    "review_of_systems.pertinent_positives_and_negatives.hair_loss_scalp_scaling_scalp_pain_nail_changes_mucosal_lesions",
+    "subjective.presenting_concern.history_of_present_illness",
+    "subjective.presenting_concern.reason_for_dermatology_evaluation"
    ]
   },
   {
@@ -57,7 +60,9 @@
    "asserted_by": "patient",
    "negated": false,
    "field_ids": [
-    "subjective.condition_specific_history.nail_symptoms"
+    "subjective.condition_specific_history.nail_symptoms",
+    "review_of_systems.pertinent_positives_and_negatives.hair_loss_scalp_scaling_scalp_pain_nail_changes_mucosal_lesions",
+    "subjective.presenting_concern.history_of_present_illness"
    ]
   },
   {
@@ -126,14 +131,6 @@
    "reason": "missing"
   },
   {
-   "field_id": "subjective.presenting_concern.reason_for_dermatology_evaluation",
-   "reason": "missing"
-  },
-  {
-   "field_id": "subjective.presenting_concern.history_of_present_illness",
-   "reason": "missing"
-  },
-  {
    "field_id": "subjective.presenting_concern.skin_lesion_history",
    "reason": "missing"
   },
@@ -187,10 +184,6 @@
   },
   {
    "field_id": "review_of_systems.pertinent_positives_and_negatives.acne_rosacea_flares_scarring_hyperpigmentation_treatment_irritation",
-   "reason": "missing"
-  },
-  {
-   "field_id": "review_of_systems.pertinent_positives_and_negatives.hair_loss_scalp_scaling_scalp_pain_nail_changes_mucosal_lesions",
    "reason": "missing"
   },
   {

@@ -14,7 +14,9 @@
     "chief_complaint.primary_dermatology_concern",
     "subjective.condition_specific_history.acne_rosacea_symptoms",
     "subjective.presenting_concern.pruritus_pain_symptoms",
-    "subjective.presenting_concern.history_of_present_illness"
+    "subjective.presenting_concern.history_of_present_illness",
+    "review_of_systems.pertinent_positives_and_negatives.acne_rosacea_flares_scarring_hyperpigmentation_treatment_irritation",
+    "subjective.presenting_concern.reason_for_dermatology_evaluation"
    ]
   },
   {
@@ -42,7 +44,9 @@
    "asserted_by": "patient",
    "negated": false,
    "field_ids": [
-    "subjective.exposures_and_risk.medication_and_product_exposure_history"
+    "subjective.exposures_and_risk.medication_and_product_exposure_history",
+    "review_of_systems.pertinent_positives_and_negatives.medication_reaction_symptoms",
+    "review_of_systems.pertinent_positives_and_negatives.acne_rosacea_flares_scarring_hyperpigmentation_treatment_irritation"
    ]
   },
   {
@@ -70,7 +74,8 @@
    "asserted_by": "patient",
    "negated": false,
    "field_ids": [
-    "subjective.exposures_and_risk.medication_and_product_exposure_history"
+    "subjective.exposures_and_risk.medication_and_product_exposure_history",
+    "review_of_systems.pertinent_positives_and_negatives.medication_reaction_symptoms"
    ]
   },
   {
@@ -85,7 +90,8 @@
    "negated": false,
    "field_ids": [
     "subjective.condition_specific_history.acne_rosacea_symptoms",
-    "review_of_systems.pertinent_positives_and_negatives.rash_itching_burning_pain_swelling_drainage_scaling_crusting_blistering_ulceration"
+    "review_of_systems.pertinent_positives_and_negatives.rash_itching_burning_pain_swelling_drainage_scaling_crusting_blistering_ulceration",
+    "review_of_systems.pertinent_positives_and_negatives.acne_rosacea_flares_scarring_hyperpigmentation_treatment_irritation"
    ]
   },
   {
@@ -99,7 +105,8 @@
    "asserted_by": "patient",
    "negated": true,
    "field_ids": [
-    "subjective.treatment_and_background.pertinent_negatives"
+    "subjective.treatment_and_background.pertinent_negatives",
+    "review_of_systems.pertinent_positives_and_negatives.hair_loss_scalp_scaling_scalp_pain_nail_changes_mucosal_lesions"
    ]
   },
   {
@@ -136,10 +143,6 @@
   },
   {
    "field_id": "patient_information.patient_details.referring_provider",
-   "reason": "missing"
-  },
-  {
-   "field_id": "subjective.presenting_concern.reason_for_dermatology_evaluation",
    "reason": "missing"
   },
   {
@@ -203,19 +206,7 @@
    "reason": "missing"
   },
   {
-   "field_id": "review_of_systems.pertinent_positives_and_negatives.acne_rosacea_flares_scarring_hyperpigmentation_treatment_irritation",
-   "reason": "missing"
-  },
-  {
-   "field_id": "review_of_systems.pertinent_positives_and_negatives.hair_loss_scalp_scaling_scalp_pain_nail_changes_mucosal_lesions",
-   "reason": "missing"
-  },
-  {
    "field_id": "review_of_systems.pertinent_positives_and_negatives.systemic_symptoms",
-   "reason": "missing"
-  },
-  {
-   "field_id": "review_of_systems.pertinent_positives_and_negatives.medication_reaction_symptoms",
    "reason": "missing"
   },
   {

@@ -13,7 +13,10 @@
    "field_ids": [
     "chief_complaint.primary_dermatology_concern",
     "subjective.condition_specific_history.acne_rosacea_symptoms",
-    "subjective.presenting_concern.pruritus_pain_symptoms"
+    "subjective.presenting_concern.pruritus_pain_symptoms",
+    "review_of_systems.pertinent_positives_and_negatives.acne_rosacea_flares_scarring_hyperpigmentation_treatment_irritation",
+    "subjective.presenting_concern.history_of_present_illness",
+    "subjective.presenting_concern.reason_for_dermatology_evaluation"
    ]
   },
   {
@@ -27,7 +30,8 @@
    "asserted_by": "patient",
    "negated": false,
    "field_ids": [
-    "subjective.condition_specific_history.acne_rosacea_symptoms"
+    "subjective.condition_specific_history.acne_rosacea_symptoms",
+    "subjective.presenting_concern.history_of_present_illness"
    ]
   },
   {
@@ -71,7 +75,8 @@
    "negated": false,
    "field_ids": [
     "subjective.condition_specific_history.acne_rosacea_symptoms",
-    "subjective.presenting_concern.skin_lesion_history"
+    "subjective.presenting_concern.skin_lesion_history",
+    "review_of_systems.pertinent_positives_and_negatives.acne_rosacea_flares_scarring_hyperpigmentation_treatment_irritation"
    ]
   },
   {
@@ -126,20 +131,12 @@
    "reason": "missing"
   },
   {
-   "field_id": "subjective.presenting_concern.reason_for_dermatology_evaluation",
-   "reason": "missing"
-  },
-  {
    "field_id": "subjective.presenting_concern.history_of_present_illness",
-   "reason": "missing"
+   "reason": "vague"
   },
   {
    "field_id": "subjective.presenting_concern.rash_history",
    "reason": "missing"
-  },
-  {
-   "field_id": "subjective.condition_specific_history.acne_rosacea_symptoms",
-   "reason": "vague"
   },
   {
    "field_id": "subjective.condition_specific_history.eczema_atopic_dermatitis_history",
@@ -187,10 +184,6 @@
   },
   {
    "field_id": "review_of_systems.pertinent_positives_and_negatives.new_changing_bleeding_painful_nonhealing_lesion",
-   "reason": "missing"
-  },
-  {
-   "field_id": "review_of_systems.pertinent_positives_and_negatives.acne_rosacea_flares_scarring_hyperpigmentation_treatment_irritation",
    "reason": "missing"
   },
   {

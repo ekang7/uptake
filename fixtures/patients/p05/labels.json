@@ -13,7 +13,9 @@
    "field_ids": [
     "chief_complaint.primary_dermatology_concern",
     "subjective.presenting_concern.skin_lesion_history",
-    "review_of_systems.pertinent_positives_and_negatives.new_changing_bleeding_painful_nonhealing_lesion"
+    "review_of_systems.pertinent_positives_and_negatives.new_changing_bleeding_painful_nonhealing_lesion",
+    "subjective.presenting_concern.history_of_present_illness",
+    "subjective.presenting_concern.reason_for_dermatology_evaluation"
    ]
   },
   {
@@ -27,7 +29,8 @@
    "asserted_by": "patient",
    "negated": false,
    "field_ids": [
-    "subjective.presenting_concern.skin_lesion_history"
+    "subjective.presenting_concern.skin_lesion_history",
+    "subjective.presenting_concern.history_of_present_illness"
    ]
   },
   {
@@ -57,7 +60,8 @@
    "negated": false,
    "field_ids": [
     "subjective.exposures_and_risk.sun_exposure_and_skin_cancer_risk",
-    "subjective.treatment_and_background.social_occupational_history"
+    "subjective.treatment_and_background.social_occupational_history",
+    "review_of_systems.pertinent_positives_and_negatives.sun_tanning_skin_cancer_immunosuppression"
    ]
   },
   {
@@ -72,7 +76,8 @@
    "negated": false,
    "field_ids": [
     "subjective.exposures_and_risk.sun_exposure_and_skin_cancer_risk",
-    "subjective.treatment_and_background.past_dermatologic_history"
+    "subjective.treatment_and_background.past_dermatologic_history",
+    "review_of_systems.pertinent_positives_and_negatives.sun_tanning_skin_cancer_immunosuppression"
    ]
   },
   {
@@ -126,15 +131,7 @@
    "reason": "missing"
   },
   {
-   "field_id": "subjective.presenting_concern.reason_for_dermatology_evaluation",
-   "reason": "missing"
-  },
-  {
    "field_id": "subjective.presenting_concern.history_of_present_illness",
-   "reason": "missing"
-  },
-  {
-   "field_id": "subjective.presenting_concern.skin_lesion_history",
    "reason": "vague"
   },
   {
@@ -203,10 +200,6 @@
   },
   {
    "field_id": "review_of_systems.pertinent_positives_and_negatives.medication_reaction_symptoms",
-   "reason": "missing"
-  },
-  {
-   "field_id": "review_of_systems.pertinent_positives_and_negatives.sun_tanning_skin_cancer_immunosuppression",
    "reason": "missing"
   },
   {

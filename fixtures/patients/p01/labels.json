@@ -14,7 +14,8 @@
     "chief_complaint.primary_dermatology_concern",
     "subjective.presenting_concern.rash_history",
     "subjective.presenting_concern.pruritus_pain_symptoms",
-    "review_of_systems.pertinent_positives_and_negatives.rash_itching_burning_pain_swelling_drainage_scaling_crusting_blistering_ulceration"
+    "review_of_systems.pertinent_positives_and_negatives.rash_itching_burning_pain_swelling_drainage_scaling_crusting_blistering_ulceration",
+    "subjective.presenting_concern.reason_for_dermatology_evaluation"
    ]
   },
   {
@@ -153,10 +154,6 @@
   },
   {
    "field_id": "patient_information.patient_details.referring_provider",
-   "reason": "missing"
-  },
-  {
-   "field_id": "subjective.presenting_concern.reason_for_dermatology_evaluation",
    "reason": "missing"
   },
   {
