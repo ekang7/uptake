@@ -142,7 +142,8 @@ def _specificity_result(
         evidence=evidence,
     )
     result = llm.complete(
-        "completeness", wire, IndexedSpecificityResult, replay=replay, prompt_name="completeness_indexed", **options,
+        "completeness", wire, IndexedSpecificityResult, replay=replay,
+        prompt_name="completeness_indexed", strict_tool=True, **options,
     )
     if sorted(verdict.i for verdict in result.fields) != list(range(len(request.fields))):
         raise llm.CompletionError("Specificity result must cover each submitted field exactly once")

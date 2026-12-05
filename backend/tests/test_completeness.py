@@ -60,6 +60,7 @@ def test_specificity_retains_mapped_fact_and_answer_quotes(monkeypatch):
     def complete(agent, request, output, **kwargs):
         assert agent == "completeness"
         assert output is IndexedSpecificityResult
+        assert kwargs["strict_tool"] is True
         fields = {field.field_id: field for field in request.fields}
         assert fields.keys() == {HPI, FAMILY, NAME}
         assert fields[HPI].facts[0].mapping_key == "symptom.onset"

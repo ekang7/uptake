@@ -27,19 +27,25 @@ Apply these distinctions to the field being judged:
 - Focal lesion history concerns a discrete mole, growth, nodule, ulcer, or similar
   lesion. Diffuse rash or plaques, routine pimples, hair loss, residual pigmentation,
   and bleeding from diffuse cracked skin do not establish a distinct focal lesion.
-- For a field covering several material domains, a partial or scoped answer is vague
-  and an unaddressed topic is missing. Concrete characteristic findings across the
-  material domains can suffice without naming every synonym. Keep denials within
-  their stated scope. A general review-of-systems finding, such as isolated unrelated
-  fever, or an occupation does not establish directed systemic autoimmune history.
+- For a field covering several material domains, a partial answer is vague and
+  an unaddressed topic is missing. Concrete characteristic findings can suffice
+  without naming every synonym. For a focused pertinent-negative field, a direct
+  denial that answers it is sufficient. An explicit generalized review-of-systems
+  answer can also suffice within its stated scope without covering unrelated domains.
+- Directed systemic autoimmune history requires direct autoimmune manifestations
+  or a coherent review of joints and systemic symptoms. A joint and systemic
+  negative cluster can be sufficient. Isolated unrelated fever, localized skin
+  symptoms, or occupation does not answer this field.
+- For combined age and sex, age alone is vague. Do not infer sex from age.
 - For medication reactions, drug exposure or speculation alone is missing. A named
   allergy without manifestations, topical-only irritation, or a reaction with an
   uncertain link to the drug is vague. A focused explicit denial of medication
   allergies is sufficient unless contrary evidence conflicts with it.
-- Primary care identity needs a named person or clinic. An unnamed "my PCP" is missing
-  for that field. For the referral field, an explicit referral or instruction to see
-  dermatology establishes the link. An unnamed referrer is vague, and a named PCP
-  linked to the referral or a clear self-referral is sufficient.
+- Primary care identity needs a named person or clinic. A title or relationship
+  alone, such as "my PCP" or "family doctor", is missing for primary care identity.
+  Keep any actual name reported. For the referral field, an explicit referral or
+  instruction to see dermatology establishes the link. An unnamed referrer is vague,
+  and a named PCP linked to the referral or a clear self-referral is sufficient.
 - Incompatible accounts of onset for the same episode, treatment for the same
   interval, and habitual sun protection versus inconsistent detailed practice
   are contradictory unless the patient explicitly scopes them to distinct times
