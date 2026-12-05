@@ -201,9 +201,10 @@ facts:
   - key: doxycycline
     category: medication
     name: doxycycline
+    asserted_by: clinician_reported
     attributes: {onset: September 10, duration: one week}
     evidence:
-      - [work.5, "gave me a week of doxycycline"]
+      - [work.5, "My primary care doctor looked at one on September 10 and gave me a week of doxycycline"]
   - key: smoking
     category: social_history
     name: smokes about half a pack a day

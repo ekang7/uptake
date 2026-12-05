@@ -148,20 +148,25 @@ facts:
   - key: amlodipine
     category: medication
     name: amlodipine
+    asserted_by: clinician_reported
     attributes: {onset: January}
     evidence:
-      - [rash.3, "amlodipine in January"]
+      - [rash.3, "My doctor started me on blood pressure pills this year: amlodipine in January"]
   - key: hydrochlorothiazide
     category: medication
     name: hydrochlorothiazide
+    asserted_by: clinician_reported
     attributes: {onset: February}
     evidence:
+      - [rash.3, "My doctor started me on blood pressure pills this year:"]
       - [rash.3, "hydrochlorothiazide in February"]
   - key: lisinopril
     category: medication
     name: lisinopril
+    asserted_by: clinician_reported
     attributes: {onset: April}
     evidence:
+      - [rash.3, "My doctor started me on blood pressure pills this year:"]
       - [rash.3, "lisinopril in April"]
   - key: pramoxine
     category: medication

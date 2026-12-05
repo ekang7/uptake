@@ -810,7 +810,7 @@
    "name": "doxycycline",
    "negated": false,
    "subject": "self",
-   "asserted_by": "patient",
+   "asserted_by": "clinician_reported",
    "certainty": "confirmed",
    "attributes": {
     "onset": "September 10",
@@ -820,7 +820,7 @@
     {
      "chat_id": "97ab0466-198b-5528-94e9-6de232ccd10e",
      "message_id": "e75d74f2-22e2-567a-8d61-055e0eb80d65",
-     "quote": "gave me a week of doxycycline"
+     "quote": "My primary care doctor looked at one on September 10 and gave me a week of doxycycline"
     }
    ]
   },

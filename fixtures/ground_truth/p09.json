@@ -543,7 +543,7 @@
    "name": "amlodipine",
    "negated": false,
    "subject": "self",
-   "asserted_by": "patient",
+   "asserted_by": "clinician_reported",
    "certainty": "confirmed",
    "attributes": {
     "onset": "January"
@@ -552,7 +552,7 @@
     {
      "chat_id": "bd9f737c-4856-5fcd-9436-a792573c1cdc",
      "message_id": "8c8e3c48-fe4d-5fbd-95bd-ef830b44339f",
-     "quote": "amlodipine in January"
+     "quote": "My doctor started me on blood pressure pills this year: amlodipine in January"
     }
    ]
   },
@@ -562,12 +562,17 @@
    "name": "hydrochlorothiazide",
    "negated": false,
    "subject": "self",
-   "asserted_by": "patient",
+   "asserted_by": "clinician_reported",
    "certainty": "confirmed",
    "attributes": {
     "onset": "February"
    },
    "evidence": [
+    {
+     "chat_id": "bd9f737c-4856-5fcd-9436-a792573c1cdc",
+     "message_id": "8c8e3c48-fe4d-5fbd-95bd-ef830b44339f",
+     "quote": "My doctor started me on blood pressure pills this year:"
+    },
     {
      "chat_id": "bd9f737c-4856-5fcd-9436-a792573c1cdc",
      "message_id": "8c8e3c48-fe4d-5fbd-95bd-ef830b44339f",
@@ -581,12 +586,17 @@
    "name": "lisinopril",
    "negated": false,
    "subject": "self",
-   "asserted_by": "patient",
+   "asserted_by": "clinician_reported",
    "certainty": "confirmed",
    "attributes": {
     "onset": "April"
    },
    "evidence": [
+    {
+     "chat_id": "bd9f737c-4856-5fcd-9436-a792573c1cdc",
+     "message_id": "8c8e3c48-fe4d-5fbd-95bd-ef830b44339f",
+     "quote": "My doctor started me on blood pressure pills this year:"
+    },
     {
      "chat_id": "bd9f737c-4856-5fcd-9436-a792573c1cdc",
      "message_id": "8c8e3c48-fe4d-5fbd-95bd-ef830b44339f",
