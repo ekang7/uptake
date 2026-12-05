@@ -1,0 +1,91 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "kind": "form_filling",
+      "text": "Since the rash first showed up, has it been there the whole time, or has it cleared up and come back? Please tell us roughly when it started and when it last got worse.",
+      "answer_type": "free_text",
+      "choices": null,
+      "target_field_ids": [
+        "subjective.presenting_concern.history_of_present_illness"
+      ],
+      "clinical_rationale": "Messages give conflicting onset (two weeks, early spring, 'back' in September), so the course (continuous vs relapsing) needs clarifying.",
+      "evidence_snippets": [],
+      "sources": [],
+      "priority": 1
+    },
+    {
+      "id": "q2",
+      "kind": "form_filling",
+      "text": "In the past month, has the rash had any of these: blisters, oozing, crusting, bleeding, open sores, or pain? Has any spot changed in look or not healed?",
+      "answer_type": "free_text",
+      "choices": null,
+      "target_field_ids": [
+        "subjective.presenting_concern.skin_lesion_history",
+        "review_of_systems.pertinent_positives_and_negatives.new_changing_bleeding_painful_nonhealing_lesion"
+      ],
+      "clinical_rationale": "Characterizes lesion morphology and screens for new, changing, bleeding, painful or nonhealing lesions.",
+      "evidence_snippets": [],
+      "sources": [],
+      "priority": 1
+    },
+    {
+      "id": "q3",
+      "kind": "form_filling",
+      "text": "In the past month, have you noticed any of these: a flaky or sore scalp, hair loss, changes to your nails, or sores in your mouth or genital area?",
+      "answer_type": "free_text",
+      "choices": null,
+      "target_field_ids": [
+        "subjective.condition_specific_history.hair_and_scalp_symptoms",
+        "subjective.condition_specific_history.nail_symptoms",
+        "subjective.condition_specific_history.mucosal_genital_skin_symptoms",
+        "review_of_systems.pertinent_positives_and_negatives.hair_loss_scalp_scaling_scalp_pain_nail_changes_mucosal_lesions"
+      ],
+      "clinical_rationale": "Screens for scalp, nail and mucosal involvement that may point toward other skin conditions.",
+      "evidence_snippets": [],
+      "sources": [],
+      "priority": 2
+    },
+    {
+      "id": "q4",
+      "kind": "history_update",
+      "text": "Are you still using hydrocortisone 1% cream on the rash? If so, how often, and is it still helping only a little?",
+      "answer_type": "free_text",
+      "choices": null,
+      "target_field_ids": [],
+      "clinical_rationale": "Current use and response to topical steroid was last reported in July and is needed to judge treatment response.",
+      "evidence_snippets": [],
+      "history_evidence": [
+        {
+          "quote": "I have been putting hydrocortisone 1% on it and it only helps a little.",
+          "message_id": "f9c0cd22-012e-52d6-8e8a-d35f152f7504"
+        }
+      ],
+      "sources": [],
+      "priority": 3
+    },
+    {
+      "id": "q5",
+      "kind": "context_enriching",
+      "text": "Before the rash started or came back, did you start any new medicines, soaps, lotions, laundry products, or fabrics that touch your elbows?",
+      "answer_type": "free_text",
+      "choices": null,
+      "target_field_ids": [],
+      "clinical_rationale": "Clinicians review medications and possible exposures when assessing a rash in the elbow creases.",
+      "evidence_snippets": [
+        [
+          {
+            "quote": "I have an itchy red rash in the creases of both elbows.",
+            "message_id": "6f52a2fc-9ae7-5640-9bc6-8cc9f8de4bf0"
+          },
+          {
+            "quote": "Review your medical history and any medications",
+            "source_url": "https://my.clevelandclinic.org/health/diseases/22440-heat-rashprickly-heat"
+          }
+        ]
+      ],
+      "sources": [],
+      "priority": 4
+    }
+  ]
+}

@@ -21,6 +21,7 @@ def test_recorded_run_passes_the_real_validators(pid):
     """Replays cassette and fetched pages; UPTAKE_LLM_MODE=record re-records them live."""
     out, passed, proposed = generate(question_input(ROOT / "fixtures" / "patients" / pid))
     assert passed / proposed >= 0.9
+    assert any(q.kind == "history_update" for q in out.questions)
     assert any(q.kind == "context_enriching" for q in out.questions)
 
 

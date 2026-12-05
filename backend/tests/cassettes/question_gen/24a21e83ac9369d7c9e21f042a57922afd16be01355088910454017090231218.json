@@ -1,0 +1,90 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "kind": "form_filling",
+      "text": "When did the deep, painful pimples on your jawline and back first start, and have they been there all the time or do they come and go?",
+      "answer_type": "free_text",
+      "choices": null,
+      "target_field_ids": [
+        "subjective.presenting_concern.history_of_present_illness",
+        "subjective.presenting_concern.rash_history"
+      ],
+      "clinical_rationale": "Onset, duration and course are vague (\"a while ago\") and are needed for the history of present illness and lesion history.",
+      "evidence_snippets": [],
+      "sources": [],
+      "priority": 1
+    },
+    {
+      "id": "q2",
+      "kind": "form_filling",
+      "text": "In the past month, have you had any of these: fever, joint pain or swelling, unusual tiredness, or feeling generally unwell?",
+      "answer_type": "free_text",
+      "choices": null,
+      "target_field_ids": [
+        "review_of_systems.pertinent_positives_and_negatives.systemic_symptoms",
+        "subjective.exposures_and_risk.autoimmune_systemic_symptoms"
+      ],
+      "clinical_rationale": "Screens for systemic symptoms that would change how urgently severe painful inflammatory lesions are evaluated.",
+      "evidence_snippets": [],
+      "sources": [],
+      "priority": 2
+    },
+    {
+      "id": "q3",
+      "kind": "form_filling",
+      "text": "Who is your main doctor (primary care provider), and did anyone refer you to see a skin specialist?",
+      "answer_type": "free_text",
+      "choices": null,
+      "target_field_ids": [
+        "patient_information.patient_details.primary_care_provider",
+        "patient_information.patient_details.referring_provider"
+      ],
+      "clinical_rationale": "Primary care and referring provider fields are missing from the intake form.",
+      "evidence_snippets": [],
+      "sources": [],
+      "priority": 3
+    },
+    {
+      "id": "q4",
+      "kind": "history_update",
+      "text": "Are you still using the benzoyl peroxide wash every morning? If you have started or stopped any other skin products since then, please tell us.",
+      "answer_type": "free_text",
+      "choices": null,
+      "target_field_ids": [],
+      "clinical_rationale": "Current use of the only reported treatment is unclear and affects treatment history and irritation assessment.",
+      "evidence_snippets": [],
+      "history_evidence": [
+        {
+          "quote": "I use a benzoyl peroxide wash every morning.",
+          "message_id": "a75f0640-9e79-567e-9618-eb1b5d3ba187"
+        }
+      ],
+      "sources": [],
+      "priority": 4
+    },
+    {
+      "id": "q5",
+      "kind": "context_enriching",
+      "text": "In the past few months, have you started or taken any medicines, steroids, or supplements (by mouth, injection, or on the skin)? If yes, please list them.",
+      "answer_type": "free_text",
+      "choices": null,
+      "target_field_ids": [],
+      "clinical_rationale": "Certain medications and steroid exposures can trigger or worsen deep inflammatory breakouts, so a clinician would ask about them.",
+      "evidence_snippets": [
+        [
+          {
+            "quote": "I keep getting deep painful pimples along my jawline and back.",
+            "message_id": "a029a8c0-8b46-5cfa-aadc-00486f9d730b"
+          },
+          {
+            "quote": "Certain medications, including lithium, steroids, and anticonvulsants, can induce or exacerbate acne.",
+            "source_url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK459173/"
+          }
+        ]
+      ],
+      "sources": [],
+      "priority": 5
+    }
+  ]
+}
