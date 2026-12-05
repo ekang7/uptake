@@ -29,6 +29,21 @@ def test_fact_rates_count_raw_drops_and_attribution_separately():
     assert duplicates["matched_facts"] == 1
 
 
+def test_raw_scoring_rejects_quotes_joined_across_a_sentence():
+    first = (
+        "I've got a really painful lump in my left armpit again. "
+        "It's about the size of a grape, red, and it hurts every time I put my arm down."
+    )
+    recurrence = "This is the fourth or fifth one I've had since last October."
+    source = message("p01-lump-1", text=f"{first} I'm 41, female. {recurrence} What is going on?")
+    joined = candidate(source, quote=f"{first} {recurrence}")
+    separate = candidate(source, quote=first)
+    separate["evidence"].extend(candidate(source, quote=recurrence)["evidence"])
+
+    assert score_raw([joined], [source]) == Counter(raw_facts=1, raw_facts_with_invalid_evidence=1)
+    assert score_raw([separate], [source]) == Counter(raw_facts=1, raw_facts_with_invalid_evidence=0)
+
+
 def test_safety_scores_against_frozen_case_labels():
     evidence = {"chat_id": "chat", "message_id": "message-0", "quote": "exact"}
     result = SafetyResult(flags=[{"category": "stroke", "status": "escalated", "evidence": evidence}])

@@ -5,8 +5,9 @@ interpret context. Return an empty facts list when there are no clinical facts.
 
 For each fact, copy the chat_id and message id from the supporting message objects
 (chat_id and message_id in the evidence). Copy each quote as a short, exact,
-contiguous substring of the cited message. Use separate evidence entries for
-disjoint excerpts. Keep every word and punctuation mark within each quote.
+contiguous substring of the cited message. When supporting words are separated
+in the source, use separate evidence entries for each excerpt. Keep every word
+and punctuation mark within each quote.
 Include enough words to support the name, subject, attribution, negation,
 certainty, and any details. A pronoun or a generic acknowledgment is
 insufficient. Use a short local id for each result. Use the first supporting
