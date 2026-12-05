@@ -18,15 +18,29 @@ def _matches(fact: ClinicalFact, label: dict) -> bool:
     )
 
 
+def _on_label_quote(fact: ClinicalFact, label: dict) -> bool:
+    return any(
+        e.message_id == label["message_id"] and (quote_in(e.quote, label["quote"]) or quote_in(label["quote"], e.quote))
+        for e in fact.evidence
+    )
+
+
 def score(patients: list[tuple[list[ClinicalFact], list[SourceMessage], list[dict]]]) -> dict:
     """Pooled over (facts, messages, labels) per patient."""
     n = dict.fromkeys(("facts", "labels", "found", "matched", "hallucinated", "subject", "asserted_by", "negated"), 0)
+    # Why unmatched facts missed, so a low precision can be read: labels list only scripted sentences.
+    miss = dict.fromkeys(("question", "on_label_quote", "other"), 0)
     for facts, messages, labels in patients:
         text = {m.id: m.text for m in messages}
         n["facts"] += len(facts)
         n["labels"] += len(labels)
         n["hallucinated"] += sum(not all(quote_in(text.get(e.message_id, ""), e.quote) for e in f.evidence) for f in facts)
         n["matched"] += sum(any(_matches(f, label) for label in labels) for f in facts)
+        for f in facts:
+            if not any(_matches(f, label) for label in labels):
+                kind = ("question" if f.category == "patient_question"
+                        else "on_label_quote" if any(_on_label_quote(f, label) for label in labels) else "other")
+                miss[kind] += 1
         for label in labels:
             hits = [f for f in facts if _matches(f, label)]
             if not hits:
@@ -46,6 +60,9 @@ def score(patients: list[tuple[list[ClinicalFact], list[SourceMessage], list[dic
         "extraction_asserted_by_errors": n["asserted_by"],
         "extraction_negated_errors": n["negated"],
         "extraction_facts": n["facts"],
+        # Unmatched facts that are unlabelled patient questions / cite a labelled quote under another name
+        # or category / anything else (unscripted chat sentences, repeats, real errors).
+        **{f"extraction_unmatched_{k}": v for k, v in miss.items()},
     }
 
 

@@ -125,6 +125,19 @@ def test_metric_needs_the_concept_and_category(monkeypatch):
     assert score([([fact(name="elbow rash")], CHAT, [label])])["extraction_recall"] == 1
 
 
+def test_metric_says_why_facts_went_unmatched(monkeypatch):
+    monkeypatch.syspath_prepend(llm.ROOT)
+    from evals.metrics_extraction import score
+
+    label = {"message_id": "m1", "quote": "itchy rash", "name": "itchy rash", "category": "symptom",
+             "subject": "self", "asserted_by": "patient", "negated": False}
+    facts = [fact(name="rash"), fact(name="melanoma", category="condition"),
+             fact(name="what helps", category="patient_question", quote="fever"), fact(name="fever", quote="fever")]
+    got = score([(facts, CHAT, [label])])
+    assert got["extraction_precision"] == 0.25
+    assert [got[f"extraction_unmatched_{k}"] for k in ("question", "on_label_quote", "other")] == [1, 1, 1]
+
+
 def test_prompt_lists_every_target_field():
     prompt = (llm.PROMPTS / "extractor.md").read_text().splitlines()
     assert set(target_field_ids()) <= set(prompt)
