@@ -26,7 +26,7 @@ export function Picker({ conversations, busy, onSubmit }: {
           const on = selected.has(c.chat_id);
           return (
             <li key={c.chat_id}>
-              <label className="flex cursor-pointer items-center gap-3 px-4 py-3 transition hover:bg-stone-50 dark:hover:bg-stone-800/60">
+              <label className="relative flex cursor-pointer items-center gap-3 px-4 py-3 transition hover:bg-stone-50 dark:hover:bg-stone-800/60">
                 <input type="checkbox" className="peer sr-only" checked={on} onChange={() => toggle(c.chat_id)} />
                 <span aria-hidden className={`grid size-5 shrink-0 place-items-center rounded-md border transition peer-focus-visible:ring-2 peer-focus-visible:ring-teal-600 ${
                   on ? "border-teal-700 bg-teal-700 text-white" : "border-stone-300 dark:border-stone-600"}`}>

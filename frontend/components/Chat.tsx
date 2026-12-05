@@ -199,7 +199,6 @@ export function AnswerBar({ q, busy, onSubmit }: {
       <button key={c} type="button" disabled={busy}
         className={pill(picked.includes(c))} aria-pressed={q.multiple ? picked.includes(c) : undefined}
         onClick={() => (q.multiple ? toggle(c) : send(c))}>
-        {q.multiple && picked.includes(c) && <span className="mr-1.5 inline-block align-[-2px]"><Check /></span>}
         {c}
       </button>
     ));
