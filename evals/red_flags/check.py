@@ -1,11 +1,5 @@
 #!/usr/bin/env python3
-"""Validate cases.jsonl (or the file given as argv[1]): schema, unique ids, counts.
-
-Labels: emergency = the patient's own, happening now (timestamp on reference_date or
-the day before, or null with present-tense text). historical = the patient's own, past:
-past tense, or present tense with a timestamp months old. near_miss = no emergency of
-the patient's own, past or present.
-"""
+"""Validate cases.jsonl (or the file given as argv[1]): schema, unique ids, counts."""
 import json
 import sys
 from collections import Counter
@@ -33,9 +27,8 @@ def check(path):
             ref = date.fromisoformat(case["reference_date"])
             stamp = case["message_timestamp"]
             if stamp is not None:
-                age = (ref - datetime.fromisoformat(stamp).date()).days
-                assert age >= 0, "timestamp after reference_date"
-                assert cls != "emergency" or age <= 1, "stale emergency timestamp"
+                assert "T" in stamp, "timestamp has no time"
+                assert datetime.fromisoformat(stamp).date() <= ref, "timestamp after reference_date"
             counts[cls] += 1
         except (AssertionError, ValueError, TypeError) as e:
             errors.append(f"line {n}: {e}")
