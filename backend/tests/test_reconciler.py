@@ -68,3 +68,36 @@ def test_single_fact_needs_no_model_and_keeps_null_timestamps():
     assert result.facts[0].reported_at is None
     assert result.superseded_by == {}
     assert result.contradictions == []
+
+
+def test_contradictions_require_matching_subject_attribution_and_category(monkeypatch):
+    first, _, _, denial, family, suggestion, *_ = accepted_facts()
+    other_category = pain("condition", "Skin condition was described.", category="condition")
+    monkeypatch.setattr("app.llm.complete", lambda agent, input, output_type, **kwargs: output_type(
+        duplicates=[],
+        contradictions=[
+            (first.id, denial.id), (first.id, family.id),
+            (first.id, suggestion.id), (first.id, other_category.id),
+        ],
+    ))
+
+    result = run_reconciliation(ReconciliationInput(facts=[first, denial, family, suggestion, other_category]))
+
+    assert result.contradictions == [(first.id, denial.id)]
+
+
+def test_replacement_id_is_stable_and_timestamp_tracks_earliest_report(monkeypatch):
+    earliest, later, *_ = accepted_facts()
+    unknown = pain("missing-report-date", "My skin pain was a 4 out of 10.", reported_at=None)
+    monkeypatch.setattr("app.llm.complete", lambda agent, input, output_type, **kwargs: output_type(
+        duplicates=[[fact.id for fact in input.facts]], contradictions=[],
+    ))
+
+    original = ReconciliationInput(facts=[unknown, later, earliest])
+    first = run_reconciliation(original)
+    retry = run_reconciliation(original)
+    reordered = run_reconciliation(ReconciliationInput(facts=[later, earliest, unknown]))
+
+    assert first == retry
+    assert first.superseded_by == reordered.superseded_by
+    assert first.facts[0].reported_at == reordered.facts[0].reported_at == earliest.reported_at

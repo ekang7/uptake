@@ -1,8 +1,9 @@
 """Reconcile accepted facts using model-proposed references."""
 
+import json
 from collections import Counter
+from hashlib import sha256
 from pathlib import Path
-from uuid import uuid4
 
 from pydantic import Field
 
@@ -38,6 +39,7 @@ def _same_assertion(first: ClinicalFact, second: ClinicalFact) -> bool:
         and first.attributes == second.attributes
         and first.normalized_code == second.normalized_code
         and first.observed_at == second.observed_at
+        # shortcut: undated assertions rely on the model and a shared report timestamp until episode IDs exist.
         and (first.observed_at is not None or first.reported_at == second.reported_at)
     )
 
@@ -69,7 +71,11 @@ def run_reconciliation(
         if left == right or left not in by_id or right not in by_id:
             continue
         first, second = by_id[left], by_id[right]
-        if first.subject == second.subject:
+        if (
+            first.subject == second.subject
+            and first.asserted_by == second.asserted_by
+            and first.category == second.category
+        ):
             conflicts.add(tuple(sorted((left, right))))
 
     positions = {fact_id: index for index, fact_id in enumerate(by_id)}
@@ -100,7 +106,17 @@ def run_reconciliation(
                 if key not in seen:
                     evidence.append(item)
                     seen.add(key)
-        replacement = by_id[group[0]].model_copy(update={"id": uuid4().hex, "evidence": evidence})
+        member_ids = json.dumps(sorted(group), separators=(",", ":"))
+        replacement_id = f"reconciled-{sha256(member_ids.encode()).hexdigest()}"
+        if replacement_id in by_id:
+            raise ValueError("Replacement fact ID conflicts with an accepted fact")
+        reported_at = min(
+            (by_id[fact_id].reported_at for fact_id in group if by_id[fact_id].reported_at is not None),
+            default=None,
+        )
+        replacement = by_id[group[0]].model_copy(update={
+            "id": replacement_id, "evidence": evidence, "reported_at": reported_at,
+        })
         replacements[group[0]] = replacement
         superseded_by.update(dict.fromkeys(group, replacement.id))
 
@@ -110,7 +126,6 @@ def run_reconciliation(
         if fact.id in replacements or fact.id not in superseded_by
     ]
     active_positions = {fact.id: index for index, fact in enumerate(facts)}
-    # Keep pair order stable even when replacement IDs change.
     contradictions = {
         tuple(sorted(
             (superseded_by.get(left, left), superseded_by.get(right, right)),
