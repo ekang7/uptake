@@ -50,7 +50,7 @@ Subject = Annotated[str, StringConstraints(pattern=r"^(self|other|hypothetical|f
 AssertedBy = Literal["patient", "ai_suggestion", "clinician_reported"]
 GapReason = Literal["missing", "vague", "contradictory"]
 TerminalAnswer = Literal["prefer_not_to_say", "dont_know", "not_applicable"]
-QuestionKind = Literal["form_filling", "context_enriching"]
+QuestionKind = Literal["form_filling", "history_update", "context_enriching"]
 AnswerType = Literal["scale", "yes_no", "choice", "date", "free_text"]
 Priority = Annotated[int, Field(ge=1, le=5)]
 
@@ -153,6 +153,8 @@ class FollowUpQuestion(Model):
     target_field_ids: list[str] = []
     clinical_rationale: str  # provider-only
     evidence_snippets: list[tuple[PatientTranscriptSnippet, ExternalSourceSnippet]] = []
+    # Preserve serialized inputs (and replay keys) for questions without history evidence.
+    history_evidence: list[PatientTranscriptSnippet] = Field(default_factory=list, exclude_if=lambda evidence: not evidence)
     sources: list[str] = []
     priority: Priority  # 1 = highest
 

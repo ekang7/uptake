@@ -40,6 +40,7 @@ export function ProviderView({ view }: { view: ProviderSessionView }) {
     exportSummary(view.session_id, kind).catch((e: Error) => setExportError(e.message));
   };
   const facts = new Map(view.facts.map((f) => [f.id, f]));
+  const historyUpdates = view.questions.filter((q) => q.kind === "history_update");
 
   return (
     <div className="space-y-8">
@@ -79,6 +80,21 @@ export function ProviderView({ view }: { view: ProviderSessionView }) {
       ) : <p>No summary: the session has not been rendered.</p>}
 
       <Section title="Symptom timeline"><Timeline rows={view.timeline} /></Section>
+
+      {historyUpdates.length > 0 && (
+        <Section title="History update questions">
+          {historyUpdates.map((q) => (
+            <div key={q.id}>
+              <p>{q.text}</p>
+              {q.history_evidence?.map((e, i) => (
+                <p key={i} className="text-sm">
+                  <a className="underline" href={`#m-${e.message_id}`}>“{e.quote}”</a>
+                </p>
+              ))}
+            </div>
+          ))}
+        </Section>
+      )}
 
       {summary && (
         <Section title="Data provenance">

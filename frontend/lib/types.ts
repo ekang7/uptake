@@ -8,7 +8,7 @@ export type Category =
 export type AssertedBy = "patient" | "ai_suggestion" | "clinician_reported";
 export type GapReason = "missing" | "vague" | "contradictory";
 export type TerminalAnswer = "prefer_not_to_say" | "dont_know" | "not_applicable";
-export type QuestionKind = "form_filling" | "context_enriching";
+export type QuestionKind = "form_filling" | "history_update" | "context_enriching";
 export type AnswerType = "scale" | "yes_no" | "choice" | "date" | "free_text";
 export type SessionState =
   | "INGESTED" | "SELECTED" | "EXTRACTED" | "CHECKED" | "QUESTIONING"
@@ -64,6 +64,7 @@ export interface FollowUpQuestion {
   target_field_ids: string[];
   clinical_rationale: string;
   evidence_snippets: [{ quote: string; message_id: string }, { quote: string; source_url: string }][];
+  history_evidence?: { quote: string; message_id: string }[];
   sources: string[];
   priority: number;
 }

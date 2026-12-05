@@ -41,7 +41,7 @@ def question_metrics(patients: list[Path]) -> dict:
     from app.agents.question_gen import generate
 
     passed = proposed = 0
-    covered, enriching = [], []
+    covered, history, enriching = [], [], []
     for patient in patients:
         input = question_input(patient)
         demographics = json.loads((patient / "record.json").read_text())["demographics"]
@@ -50,13 +50,15 @@ def question_metrics(patients: list[Path]) -> dict:
         passed, proposed = passed + ok, proposed + total
         gaps = {g.field_id for g in input.gaps}
         covered.append(len({f for q in out.questions for f in q.target_field_ids} & gaps))
+        history.append(sum(q.kind == "history_update" for q in out.questions))
         enriching.append(sum(q.kind == "context_enriching" for q in out.questions))
         print(f"{patient.name}: {ok}/{total} valid, {len(out.questions)} asked, "
-              f"{covered[-1]} gaps, {enriching[-1]} context_enriching")
+              f"{covered[-1]} gaps, {history[-1]} history_update, {enriching[-1]} context_enriching")
     if not patients:
         return {}
     return {
         "question_prefilter_validity": passed / proposed if proposed else 0.0,
         "question_gaps_per_batch": sum(covered) / len(covered),
+        "question_min_history_update": min(history),
         "question_min_context_enriching": min(enriching),
     }
