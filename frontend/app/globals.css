@@ -1,1 +1,34 @@
 @import "tailwindcss";
+
+@layer components {
+  .workspace-panel {
+    @apply rounded-lg border border-stone-300 bg-white p-4 sm:p-6;
+  }
+
+  .workspace-panel h2 {
+    @apply mb-2 text-xl font-semibold;
+  }
+
+  button {
+    @apply rounded border border-stone-400 bg-white px-3 py-2 font-medium enabled:cursor-pointer enabled:hover:bg-stone-100 disabled:opacity-50;
+  }
+
+  button.primary {
+    @apply border-teal-800 bg-teal-800 text-white enabled:hover:bg-teal-900;
+  }
+}
+
+:focus-visible {
+  outline: 3px solid #0f766e;
+  outline-offset: 3px;
+}
+
+@media print {
+  details::details-content {
+    content-visibility: visible;
+  }
+
+  table {
+    overflow-wrap: anywhere;
+  }
+}

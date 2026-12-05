@@ -1,12 +1,135 @@
+"use client";
+
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { generateOutputs, reviewIntake, type IntakeOutput, type Review } from "./intake-api";
+import { IntakeResults } from "./intake-results";
+
 export default function Home() {
+  const [mode, setMode] = useState<"upload" | "paste">("upload");
+  const [review, setReview] = useState<Review>();
+  const [selected, setSelected] = useState<string[]>([]);
+  const [output, setOutput] = useState<IntakeOutput>();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const heading = useRef<HTMLHeadingElement>(null);
+  const step = output ? "results" : review ? "review" : "input";
+
+  useEffect(() => {
+    heading.current?.focus();
+  }, [step]);
+
+  async function intake(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    if (mode === "paste" && !String(data.get("text")).trim()) {
+      setError("Enter conversation text to continue.");
+      return;
+    }
+    setBusy(true);
+    setError("");
+    try {
+      const nextReview = await reviewIntake(data);
+      setSelected(nextReview.conversations.filter((chat) => chat.relevant).map((chat) => chat.chat_id));
+      setReview(nextReview);
+    } catch {
+      setError("The conversation review could not be loaded. Try again.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function generate(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!review || !selected.length) return;
+    setBusy(true);
+    setError("");
+    try {
+      setOutput(await generateOutputs(review.session_id, selected));
+    } catch {
+      setError("The visit summary could not be loaded. Try again.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
   return (
-    <main className="mx-auto flex min-h-screen max-w-3xl flex-col justify-center px-6 py-16 sm:px-12">
-      <div className="border-l-4 border-teal-700 pl-6 sm:pl-8">
-        <h1 className="text-5xl font-semibold tracking-tight sm:text-7xl">Uptake</h1>
-        <p className="mt-4 max-w-md text-lg leading-relaxed text-stone-600">
-          Organize your health conversations for your next visit.
-        </p>
-      </div>
+    <main className="mx-auto max-w-5xl px-4 py-8 sm:px-8 sm:py-12">
+      <header className="mb-8 border-b border-stone-300 pb-4 text-xl font-semibold text-teal-900">
+        Uptake
+      </header>
+      <h1 ref={heading} tabIndex={-1} className="mb-5 text-3xl font-semibold tracking-tight sm:text-4xl">
+        {output ? "Pre-visit summary" : review ? "Choose conversations" : "Add conversations"}
+      </h1>
+      {error && <p className="mb-4 font-medium text-red-800" role="alert">{error}</p>}
+      <p className="mb-4 empty:mb-0" role="status">
+        {busy && (review ? "Preparing your summary…" : "Checking conversation relevance…")}
+      </p>
+
+      {output ? (
+        <IntakeResults output={output} titles={new Map(review?.conversations.map((chat) => [chat.chat_id, chat.chat_title]))} />
+      ) : review ? (
+        <form onSubmit={generate} className="workspace-panel max-w-2xl">
+          <fieldset disabled={busy}>
+            <legend className="mb-3 font-semibold">Conversations to include</legend>
+            <p className="mb-4 text-stone-700">Health-relevant conversations are selected initially. Only checked conversations are processed.</p>
+            {review.conversations.length === 0 && <p>No conversations were found.</p>}
+            {review.conversations.map((chat) => (
+              <label key={chat.chat_id} className="flex items-start gap-3 border-t border-stone-200 py-3">
+                <input
+                  type="checkbox"
+                  className="mt-1 size-5 shrink-0 accent-teal-800"
+                  checked={selected.includes(chat.chat_id)}
+                  onChange={(event) => setSelected(event.target.checked
+                    ? [...selected, chat.chat_id]
+                    : selected.filter((id) => id !== chat.chat_id))}
+                />
+                <span className="min-w-0 break-words">
+                  {chat.chat_title || "Untitled conversation"}
+                  <span className="block text-sm text-stone-700">
+                    {chat.relevant ? "Health-relevant" : "Marked unrelated"}
+                  </span>
+                </span>
+              </label>
+            ))}
+          </fieldset>
+          <div className="mt-4 flex flex-wrap gap-3">
+            <button className="primary" disabled={busy || !selected.length}>Generate summary</button>
+            <button type="button" disabled={busy} onClick={() => { setError(""); setReview(undefined); }}>
+              Add different conversations
+            </button>
+          </div>
+        </form>
+      ) : (
+        <form onSubmit={intake} className="workspace-panel max-w-2xl">
+          <fieldset disabled={busy} className="space-y-4">
+            <legend className="font-semibold">Input method</legend>
+            <div className="flex flex-wrap gap-4">
+              <label><input type="radio" name="mode" value="upload" checked={mode === "upload"} onChange={() => { setMode("upload"); setError(""); }} /> Upload export</label>
+              <label><input type="radio" name="mode" value="paste" checked={mode === "paste"} onChange={() => { setMode("paste"); setError(""); }} /> Paste text</label>
+            </div>
+            {mode === "upload" ? (
+              <div>
+                <label htmlFor="file" className="block font-medium">Conversation export</label>
+                <p id="formats" className="mb-2 text-sm text-stone-700">ChatGPT ZIP or Claude conversations.json</p>
+                <input id="file" type="file" name="file" aria-describedby="formats" accept=".zip,.json" required
+                  className="max-w-full file:mr-3 file:rounded file:border file:border-stone-400 file:bg-stone-100 file:px-3 file:py-2" />
+              </div>
+            ) : (
+              <>
+                <div>
+                  <label htmlFor="text" className="block font-medium">Conversation text</label>
+                  <textarea id="text" name="text" rows={7} required className="w-full rounded border border-stone-500 p-2" />
+                </div>
+                <div>
+                  <label htmlFor="date" className="block font-medium">Conversation date (optional)</label>
+                  <input id="date" name="date" type="date" className="rounded border border-stone-500 p-2" />
+                </div>
+              </>
+            )}
+            <button className="primary">Review conversations</button>
+          </fieldset>
+        </form>
+      )}
     </main>
   );
 }
