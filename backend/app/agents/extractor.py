@@ -132,10 +132,12 @@ def _family_subject(subject: str) -> str:
 def _duplicates_clinician_condition(fact: ClinicalFact, diagnoses: list[ClinicalFact]) -> bool:
     if fact.category != FactCategory.CONDITION or fact.asserted_by != AssertedBy.PATIENT:
         return False
+    # shortcut: only exact names and trailing location qualifiers are recognized until facts carry concept IDs.
     name = fact.name.partition("(")[0].strip().casefold()
+    subject = _family_subject(fact.subject)
     for diagnosis in diagnoses:
-        if (fact.subject, fact.negated, fact.observed_at) != (
-            diagnosis.subject, diagnosis.negated, diagnosis.observed_at,
+        if (subject, fact.negated, fact.observed_at) != (
+            _family_subject(diagnosis.subject), diagnosis.negated, diagnosis.observed_at,
         ):
             continue
         diagnosis_name = diagnosis.name.partition("(")[0].strip().casefold()

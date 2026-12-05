@@ -1,5 +1,7 @@
 from pathlib import Path
 
+import pytest
+
 from app.agents import extractor
 from app.eval_m2 import score_raw
 from app.models import SourceMessage
@@ -186,7 +188,7 @@ def test_source_spans_preserve_literal_case_and_count_all_invalid_selectors(monk
 def test_legacy_exact_key_replays_raw_quotes_without_correction(monkeypatch, tmp_path):
     import json
 
-    source = message("a", "It's red.")
+    source = message("a", "It's red. My older sister has eczema.")
     extraction_input = extractor.ExtractionInput(messages=[source])
     prompt = (extractor.llm.ROOT / "prompts" / "extractor.md").read_text(encoding="utf-8")
     key = extractor.llm._replay_key(
@@ -194,9 +196,12 @@ def test_legacy_exact_key_replays_raw_quotes_without_correction(monkeypatch, tmp
         extractor.llm._hash(extractor.llm._json(extraction_input.model_dump(mode="json"))),
         extractor.ExtractionCandidates.model_json_schema(),
     )
-    candidate = fact("rash", source, quote="it's red.")
+    invalid = fact("rash", source, quote="it's red.")
+    family = fact("eczema", source, quote="My older sister has eczema.",
+                  category="condition", subject="family:older sister")
+    records = [candidate.model_dump(mode="json") for candidate in (invalid, family)]
     (tmp_path / f"{key}.json").write_text(json.dumps({
-        "model": "synthetic", "output": {"facts": [candidate.model_dump(mode="json")]},
+        "model": "synthetic", "output": {"facts": records},
     }), encoding="utf-8")
 
     def never_live(**kwargs):
@@ -205,8 +210,8 @@ def test_legacy_exact_key_replays_raw_quotes_without_correction(monkeypatch, tmp
     monkeypatch.setattr(extractor.llm, "Anthropic", never_live)
     result = extractor.run_extraction(extraction_input, replay=tmp_path)
 
-    assert result.facts == []
-    assert result.raw_records == [candidate.model_dump(mode="json")]
+    assert [(item.category, item.subject) for item in result.facts] == [("condition", "family:older sister")]
+    assert result.raw_records == records
     assert score_raw(result.raw_records, [source])["raw_facts_with_invalid_evidence"] == 1
 
 
@@ -235,8 +240,15 @@ def test_span_facts_normalize_kinship_and_keep_distinct_branches(monkeypatch):
     assert all(item.evidence[0].quote == source.text for item in result.facts)
 
 
-def test_span_facts_keep_explicit_diagnosis_and_distinct_patient_statements(monkeypatch):
-    source = message("a", "My hands had a rash. My doctor called it eczema. I think I have eczema again.")
+@pytest.mark.parametrize(("subject", "clinician_subject", "text"), [
+    ("self", "self", "My hands had a rash. My doctor called it eczema. I think I have eczema again."),
+    ("family:older sister", "family:sister",
+     "My older sister's hands had a rash. Her doctor called it eczema. I think she has eczema again."),
+])
+def test_span_facts_keep_explicit_diagnosis_and_distinct_patient_statements(
+    monkeypatch, subject, clinician_subject, text,
+):
+    source = message("a", text)
 
     def complete(agent, input, output_type, **kwargs):
         candidates = []
@@ -246,7 +258,10 @@ def test_span_facts_keep_explicit_diagnosis_and_distinct_patient_statements(monk
             ("rash", "symptom", "patient", ["s1"]),
             ("eczema", "condition", "patient", ["s2", "s3"]),
         ]:
-            candidate = fact(name, source, category=category, asserted_by=attribution).model_dump()
+            candidate = fact(
+                name, source, category=category, asserted_by=attribution,
+                subject=clinician_subject if attribution == "clinician_reported" else subject,
+            ).model_dump()
             candidate["evidence"] = [
                 {"chat_id": source.chat_id, "message_id": source.id, "span_id": span} for span in spans
             ]
