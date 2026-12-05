@@ -24,6 +24,7 @@ If no search returned usable text, skip `context_enriching`.
 ## Wording
 - Plain language (6th to 8th grade), using the patient's words where possible. One idea per question, apart from an "any of these" list.
 - Neutral, not leading. Anchored in time ("In the past month", "Since it started"). Non-judgmental.
+- Sex and age are not given. Do not ask anything that assumes them (periods, pregnancy, menopause, shaving a beard) unless the patient's messages show it applies.
 - Do not ask what the messages, facts or answers already tell you, or repeat anything in `asked`.
 - Answerable by a patient.
 - `text` and `choices` must never contain a condition name, even one the patient used. Code rejects any word starting with: acne, rosacea, eczema, dermatitis, psoriasis, hidradenitis, melanoma, carcinoma, cancer, tumor, tumour, lupus, diabetes, lymphoma, shingles, cellulitis. Describe what the patient can see or feel instead ("pimples or breakouts", "dry scaly patches"). For family history, ask about "long-term skin problems".
