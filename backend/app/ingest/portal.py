@@ -31,6 +31,17 @@ def _render(question: FollowUpQuestion, answer: AnswerSubmission) -> str:
     raise ValueError(f"invalid {kind} answer for question {question.id}")
 
 
+def normalize(answer: AnswerSubmission) -> AnswerSubmission:
+    """An opt-out sent as a value (the choice list offers "Not sure") is still terminal."""
+    value = answer.value
+    if isinstance(value, list) and len(value) == 1:
+        value = value[0]
+    for terminal, label in TERMINAL.items():
+        if isinstance(value, str) and value.strip().casefold() == label.casefold():
+            return AnswerSubmission(question_id=answer.question_id, terminal=terminal)
+    return answer
+
+
 def answer_message(
     session_id: str, question: FollowUpQuestion, answer: AnswerSubmission
 ) -> SourceMessage:

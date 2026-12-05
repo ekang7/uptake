@@ -7,7 +7,7 @@ import pytest
 
 from app import orchestrator as orch
 from app.db import InMemoryRepo
-from app.ingest import pipeline
+from app.ingest import pipeline, portal
 from app.models import (
     AnswerSubmission, ClinicalFact, CompletenessOut, ExtractorOut, FollowUpQuestion, Gap,
     QuestionGenOut, ReconcilerOut, RedFlagResult, RelevanceOut, SessionState as State,
@@ -173,6 +173,37 @@ def test_question_cap_below_round_cap(stubs, monkeypatch):
     while out.state == State.QUESTIONING:
         out = reply(repo, sid)
     assert len(orch.questions(repo, sid)) == 7
+
+
+def test_round_cap_below_question_cap(stubs, monkeypatch):
+    monkeypatch.setattr(orch, "MAX_BATCH", 2)
+    repo = InMemoryRepo()
+    sid, out = start(repo, "skin|rash")
+    while out.state == State.QUESTIONING:
+        out = reply(repo, sid)
+    assert orch.load(repo, sid).round == 4 and len(orch.questions(repo, sid)) == 8
+
+
+def test_opt_out_sent_as_a_value_is_terminal(stubs):
+    repo = InMemoryRepo()
+    sid, _ = start(repo, "skin|rash")
+    reply(repo, sid, "not sure")
+    assert {a.terminal for a in orch.answers(repo, sid)} == {"dont_know"}
+
+
+@pytest.mark.parametrize("kind, good, text, bad", [
+    ("yes_no", False, "No", "no"),
+    ("scale", 0, "0 out of 10", 11),
+    ("choice", ["a", "b"], "a, b", "c"),
+    ("date", "2026-01-02", "2026-01-02", "last week"),
+])
+def test_answer_values_match_the_question(kind, good, text, bad):
+    q = FollowUpQuestion(id="q", kind="form_filling", text="Q?", answer_type=kind,
+                         choices=["a", "b"], clinical_rationale="r", priority=1)
+    message = portal.answer_message("s", q, AnswerSubmission(question_id="q", value=good))
+    assert message.text == f"Q?\nMy answer:\n{text}"
+    with pytest.raises(ValueError):
+        portal.answer_message("s", q, AnswerSubmission(question_id="q", value=bad))
 
 
 def test_screen_failure_saves_nothing_and_failed_extraction_resumes(stubs, monkeypatch):

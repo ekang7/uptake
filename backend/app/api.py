@@ -7,6 +7,7 @@ from functools import cache
 from fastapi import APIRouter, Depends, FastAPI, HTTPException, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from pydantic import ValidationError
 
 from app import orchestrator
 from app.auth import audit, require_user
@@ -72,8 +73,11 @@ def upload(parts: dict = Depends(_multipart), repo: Repo = Depends(get_repo)) ->
         fields = {k: v.decode() for k, v in parts.items()}
         if "pasted_text" in fields:  # browsers send form text with CRLF
             fields["pasted_text"] = fields["pasted_text"].replace("\r\n", "\n")
-        return orchestrator.create(repo, UploadRequest.model_validate(fields), data)
-    except ValueError as e:  # includes pydantic's ValidationError
+        req = UploadRequest.model_validate(fields)
+        return orchestrator.create(repo, req, data)
+    except (pipeline.InvalidInput, UnicodeDecodeError, ValidationError) as e:
+        if isinstance(e, ValidationError) and e.title != UploadRequest.__name__:
+            raise  # an agent's output failed validation: a server fault
         # Not str(e): validation errors echo the uploaded text.
         raise HTTPException(422, "could not read the upload") from e
 

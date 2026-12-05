@@ -21,16 +21,16 @@ def module(name: str):
 
 
 def parse(source: str, data: bytes | None, text: str | None, day: date | None) -> list[SourceMessage]:
-    """Raises ValueError on input that is empty or not the stated format."""
+    """Raises InvalidInput on input that is empty or not the stated format."""
     try:
         if source == "paste":
             messages = module("ingest.paste").parse(text or "", day)
         else:
             messages = module(f"ingest.{source}").parse(data or b"")
-    except (KeyError, TypeError, AttributeError) as e:
-        raise ValueError(f"malformed {source} export") from e
+    except (ValueError, KeyError, TypeError, AttributeError) as e:
+        raise InvalidInput(f"malformed {source} export") from e
     if not messages:
-        raise ValueError("no messages found")
+        raise InvalidInput("no messages found")
     return messages
 
 

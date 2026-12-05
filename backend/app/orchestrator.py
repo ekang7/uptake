@@ -215,6 +215,7 @@ def _record(repo: Repo, s: Session, submitted: list[AnswerSubmission]) -> None:
     if sorted(ids) != sorted(s.batch):
         raise pipeline.InvalidInput("answer each open question exactly once")
     asked = {q.id: q for q in questions(repo, s.id)}
+    submitted = [portal.normalize(a) for a in submitted]
     try:
         new = [(a, portal.answer_message(s.id, asked[a.question_id], a)) for a in submitted]
     except ValueError as e:
