@@ -70,7 +70,7 @@ A milestone starts once every milestone in its `Depends on:` line meets its acce
 
 ## M7 — Provider view, exports
 **Depends on:** M3, M4
-- [ ] Provider view (summary, timeline, gaps, contradictions, red flags, provenance)
+- [x] Provider view (summary, timeline, gaps, contradictions, red flags, provenance)
 - [ ] FHIR R4 Bundle export (optional)
 **Accept:** end-to-end demo script runs from upload to approved provider summary.
 
