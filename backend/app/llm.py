@@ -79,8 +79,10 @@ def _replay_key(agent: str, prompt_hash: str, input_hash: str, schema: dict) -> 
     return _hash(_json([agent, prompt_hash, input_hash, schema]))
 
 
-def has_replay_fixture(agent: str, input: BaseModel, output_type: type[BaseModel], replay: Path) -> bool:
-    prompt = (ROOT / "prompts" / f"{PROMPTS[agent]}.md").read_text(encoding="utf-8")
+def has_replay_fixture(
+    agent: str, input: BaseModel, output_type: type[BaseModel], replay: Path, *, prompt_name: str | None = None,
+) -> bool:
+    prompt = (ROOT / "prompts" / f"{prompt_name or PROMPTS[agent]}.md").read_text(encoding="utf-8")
     key = _replay_key(agent, _hash(prompt), _hash(_json(input.model_dump(mode="json"))), output_type.model_json_schema())
     return (replay / f"{key}.json").is_file()
 
@@ -138,7 +140,7 @@ def complete[Output: BaseModel](
         except OSError:
             raise CompletionError(f"Missing prompt {prompt_path.name}") from None
         payload = _json(input.model_dump(mode="json"))
-        schema = output_type.model_json_schema() if tool_schema is None else tool_schema
+        schema = output_type.model_json_schema()
         prompt_hash = _hash(prompt)
         input_hash = _hash(payload)
         metadata.update(prompt_hash=prompt_hash, input_hash=input_hash)

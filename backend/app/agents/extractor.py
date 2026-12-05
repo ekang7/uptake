@@ -2,12 +2,11 @@
 
 import re
 from collections import Counter
-from copy import deepcopy
 from pathlib import Path
 from typing import Any
 from uuid import uuid4
 
-from pydantic import AwareDatetime
+from pydantic import AwareDatetime, create_model
 
 from .. import llm
 from ..config import Settings
@@ -67,19 +66,39 @@ class SpanCandidates(Contract):
     facts: list[SpanCandidateFact]
 
 
+class SpanProvenance(Contract):
+    asserted_by: AssertedBy
+    evidence: list[NonBlank]
+
+
+RoleBoundCandidate = create_model(
+    "RoleBoundCandidate",
+    __base__=Contract,
+    **{name: (field.annotation, field) for name, field in ClinicalFact.model_fields.items()
+       if name not in {"asserted_by", "evidence"}},
+    provenance=(SpanProvenance, ...),
+)
+
+
+class RoleBoundCandidates(Contract):
+    facts: list[RoleBoundCandidate]
+
+
 def _span_input(
-    messages: list[SourceMessage], identities: Counter,
+    messages: list[SourceMessage], identities: Counter, *, deduplicate: bool = False,
 ) -> tuple[SpanInput, dict[str, tuple[FactEvidence, Role]]]:
     span_messages = []
     offered = {}
     next_id = 1
     for message in messages:
         spans = {}
+        seen_quotes = set()
         # shortcut: punctuation splitting also splits abbreviations, use sentence tokenization if this obscures evidence.
         for segment in re.split(r"[\r\n]+|(?<=[.!?])[^\S\r\n]+", message.text):
             quote = segment.strip()
-            if not quote:
+            if not quote or (deduplicate and quote in seen_quotes):
                 continue
+            seen_quotes.add(quote)
             span_id = f"s{next_id}"
             spans[span_id] = quote
             next_id += 1
@@ -94,25 +113,44 @@ def _span_input(
 
 
 def _role_bound_schema(offered: dict[str, tuple[FactEvidence, Role]]) -> dict[str, Any]:
-    schema = SpanCandidates.model_json_schema()
-    definitions = schema["$defs"]
-    candidate = definitions["SpanCandidateFact"]
+    schema = RoleBoundCandidates.model_json_schema()
     branches = []
     for role, attributions in (
         (Role.USER, [AssertedBy.PATIENT.value, AssertedBy.CLINICIAN_REPORTED.value]),
         (Role.ASSISTANT, [AssertedBy.AI_SUGGESTION.value]),
     ):
         allowed = [span_id for span_id, (_, speaker) in offered.items() if speaker == role]
-        if not allowed:
-            continue
-        branch = deepcopy(candidate)
-        branch["properties"]["asserted_by"] = {"type": "string", "enum": attributions}
-        citation = deepcopy(definitions["SpanCitation"])
-        citation["properties"]["span_id"] = {"type": "string", "enum": allowed}
-        branch["properties"]["evidence"] = {"type": "array", "items": citation, "minItems": 1}
-        branches.append(branch)
-    definitions["SpanCandidateFact"] = {"anyOf": branches}
+        if allowed:
+            branches.append({
+                "type": "object",
+                "properties": {
+                    "asserted_by": {"type": "string", "enum": attributions},
+                    "evidence": {"type": "array", "items": {"type": "string", "enum": allowed}, "minItems": 1},
+                },
+                "required": ["asserted_by", "evidence"],
+                "additionalProperties": False,
+            })
+    schema["$defs"]["SpanProvenance"] = {"anyOf": branches}
     return schema
+
+
+def _role_bound_records(
+    candidates: RoleBoundCandidates, offered: dict[str, tuple[FactEvidence, Role]],
+) -> list[dict[str, Any]]:
+    records = []
+    for fact in candidates.facts:
+        record = fact.model_dump(mode="json")
+        provenance = record.pop("provenance")
+        role = Role.ASSISTANT if fact.provenance.asserted_by == AssertedBy.AI_SUGGESTION else Role.USER
+        evidence = []
+        for span_id in provenance["evidence"]:
+            match = offered.get(span_id)
+            evidence.append(
+                match[0].model_dump(mode="json") if match is not None and match[1] == role else {"span_id": span_id}
+            )
+        # Keep unresolved selectors in each raw candidate for the exact evidence validator.
+        records.append(dict(record, asserted_by=provenance["asserted_by"], evidence=evidence))
+    return records
 
 
 def _evidence_records(
@@ -204,6 +242,28 @@ def _normalized_code(fact: ClinicalFact) -> NormalizedCode | None:
     return None
 
 
+def _span_records(
+    messages: list[SourceMessage], identities: Counter, *, replay: Path | None, **options: Any,
+) -> list[dict[str, Any]]:
+    if replay is not None:
+        old_input, old_offered = _span_input(messages, identities)
+        if llm.has_replay_fixture(
+            "extraction", old_input, SpanCandidates, replay, prompt_name="extractor_spans",
+        ):
+            old = llm.complete(
+                "extraction", old_input, SpanCandidates, replay=replay, prompt_name="extractor_spans", **options,
+            )
+            return _evidence_records(old, old_offered)
+    span_input, offered = _span_input(messages, identities, deduplicate=True)
+    if not offered:
+        return []
+    candidates = llm.complete(
+        "extraction", span_input, RoleBoundCandidates, replay=replay, prompt_name="extractor_provenance",
+        strict_tool=True, tool_schema=_role_bound_schema(offered), **options,
+    )
+    return _role_bound_records(candidates, offered)
+
+
 def run_extraction(
     input: ExtractionInput,
     *,
@@ -234,14 +294,7 @@ def run_extraction(
             legacy = llm.complete("extraction", legacy_input, ExtractionCandidates, **options)
             records = [fact.model_dump(mode="json") for fact in legacy.facts]
         else:
-            span_input, offered = _span_input(messages, identities)
-            if not offered:
-                continue
-            candidates = llm.complete(
-                "extraction", span_input, SpanCandidates, prompt_name="extractor_spans",
-                strict_tool=True, tool_schema=_role_bound_schema(offered), **options,
-            )
-            records = _evidence_records(candidates, offered)
+            records = _span_records(messages, identities, **options)
         raw_records.extend(records)
         # Citations omit the provider, so identity must also be unique across conversations.
         unambiguous = [message for message in messages if identities[message.chat_id, message.id] == 1]

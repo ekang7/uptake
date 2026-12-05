@@ -14,14 +14,17 @@ def message(id, source="pasted", role="user", text="I have an itchy spot.", chat
 
 
 def candidate(message, *, quote=None, span_id=None, **overrides):
-    selection = {"span_id": span_id} if span_id is not None else {"quote": quote or message.text}
-    return {
+    record = {
         "id": "candidate", "category": "symptom", "name": "itchy spot", "attributes": {},
         "negated": False, "subject": "self", "asserted_by": "patient", "certainty": "confirmed",
         "reported_at": None,
-        "evidence": [{"chat_id": message.chat_id, "message_id": message.id, **selection}],
         **overrides,
     }
+    if span_id is None:
+        record["evidence"] = [{"chat_id": message.chat_id, "message_id": message.id, "quote": quote or message.text}]
+    else:
+        record["provenance"] = {"asserted_by": record.pop("asserted_by"), "evidence": [span_id]}
+    return record
 
 
 def test_pipeline_processes_only_selected_conversations_and_screens_first(monkeypatch):
@@ -42,7 +45,7 @@ def test_pipeline_processes_only_selected_conversations_and_screens_first(monkey
             raw = {"findings": []}
         elif agent == "extraction":
             calls.append((agent, [item.id for item in input.messages]))
-            raw = {"facts": [candidate(input.messages[0], span_id="s1"), candidate(deselected, span_id="s1")]}
+            raw = {"facts": [candidate(input.messages[0], span_id="s1"), candidate(deselected, span_id="unoffered")]}
         else:
             calls.append((agent, [fact.evidence[0].message_id for fact in input.facts]))
             raw = {"duplicates": [], "contradictions": []}

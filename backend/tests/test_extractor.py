@@ -1,4 +1,5 @@
 import json
+from collections import Counter
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import MagicMock
@@ -36,6 +37,12 @@ def fact(name, source, *, quote=None, **changes):
         }],
         **changes,
     })
+
+
+def with_spans(candidate, *span_ids):
+    del candidate["evidence"]
+    candidate["provenance"] = {"asserted_by": candidate.pop("asserted_by"), "evidence": list(span_ids)}
+    return candidate
 
 
 def test_extraction_orders_conversations_and_keeps_attribution(monkeypatch):
@@ -107,11 +114,10 @@ def test_normalization_only_attaches_an_exact_code_to_a_grounded_fact(monkeypatc
         fact("eczema", source, category="condition", quote="I have eczema"),
     ]
     def complete(agent, input, output_type, **kwargs):
-        records = [fact.model_dump() for fact in candidates]
-        for record in records:
-            evidence = record["evidence"][0]
-            evidence["span_id"] = "s1" if evidence.pop("quote") == source.text else "unknown"
-        return output_type(facts=records)
+        return output_type(facts=[
+            with_spans(candidate.model_dump(), "s1" if candidate.evidence[0].quote == source.text else "unknown")
+            for candidate in candidates
+        ])
 
     monkeypatch.setattr(extractor.llm, "complete", complete)
     calls = []
@@ -155,23 +161,15 @@ def test_extraction_passes_default_and_explicit_output_caps(monkeypatch):
 
 
 def test_source_spans_enforce_roles_and_keep_invalid_sdk_selectors_in_raw_records(monkeypatch, tmp_path):
-    first = message("synthetic-user-id", "The rash started Monday. It's red.\n\nItching began Tuesday.")
+    first = message("synthetic-user-id", "The rash started Monday. It's red.\n\nItching began Tuesday. It's red.")
     second = message("synthetic-assistant-id", "The rash might be eczema.", role="assistant", day=2)
-    records = []
-    for chat_id, message_id, span_id in [
-        (first.chat_id, first.id, "s2"),
-        (first.chat_id, first.id, "unknown"),
-        (first.chat_id, first.id, "s4"),
-        (second.chat_id, second.id, "s4"),
-        ("other-chat", first.id, "s2"),
-    ]:
-        candidate = fact("rash", first).model_dump(mode="json")
-        candidate["evidence"] = [{"chat_id": chat_id, "message_id": message_id, "span_id": span_id}]
-        records.append(candidate)
-    records.append(fact("rash", first, evidence=[]).model_dump(mode="json"))
-    ai = fact("eczema", second, asserted_by="ai_suggestion", certainty="suspected").model_dump(mode="json")
-    ai["evidence"] = [{"chat_id": second.chat_id, "message_id": second.id, "span_id": "s4"}]
-    records.append(ai)
+    records = [
+        with_spans(fact("rash", first).model_dump(mode="json"), *ids)
+        for ids in [("s2",), ("unknown",), ("s4",), ()]
+    ]
+    records.append(with_spans(
+        fact("eczema", second, asserted_by="ai_suggestion", certainty="suspected").model_dump(mode="json"), "s4",
+    ))
 
     provider = MagicMock()
     client = provider.return_value.__enter__.return_value
@@ -188,22 +186,25 @@ def test_source_spans_enforce_roles_and_keep_invalid_sdk_selectors_in_raw_record
     tool, = client.messages.create.call_args.kwargs["tools"]
     assert tool["strict"] is True
     schema = tool["input_schema"]
-    branches = schema["$defs"]["SpanCandidateFact"]["anyOf"]
+    assert schema["$defs"]["RoleBoundCandidate"]["properties"]["provenance"] == {
+        "$ref": "#/$defs/SpanProvenance",
+    }
+    branches = schema["$defs"]["SpanProvenance"]["anyOf"]
     assert [branch["properties"]["asserted_by"]["enum"] for branch in branches] == [
         ["patient", "clinician_reported"], ["ai_suggestion"],
     ]
     evidence = [branch["properties"]["evidence"] for branch in branches]
     assert [field["minItems"] for field in evidence] == [1, 1]
-    assert [field["items"]["properties"]["span_id"]["enum"] for field in evidence] == [
+    assert [field["items"]["enum"] for field in evidence] == [
         ["s1", "s2", "s3"], ["s4"],
     ]
     encoded_schema = json.dumps(schema)
     assert all(value not in encoded_schema for value in (first.text, second.text, first.id, second.id))
     assert [item.evidence[0].quote for item in result.facts] == ["It's red.", second.text]
-    assert [record["evidence"][0]["span_id"] for record in result.raw_records[1:5]] == ["unknown", "s4", "s4", "s2"]
-    assert result.raw_records[5]["evidence"] == []
+    assert [record["evidence"][0]["span_id"] for record in result.raw_records[1:3]] == ["unknown", "s4"]
+    assert result.raw_records[3]["evidence"] == []
     assert score_raw(result.raw_records, [first, second]) == {
-        "raw_facts": 7, "raw_facts_with_invalid_evidence": 5,
+        "raw_facts": 5, "raw_facts_with_invalid_evidence": 3,
     }
     replay = extractor.run_extraction(input, replay=tmp_path)
     assert replay.raw_records == result.raw_records
@@ -239,36 +240,78 @@ def test_legacy_exact_key_replays_raw_quotes_without_correction(monkeypatch, tmp
     assert score_raw(result.raw_records, [source])["raw_facts_with_invalid_evidence"] == 1
 
 
+def test_flat_span_replay_uses_original_key_and_retains_bad_message_id(tmp_path, monkeypatch):
+    source = message("a", "It's red. It's red.")
+    input = extractor.ExtractionInput(messages=[source])
+    span_input, _ = extractor._span_input([source], Counter({(source.chat_id, source.id): 1}))
+    prompt = (extractor.llm.ROOT / "prompts" / "extractor_spans.md").read_text(encoding="utf-8")
+    key = extractor.llm._replay_key(
+        "extraction", extractor.llm._hash(prompt),
+        extractor.llm._hash(extractor.llm._json(span_input.model_dump(mode="json"))),
+        extractor.SpanCandidates.model_json_schema(),
+    )
+    records = []
+    for message_id in (source.id, "wrong-message"):
+        candidate = fact("rash", source).model_dump(mode="json")
+        candidate["evidence"] = [{"chat_id": source.chat_id, "message_id": message_id, "span_id": "s2"}]
+        records.append(candidate)
+    (tmp_path / f"{key}.json").write_text(json.dumps({
+        "model": "synthetic", "output": {"facts": records},
+    }), encoding="utf-8")
+    provider = MagicMock()
+    monkeypatch.setattr(extractor.llm, "Anthropic", provider)
+
+    result = extractor.run_extraction(input, replay=tmp_path)
+
+    assert [item.evidence[0].quote for item in result.facts] == ["It's red."]
+    assert result.raw_records[1] == records[1]
+    assert score_raw(result.raw_records, [source])["raw_facts_with_invalid_evidence"] == 1
+    provider.assert_not_called()
+
+
+def test_messages_without_unambiguous_spans_do_not_call_provider(monkeypatch):
+    source = message("a", "It's red.")
+    complete = MagicMock()
+    monkeypatch.setattr(extractor.llm, "complete", complete)
+
+    output = extractor.run_extraction(extractor.ExtractionInput(messages=[source, source]))
+
+    assert output.facts == output.raw_records == []
+    complete.assert_not_called()
+
+
 def test_span_facts_normalize_kinship_and_keep_distinct_branches(monkeypatch):
     source = message("a", "My older sister, maternal aunt, and paternal aunt all have eczema.")
     reply = message("b", "Your older sister's symptoms may be psoriasis.", role="assistant", day=2)
 
+    subjects = [
+        "family:older sister", "family:aunt maternal", "family:paternal aunt",
+        "family:aunt (maternal)", "family:aunt (paternal)",
+    ]
+
     def complete(agent, input, output_type, **kwargs):
-        candidates = []
-        for subject in ("family:older sister", "family:aunt (maternal)", "family:aunt (paternal)"):
-            candidate = fact("eczema", source, category="condition", subject=subject).model_dump()
-            candidate["evidence"] = [{"chat_id": source.chat_id, "message_id": source.id, "span_id": "s1"}]
-            candidates.append(candidate)
-        suggestion = fact(
+        candidates = [
+            with_spans(fact("eczema", source, category="condition", subject=subject).model_dump(), "s1")
+            for subject in subjects
+        ]
+        candidates.append(with_spans(fact(
             "psoriasis", reply, category="condition", subject="family:older sister",
             asserted_by="ai_suggestion", certainty="suspected",
-        ).model_dump()
-        suggestion["evidence"] = [{"chat_id": reply.chat_id, "message_id": reply.id, "span_id": "s2"}]
-        return output_type(facts=[*candidates, suggestion])
+        ).model_dump(), "s2"))
+        return output_type(facts=candidates)
 
     monkeypatch.setattr(extractor.llm, "complete", complete)
     result = extractor.run_extraction(extractor.ExtractionInput(messages=[source, reply]))
 
     assert [(item.category, item.subject) for item in result.facts] == [
         ("family_history", "family:sister"), ("family_history", "family:maternal aunt"),
+        ("family_history", "family:paternal aunt"), ("family_history", "family:maternal aunt"),
         ("family_history", "family:paternal aunt"), ("condition", "family:sister"),
     ]
     assert result.facts[-1].asserted_by == "ai_suggestion"
-    assert [candidate["subject"] for candidate in result.raw_records] == [
-        "family:older sister", "family:aunt (maternal)", "family:aunt (paternal)", "family:older sister",
-    ]
+    assert [candidate["subject"] for candidate in result.raw_records] == [*subjects, "family:older sister"]
     assert score_raw(result.raw_records, [source, reply])["raw_facts_with_invalid_evidence"] == 0
-    assert [item.evidence[0].quote for item in result.facts] == [source.text] * 3 + [reply.text]
+    assert [item.evidence[0].quote for item in result.facts] == [source.text] * len(subjects) + [reply.text]
 
 
 @pytest.mark.parametrize(("subject", "clinician_subject", "text"), [
@@ -297,10 +340,7 @@ def test_span_facts_keep_explicit_diagnosis_and_distinct_patient_statements(
                 subject=clinician_subject if attribution == "clinician_reported" else subject,
                 certainty="suspected" if name == "eczema (suspected recurrence)" else "confirmed",
             ).model_dump()
-            candidate["evidence"] = [
-                {"chat_id": source.chat_id, "message_id": source.id, "span_id": span} for span in spans
-            ]
-            candidates.append(candidate)
+            candidates.append(with_spans(candidate, *spans))
         return output_type(facts=candidates)
 
     monkeypatch.setattr(extractor.llm, "complete", complete)
