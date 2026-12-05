@@ -1,17 +1,18 @@
-"""Extraction scores against labels.json (SPEC §5). A label is found when a fact cites its message
-with a quote that contains, or is contained in, the label's quote; names are not compared."""
+"""Extraction scores against labels.json (SPEC §5). A label is found when a fact has its category,
+shares a word stem with its name, and cites its message with a quote containing, or contained in, its quote."""
 
 import json
 import logging
 from pathlib import Path
 
-from app.agents.extractor import run_extractor
+from app.agents.extractor import run_extractor, stems
 from app.ingest import chatgpt, claude
 from app.models import ClinicalFact, ExtractorIn, SourceMessage, quote_in
 
 
 def _matches(fact: ClinicalFact, label: dict) -> bool:
-    return any(
+    # shortcut: a true synonym ("pruritus" for "itching") counts as a miss; add a synonym map if that happens.
+    return fact.category == label["category"] and bool(stems(fact.name) & stems(label["name"])) and any(
         e.message_id == label["message_id"] and (quote_in(e.quote, label["quote"]) or quote_in(label["quote"], e.quote))
         for e in fact.evidence
     )

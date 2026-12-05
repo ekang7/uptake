@@ -2,6 +2,7 @@
 
 import hashlib
 import logging
+import re
 from datetime import UTC, datetime
 
 from app import llm
@@ -14,12 +15,21 @@ log = logging.getLogger(__name__)
 AI_FIELD = "patient_notes.conditions_researched_or_ai_suggested"
 
 
+def stems(text: str) -> set[str]:
+    """Crude word stems ("itching" ~ "itchy") for asking whether two strings name the same thing."""
+    return {w[:4] for w in re.findall(r"[a-z]{3,}", text.casefold())} - {"and", "the", "for", "with", "due", "from"}
+
+
 def _conversations(messages: list[SourceMessage]) -> list[list[SourceMessage]]:
-    """One list per chat, oldest chat first, undated chats last; message order is kept."""
+    """One list per chat, oldest chat first, undated chats last; dated turns oldest first."""
     chats: dict[str, list[SourceMessage]] = {}
     for m in messages:
         chats.setdefault(m.chat_id, []).append(m)
     latest = datetime.max.replace(tzinfo=UTC)
+    for chat in chats.values():
+        # A chat with any undated turn (a paste) keeps its input order.
+        if all(m.timestamp for m in chat):
+            chat.sort(key=lambda m: m.timestamp)
     return sorted(chats.values(), key=lambda c: min((m.timestamp for m in c if m.timestamp), default=latest))
 
 
@@ -46,7 +56,9 @@ def _finish(fact: ClinicalFact, messages: dict[str, SourceMessage]) -> ClinicalF
         "superseded_by": None,
         "field_ids": [f for f in fact.field_ids if is_target(f)],
     }
-    if all(m.role == "assistant" for m in cited):
+    # If the assistant is cited at all, the patient's own quotes must name the thing, else it is the AI's.
+    own = " ".join(e.quote for e in fact.evidence if messages[e.message_id].role == "user")
+    if any(m.role == "assistant" for m in cited) and not (own and stems(fact.name) <= stems(own)):
         update["asserted_by"] = "ai_suggestion"
     if update.get("asserted_by", fact.asserted_by) == "ai_suggestion":
         update["field_ids"] = [AI_FIELD]
@@ -66,9 +78,12 @@ def run_extractor(input: ExtractorIn) -> ExtractorOut:
         for fact in out.facts:
             errors = check_fact(fact, messages)
             if errors:
-                # Message ids and counts only: quotes and names are health data.
-                log.warning("dropped a fact that failed evidence checks: %s", [e.partition(": ")[2] for e in errors])
+                # A count only: the errors echo model-supplied ids, and quotes and names are health data.
+                log.warning("dropped a fact that failed evidence checks (%d errors)", len(errors))
                 continue
             fact = _finish(fact, messages)
+            if not fact.field_ids:
+                log.warning("dropped an unmapped fact: no target field id")
+                continue
             found[fact.id] = fact
     return ExtractorOut(facts=list(found.values()))

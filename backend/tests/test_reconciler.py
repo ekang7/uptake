@@ -41,10 +41,25 @@ def test_refuses_to_join_across_attribution(monkeypatch):
         fact("d", "itch", 4, negated=True),
     ]
     decisions = Decisions(duplicates=[{"fact_ids": ["a", "b"]}, {"fact_ids": ["a", "unknown"]}],
-                          changes=[{"fact_ids": ["a", "c"]}, {"fact_ids": ["a", "d"]}])
+                          changes=[{"fact_ids": ["a", "c"]}])
+    decisions.duplicates.append(decisions.duplicates[0].model_copy(update={"fact_ids": ["a", "d"]}))
     monkeypatch.setattr(llm, "complete", lambda *a: decisions)
     out = run_reconciler(ReconcilerIn(facts=facts))
     assert out.facts == facts and out.contradictions == []
+
+
+def test_a_dated_stop_supersedes_but_is_never_merged(monkeypatch):
+    taking = fact("a", "I take cetirizine.", 1, category="medication", name="cetirizine")
+    stopped = fact("b", "I stopped cetirizine.", 2, category="medication", name="cetirizine", negated=True)
+    ids = [{"fact_ids": ["b", "a"]}]
+    monkeypatch.setattr(llm, "complete", lambda *a: Decisions(changes=ids))
+    out = run_reconciler(ReconcilerIn(facts=[taking, stopped]))
+    assert [f.superseded_by for f in out.facts] == ["b", None]
+    monkeypatch.setattr(llm, "complete", lambda *a: Decisions(duplicates=ids))
+    assert run_reconciler(ReconcilerIn(facts=[taking, stopped])).facts == [taking, stopped]
+    monkeypatch.setattr(llm, "complete", lambda *a: Decisions(changes=ids))
+    same_day = [taking, stopped.model_copy(update={"reported_at": taking.reported_at})]
+    assert run_reconciler(ReconcilerIn(facts=same_day)).facts == same_day
 
 
 def test_one_live_fact_needs_no_call(monkeypatch):

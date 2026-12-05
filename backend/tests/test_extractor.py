@@ -41,7 +41,8 @@ def test_replayed_extraction_keeps_attribution():
 
 def fact(message_id="m1", quote="itchy rash", **kw):
     base = dict(id="x", category="symptom", name="rash", negated=False, subject="self", asserted_by="patient",
-                certainty="confirmed", evidence=[{"chat_id": "c1", "message_id": message_id, "quote": quote}])
+                certainty="confirmed", field_ids=["chief_complaint.primary_dermatology_concern"],
+                evidence=[{"chat_id": "c1", "message_id": message_id, "quote": quote}])
     return ClinicalFact(**{**base, **kw})
 
 
@@ -78,6 +79,50 @@ def test_chronological_per_conversation_with_existing_facts_as_context(monkeypat
     assert run_extractor(ExtractorIn(messages=[later, earlier], existing_facts=existing)).facts == []
     assert [i.messages[0].chat_id for i in sent] == ["early", "late"]
     assert all(i.existing_facts == existing for i in sent)
+
+
+def test_mixed_evidence_needs_the_patient_to_name_it(monkeypatch):
+    def cite(name, *pairs):
+        return fact(name=name, category="condition", field_ids=["chief_complaint.primary_dermatology_concern"],
+                    evidence=[{"chat_id": "c1", "message_id": m, "quote": q} for m, q in pairs])
+
+    suggestion = ("m2", "atopic dermatitis")
+    fake_llm(monkeypatch, cite("atopic dermatitis", ("m1", "itchy rash"), suggestion),
+             cite("psoriasis", ("m1", "My mom has psoriasis."), suggestion))
+    unsupported, supported = run_extractor(ExtractorIn(messages=CHAT)).facts
+    assert (unsupported.asserted_by, unsupported.field_ids) == ("ai_suggestion", [AI_FIELD])
+    assert supported.asserted_by == "patient"
+
+
+def test_drops_facts_without_a_target_field(monkeypatch):
+    fake_llm(monkeypatch, fact(field_ids=["nonsense", "assessment.dermatologic_clinical_interpretation"]))
+    assert run_extractor(ExtractorIn(messages=CHAT)).facts == []
+
+
+def test_rejected_ids_stay_out_of_the_log(monkeypatch, caplog):
+    fake_llm(monkeypatch, fact("secret-message-id"))
+    run_extractor(ExtractorIn(messages=CHAT))
+    assert "dropped a fact" in caplog.text and "secret-message-id" not in caplog.text
+
+
+def test_turns_are_sorted_within_a_chat_unless_undated(monkeypatch):
+    sent = fake_llm(monkeypatch)
+    turns = [message("b", "user", "second", day=2), message("a", "user", "first", day=1)]
+    run_extractor(ExtractorIn(messages=turns))
+    run_extractor(ExtractorIn(messages=[m.model_copy(update={"timestamp": None}) for m in turns]))
+    assert [[m.id for m in i.messages] for i in sent] == [["a", "b"], ["b", "a"]]
+
+
+def test_metric_needs_the_concept_and_category(monkeypatch):
+    monkeypatch.syspath_prepend(llm.ROOT)
+    from evals.metrics_extraction import score
+
+    label = {"message_id": "m1", "quote": "itchy rash", "name": "itchy rash", "category": "symptom",
+             "subject": "self", "asserted_by": "patient", "negated": False}
+    wrong = [fact(name="melanoma", category="condition"), fact(name="melanoma")]
+    assert score([(wrong, CHAT, [label])])["extraction_recall"] == 0
+    assert score([(wrong, CHAT, [label])])["extraction_precision"] == 0
+    assert score([([fact(name="elbow rash")], CHAT, [label])])["extraction_recall"] == 1
 
 
 def test_prompt_lists_every_target_field():

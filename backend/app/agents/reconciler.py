@@ -79,11 +79,16 @@ def run_reconciler(input: ReconcilerIn) -> ReconcilerOut:
             description=conflict.description,
         ))
 
-    def mergeable(ids: list[str]) -> list[ClinicalFact]:
-        """Never join across who it is about, who said it, or presence; never hide a disputed fact."""
+    def mergeable(ids: list[str], change: bool = False) -> list[ClinicalFact]:
+        """Never join across who it is about or who said it; never hide a disputed fact. Presence may
+        differ only in a change whose facts are all dated apart (a medication stopped, a rash gone)."""
         group = [f for f in members(ids) if f.id not in disputed]
-        if len({(f.category, f.subject, f.asserted_by, f.negated) for f in group}) > 1:
-            log.warning("refused to join facts that differ in category, subject, asserted_by or negated")
+        dated = all(f.observed_at or f.reported_at for f in group) and len({_when(f) for f in group}) == len(group)
+        presence = {f.negated for f in group}
+        if len({(f.category, f.subject, f.asserted_by) for f in group}) > 1 or (
+            len(presence) > 1 and not (change and dated)
+        ):
+            log.warning("refused to join facts that differ in category, subject or asserted_by, or in presence without dates")
             return []
         return group if len(group) > 1 else []
 
@@ -96,7 +101,7 @@ def run_reconciler(input: ReconcilerIn) -> ReconcilerOut:
                 open_ids.discard(f.id)
     for decision in decisions.changes:
         # Each value stays its own fact with its own date; the chain is the history.
-        group = mergeable(decision.fact_ids)
+        group = mergeable(decision.fact_ids, change=True)
         for older, newer in zip(group, group[1:]):
             facts[older.id] = older.model_copy(update={"superseded_by": newer.id})
             open_ids.discard(older.id)
