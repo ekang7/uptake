@@ -190,9 +190,16 @@ class Orchestrator:
             questions=history, answers=intake.answers, messages=intake.messages, transcript=intake.transcript,
         ), synthetic=self.synthetic, sufficient_evidence=intake.sufficient_evidence, **self.options)
         intake.state = SessionState.CHECKED
-        remaining = min(ROUND_SIZE, MAX_QUESTIONS - len(history))
+        slots_left = min(MAX_QUESTIONS - len(history), (MAX_ROUNDS - len(intake.batches)) * ROUND_SIZE)
+        remaining = min(ROUND_SIZE, slots_left)
         open_gaps = [gap for gap in intake.gaps if gap.terminal_answer_status is None]
-        if open_gaps and remaining > 0 and len(intake.batches) < MAX_ROUNDS:
+        if open_gaps and remaining > 0:
+            asked_fields = {field for question in history for field in question.target_field_ids}
+            unasked = [gap for gap in open_gaps if gap.field_id not in asked_fields]
+            # Preserve first-round research. Reserve later slots when every one is needed for a new target.
+            form_only = bool(history) and len(unasked) >= slots_left
+            if form_only:
+                open_gaps = unasked
             concerns = [
                 fact.name for fact in reconciled.facts
                 if fact.category in ("symptom", "condition") and fact.asserted_by == "patient"
@@ -201,7 +208,7 @@ class Orchestrator:
             topic = None
             options = self.options.copy()
             # An offline round can research only when the tool responses were recorded.
-            if options["replay"] is None or self.research_replay is not None:
+            if not form_only and (options["replay"] is None or self.research_replay is not None):
                 topic = next((
                     term for concern in concerns for term in get_args(ResearchTopic)
                     if re.search(rf"\b{re.escape(term)}\b", concern, re.IGNORECASE)
