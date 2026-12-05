@@ -106,7 +106,9 @@ def _parse_response(payload: object, table: str) -> tuple[ClinicalTableResult, .
     return tuple(result)
 
 
-def search(table: str, term: str, *, limit: int = 7, fetch: Fetch = _fetch) -> tuple[ClinicalTableResult, ...]:
+def search(
+    table: str, term: str, *, limit: int = 7, fetch: Fetch = _fetch, use_cache: bool = True,
+) -> tuple[ClinicalTableResult, ...]:
     """Search using a caller-sanitized clinical lookup term; never pass identifiers or transcript text.
 
     Returned candidates are not diagnostic conclusions.
@@ -117,6 +119,8 @@ def search(table: str, term: str, *, limit: int = 7, fetch: Fetch = _fetch) -> t
         raise ValueError("term must be a non-empty sanitized lookup term of at most 120 characters")
     if not isinstance(limit, int) or isinstance(limit, bool) or not 1 <= limit <= MAX_RESULTS:
         raise ValueError(f"limit must be between 1 and {MAX_RESULTS}")
+    if not use_cache:
+        return _lookup(table, term.strip(), limit, fetch)
     key = (table, term.strip(), limit)
     cached = _cache.get(key)
     now = time.monotonic()

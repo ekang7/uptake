@@ -216,6 +216,16 @@ class FollowUpQuestion(Contract):
     sources: list[HttpUrl]
     priority: Annotated[int, Field(strict=True, ge=1, le=5)]
 
+    @model_validator(mode="after")
+    def validate_choices(self) -> Self:
+        if self.answer_type == AnswerType.CHOICE:
+            choices = {choice.strip().casefold() for choice in self.choices or []}
+            if len(choices) < 2 or len(choices) != len(self.choices or []):
+                raise ValueError("Choice questions require at least two distinct choices")
+        elif self.choices is not None:
+            raise ValueError("Only choice questions accept choices")
+        return self
+
 
 class Answer(Contract):
     question_id: NonBlank

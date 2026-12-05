@@ -33,12 +33,15 @@ def validate_questions(
             question = FollowUpQuestion.model_validate(record)
             if ids[question.id] != 1:
                 raise ValueError("duplicate question id")
+            targets = set(question.target_field_ids)
+            if targets - open_gaps or len(targets) != len(question.target_field_ids):
+                raise ValueError("question targets must be distinct open gaps")
             if question.kind == QuestionKind.FORM_FILLING:
-                if not question.target_field_ids or any(fid not in open_gaps for fid in question.target_field_ids):
+                if not targets:
                     raise ValueError("form question must target open gaps")
             elif not question.evidence_snippets:
                 raise ValueError("context question needs paired evidence")
-            if targeted.intersection(question.target_field_ids):
+            if targeted.intersection(targets):
                 raise ValueError("gap targeted more than once")
             for patient, source in question.evidence_snippets:
                 if messages.get(patient.message_id) is None or patient.quote not in messages[patient.message_id]:
@@ -53,5 +56,5 @@ def validate_questions(
             rejected.append(record)
         else:
             accepted.append(question)
-            targeted.update(question.target_field_ids)
+            targeted.update(targets)
     return accepted, rejected

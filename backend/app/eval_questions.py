@@ -1,0 +1,19 @@
+"""Measure grounded question validity over raw fixture rounds."""
+
+from collections.abc import Mapping
+
+from .agents.question_gen import QuestionRound
+
+
+def score_questions(rounds: Mapping[str, QuestionRound]) -> dict[str, float | int | bool]:
+    if not rounds:
+        raise ValueError("No question fixture rounds to score")
+    raw = sum(round.raw_count for round in rounds.values())
+    valid = sum(len(round.questions) for round in rounds.values())
+    covered = sum(bool(round.raw_count) for round in rounds.values())
+    return {
+        "question_grounding_rate": valid / raw if raw else 0.0,
+        "question_raw_count": raw,
+        "question_fixture_coverage": covered / len(rounds),
+        "question_acceptance_passed": covered == len(rounds) and valid == raw,
+    }
