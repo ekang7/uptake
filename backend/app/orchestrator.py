@@ -18,7 +18,7 @@ from .config import Settings
 from .ingest.portal import portal_message
 from .llm import Budget, has_replay_fixture
 from .models import (
-    Answer, AnswerStatus, AnswerType, ChatId, ClinicalFact, Contract, FollowUpQuestion,
+    Answer, AnswerStatus, AnswerType, ChatId, ClinicalFact, Contract, FactEvidence, FieldId, FollowUpQuestion,
     Gap, QuestionKind, Role, SafetyResult, SafetyStatus, SessionState, SourceMessage,
 )
 from .outputs import IntakeOutput
@@ -59,6 +59,7 @@ class InteractiveIntake(Contract):
     facts: list[ClinicalFact] = Field(default_factory=list)
     messages: list[SourceMessage] = Field(default_factory=list)
     gaps: list[Gap] = Field(default_factory=list)
+    sufficient_evidence: dict[FieldId, list[FactEvidence]] = Field(default_factory=dict)
     batches: list[list[FollowUpQuestion]] = Field(default_factory=list)
     answers: list[Answer] = Field(default_factory=list)
     result: IntakeOutput | None = None
@@ -120,7 +121,7 @@ class Orchestrator:
             used_ids.add(message_id)
             try:
                 answer = Answer(**entry.model_dump(), message_id=message_id)
-                text = self._answer_text(question, answer)
+                text = self.answer_text(question, answer)
             except ValueError as error:
                 raise InvalidAnswer("Answer does not match the question's input type.") from error
             messages.append(portal_message(chat_id, message_id, text, now))
@@ -156,7 +157,7 @@ class Orchestrator:
         return self._check(intake, reconciled)
 
     @staticmethod
-    def _answer_text(question: FollowUpQuestion, answer: Answer) -> str:
+    def answer_text(question: FollowUpQuestion, answer: Answer) -> str:
         if answer.status != AnswerStatus.ANSWERED:
             return ANSWER_OPTIONS[answer.status]
         value = answer.value
@@ -177,10 +178,11 @@ class Orchestrator:
     def _check(self, intake: InteractiveIntake, reconciled: ReconciliationResult) -> InteractiveIntake:
         messages = intake.transcript + intake.messages
         history = [question for batch in intake.batches for question in batch]
+        intake.sufficient_evidence.clear()
         intake.gaps = run_completeness(CompletenessInput(
             facts=reconciled.facts, contradictions=reconciled.contradictions,
             questions=history, answers=intake.answers, messages=intake.messages, transcript=intake.transcript,
-        ), synthetic=self.synthetic, **self.options)
+        ), synthetic=self.synthetic, sufficient_evidence=intake.sufficient_evidence, **self.options)
         intake.state = SessionState.CHECKED
         remaining = min(ROUND_SIZE, MAX_QUESTIONS - len(history))
         open_gaps = [gap for gap in intake.gaps if gap.terminal_answer_status is None]

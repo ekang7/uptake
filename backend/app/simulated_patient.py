@@ -14,8 +14,27 @@ from .api import INTAKE_PATH, PatientState, Review, create_app, owner_key
 from .config import Settings
 from .db import MemoryDatabase
 from .intake_form import load_intake_form
-from .models import Answer, AnswerStatus, Contract, FactEvidence, FieldId, FollowUpQuestion, SessionState
-from .orchestrator import ANSWER_OPTIONS, MAX_QUESTIONS, MAX_ROUNDS, ROUND_SIZE, AnswerBatch, InteractiveIntake, Orchestrator, SubmittedAnswer
+from .models import (
+    Answer,
+    AnswerStatus,
+    Contract,
+    FactEvidence,
+    FieldId,
+    FollowUpQuestion,
+    Role,
+    SessionState,
+    Source,
+)
+from .orchestrator import (
+    ANSWER_OPTIONS,
+    MAX_QUESTIONS,
+    MAX_ROUNDS,
+    ROUND_SIZE,
+    AnswerBatch,
+    InteractiveIntake,
+    Orchestrator,
+    SubmittedAnswer,
+)
 
 type Value = str | bool | int | float
 
@@ -74,7 +93,7 @@ def _compatible_value(question: FollowUpQuestion, field: FrozenField) -> Value |
         return None
     # shortcut: use exact values until fixtures provide separate structured answers.
     try:
-        Orchestrator._answer_text(question, Answer(question_id=question.id, message_id="simulated", value=value))
+        Orchestrator.answer_text(question, Answer(question_id=question.id, message_id="simulated", value=value))
     except ValueError:
         return None
     return value
@@ -82,13 +101,13 @@ def _compatible_value(question: FollowUpQuestion, field: FrozenField) -> Value |
 
 def run_simulated_patient(
     questions: list[FollowUpQuestion], fields: dict[FieldId, FrozenField], *,
-    settings: Settings, budget: llm.Budget | None = None, replay: Path | None = None,
+    open_fields: set[FieldId], settings: Settings, budget: llm.Budget | None = None, replay: Path | None = None,
     record: Path | None = None,
 ) -> list[PatientAnswer]:
     inputs = [
         PatientQuestion(question_id=q.id, text=q.text, candidates={
-            field_id: value for field_id in (q.target_field_ids or sorted(fields))
-            if field_id in fields and (value := _compatible_value(q, fields[field_id])) is not None
+            field_id: value for field_id in q.target_field_ids
+            if field_id in open_fields and field_id in fields and (value := _compatible_value(q, fields[field_id])) is not None
         })
         for q in questions
     ]
@@ -121,27 +140,72 @@ def run_simulated_patient(
     return answers
 
 
-def covered_fields(
-    fixture: Fixture, intake: InteractiveIntake | None, answers: list[PatientAnswer],
-) -> set[str]:
-    if intake is None or intake.state == SessionState.ESCALATED:
+def initial_coverage(fixture: Fixture, intake: InteractiveIntake) -> set[FieldId]:
+    if intake.state == SessionState.ESCALATED:
         return set()
-    closed = fixture.fields.keys() - {gap.field_id for gap in intake.gaps}
     transcript = {(msg.chat_id, msg.id): msg.text for msg in intake.transcript}
-    known = {
+    return {
         field_id for field_id, field in fixture.fields.items()
-        if field.expected == "known" and field.evidence and all(
-            cite.quote in transcript.get((cite.chat_id, cite.message_id), "") for cite in field.evidence
+        if field.expected == "known" and field.evidence
+        and all(cite.quote in transcript.get((cite.chat_id, cite.message_id), "") for cite in field.evidence)
+        and any(
+            (actual.chat_id, actual.message_id) == (expected.chat_id, expected.message_id)
+            and (actual.quote in expected.quote or expected.quote in actual.quote)
+            and actual.quote in transcript.get((actual.chat_id, actual.message_id), "")
+            for actual in intake.sufficient_evidence.get(field_id, [])
+            for expected in field.evidence
         )
     }
-    submitted = {answer.question_id: answer for answer in intake.answers}
-    supported = {
-        answer.field_id for answer in answers
-        if answer.field_id is not None and answer.submission.question_id in submitted
-        and submitted[answer.submission.question_id].status == AnswerStatus.ANSWERED
-        and submitted[answer.submission.question_id].value == answer.submission.value
-    }
-    return closed & (known | supported)
+
+
+def open_fields(intake: InteractiveIntake) -> set[FieldId]:
+    return {gap.field_id for gap in intake.gaps if gap.terminal_answer_status is None}
+
+
+def supported_answers(
+    fixture: Fixture, before: InteractiveIntake, after: InteractiveIntake, batch: list[PatientAnswer],
+) -> list[FieldId]:
+    if after.state == SessionState.ESCALATED:
+        return []
+    questions = {question.id: question for question in before.batches[-1]}
+    saved_answers = {answer.question_id: answer for answer in after.answers[len(before.answers):]}
+    portal = {message.id: message for message in after.messages[len(before.messages):]
+              if message.source == Source.UPTAKE and message.role == Role.USER}
+    newly_closed = open_fields(before) - {gap.field_id for gap in after.gaps}
+    supported = []
+    for answer in batch:
+        field_id = answer.field_id
+        submitted = answer.submission
+        question = questions.get(submitted.question_id)
+        saved = saved_answers.get(submitted.question_id)
+        if field_id is None or field_id not in newly_closed or question is None or saved is None:
+            continue
+        field = fixture.fields.get(field_id)
+        if (
+            field_id not in question.target_field_ids or field is None or answer.source != field.source
+            or submitted.status != AnswerStatus.ANSWERED or saved.status != submitted.status
+            or type(saved.value) is not type(submitted.value) or type(submitted.value) is not type(field.answer)
+            or saved.value != submitted.value or submitted.value != _compatible_value(question, field)
+        ):
+            continue
+        message = portal.get(saved.message_id)
+        if message is not None and message.text == Orchestrator.answer_text(question, saved) and any(
+            cite.chat_id == message.chat_id and cite.message_id == message.id and cite.quote in message.text
+            for cite in after.sufficient_evidence.get(field_id, [])
+        ):
+            supported.append(field_id)
+    return supported
+
+
+def fixture_export(root: Path, fixture: Fixture) -> Path:
+    for provider in ("chatgpt", "claude"):
+        if provider in fixture.exports:
+            path = (root / fixture.exports[provider]).resolve()
+            if not path.is_relative_to(root.resolve()):
+                raise ValueError("Export path must be inside the fixture directory")
+            if path.is_file():
+                return path
+    raise ValueError(f"{fixture.patient_id} needs an existing ChatGPT or Claude export")
 
 
 async def evaluate_loop(
@@ -160,10 +224,9 @@ async def evaluate_loop(
         if fixture.fields.keys() != targets.keys():
             raise ValueError(f"{fixture.patient_id} must label every target field exactly once")
     rows = {}
+    exports = {fixture.patient_id: fixture_export(fixtures_dir, fixture) for fixture in fixtures}
     for fixture in fixtures:
-        export = (fixtures_dir / fixture.exports["chatgpt"]).resolve()
-        if not export.is_relative_to(fixtures_dir.resolve()):
-            raise ValueError("Export path must be inside the fixture directory")
+        export = exports[fixture.patient_id]
         before = budget.spent_usd if budget else Decimal(0)
         repository = MemoryDatabase()
         app = create_app(
@@ -171,6 +234,9 @@ async def evaluate_loop(
             research_replay=research_replay, screened_at=fixture.last_message_at,
         )
         answers = []
+        credited_count = 0
+        batch = []
+        covered = set()
         questions_asked = rounds = 0
         questions_to_completion = None
         intake = None
@@ -188,10 +254,19 @@ async def evaluate_loop(
                 response = await client.post(f"{endpoint}/state", json={"chat_ids": selection})
                 while response.is_success:
                     state = PatientState.model_validate(response.json())
+                    prior = intake
                     intake = InteractiveIntake.model_validate(
                         repository.intake_data(owner_key(token), review.session_id, "intake")
                     )
-                    covered = covered_fields(fixture, intake, answers)
+                    if prior is None:
+                        covered = initial_coverage(fixture, intake)
+                    elif intake.state == SessionState.ESCALATED:
+                        covered.clear()
+                    else:
+                        credited = supported_answers(fixture, prior, intake, batch)
+                        credited_count += len(credited)
+                        covered.update(credited)
+                        covered.difference_update(gap.field_id for gap in intake.gaps)
                     if questions_to_completion is None and len(covered) * 10 >= len(targets) * 9:
                         questions_to_completion = questions_asked
                     if state.state != SessionState.QUESTIONING:
@@ -202,7 +277,8 @@ async def evaluate_loop(
                         raise ValueError("Interactive intake exceeded its question budget")
                     try:
                         batch = run_simulated_patient(
-                            intake.batches[-1], fixture.fields, settings=settings, budget=budget,
+                            intake.batches[-1], fixture.fields, open_fields=open_fields(intake),
+                            settings=settings, budget=budget,
                             replay=replay, record=record,
                         )
                     except llm.CompletionError as failure:
@@ -214,13 +290,12 @@ async def evaluate_loop(
             if not response.is_success:
                 error = f"Intake API returned HTTP {response.status_code}"
 
-        covered = covered_fields(fixture, intake, answers)
         row = {
             "fields": {field_id: field_id in covered for field_id in targets},
             "covered_fields": len(covered),
             "target_fields": len(targets),
             "coverage": len(covered) / len(targets),
-            "supported_answers": sum(answer.field_id is not None for answer in answers),
+            "supported_answers": credited_count,
             "attempted_answers": sum(answer.attempted for answer in answers),
             "abstentions": sum(answer.submission.status != AnswerStatus.ANSWERED for answer in answers),
             "questions_asked": questions_asked,

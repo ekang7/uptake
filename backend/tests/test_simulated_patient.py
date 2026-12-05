@@ -5,13 +5,24 @@ from types import SimpleNamespace
 from unittest.mock import MagicMock
 
 import pytest
+from test_orchestrator import NAME, NOW, question
 
 from app import llm
 from app.config import Settings
+from app.ingest.portal import portal_message
 from app.intake_form import load_intake_form
-from app.simulated_patient import FrozenField, evaluate_loop, run_simulated_patient
-from intake_demo import RECORDINGS
-from test_orchestrator import NAME, NOW, question
+from app.models import Answer, FactEvidence, Gap, SafetyResult
+from app.orchestrator import InteractiveIntake, SubmittedAnswer
+from app.simulated_patient import (
+    Fixture,
+    FrozenField,
+    PatientAnswer,
+    evaluate_loop,
+    fixture_export,
+    initial_coverage,
+    run_simulated_patient,
+    supported_answers,
+)
 
 
 def test_score_recorded_loop_with_frozen_patient(tmp_path, monkeypatch):
@@ -25,12 +36,13 @@ def test_score_recorded_loop_with_frozen_patient(tmp_path, monkeypatch):
                         source="synthea", evidence=[])
     (labels / "demo.json").write_text(json.dumps({
         "patient_id": "demo", "last_message_at": NOW.isoformat(),
-        "exports": {"chatgpt": "conversations.json"}, "fields": fields,
+        "exports": {"claude": "conversations.json"}, "fields": fields,
     }))
-    conversations = json.loads((RECORDINGS / "conversations.json").read_bytes())
-    (tmp_path / "conversations.json").write_text(json.dumps([
-        chat for chat in conversations if chat["uuid"] == "itch"
-    ]))
+    (tmp_path / "conversations.json").write_text(json.dumps([{
+        "uuid": "toy-chat",
+        "name": "Toy intake",
+        "chat_messages": [{"uuid": "m1", "sender": "human", "text": "I need a routine check."}],
+    }]))
     replay = tmp_path / "replay"
     settings = Settings(
         _env_file=None, anthropic_api_key="fake",
@@ -95,7 +107,7 @@ def test_no_candidate_for_blank_or_opt_out(monkeypatch, value, status):
     monkeypatch.setattr(llm, "complete", MagicMock(side_effect=AssertionError("No eligible answers")))
     result, = run_simulated_patient([question(NAME)], {
         NAME: FrozenField(expected="gap", answer_status=status, answer=value, source="overlay", evidence=[]),
-    }, settings=Settings(_env_file=None))
+    }, open_fields={NAME}, settings=Settings(_env_file=None))
     assert result.submission.status == "dont_know"
     assert result.field_id is None
     assert not result.attempted
@@ -110,6 +122,71 @@ def test_selection_cannot_borrow_another_fields_answer(monkeypatch):
     field = FrozenField(expected="gap", answer_status="answered", answer="Synthetic Patient",
                         source="synthea", evidence=[])
     result, = run_simulated_patient([question(NAME)], {NAME: field, "other": field},
-                                    settings=Settings(_env_file=None))
+                                    open_fields={NAME}, settings=Settings(_env_file=None))
     assert result.attempted and result.source is None
     assert result.submission.status == "dont_know"
+
+
+def test_targetless_and_closed_questions_never_receive_hidden_answers(monkeypatch):
+    complete = MagicMock(side_effect=AssertionError("No eligible answers"))
+    monkeypatch.setattr(llm, "complete", complete)
+    context = question(NAME).model_copy(update={"id": "context", "kind": "context_enriching", "target_field_ids": []})
+    field = FrozenField(expected="gap", answer_status="answered", answer="Synthetic Patient",
+                        source="synthea", evidence=[])
+    settings = Settings(_env_file=None)
+    answers = run_simulated_patient([context], {NAME: field}, open_fields={NAME}, settings=settings)
+    answers.extend(run_simulated_patient([question(NAME)], {NAME: field}, open_fields=set(), settings=settings))
+    assert all(answer.submission.status == "dont_know" and not answer.attempted for answer in answers)
+    complete.assert_not_called()
+
+
+@pytest.mark.parametrize("defect", [None, "wrong_value", "wrong_type", "no_saved", "no_closure", "wrong_citation",
+                                    "untargeted", "terminal", "escalated"])
+def test_answer_credit_requires_frozen_portal_evidence_for_same_round_closure(defect):
+    q = question(NAME).model_copy(update={"answer_type": "scale" if defect == "wrong_type" else "free_text"})
+    value = 1 if defect == "wrong_type" else "Synthetic Patient"
+    saved_value = 1.0 if defect == "wrong_type" else value
+    frozen = FrozenField(expected="gap", answer_status="answered",
+                        answer="Someone Else" if defect == "wrong_value" else value,
+                        source="synthea", evidence=[])
+    fixture = Fixture(patient_id="toy", last_message_at=NOW, exports={}, fields={NAME: frozen})
+    gap = Gap(field_id=NAME, reason="missing", current_evidence=[],
+              terminal_answer_status="dont_know" if defect == "terminal" else None)
+    if defect == "untargeted":
+        q = q.model_copy(update={"target_field_ids": []})
+    before = InteractiveIntake(selection=[], state="QUESTIONING", transcript=[], safety=SafetyResult(),
+                               gaps=[gap], batches=[[q]])
+    message = portal_message("portal", "m1", str(saved_value), NOW)
+    saved = Answer(question_id=q.id, message_id=message.id, value=saved_value)
+    cite = FactEvidence(chat_id=message.chat_id, message_id="other" if defect == "wrong_citation" else message.id,
+                        quote=message.text)
+    after = before.model_copy(update={
+        "state": "ESCALATED" if defect == "escalated" else "RENDERED",
+        "gaps": [gap] if defect == "no_closure" else [],
+        "messages": [message], "answers": [] if defect == "no_saved" else [saved],
+        "sufficient_evidence": {NAME: [cite]},
+    })
+    answer = PatientAnswer(submission=SubmittedAnswer(question_id=q.id, value=value), field_id=NAME,
+                           source="synthea", attempted=True)
+    assert supported_answers(fixture, before, after, [answer]) == ([NAME] if defect is None else [])
+
+
+def test_known_coverage_requires_c4_citation_to_independent_transcript_evidence():
+    message = portal_message("import", "m1", "My name is Synthetic Patient.", NOW)
+    correct = FactEvidence(chat_id=message.chat_id, message_id=message.id, quote="Synthetic Patient")
+    unrelated = portal_message("import", "m2", "I need help with the form.", NOW)
+    incorrect = FactEvidence(chat_id=unrelated.chat_id, message_id=unrelated.id, quote=unrelated.text)
+    field = FrozenField(expected="known", answer_status="answered", answer="Synthetic Patient",
+                        source="transcript", evidence=[correct])
+    fixture = Fixture(patient_id="toy", last_message_at=NOW, exports={}, fields={NAME: field})
+    intake = InteractiveIntake(selection=[], state="RENDERED", transcript=[message, unrelated],
+                               safety=SafetyResult(), sufficient_evidence={NAME: [incorrect]})
+    assert initial_coverage(fixture, intake) == set()
+    intake.sufficient_evidence[NAME] = [correct]
+    assert initial_coverage(fixture, intake) == {NAME}
+
+
+def test_missing_configured_export_has_fixture_validation_error(tmp_path):
+    fixture = Fixture(patient_id="toy", last_message_at=NOW, exports={"claude": "missing.json"}, fields={})
+    with pytest.raises(ValueError, match="toy needs an existing ChatGPT or Claude export"):
+        fixture_export(tmp_path, fixture)

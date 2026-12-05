@@ -40,7 +40,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Score frozen synthetic fixtures for M1/M2 or the M6 intake loop.")
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--replay", type=Path, help="Directory of recorded synthetic provider responses")
-    mode.add_argument("--live", action="store_true", help="Use the configured Claude models")
+    mode.add_argument("--live", action="store_true", help="Use Claude model names and credentials supplied through the environment")
     parser.add_argument("--record", type=Path, help="Capture synthetic live responses for replay")
     parser.add_argument("--budget-usd", type=Decimal)
     parser.add_argument("--input-usd-per-million", type=Decimal)

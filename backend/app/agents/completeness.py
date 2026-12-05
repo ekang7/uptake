@@ -84,6 +84,7 @@ def run_completeness(
     budget: llm.Budget | None = None,
     max_input_tokens: int | None = None,
     max_output_tokens: int = 4096,
+    sufficient_evidence: dict[FieldId, list[FactEvidence]] | None = None,
 ) -> list[Gap]:
     """Check mapped facts, follow-up answers and the selected source transcript."""
     form = load_intake_form(form_path)
@@ -205,7 +206,10 @@ def run_completeness(
                 or (not verified and (transcript or not supplied))
             ):
                 status = "missing"
-            if status != "sufficient":
+            if status == "sufficient":
+                if sufficient_evidence is not None:
+                    sufficient_evidence[field.field_id] = verified
+            else:
                 reasons[field.field_id] = GapReason(status)
                 citations[field.field_id] = verified
 
