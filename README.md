@@ -34,6 +34,22 @@ A deterministic state machine ([backend/app/orchestrator.py](backend/app/orchest
 | Synthetic patients | [fixtures/](fixtures/) |
 | Evals | [evals/](evals/) |
 
+### Entrypoints
+
+**Backend.** `uvicorn app.api:app` serves the FastAPI app in [backend/app/api.py](backend/app/api.py). Routes are thin wrappers; the logic is in [backend/app/orchestrator.py](backend/app/orchestrator.py), whose `_advance` drives the state machine. All routes except `/health` are under `/sessions` and need the bearer token.
+
+| Route | Orchestrator | Effect |
+|---|---|---|
+| `POST /sessions` | `create` | Ingest an upload or pasted text, run the relevance filter |
+| `POST /sessions/{sid}/selection` | `select` | Screen, extract, check completeness, generate questions |
+| `POST /sessions/{sid}/answers` | `answer` | Re-screen, re-extract, then ask more or render |
+| `GET /sessions/{sid}/{conversations,questions,summary,timeline,provider}` | | Read session state |
+| `GET /sessions/{sid}/export/{kind}` | | PDF or JSON export |
+
+**Frontend.** [frontend/app/page.tsx](frontend/app/page.tsx) is the patient flow (Upload → Picker → Questions, in [frontend/components/PatientFlow.tsx](frontend/components/PatientFlow.tsx)). [frontend/app/provider/[id]/page.tsx](frontend/app/provider/[id]/page.tsx) is the provider view for one session.
+
+**Without the UI.** [scripts/demo.sh](scripts/demo.sh) drives the whole flow through the API with curl, from upload to provider PDF.
+
 ## Setup
 
 Requirements: Docker, [uv](https://docs.astral.sh/uv/), Node 24, a hosted Supabase project and an Anthropic API key.
