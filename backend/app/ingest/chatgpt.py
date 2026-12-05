@@ -24,6 +24,9 @@ def parse_chatgpt(data: bytes) -> list[SourceMessage]:
             current = required(node, "parent")
 
         for node in reversed(chain):
+            metadata = node.get("metadata")
+            if isinstance(metadata, dict) and metadata.get("is_visually_hidden_from_conversation") is True:
+                continue
             item = node.get("message")
             if item is None:
                 continue
@@ -32,7 +35,11 @@ def parse_chatgpt(data: bytes) -> list[SourceMessage]:
             author = required(item["author"], "role")
             if author not in ("user", "assistant"):
                 continue
-            text = message_text(required(item, "content"))
+            content = required(item, "content")
+            if isinstance(content, dict) and content.get("content_type") in (
+                    "thoughts", "user_editable_context", "model_editable_context"):
+                continue
+            text = message_text(content)
             if text.strip():
                 output.append(message(ident=required(item, "id"), source=Source.CHATGPT,
                                       chat_id=required(conversation, "id"),

@@ -35,6 +35,27 @@ def test_chatgpt_follows_selected_branch_and_preserves_ids_and_order():
     assert [item.timestamp for item in result] == [datetime.fromtimestamp(1700000000, UTC), datetime.fromtimestamp(1700000060, UTC)]
 
 
+@pytest.mark.parametrize("hidden", [
+    {"metadata": {"is_visually_hidden_from_conversation": True}},
+    {"message": {"id": "internal", "author": {"role": "assistant"},
+                  "content": {"content_type": "thoughts", "text": "private"}}},
+    {"message": {"id": "internal", "author": {"role": "assistant"},
+                  "content": {"content_type": "user_editable_context", "text": "private"}}},
+    {"message": {"id": "internal", "author": {"role": "assistant"},
+                  "content": {"content_type": "model_editable_context", "text": "private"}}},
+])
+def test_chatgpt_skips_hidden_and_internal_nodes_along_parent_chain(hidden):
+    mapping = {
+        "visible-user": {"parent": None, "message": {"id": "u", "author": {"role": "user"},
+                        "content": {"parts": ["hello"]}}},
+        "hidden": {**hidden, "parent": "visible-user"},
+        "visible-assistant": {"parent": "hidden", "message": {"id": "a", "author": {"role": "assistant"},
+                                "content": {"parts": ["reply"]}}},
+    }
+    result = parse_chatgpt(export_zip([{"id": "c", "current_node": "visible-assistant", "mapping": mapping}]))
+    assert [(item.id, item.text) for item in result] == [("u", "hello"), ("a", "reply")]
+
+
 def test_chatgpt_keeps_missing_timestamp_as_none():
     result = parse_chatgpt(export_zip([{"id": "c", "current_node": "m", "mapping": {
         "m": {"parent": None, "message": {"id": "m", "author": {"role": "user"}, "content": {"parts": ["text"]}}}
