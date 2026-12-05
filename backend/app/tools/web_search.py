@@ -29,6 +29,8 @@ MAX_URL_CHARS = 2_048
 # Basic web search has no separate input cap. Reserve the full Claude context window.
 MAX_SEARCH_INPUT_TOKENS = 1_000_000
 MAX_SEARCH_OUTPUT_TOKENS = 256
+# Provider usage includes server-tool accounting beyond generated output tokens.
+MAX_SEARCH_BILLED_OUTPUT_TOKENS = 4_096
 MAX_CACHE_ENTRIES = 128
 REQUEST_TIMEOUT = 8.0
 SEARCH_COST_USD = Decimal("0.01")
@@ -212,7 +214,7 @@ def _settle_search(budget: Budget, reserved: Decimal, usage: dict[str, int]) -> 
     output_tokens = usage["output_tokens"]
     # Charge cache reads at the undiscounted rate and writes at the maximum 1-hour rate.
     budget.settle(reserved, input_tokens + written + _search_fee_tokens(budget, count), output_tokens)
-    if count > MAX_SEARCHES or input_tokens > MAX_SEARCH_INPUT_TOKENS or output_tokens > MAX_SEARCH_OUTPUT_TOKENS:
+    if count > MAX_SEARCHES or input_tokens > MAX_SEARCH_INPUT_TOKENS or output_tokens > MAX_SEARCH_BILLED_OUTPUT_TOKENS:
         raise ResearchError("Claude reported usage above the search caps")
 
 
@@ -252,7 +254,7 @@ def search(
             raise ResearchError("Missing prompt web_search.md") from None
         reserved = budget.reserve(
             MAX_SEARCH_INPUT_TOKENS + _search_fee_tokens(budget, MAX_SEARCHES),
-            MAX_SEARCH_OUTPUT_TOKENS,
+            MAX_SEARCH_BILLED_OUTPUT_TOKENS,
         )
         started = monotonic()
         metadata = {

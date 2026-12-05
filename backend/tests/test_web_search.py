@@ -26,6 +26,7 @@ def search_provider(monkeypatch, tmp_path):
     def install(*blocks, usage=None, status=200):
         calls = []
         budget = Budget(Decimal(2), Decimal(1), Decimal(2))
+        reserved = [None]
         settings = Settings(
             _env_file=None,
             anthropic_api_key="synthetic-offline-key",
@@ -34,7 +35,7 @@ def search_provider(monkeypatch, tmp_path):
 
         def respond(request):
             calls.append(request)
-            assert budget.spent_usd == Decimal("1.030512")
+            reserved[0] = budget.spent_usd
             payload = json.loads(request.content)
             assert payload["system"] == prompt.replace("{max_results}", "5")
             assert payload["messages"] == [{"role": "user", "content": QUERY}]
@@ -56,6 +57,7 @@ def search_provider(monkeypatch, tmp_path):
         ))
         return SimpleNamespace(
             settings=settings, budget=budget, cache=web.SearchCache(), calls=calls,
+            reserved=reserved,
             logs=tmp_path / "runs", prompt_hash=sha256(prompt.encode()).hexdigest(),
         )
 
@@ -103,6 +105,17 @@ def test_provider_search_caps_valid_results_and_settles(search_provider):
     assert log["duration_ms"] >= 0
 
 
+def test_provider_search_allows_server_tool_billed_output(search_provider):
+    provider = search_provider(
+        result_block([search_hit(SOURCE)]),
+        usage={"input_tokens": 28_733, "output_tokens": 456,
+               "server_tool_use": {"web_search_requests": 2}},
+    )
+    assert run_search(provider)[0].url == SOURCE
+    assert provider.reserved == [Decimal("1.038192")]
+    assert provider.budget.spent_usd == Decimal("0.049645")
+
+
 @pytest.mark.parametrize("content, error", [
     ([], None),
     ({"type": "web_search_tool_result_error", "error_code": "unavailable"}, "returned an error"),
@@ -131,10 +144,11 @@ def test_provider_search_settles_without_tool_use(search_provider):
 
 
 def test_provider_search_accounts_for_usage_before_rejecting_overage(search_provider):
-    provider = search_provider(usage={"input_tokens": 100, "output_tokens": 257})
+    provider = search_provider(usage={"input_tokens": 100, "output_tokens": 4_097})
     with pytest.raises(web.ResearchError, match="above the search caps"):
         run_search(provider)
-    assert provider.budget.spent_usd == Decimal("0.000614")
+    assert provider.reserved == [Decimal("1.038192")]
+    assert provider.budget.spent_usd == Decimal("0.008294")
     (run,) = provider.logs.glob("*.json")
     assert json.loads(run.read_text(encoding="utf-8"))["outcome"] == "error"
 
@@ -142,14 +156,14 @@ def test_provider_search_accounts_for_usage_before_rejecting_overage(search_prov
 def test_provider_search_retains_reservation_when_usage_is_ambiguous(search_provider):
     provider = search_provider(result_block([]), usage={"input_tokens": 100, "output_tokens": 20})
     assert run_search(provider) == ()
-    assert provider.budget.spent_usd == Decimal("1.030512")
+    assert provider.budget.spent_usd == Decimal("1.038192")
 
 
 def test_provider_search_retains_reservation_after_api_failure(search_provider):
     provider = search_provider(status=500)
     with pytest.raises(web.ResearchError, match="HTTP 500"):
         run_search(provider)
-    assert provider.budget.spent_usd == Decimal("1.030512")
+    assert provider.budget.spent_usd == Decimal("1.038192")
     with pytest.raises(CompletionError, match="budget exhausted"):
         run_search(provider)
     assert len(provider.calls) == 1
