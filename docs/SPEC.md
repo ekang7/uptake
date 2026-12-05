@@ -39,12 +39,21 @@ Inputs:
 
 > Export formats change. Verify against a freshly generated real export from your own account (not health-related), and write the parser defensively with schema-version detection.
 
-Output: a list of `SourceMessage {id, source, conversation_id, conversation_title, role: user|assistant, timestamp|null, text}`.
+Output: a list of `SourceMessage {id, source, chat_id, chat_title, role: user|assistant, timestamp|null, text}`.
 
-Pre-filter: classify each conversation as health-relevant or not (cheap model) so recipes and code chats aren't sent through extraction. Let the patient review and deselect conversations before processing.
+Pre-filter (health relevance):
+- Binary classification per conversation: health-relevant or not. Non-health chats (recipes, code) are excluded from extraction.
+- Implemented behind a `RelevanceClassifier` interface (`backend/app/classifiers/relevance.py`). Not an agent; implementations are swappable.
+- Default implementation: one LLM call. Model from config; prompt in `prompts/relevance_classifier.md`.
+- The patient reviews the result and deselects conversations before processing.
 
 ### [B] Red-flag safety screen
-Runs on ingestion and on every new patient message, before anything else. It is an OR check so it should trigger if either of these conditions are true:
+Order and scope:
+- Runs after the health-relevance pre-filter and the patient's conversation selection, and before every agent.
+- Screens every message in the selected conversations at ingestion, and every new patient message.
+- Deselected conversations are not screened.
+
+Triggers if either check hits (OR):
 1. A deterministic keyword/rule list (chest pain with exertion, stroke signs, suicidal ideation, severe allergic reaction, etc.), kept in `schemas/red_flags.yaml`.
 2. An LLM classifier with high recall.
 
@@ -71,39 +80,60 @@ ClinicalFact {
 Process the transcripts chronologically, conversation by conversation, then run a **reconciliation pass** that merges duplicates, tracks how a symptom changes over time (e.g. severity 4 in Jan → 7 in Mar), and keeps contradictions instead of silently overwriting them (surface them as questions).
 
 ### [D] Completeness checker
-- Reads `schemas/intake_form.yaml`. Each field has `id`, `section`, `required: always | if:<condition>`, `answer_type`, and an `acceptable_if` description.
-- **Layer 1 (deterministic):** is there any fact or answer mapped to the field?
+Reads `schemas/intake_form.yaml`.
+
+**Intake form format**
+- One root key per form. The current form is `dermatology_soap_note`, a demo form.
+- Under the root: a nested tree of sections. Leaves are fields of type `str`.
+- Field id = dotted path from the root, e.g. `subjective.presenting_concern.rash_history`.
+- Top-level `clinician_only`: list of dotted paths (whole sections or single fields). These are filled by the provider or scribe, are excluded from completeness checks, and render blank in outputs.
+- Target fields: every leaf not covered by `clinician_only`.
+- Forms are swappable data. Provider-uploaded forms are out of scope for v1.
+
+**Checks**
+- **Layer 1 (deterministic):** is there any fact or answer mapped to the target field?
 - **Layer 2 (LLM):** is what we have specific enough? ("a while ago" is not an acceptable onset.)
 - Output: `Gap[] {field_id, reason: missing|vague|contradictory, current_evidence}`.
-- "Prefer not to say" and "don't know" are valid terminal answers. Don't re-ask.
-
-Minimum intake sections: chief complaint, HPI (OLDCARTS per active symptom), relevant ROS, past medical history, medications + supplements, allergies (with reaction), surgical history, family history, social history (tobacco/alcohol/substances, occupation, living situation), visit goals and the patient's questions, pharmacy/insurance (optional).
+- "Prefer not to say", "don't know", and "not applicable" are valid terminal answers. Don't re-ask.
 
 ### [E] Research + question generator agent
 Input: gaps, facts so far, chief complaint. Tools (wrap each as a typed tool):
 - **Web search restricted to an allowlist** (nih.gov, cdc.gov, nhs.uk, mayoclinic.org, clevelandclinic.org, jamanetwork.com, specialty society sites)
 - **NLM Clinical Table Search Service:** conditions, ICD-10-CM, RxTerms autocomplete (also used for normalization in [C]).
 
-Output:
-FollowUpQuestion[] {
-  id, text, answer_type: scale|yes_no|choice|date|free_text, choices?,
+Output: `FollowUpQuestion[]`:
+```
+FollowUpQuestion {
+  id, kind: form_filling | context_enriching,
+  text, answer_type: scale|yes_no|choice|date|free_text, choices?,
   target_field_ids, clinical_rationale (provider-only reasoning),
   evidence_snippets: list[tuple[PatientTranscriptSnippet, ExternalSourceSnippet]],
   sources[], priority 1-5
-}.
+}
 
-PatientTranscriptSnippet = {quote: str, message_id: str}
-ExternalSourceSnippet = {quote: str, source_url: str}
-
-`evidence_snippets` must contain at least one tuple per question. Tuple order is (patient transcript, external source); both snippets and their references are required and non-null.
+PatientTranscriptSnippet {quote: str, message_id: str}
+ExternalSourceSnippet {quote: str, source_url: str}
+```
 
 Two kinds of questions:
-1. **Form-filling** questions that close gaps from [D].
-2. **Context-enriching** questions a good clinician would ask given the complaint (e.g. for recurring headaches: visual aura? worse in the morning? new medication started around onset?). These are grounded in tool results and cited.
+1. **`form_filling`:** closes gaps from [D].
+2. **`context_enriching`:** what a good clinician would ask given the complaint (e.g. for recurring headaches: visual aura? worse in the morning? new medication started around onset?). Grounded in tool results and cited.
 
-Guidelines for question generation:
+#### Grounding rules
+- Tuple order in `evidence_snippets` is (patient transcript, external source). Both snippets and their references are non-null.
+- `context_enriching`: `evidence_snippets` has ≥ 1 tuple.
+- `form_filling`: `target_field_ids` is non-empty, and every id is an open `Gap.field_id` from the current [D] output. `evidence_snippets` may be empty; the gap's `current_evidence` carries any patient quotes.
+- Both kinds: `clinical_rationale` is required.
+- A gap id is targeted by at most one question per round.
 
-1. **Principles for a good question**
+#### Grounding validator
+Deterministic code, not an LLM. A question that fails any check is dropped and logged.
+- Every `PatientTranscriptSnippet.quote` appears verbatim in the message `message_id`.
+- Every `ExternalSourceSnippet.quote` appears verbatim in a page fetched by a tool wrapper during this run.
+- Every `source_url` is on the allowlist.
+- `kind`, `target_field_ids`, and `evidence_snippets` satisfy the grounding rules above.
+
+#### Principles for a good question
 | Principle | Good | Avoid |
 |---|---|---|
 | Targets a real gap or useful context | "About how many flare-ups have you had in the last 3 months?" | Asking something already answered in the transcript |
@@ -115,10 +145,10 @@ Guidelines for question generation:
 | Anchored in time, not vague | "In the past month…" / "Since it started…" | "Do you get these often?" |
 | Non-judgmental, especially for sensitive topics | "Do you smoke or vape?" | "Do you still smoke?" |
 | Always lets the patient opt out | Include "Not sure" and "Prefer not to say" | Forcing an answer on sensitive topics |
-| Grounded | Has `target_field_ids` or a cited source, and a `clinical_rationale` | No rationale |
+| Grounded (see grounding rules) | Form-filling: targets an open gap. Context-enriching: cites ≥ 1 (patient quote, external source) pair. Both: has a `clinical_rationale` | No open gap and no citation pair; no rationale |
 
-2. ** Ordering within a batch:** easy, factual questions first; sensitive ones (sexual health,
-substances, mood) later, with a one-line note that skipping is fine.
+#### Ordering within a batch
+Easy, factual questions first; sensitive ones (sexual health, substances, mood) later, with a one-line note that skipping is fine.
 
 ### [F] Question delivery
 - Ask in batches of **≤ 5 questions per round**, highest priority first, and use structured inputs (sliders, chips, date pickers) where possible. Patient fatigue is a real constraint.
@@ -126,26 +156,29 @@ substances, mood) later, with a one-line note that skipping is fine.
 - After each answer batch, go back to [B] → [C] (incremental extraction on the new messages only) → [D].
 
 ### [G] Outputs
-1. **Pre-visit summary (provider view)**, SOAP-shaped:
-   - **S:** chief complaint (patient's words), HPI narrative generated *only* from facts with citations (each sentence links to fact ids → source quotes), ROS (positives and pertinent negatives), PMH, meds, allergies, FH, SH.
-   - **O:** self-reported measurements only, clearly labeled "patient-reported" (home BP, weight, glucose, wearable data mentioned).
-   - **A:** *left for the clinician.* Show "Conditions the patient has researched or been told about by an AI" as an informational list, clearly labeled.
-   - **P:** *left for the clinician.* Show "Patient's questions and goals for this visit".
+1. **Pre-visit summary (provider view)**, rendered in the order of the intake form:
+   - **S:** target fields of `chief_complaint`, `subjective`, and `review_of_systems`. Chief complaint in the patient's words. HPI narrative generated *only* from facts with citations (each sentence links to fact ids → source quotes). ROS lists positives and pertinent negatives.
+   - **O, A, P:** blank, for the clinician.
+   - All `clinician_only` fields render blank.
+   - **Patient notes** (separate section, outside SOAP), from `patient_notes`:
+     - Patient's questions and goals for this visit.
+     - Conditions the patient has researched or been told about by an AI, labeled as such.
+     - Patient-reported measurements and results (home BP, weight, glucose, wearable data, lab results mentioned), labeled "patient-reported".
    - Plus: open gaps, contradictions, red flags, and data provenance (which chats, date range).
 2. **Symptom timeline:** a table and chart. Rows: `date | symptom | attribute | value | severity | source (msg link)`. It gives a longitudinal view of how each symptom changed.
 3. **Patient view:** plain-language version of the summary.
 4. **Exports:** PDF; JSON; optionally a FHIR R4 `Bundle` (QuestionnaireResponse + Condition/Observation/MedicationStatement resources) for future EHR integration.
 
 ## 4. Data & storage
-Postgres tables: `patients, sessions, source_messages, facts, fact_evidence, gaps, questions, critiques, answers, outputs, agent_runs`. Facts are append-only with `superseded_by` to preserve history.
+Hosted Supabase is the only database. Tables: `patients, sessions, source_messages, facts, fact_evidence, gaps, questions, answers, outputs, agent_runs`. Facts are append-only with `superseded_by` to preserve history.
 
 ## 5. Evaluation (build early, run often)
-- **Fixtures:** 5–10 synthetic patient histories with dermatological issues where one has symptoms of hidradenitis suppurativa (not diagnosed). Generate realistic patients with **Synthea**, then have an LLM write realistic ChatGPT-style conversation exports *from* each record over simulated months. The Synthea record is the hidden ground truth.  
+- **Fixtures:** 10 synthetic patient histories with dermatological issues; one has symptoms of hidradenitis suppurativa (not diagnosed). Generate realistic patients with **Synthea**, then have an LLM write realistic ChatGPT and Claude conversation exports *from* each record over ≥ 3 simulated months. Tricky cases spread across the set: AI-suggested diagnosis, a parent's symptoms, a negation, a contradiction, a non-health conversation, a prompt-injection string. The Synthea record is the hidden ground truth.
 - **Simulated patient:** an LLM role-playing the patient with access to the hidden record answers the follow-up questions. That lets you run the whole loop end to end automatically.
 - **Metrics:**
   - Extraction precision/recall vs. ground truth; **hallucinated-fact rate** (facts without valid evidence spans, which must be 0); attribution errors (`subject`, `asserted_by`).
   - Intake completeness at end of loop; questions asked to reach it (efficiency).
-  - Red-flag recall on a dedicated adversarial set (target: 100% on the emergency set).
+  - Red-flag scores on the adversarial set in `evals/red_flags/` (emergency, historical, near-miss cases). Target: 100% recall on emergency cases.
 - `make eval` prints a scorecard and writes it to `evals/results/<timestamp>.json`, so prompt changes can be compared.
 
 ## 6. Suggested repo layout
@@ -160,20 +193,26 @@ uptake/
     intake_form.yaml
     red_flags.yaml
   prompts/
+    relevance_classifier.md
+    safety.md
     extractor.md
     reconciler.md
     completeness.md
     question_gen.md
-    safety.md
     summarizer.md
+    simulated_patient.md
   backend/app/
     ingest/
       chatgpt.py
       claude.py
       paste.py
+      portal.py
+    classifiers/
+      relevance.py
     agents/
       safety.py
       extractor.py
+      reconciler.py
       completeness.py
       question_gen.py
       summarizer.py
@@ -182,6 +221,7 @@ uptake/
       web_search.py
     orchestrator.py
     models.py
+    config.py
     db.py
     api.py
   frontend/
@@ -189,7 +229,11 @@ uptake/
      provider view, timeline)
   fixtures/
   evals/
+    simulated_patient.py
+    red_flags/
+    results/
   runs/
+  .env.example
   docker-compose.yml
   Makefile
 ```
