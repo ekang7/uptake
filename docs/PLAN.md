@@ -51,9 +51,9 @@ A milestone starts once every milestone in its `Depends on:` line meets its acce
 
 ## M5 — Research, question generation
 **Depends on:** M4
-- [ ] Allowlisted web search tool wrapper (`tools/web_search.py`) with caching and tests; question generator also uses the Clinical Tables wrapper from M2
-- [ ] Question generator (form-filling + context-enriching, cited)
-- [ ] Grounding validator (SPEC §3[E])
+- [x] Allowlisted web search tool wrapper (`tools/web_search.py`) with caching and tests; question generator also uses the Clinical Tables wrapper from M2
+- [x] Question generator (form-filling + context-enriching, cited)
+- [x] Grounding validator (SPEC §3[E])
 **Accept:**
 - Validator unit tests reject each rule violation: target id that is not an open gap, non-verbatim patient quote, non-verbatim external quote, off-allowlist URL, context-enriching question with no pair, missing rationale.
 - 100% of questions generated on fixtures pass the validator.
