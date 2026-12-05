@@ -1,11 +1,12 @@
 """Extraction scores against labels.json (SPEC §5). A label is found when a fact cites its message
 with a quote that contains, or is contained in, the label's quote; names are not compared."""
 
-import importlib
 import json
 import logging
 from pathlib import Path
 
+from app.agents.extractor import run_extractor
+from app.ingest import chatgpt, claude
 from app.models import ClinicalFact, ExtractorIn, SourceMessage, quote_in
 
 
@@ -56,7 +57,6 @@ class _Dropped(logging.Handler):
 
 def metric(patient_dirs: list[Path]) -> dict:
     """Live: runs the extractor on each patient's health chats."""
-    run_extractor = importlib.import_module("app.agents.extractor").run_extractor
     dropped = _Dropped()
     logger = logging.getLogger("app.agents.extractor")
     logger.addHandler(dropped)
@@ -66,10 +66,8 @@ def metric(patient_dirs: list[Path]) -> dict:
             labels = json.loads((directory / "labels.json").read_text())
             messages = [
                 m
-                for source in ("chatgpt", "claude")
-                for m in importlib.import_module(f"app.ingest.{source}").parse(
-                    (directory / source / "conversations.json").read_bytes()
-                )
+                for source, parser in (("chatgpt", chatgpt), ("claude", claude))
+                for m in parser.parse((directory / source / "conversations.json").read_bytes())
                 if m.chat_id not in labels["non_health_chat_ids"]
             ]
             facts = run_extractor(ExtractorIn(messages=messages)).facts

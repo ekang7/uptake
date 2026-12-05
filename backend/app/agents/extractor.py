@@ -1,13 +1,14 @@
 """Extraction agent (SPEC §3[C]): messages -> ClinicalFacts with verbatim evidence."""
 
 import hashlib
-import importlib
 import logging
 from datetime import UTC, datetime
 
 from app import llm
 from app.intake_form import is_target
 from app.models import ClinicalFact, ExtractorIn, ExtractorOut, NormalizedCode, SourceMessage
+from app.tools import clinical_tables
+from app.validators import check_fact
 
 log = logging.getLogger(__name__)
 AI_FIELD = "patient_notes.conditions_researched_or_ai_suggested"
@@ -26,7 +27,7 @@ def _code(name: str) -> NormalizedCode | None:
     """ICD-10-CM code on an exact name match only: a near match could assert a diagnosis nobody stated."""
     # The conditions and rxterms tables return no codes, so medications stay uncoded.
     try:
-        hits = importlib.import_module("app.tools.clinical_tables").search("icd10cm", name)
+        hits = clinical_tables.search("icd10cm", name)
     except Exception as e:  # a lookup outage must not lose the fact
         log.warning("code lookup failed: %s", type(e).__name__)
         return None
@@ -58,7 +59,6 @@ def _finish(fact: ClinicalFact, messages: dict[str, SourceMessage]) -> ClinicalF
 
 def run_extractor(input: ExtractorIn) -> ExtractorOut:
     """Returns only the facts found in `input.messages`; existing facts are context."""
-    check_fact = importlib.import_module("app.validators").check_fact
     found: dict[str, ClinicalFact] = {}
     for chat in _conversations(input.messages):
         messages = {m.id: m for m in chat}

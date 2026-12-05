@@ -1,8 +1,6 @@
-"""LLM output is replayed from cassettes; validators and clinical_tables are stubbed."""
+"""LLM output is replayed from cassettes; the code-table lookup is stubbed (no network)."""
 
-import sys
 from datetime import UTC, datetime
-from types import SimpleNamespace
 
 import pytest
 
@@ -10,21 +8,12 @@ from app import llm
 from app.agents.extractor import AI_FIELD, run_extractor
 from app.intake_form import is_target, target_field_ids
 from app.models import ClinicalFact, ExtractorIn, ExtractorOut, SourceMessage, quote_in
-
-
-def check_fact(fact, messages):
-    return [
-        f"{fact.id}: bad evidence"
-        for e in fact.evidence
-        if e.message_id not in messages or not quote_in(messages[e.message_id].text, e.quote)
-    ]
+from app.tools import clinical_tables
 
 
 @pytest.fixture(autouse=True)
-def stubs(monkeypatch):
-    monkeypatch.setitem(sys.modules, "app.validators", SimpleNamespace(check_fact=check_fact))
-    tables = SimpleNamespace(search=lambda table, term: [("L20.9", "Atopic dermatitis, unspecified")])
-    monkeypatch.setitem(sys.modules, "app.tools.clinical_tables", tables)
+def offline_codes(monkeypatch):
+    monkeypatch.setattr(clinical_tables, "search", lambda table, term: [("L20.9", "Atopic dermatitis, unspecified")])
 
 
 def message(id, role, text, chat="c1", day=1):
