@@ -4,6 +4,7 @@ Agents are looked up at call time, so each can be replaced or stubbed on its own
 """
 
 import logging
+from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, date, datetime
 from importlib import import_module
 
@@ -14,6 +15,7 @@ from app.models import (
 
 
 log = logging.getLogger(__name__)
+SCREEN_WORKERS = 8
 
 
 class InvalidInput(ValueError):
@@ -74,22 +76,26 @@ def classify(messages: list[SourceMessage]) -> list[ConversationInfo]:
 
 
 def screen(messages: list[SourceMessage]) -> list[RedFlagResult]:
-    """Flags only. Every message is screened. A failure propagates unless an emergency is already
-    found: that must be saved, not lost to a retry."""
+    """Flags only. Every message is screened. A failure propagates unless another message is an
+    emergency: that must be saved, not lost to a retry."""
     run_safety = module("agents.safety").run_safety
     now = datetime.now(UTC)
-    flags, emergency = [], False
-    for m in messages:
+
+    def one(m: SourceMessage) -> RedFlagResult | Exception:
         try:
-            result = run_safety(SafetyIn(message=m, reference_time=now))
-        except Exception as e:
-            if not emergency:
-                raise
-            log.warning("screen failed after an emergency: %s", type(e).__name__)
-            continue
-        if result.flag_class != "none":
-            flags.append(result)
-            emergency |= result.flag_class == "emergency"
+            return run_safety(SafetyIn(message=m, reference_time=now))
+        except Exception as e:  # noqa: BLE001 -- returned, then raised below unless an emergency
+            return e
+
+    # Independent calls, so they run in parallel; results keep message order.
+    with ThreadPoolExecutor(max_workers=SCREEN_WORKERS) as pool:
+        results = list(pool.map(one, messages))
+    flags = [r for r in results if isinstance(r, RedFlagResult) and r.flag_class != "none"]
+    failures = [r for r in results if isinstance(r, Exception)]
+    if failures and not any(f.flag_class == "emergency" for f in flags):
+        raise failures[0]
+    for e in failures:
+        log.warning("screen failed after an emergency: %s", type(e).__name__)
     return flags
 
 

@@ -9,6 +9,7 @@ import json
 import re
 import unicodedata
 from collections.abc import Iterable, Mapping
+from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, date, datetime
 from html.parser import HTMLParser
 
@@ -207,20 +208,27 @@ class WebSearch:
         key = " ".join(query.casefold().split())  # keeps punctuation: "Rh+" is not "Rh-"
         if key not in self._cache:
             found: dict[str, FetchedPage] = {}
-            for url in _search_urls(query):
-                try:
-                    page = fetch(url, self._client)
-                except (httpx.HTTPError, httpx.InvalidURL, ValueError, LookupError):
-                    continue  # blocked, off-allowlist or unreadable: try the next result
-                if page.text:
-                    # One snapshot per URL per run, so every quote checks against the same text.
-                    found[page.url] = self._snapshots.setdefault(page.url, page)
-                if len(found) == MAX_PAGES:
-                    break
+            # Fetches are independent, so they run in parallel; pages are still taken in result order.
+            pool = ThreadPoolExecutor(max_workers=MAX_PAGES)
+            try:
+                for page in pool.map(self._fetch, _search_urls(query)):
+                    if page and page.text:
+                        # One snapshot per URL per run, so every quote checks against the same text.
+                        found[page.url] = self._snapshots.setdefault(page.url, page)
+                    if len(found) == MAX_PAGES:
+                        break
+            finally:
+                pool.shutdown(wait=False, cancel_futures=True)  # don't wait on fetches no longer needed
             if not found:
                 return []  # not cached: a retry may succeed
             self._cache[key] = list(found.values())
         return self._cache[key]
+
+    def _fetch(self, url: str) -> FetchedPage | None:
+        try:
+            return fetch(url, self._client)
+        except (httpx.HTTPError, httpx.InvalidURL, ValueError, LookupError):
+            return None  # blocked, off-allowlist or unreadable: try the next result
 
     @property
     def tool(self) -> llm.Tool:

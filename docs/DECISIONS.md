@@ -32,3 +32,4 @@ One line per decision: what, and why.
 | 2026-12-05 | Paste parser keeps labelled assistant turns. | Needed to attribute AI suggestions. |
 | 2026-12-05 | FHIR export and the CI eval regression gate dropped for v1. | Non-goal / no baseline branch. |
 | 2026-12-05 | No patient profile in the API yet: name/dob/age_sex are not asked and the search PHI guard has no identifiers to check. | Known gap; follow-up. |
+| 2026-12-05 | Safety screens (per message) and web-search page fetches (per URL) run in thread pools; tool calls and other agents stay sequential. | Only embarrassingly parallel steps; ~4 s and up to ~15 s saved per round. Screen: any emergency keeps failures from raising, regardless of order. |

@@ -1,6 +1,7 @@
 """Offline: search URLs and a page excerpt recorded from a live run; HTTP is mocked."""
 
 import json
+import time
 from datetime import date
 from pathlib import Path
 from types import SimpleNamespace as NS
@@ -156,3 +157,20 @@ def test_spend_cap_blocks_search(env):
 
 def test_text_survives_unclosed_head_and_inline_tags():
     assert ws.extract_text("<head><meta><body><p>head<b>ache</b> &amp; aura</p>") == "headache & aura"
+
+
+def test_parallel_fetch_keeps_result_order_skips_failures_and_stops_at_max(env, monkeypatch):
+    base = PAGE_URL.split("/", 3)[:3]
+    urls = ["/".join([*base, f"p{i}"]) for i in range(8)]
+    monkeypatch.setattr(ws, "_search_urls", lambda q: urls)
+
+    def handler(request):
+        i = int(str(request.url).rsplit("p", 1)[1])
+        if i == 1:
+            return httpx.Response(403)
+        time.sleep(0.05 * (4 - i) if i < 4 else 0)  # earlier results answer last
+        return httpx.Response(200, html=f"<p>page {i}</p>")
+
+    web = ws.WebSearch([], httpx.Client(transport=httpx.MockTransport(handler)))
+    pages = web.search("eczema")
+    assert [p.text for p in pages] == ["page 0", "page 2", "page 3", "page 4"]

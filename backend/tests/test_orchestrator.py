@@ -112,7 +112,9 @@ def test_screen_precedes_extraction_and_skips_deselected(stubs):
     repo = InMemoryRepo()
     sid, out = start(repo, TEXT)
     assert out.state == State.QUESTIONING
-    assert stubs.calls == [("screen", "m0"), ("screen", "m1"), ("extract", "m0"), ("extract", "m1")]
+    # Screens run in parallel, so only their set is fixed; all finish before extraction.
+    assert sorted(stubs.calls[:2]) == [("screen", "m0"), ("screen", "m1")]
+    assert stubs.calls[2:] == [("extract", "m0"), ("extract", "m1")]
     assert [m.id for m in orch.messages(repo, orch.load(repo, sid))] == ["m0", "m1"]
 
     stubs.calls.clear()
@@ -132,7 +134,7 @@ def test_emergency_at_ingest_ends_intake(stubs):
     repo = InMemoryRepo()
     sid, out = start(repo, "skin|I have chest pain right now\nskin|rash")
     assert out.state == State.ESCALATED and out.escalation.escalated
-    assert [i for s, i in stubs.calls if s == "screen"] == ["m0", "m1"]  # all, despite the hit
+    assert sorted(i for s, i in stubs.calls if s == "screen") == ["m0", "m1"]  # all, despite the hit
     assert "911" in out.escalation.message and "<!--" not in out.escalation.message
     assert "extract" not in [s for s, _ in stubs.calls]
     assert orch.batch(repo, sid).questions == [] and orch.summary(repo, sid) is None
@@ -157,7 +159,18 @@ def test_screen_failure_after_an_emergency_keeps_it(stubs, monkeypatch):
     monkeypatch.setattr(sys.modules["app.agents.safety"], "run_safety", safety)
     _, out = start(InMemoryRepo(), "skin|I have chest pain right now\nskin|rash\nskin|itch")
     assert out.state == State.ESCALATED
-    assert stubs.calls == [("screen", "m0"), ("screen", "m2")]
+    assert sorted(stubs.calls) == [("screen", "m0"), ("screen", "m2")]
+
+
+def test_screen_failure_without_an_emergency_raises(stubs, monkeypatch):
+    def safety(i):
+        if i.message.id == "m1":
+            raise RuntimeError("down")
+        return stubs.safety(i)
+
+    monkeypatch.setattr(sys.modules["app.agents.safety"], "run_safety", safety)
+    with pytest.raises(RuntimeError, match="down"):
+        start(InMemoryRepo(), "skin|rash\nskin|itch\nskin|dry")
 
 
 def test_priority_wins_overlaps_then_batch_order(stubs, monkeypatch):
