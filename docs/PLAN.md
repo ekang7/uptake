@@ -4,12 +4,12 @@ A milestone starts once every milestone in its `Depends on:` line meets its acce
 
 ## M0 — Scaffolding & source-of-truth schemas
 **Depends on:** none
-- [ ] Repo layout per SPEC §6, docker compose (backend, frontend), Makefile (`dev`, `test`, `eval`)
-- [ ] Supabase project with the tables from SPEC §4; `db.py` client
-- [ ] `config.py` (`pydantic-settings`) with per-agent model names; `.env.example`
-- [ ] Pydantic models for every type in SPEC §3 (`models.py`)
-- [ ] Pydantic loader for `schemas/intake_form.yaml` (format per SPEC §3[D])
-- [ ] `schemas/red_flags.yaml` starter list
+- [x] Repo layout per SPEC §6, docker compose (backend, frontend), Makefile (`dev`, `test`, `eval`)
+- [x] Supabase project with the tables from SPEC §4; `db.py` client
+- [x] `config.py` (`pydantic-settings`) with per-agent model names; `.env.example`
+- [x] Pydantic models for every type in SPEC §3 (`models.py`)
+- [x] Pydantic loader for `schemas/intake_form.yaml` (format per SPEC §3[D])
+- [x] `schemas/red_flags.yaml` starter list
 - [x] `docs/DECISIONS.md` created
 **Accept:** `make dev` boots all services; `make test` runs; the intake form loads and validates, and every `clinician_only` path resolves to a node in the form.
 
