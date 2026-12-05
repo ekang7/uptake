@@ -1,0 +1,48 @@
+import logging
+from collections import Counter
+from collections.abc import Callable
+from typing import Any
+
+from pydantic import ValidationError
+
+from app.models import FollowUpQuestion, QuestionKind
+
+logger = logging.getLogger(__name__)
+
+
+def validate_questions(
+    records: list[dict[str, Any]], *, open_gaps: set[str],
+    messages: dict[str, str], fetched_pages: dict[str, str],
+    is_allowed_url: Callable[[str], bool],
+) -> tuple[list[FollowUpQuestion], list[dict[str, Any]]]:
+    """Return grounded questions and original rejected records for metric evaluation."""
+    accepted, rejected = [], []
+    targeted: set[str] = set()
+    ids = Counter(str(r.get("id", "")) for r in records)
+    for index, record in enumerate(records):
+        try:
+            question = FollowUpQuestion.model_validate(record)
+            if ids[question.id] != 1:
+                raise ValueError("duplicate question id")
+            if question.kind == QuestionKind.FORM_FILLING:
+                if not question.target_field_ids or any(fid not in open_gaps for fid in question.target_field_ids):
+                    raise ValueError("form question must target open gaps")
+            elif not question.evidence_snippets:
+                raise ValueError("context question needs paired evidence")
+            if targeted.intersection(question.target_field_ids):
+                raise ValueError("gap targeted more than once")
+            for patient, source in question.evidence_snippets:
+                if messages.get(patient.message_id) is None or patient.quote not in messages[patient.message_id]:
+                    raise ValueError("patient quote is not present in referenced message")
+                url = str(source.source_url)
+                if not is_allowed_url(url) or url not in fetched_pages or source.quote not in fetched_pages[url]:
+                    raise ValueError("source quote is not grounded in an allowed fetched page")
+            if any(not is_allowed_url(str(url)) for url in question.sources):
+                raise ValueError("source URL is not allowed")
+        except (ValidationError, ValueError, TypeError):
+            logger.warning("Rejected ungrounded question at batch index %d", index)
+            rejected.append(record)
+        else:
+            accepted.append(question)
+            targeted.update(question.target_field_ids)
+    return accepted, rejected
