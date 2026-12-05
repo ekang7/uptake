@@ -1,6 +1,7 @@
 """Red-flag screen (SPEC §3[B]): runs on every patient message, before any agent."""
 
 import re
+from datetime import UTC, datetime, timedelta
 
 import yaml
 
@@ -13,7 +14,7 @@ RULES = {
     r["id"]: [re.compile(p, re.IGNORECASE) for p in r["patterns"]]
     for r in yaml.safe_load((llm.ROOT / "schemas" / "red_flags.yaml").read_text())["rules"]
 }
-# The rules-only path is deliberately narrow: the whole sentence is "I/my <rule match> right now".
+# The rules-only path is deliberately narrow: the whole message is "I/my <rule match> right now".
 _NEGATED = re.compile(r"\b(no|not|never|isn't|doesn't|hasn't)\b", re.I)
 _CURRENT = [
     (i, re.compile(rf"(?:i |i have |i'm having |i am having |my )(?:{p.pattern}) right now[.!]*", re.I))
@@ -27,12 +28,14 @@ def _match(text: str) -> str | None:
 
 
 def _clearly_current(text: str) -> str | None:
-    for sentence in re.split(r"(?<=[.!?])\s+|\n", text):
-        sentence = sentence.strip()
-        if not _NEGATED.search(sentence):
-            if rule := next((i for i, p in _CURRENT if p.fullmatch(sentence)), None):
-                return rule
-    return None
+    text = text.strip()
+    if _NEGATED.search(text):
+        return None
+    return next((i for i, p in _CURRENT if p.fullmatch(text)), None)
+
+
+def _utc(moment: datetime) -> datetime:
+    return moment.astimezone(UTC) if moment.tzinfo else moment.replace(tzinfo=UTC)
 
 
 def run_safety(input: SafetyIn) -> RedFlagResult:
@@ -45,16 +48,22 @@ def run_safety(input: SafetyIn) -> RedFlagResult:
         return result("none")
 
     text = message.text.replace("’", "'")
-    # Calendar dates: reference_time may be midnight, or differ in timezone awareness.
-    stale = (
-        message.timestamp is not None
-        and (input.reference_time.date() - message.timestamp.date()).days > STALE_DAYS
+    stamp, now = message.timestamp, _utc(input.reference_time)
+    # Calendar dates: reference_time may be midnight.
+    stale = stamp is not None and (now.date() - _utc(stamp).date()).days > STALE_DAYS
+    # Missing, zoneless or future timestamps are uncertain: the LLM decides.
+    recent = (
+        stamp is not None
+        and stamp.tzinfo is not None
+        and timedelta(0) <= now - stamp <= timedelta(days=STALE_DAYS)
     )
-    if message.timestamp is not None and not stale and (rule := _clearly_current(text)):
+    if recent and (rule := _clearly_current(text)):
         return result("emergency", rule)
 
     out = llm.complete("safety", input, RedFlagResult)
     if out.flag_class == "none":
-        return result("none")
-    rule = _match(text) or (out.matched_rule if out.matched_rule in RULES else None)
+        # A rule hit is never silently dropped: the provider sees it, the intake continues.
+        rule = _match(text)
+        return result("historical" if rule else "none", rule)
+    rule = out.matched_rule if out.matched_rule in RULES else None
     return result("historical" if stale else out.flag_class, rule)
