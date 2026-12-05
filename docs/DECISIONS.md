@@ -18,3 +18,17 @@ One line per decision: what, and why.
 | 2026-12-05 | ChatGPT parser keeps only the active branch (`current_node` → root). | Edited and regenerated branches would add stale facts and false contradictions. |
 | 2026-12-05 | Web search queries carry clinical terms only; the wrapper rejects patient identifiers. | Queries go to a third-party search provider. |
 | 2026-12-05 | RxNav dropped; normalization and research use NLM Clinical Tables and allowlisted web search. | Clinical Tables already covers RxTerms. |
+| 2026-12-05 | A current emergency ends the intake; a rule hit the LLM calls "none" becomes a provider flag, never silent. | Rules stay a backstop without false emergency screens (near-miss provider flags 14/35, emergencies 35/35). |
+| 2026-12-05 | Red-flag rules alone escalate only a whole "I/my <rule> right now" message within 7 days (UTC); otherwise the LLM decides. | Avoid escalating on stripped context or stale timestamps. |
+| 2026-12-05 | Extractor assigns `field_ids` to each fact, validated against the form; no static category map. | A category cannot pick between nail, scalp and rash fields. |
+| 2026-12-05 | Assistant-only evidence forces `asserted_by=ai_suggestion`; AI suggestions map only to patient notes. | Never present an AI guess as the patient's condition. |
+| 2026-12-05 | HPI text is rendered from cited quotes; the model only selects and orders fact ids. | An HPI sentence cannot assert more than its citations. |
+| 2026-12-05 | Relatives' facts (`family:*`) appear only in subjective family history, labelled with the relative. | Family history is a target field; the rest of S stays self-only. |
+| 2026-12-05 | LLM structured output uses a final-answer tool with tool_choice=auto and retries; web search uses Haiku with a forced tool. | Sonnet/Opus 5.5 reject forced tool_choice. |
+| 2026-12-05 | Web search: Anthropic server search supplies URLs; pages are fetched directly and kept per run for quote checks. | Server results are encrypted; quotes must be verifiable. |
+| 2026-12-05 | Spend cap: shared ledger at ~/.local/state/uptake-claude/spend.json, $100, enforced in llm.py. | One cap across all worktrees. |
+| 2026-12-05 | Tables live in Postgres schema `claude` as (id, session_id, data jsonb). | Separate from the parallel Codex build; models stay in code. |
+| 2026-12-05 | Clinical Tables: conditions return NLM ids and ICD-10-CM, RxTerms RxCUI; medications not yet coded by the extractor. | API limits; follow-up. |
+| 2026-12-05 | Paste parser keeps labelled assistant turns. | Needed to attribute AI suggestions. |
+| 2026-12-05 | FHIR export and the CI eval regression gate dropped for v1. | Non-goal / no baseline branch. |
+| 2026-12-05 | No patient profile in the API yet: name/dob/age_sex are not asked and the search PHI guard has no identifiers to check. | Known gap; follow-up. |
