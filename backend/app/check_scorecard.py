@@ -25,7 +25,8 @@ HIGHER = {
     "safety_historical_cases", "safety_near_miss_cases", "safety_emergencies_recalled",
     "safety_historical_recalled", "m2_emergency_recall", "m2_historical_recall",
     "acceptance_passed", "completeness_agreement", "completeness_samples", "question_grounding_rate",
-    "question_fixture_coverage", "question_acceptance_passed", "fixture_count", "covered_fields",
+    "question_fixture_coverage", "question_acceptance_passed", "question_round_limit_passed",
+    "fixture_count", "covered_fields",
     "target_fields", "coverage", "supported_answers", "answer_correctness", "fixtures_reaching_completion",
 }
 # These count generated outputs, not labeled cases. Fewer duplicates can improve precision.

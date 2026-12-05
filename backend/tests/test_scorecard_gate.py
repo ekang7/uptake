@@ -6,6 +6,15 @@ import pytest
 from app.check_scorecard import check, scorecard, regressions
 
 
+def test_round_limit_is_a_required_higher_is_better_result():
+    def result(passed):
+        return scorecard(json.dumps({"mode": "recorded", "metrics": {"question_round_limit_passed": passed}}))[1]
+
+    assert list(regressions(result(True), result(False)))
+    assert list(regressions(result(True), {}))
+    assert not list(regressions(result(False), result(True)))
+
+
 def test_directions_and_per_fixture_coverage():
     old = {
         "m2_fact_precision": .8, "m2_raw_hallucinated_fact_rate": .1, "subject_errors": 2,
