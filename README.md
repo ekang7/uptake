@@ -68,7 +68,16 @@ Compose passes `API_TOKEN` to the frontend as `NEXT_PUBLIC_API_TOKEN`. The front
 
 Open http://localhost:3100. These steps make live LLM calls and cost money.
 
-1. Upload an export. Synthetic ones: `fixtures/patients/p01/chatgpt/conversations.json` or `fixtures/patients/p01/claude/conversations.json` (patients `p01` to `p10`).
+1. Upload an export. Synthetic ones: `fixtures/patients/<pXX>/chatgpt/conversations.json` or `fixtures/patients/<pXX>/claude/conversations.json` (patients `p01` to `p10`). Good ones to start with:
+
+   | Patient | Conversations | Shows |
+   |---|---|---|
+   | `p02` | Jawline and back breakouts; Reversing a Linked List in Python | Relevance filter: the coding chat is marked not health-related |
+   | `p05` | Sun protection for outdoor construction work; Dad's nose sore | Subject attribution: the dad's sore is not the patient's |
+   | `p01` | Itchy elbows; Preparing for a dermatology visit | Plain happy path |
+   | `p10` | Two welts chats and a gardening chat | Facts merged across conversations |
+
+   From a Windows browser with the repo in WSL, type `\\wsl$` in the file picker to reach the files.
 2. Deselect any conversations you don't want processed.
 3. Answer the follow-up questions.
 4. The provider view opens at `/provider/<session id>`, with PDF and JSON export.
