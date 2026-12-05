@@ -60,18 +60,17 @@ def test_cited_output_and_exports(monkeypatch):
 
     def synthetic_completion(agent, prompt, output_type, **kwargs):
         assert agent == "summarization"
-        assert kwargs["strict_tool"] and kwargs["prompt_name"] == "summarizer_refs"
+        assert kwargs["strict_tool"] and kwargs["prompt_name"] == "summarizer_pairs"
         field_keys = {field: key for key, field in prompt.fields.items()}
         quotes = {item.quote: item.index for fact in prompt.facts for item in fact.evidence}
         expected = {item.quote for id in ("early", "late", "negative") for item in by_id[id].evidence}
         assert set(quotes) == expected
         assert FAMILY_HISTORY not in field_keys and not set(form.clinician_only).intersection(field_keys)
         early, late, negated = [quotes[by_id[id].evidence[0].quote] for id in ("early", "late", "negative")]
-        return output_type(fields={
-            field_keys[chief_field]: {"0": early, "1": negated}, field_keys[ros_field]: {"0": negated},
-            field_keys[HPI]: {"0": early, "1": late, "2": -2, "3": 999, "4": early},
-            "999": {"0": late},
-        })
+        refs = [(chief_field, early), (chief_field, negated), (ros_field, negated),
+                (HPI, early), (HPI, late), (HPI, -2), (HPI, 999), (HPI, early)]
+        return output_type(selections=[{"field": int(field_keys[field]), "evidence": index} for field, index in refs]
+                                      + [{"field": 999, "evidence": late}])
 
     monkeypatch.setattr(llm, "complete", synthetic_completion)
     output = run_summarization(SummarizationInput(
@@ -192,29 +191,39 @@ def test_large_summary_uses_bounded_numeric_selections_with_original_provenance(
     form = load_intake_form()
 
     def select(agent, request, output, **options):
-        shape = llm.transform_schema(options["tool_schema"])
-        wire_fields = shape["properties"]["fields"]
-        assert set(wire_fields["required"]) == set(request.fields)
-        assert wire_fields["additionalProperties"] is False
-        assert all(isinstance(slot, str) for slot in request.fields)
-        # The generated output contains bounded numeric positions for each form field.
-        slots = wire_fields["properties"]
-        assert max(len(group["required"]) for group in slots.values()) == 8
-        assert all(group["additionalProperties"] is False for group in slots.values())
-        result = {key: dict.fromkeys(group["required"], -1) for key, group in slots.items()}
-        fields = {name: key for key, name in request.fields.items()}
-        reference = request.facts[-1].evidence[0].index
-        assert shape["$defs"]["chief_complaint"]["enum"] == [-1, *range(80)]
-        result[fields[chief]]["0"] = reference  # Local role check rejects a malformed provider selection.
-        result[fields[HPI]].update({"0": reference, "1": 79})
-        result[fields[HPI]]["unsupported"] = 15
-        return output(fields=result)
+        assert options["strict_tool"] and "tool_schema" not in options
+        wire_schema = llm.transform_schema(output)
+        ref = wire_schema["$defs"]["SummaryReference"]
+        assert set(ref["required"]) == {"field", "evidence"} and not ref["additionalProperties"]
+        assert all(item["type"] == "integer" and "enum" not in item for item in ref["properties"].values())
+        fields = {name: int(key) for key, name in request.fields.items()}
+        clinician = request.facts[-1].evidence[0].index
+        refs = [(fields[chief], clinician), (fields[HPI], clinician), (fields[HPI], 79)]
+        refs.extend((fields[HPI], index) for index in range(10))
+        return output(selections=[{"field": field, "evidence": index} for field, index in refs])
 
     monkeypatch.setattr(llm, "complete", select)
     rendered = run_summarization(SummarizationInput(facts=facts, messages=messages), form=form)
     fields = {field.field_id: field.content for field in rendered.summary.fields}
     assert not fields[chief]
-    assert [item.fact_ids for item in fields[HPI]] == [["reported"], ["rich-79"]]
+    assert [item.fact_ids for item in fields[HPI]] == [["reported"], ["rich-79"], *[[f"rich-{i}"] for i in range(6)]]
     assert fields[HPI][0].text == f'Patient recalls a clinician saying: “{msg.text}”'
     assert messages[79].text in fields[HPI][1].text
     assert all(fields[key] is None for key in form.leaf_fields if key not in form.target_fields)
+
+def test_prior_indexed_summary_replays_with_original_positions(tmp_path):
+    from app.agents.summarizer import IndexedQuote, IndexedSelections, IndexedSummaryFact, IndexedSummaryInput
+
+    fact, message = observation("past", "My skin itches.")
+    form = IntakeForm(name="toy", clinician_only=[], sections={
+        "subjective": {"presenting_concern": {"history_of_present_illness": "str"}},
+    })
+    wire = IndexedSummaryInput(fields={"0": HPI}, facts=[IndexedSummaryFact(
+        **fact.model_dump(exclude={"id", "evidence"}), id="0", evidence=[IndexedQuote(index=0, quote=message.text)],
+    )])
+    prompt = (llm.ROOT / "prompts/summarizer_refs.md").read_text()
+    key = llm._replay_key("summarization", llm._hash(prompt), llm._hash(llm._json(wire.model_dump(mode="json"))),
+                          IndexedSelections.model_json_schema())
+    (tmp_path / f"{key}.json").write_text(llm._json({"model": "toy", "output": {"fields": {"0": {"0": 0}}}}))
+    result = run_summarization(SummarizationInput(facts=[fact], messages=[message]), replay=tmp_path, form=form)
+    assert result.patient_view.concerns[0].fact_ids == [fact.id]

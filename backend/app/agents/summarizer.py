@@ -88,6 +88,15 @@ class IndexedSelections(Contract):
     fields: dict[str, dict[str, StrictInt]]
 
 
+class SummaryReference(Contract):
+    field: StrictInt
+    evidence: StrictInt
+
+
+class SummaryReferences(Contract):
+    selections: list[SummaryReference]
+
+
 def _eligible_for_section(fact: ClinicalFact, section: str) -> bool:
     if section == CHIEF:
         return (not fact.negated and fact.asserted_by == AssertedBy.PATIENT
@@ -111,34 +120,37 @@ def _select_quotes(request: SummaryPromptInput, *, replay: Path | None, **option
         ))
 
     sections = {field.split(".")[0] for field in request.fields}
-    allowed = {section: [index for index, (fact, _) in enumerate(sources) if _eligible_for_section(fact, section)]
-               for section in sections}
-    fields = {str(index): field for index, field in enumerate(request.fields) if allowed[field.split(".")[0]]}
+    allowed = {section for section in sections if any(_eligible_for_section(fact, section) for fact in request.facts)}
+    fields = {str(index): field for index, field in enumerate(request.fields) if field.split(".")[0] in allowed}
     if not fields:
         return []
-    schema = IndexedSelections.model_json_schema()
-    schema["$defs"] = {section: {"type": "integer", "enum": [-1, *refs]} for section, refs in allowed.items() if refs}
-    slots = {key: [str(i) for i in range(8 if field == HPI else 1 if field.split(".")[0] == CHIEF else 3)]
-             for key, field in fields.items()}
-    schema["properties"]["fields"] = {
-        "type": "object", "required": list(fields), "additionalProperties": False,
-        "properties": {
-            key: {"type": "object", "additionalProperties": False, "required": slots[key],
-                  "properties": dict.fromkeys(slots[key], {"$ref": f"#/$defs/{field.split('.')[0]}"})}
-            for key, field in fields.items()
-        },
-    }
-    result = llm.complete("summarization", IndexedSummaryInput(fields=fields, facts=indexed_facts), IndexedSelections,
-                          replay=replay, prompt_name="summarizer_refs", strict_tool=True, tool_schema=schema, **options)
+    wire = IndexedSummaryInput(fields=fields, facts=indexed_facts)
+    limits = {key: (8 if field == HPI else 1 if field.split(".")[0] == CHIEF else 3) for key, field in fields.items()}
+    if replay is not None and llm.has_replay_fixture(
+        "summarization", wire, IndexedSelections, replay, prompt_name="summarizer_refs",
+    ):
+        original = llm.complete("summarization", wire, IndexedSelections, replay=replay,
+                                prompt_name="summarizer_refs", **options)
+        refs = [(key, values.get(str(slot), -1)) for key, values in original.fields.items()
+                for slot in range(limits.get(key, 0))]
+    else:
+        result = llm.complete("summarization", wire, SummaryReferences, replay=replay,
+                              prompt_name="summarizer_pairs", strict_tool=True, **options)
+        refs = [(str(item.field), item.evidence) for item in result.selections]
+
     selections = []
-    for key, indexes in result.fields.items():
-        if key not in fields:
+    chosen = defaultdict(set)
+    for key, index in refs:
+        if key not in fields or not 0 <= index < len(sources):
             continue
-        for slot in slots[key]:
-            index = indexes.get(slot, -1)
-            if 0 <= index < len(sources):
-                fact, evidence = sources[index]
-                selections.append(SummarySelection(field_id=fields[key], fact_id=fact.id, evidence=evidence))
+        fact, evidence = sources[index]
+        field_id = fields[key]
+        identity = (fact.id, evidence.quote)
+        if (not _eligible_for_section(fact, field_id.split(".")[0])
+                or identity in chosen[key] or len(chosen[key]) >= limits[key]):
+            continue
+        chosen[key].add(identity)
+        selections.append(SummarySelection(field_id=field_id, fact_id=fact.id, evidence=evidence))
     return selections
 
 
