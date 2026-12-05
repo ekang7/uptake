@@ -117,7 +117,8 @@ export type PatientState = {
   result: PatientView | null;
 };
 export type Answer = { question_id: string } & (
-  { status: "answered"; value: string | number | boolean } | { status: SkipStatus }
+  { status: "answered"; value: string | number | boolean; own_words?: false } |
+  { status: "answered"; value: string; own_words: true } | { status: SkipStatus }
 );
 type Approval = { approved_at: string | null };
 

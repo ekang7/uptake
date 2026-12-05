@@ -26,7 +26,8 @@ from app.simulated_patient import (
 )
 
 
-def test_score_recorded_loop_with_frozen_patient(tmp_path, monkeypatch):
+@pytest.mark.parametrize("own_words", [False, True])
+def test_score_recorded_loop_with_frozen_patient(tmp_path, monkeypatch, own_words):
     labels = tmp_path / "labels"
     labels.mkdir()
     fields = {
@@ -60,6 +61,10 @@ def test_score_recorded_loop_with_frozen_patient(tmp_path, monkeypatch):
         if model == "completeness":
             assert kwargs["max_tokens"] == 8192
             indexes = {item["quote"]: item["index"] for item in payload["evidence"]}
+            for field in payload["fields"]:
+                for item in field["answers"]:
+                    assert item["answer"].get("own_words") is (True if own_words else None)
+                    assert item["answer"]["value"] == item["evidence"]["quote"] == "Synthetic Patient"
             output = {"fields": {
                 str(field["index"]): {"s": int(bool(field["answers"])),
                                       "e": [indexes[item["evidence"]["quote"]] for item in field["answers"]]}
@@ -67,7 +72,8 @@ def test_score_recorded_loop_with_frozen_patient(tmp_path, monkeypatch):
             }}
         elif model == "question_generation":
             fields = [gap["field_id"] for gap in payload["gaps"]]
-            template = question(NAME, text="What name do you go by?").model_dump(
+            options = {"answer_type": "choice", "choices": ["My first name", "My last name"]} if own_words else {}
+            template = question(NAME, text="What name do you go by?", **options).model_dump(
                 mode="json", exclude={"kind", "evidence_snippets", "sources", "target_field_ids"},
             )
             output = {"form_1": template | {"grounding": {"gap_index": fields.index(NAME)}} if NAME in fields else None}
@@ -115,6 +121,25 @@ def test_no_candidate_for_blank_or_opt_out(monkeypatch, value, status):
     assert result.submission.status == "dont_know"
     assert result.field_id is None
     assert not result.attempted
+
+
+def test_replay_uses_original_patient_candidates_if_the_recording_predates_own_words(tmp_path):
+    q1 = question(NAME)
+    q2 = question("timing", answer_type="choice", choices=["Morning", "Evening"]).model_copy(update={"id": "when"})
+    field = FrozenField(expected="gap", answer_status="answered", answer="Synthetic Patient", source="overlay", evidence=[])
+    fields = {NAME: field, "timing": field.model_copy(update={"answer": "Only after a long shift."})}
+    old_input = {"questions": [{"question_id": q1.id, "text": q1.text, "candidates": {NAME: field.answer}}]}
+    prompt = (llm.ROOT / "prompts/simulated_patient.md").read_text()
+    key = llm._replay_key("simulated_patient", llm._hash(prompt), llm._hash(llm._json(old_input)),
+                          simulated_patient.PatientResponse.model_json_schema())
+    (tmp_path / f"{key}.json").write_text(json.dumps({
+        "model": "synthetic", "output": {"selections": [{"question_id": q1.id, "field_id": NAME}]},
+    }))
+    first, second = run_simulated_patient(
+        [q1, q2], fields, open_fields=set(fields), settings=Settings(_env_file=None), replay=tmp_path,
+    )
+    assert first.submission.model_dump() == {"question_id": q1.id, "status": "answered", "value": field.answer}
+    assert second.submission.status == "dont_know" and not second.attempted
 
 
 def test_selection_cannot_borrow_another_fields_answer(monkeypatch):

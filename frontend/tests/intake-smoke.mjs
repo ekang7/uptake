@@ -101,8 +101,20 @@ try {
   await name.getByLabel("Your answer").fill("Synthetic Patient");
   await group("How intense is the itch today, from 0 to 10?").getByRole("spinbutton").fill("0");
   await group("When is the itch most noticeable?").getByRole("radio", { name: "Evening" }).check();
-  await group("Has the itch kept you awake?").getByRole("radio", { name: "No" }).check();
+  const sleep = group("Has the itch kept you awake?");
+  await sleep.getByLabel("Response").selectOption("own_words");
+  await sleep.getByLabel("Your answer").fill("Only after a long shift.");
+  assert.equal(await sleep.getByRole("radio").count(), 0);
   await group("What is your date of birth?").getByLabel("Date", { exact: true }).fill("1990-01-02");
+  // Inspect the alternate payload separately from the unchanged recorded intake below.
+  await page.route("**/answers", (route) => route.fulfill({ status: 400 }), { times: 1 });
+  const alternative = page.waitForRequest((request) => request.url().endsWith("/answers"));
+  await page.getByRole("button", { name: "Submit answers" }).click();
+  assert.deepEqual((await alternative).postDataJSON().answers[3], {
+    question_id: "q1-4", status: "answered", own_words: true, value: "Only after a long shift.",
+  });
+  await sleep.getByLabel("Response").selectOption("answered");
+  await sleep.getByRole("radio", { name: "No" }).check();
 
   async function submitAnswers() {
     const recorded = page.waitForResponse((response) => response.url().endsWith("/answers"));

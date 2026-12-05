@@ -19,7 +19,7 @@ from .ingest.portal import portal_message
 from .llm import Budget, has_replay_fixture
 from .models import (
     Answer, AnswerStatus, AnswerType, ChatId, ClinicalFact, Contract, FactEvidence, FieldId, FollowUpQuestion,
-    Gap, QuestionKind, Role, SafetyResult, SafetyStatus, SessionState, SourceMessage,
+    Gap, OwnWords, QuestionKind, Role, SafetyResult, SafetyStatus, SessionState, SourceMessage,
 )
 from .outputs import IntakeOutput
 from .pipeline import ProcessedSelection
@@ -41,6 +41,7 @@ ANSWER_OPTIONS = {
 class SubmittedAnswer(Contract):
     question_id: Annotated[str, Field(min_length=1, max_length=128)]
     status: AnswerStatus = AnswerStatus.ANSWERED
+    own_words: OwnWords = False
     value: str | bool | int | float | None = None
 
 
@@ -159,6 +160,10 @@ class Orchestrator:
 
     @staticmethod
     def answer_text(question: FollowUpQuestion, answer: Answer) -> str:
+        if answer.own_words:
+            if question.answer_type in (AnswerType.CHOICE, AnswerType.YES_NO) and isinstance(answer.value, str):
+                return answer.value
+            raise ValueError("Own words require a text response to a choice or yes/no question.")
         if answer.status != AnswerStatus.ANSWERED:
             return ANSWER_OPTIONS[answer.status]
         value = answer.value

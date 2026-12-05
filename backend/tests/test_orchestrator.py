@@ -323,6 +323,26 @@ def test_structured_answers(monkeypatch, stubs, answer_type, value, choices, exp
     assert not active.answers and not active.messages
 
 
+@pytest.mark.parametrize(("widget", "value", "status", "valid"), [
+    ("yes_no", "Sometimes, after a long shift.", "answered", True),
+    ("choice", " It depends on the week. ", "answered", True),
+    ("yes_no", " ", "answered", False),
+    ("yes_no", True, "answered", False),
+    ("scale", "About five", "answered", False),
+    ("date", "Last winter", "answered", False),
+    ("yes_no", None, "prefer_not_to_say", False),
+])
+def test_explicit_own_words(widget, value, status, valid):
+    q = question(NAME, answer_type=widget, choices=["A", "B"] if widget == "choice" else None)
+    if valid:
+        answer = flow.Answer(question_id=q.id, message_id="m", own_words=True, value=value)
+        assert flow.Orchestrator.answer_text(q, answer) == value
+    else:
+        with pytest.raises(ValueError):
+            answer = flow.Answer(question_id=q.id, message_id="m", own_words=True, status=status, value=value)
+            flow.Orchestrator.answer_text(q, answer)
+
+
 def test_incomplete_duplicate_and_stale_batches_are_rejected_before_safety(stubs):
     active = flow.InteractiveIntake(
         selection=["selected"], state="QUESTIONING", transcript=[], safety=SafetyResult(),

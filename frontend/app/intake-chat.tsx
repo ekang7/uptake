@@ -3,12 +3,14 @@
 import { useState, type FormEvent } from "react";
 import type { Answer, PatientState, PatientView, Question, SkipStatus } from "./intake-api";
 
-type Status = Answer["status"];
+type Status = Answer["status"] | "own_words";
 const fieldStyle = "max-w-full rounded border border-stone-500 p-2";
 
 function QuestionField({ question, options }: { question: Question; options: PatientState["answer_options"] }) {
   const [status, setStatus] = useState<Status>("answered");
   const { id, text, answer_type: type, choices } = question;
+  const widget = status === "own_words" ? "free_text" : type;
+  const answering = status === "answered" || status === "own_words";
 
   return (
     <fieldset className="rounded border border-stone-300 p-3">
@@ -17,26 +19,27 @@ function QuestionField({ question, options }: { question: Question; options: Pat
         <span className="mr-2">Response</span>
         <select name={`${id}-status`} value={status} onChange={(event) => setStatus(event.target.value as Status)} className={fieldStyle}>
           <option value="answered">Answer</option>
+          {(type === "yes_no" || type === "choice") && <option value="own_words">Answer in my own words</option>}
           {Object.entries(options).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
         </select>
       </label>
-      <div hidden={status !== "answered"} className="mt-2">
-        {type === "choice" || type === "yes_no" ? (
+      <div hidden={!answering} className="mt-2">
+        {widget === "choice" || widget === "yes_no" ? (
           (type === "yes_no" ? ["Yes", "No"] : choices ?? []).map((choice) => (
             <label key={choice} className="mr-2 inline-flex items-center gap-2 rounded border border-stone-400 px-3 py-2">
-              <input type="radio" name={id} value={choice} required={status === "answered"} disabled={status !== "answered"} />
+              <input type="radio" name={id} value={choice} required={answering} disabled={!answering} />
               {choice}
             </label>
           ))
         ) : (
           <label className="block">
             <span className="mb-1 block">{type === "scale" ? "Rating (0–10)" : type === "date" ? "Date" : "Your answer"}</span>
-            {type === "free_text" ? (
-              <textarea name={id} rows={2} required={status === "answered"} disabled={status !== "answered"}
+            {widget === "free_text" ? (
+              <textarea name={id} rows={2} required={answering} disabled={!answering}
                 onChange={(event) => event.target.setCustomValidity(event.target.value.trim() ? "" : "Enter an answer or choose a skip option.")}
                 className={`w-full ${fieldStyle}`} />
             ) : (
-              <input name={id} required={status === "answered"} disabled={status !== "answered"}
+              <input name={id} required={answering} disabled={!answering}
                 type={type === "scale" ? "number" : "date"} min={type === "scale" ? 0 : "0001-01-01"}
                 max={type === "scale" ? 10 : "9999-12-31"} step={type === "scale" ? "any" : undefined} className={fieldStyle} />
             )}
@@ -53,6 +56,7 @@ export function IntakeChat({ state, busy, send }: { state: PatientState; busy: b
     const data = new FormData(event.currentTarget);
     send(state.questions.map(({ id, answer_type }): Answer => {
       const status = data.get(`${id}-status`);
+      if (status === "own_words") return { question_id: id, status: "answered", value: String(data.get(id)), own_words: true };
       if (status !== "answered") return { question_id: id, status: status as SkipStatus };
       const value = String(data.get(id));
       return { question_id: id, status, value: answer_type === "yes_no" ? value === "Yes" : answer_type === "scale" ? Number(value) : value };

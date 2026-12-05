@@ -227,9 +227,14 @@ class FollowUpQuestion(Contract):
         return self
 
 
+# Omit the default so historical intake snapshots retain their model replay keys.
+OwnWords = Annotated[StrictBool, Field(exclude_if=lambda enabled: not enabled)]
+
+
 class Answer(Contract):
     question_id: NonBlank
     message_id: MessageId
+    own_words: OwnWords = False
     status: AnswerStatus = AnswerStatus.ANSWERED
     value: StrictBool | StrictInt | StrictFloat | NonBlank | None = Field(
         default=None, description="A date answer uses an ISO 8601 calendar date string."

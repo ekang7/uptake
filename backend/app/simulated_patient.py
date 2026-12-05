@@ -18,6 +18,7 @@ from .intake_form import load_intake_form
 from .models import (
     Answer,
     AnswerStatus,
+    AnswerType,
     Contract,
     FactEvidence,
     FieldId,
@@ -86,15 +87,23 @@ _SKIP_TEXT = {label.casefold() for label in ANSWER_OPTIONS.values()} | {
 }
 
 
+def _needs_own_words(question: FollowUpQuestion, value: Value) -> bool:
+    return isinstance(value, str) and (
+        question.answer_type == AnswerType.YES_NO
+        or (question.answer_type == AnswerType.CHOICE and value not in (question.choices or []))
+    )
+
+
 def _compatible_value(question: FollowUpQuestion, field: FrozenField) -> Value | None:
     value = field.answer
     if field.answer_status != AnswerStatus.ANSWERED or field.source is None or value is None:
         return None
     if isinstance(value, str) and (not value.strip() or value.strip().casefold().rstrip(".!?") in _SKIP_TEXT):
         return None
-    # shortcut: use exact values until fixtures provide separate structured answers.
     try:
-        Orchestrator.answer_text(question, Answer(question_id=question.id, message_id="simulated", value=value))
+        Orchestrator.answer_text(question, Answer(
+            question_id=question.id, message_id="simulated", value=value, own_words=_needs_own_words(question, value),
+        ))
     except ValueError:
         return None
     return value
@@ -112,11 +121,24 @@ def run_simulated_patient(
         })
         for q in questions
     ]
-    eligible = {q.question_id: q for q in inputs if q.candidates}
+    request = PatientInput(questions=[q for q in inputs if q.candidates])
+    if replay is not None and request.questions and not llm.has_replay_fixture(
+        "simulated_patient", request, PatientResponse, replay,
+    ):
+        # Before the own-words control, incompatible structured fields offered no candidate.
+        legacy = []
+        for question, item in zip(questions, inputs, strict=True):
+            candidates = {k: v for k, v in item.candidates.items() if not _needs_own_words(question, v)}
+            if candidates:
+                legacy.append(item.model_copy(update={"candidates": candidates}))
+        previous = PatientInput(questions=legacy)
+        if not legacy or llm.has_replay_fixture("simulated_patient", previous, PatientResponse, replay):
+            request = previous
+    eligible = {q.question_id: q.candidates for q in request.questions}
     selections = {}
     if eligible:
         response = llm.complete(
-            "simulated_patient", PatientInput(questions=list(eligible.values())), PatientResponse,
+            "simulated_patient", request, PatientResponse,
             settings=settings, budget=budget, replay=replay, record=record, synthetic=True,
             max_output_tokens=1024,
         )
@@ -125,17 +147,19 @@ def run_simulated_patient(
             raise llm.CompletionError("Simulated patient must select once per eligible question")
 
     answers = []
-    for q in inputs:
-        field_id = selections.get(q.question_id)
-        value = q.candidates.get(field_id)
+    for question in questions:
+        field_id = selections.get(question.id)
+        value = eligible.get(question.id, {}).get(field_id)
         if value is None:
             answers.append(PatientAnswer(
-                submission=SubmittedAnswer(question_id=q.question_id, status=AnswerStatus.DONT_KNOW),
+                submission=SubmittedAnswer(question_id=question.id, status=AnswerStatus.DONT_KNOW),
                 attempted=field_id is not None,
             ))
         else:
             answers.append(PatientAnswer(
-                submission=SubmittedAnswer(question_id=q.question_id, value=value),
+                submission=SubmittedAnswer(
+                    question_id=question.id, value=value, own_words=_needs_own_words(question, value),
+                ),
                 field_id=field_id, source=fields[field_id].source, attempted=True,
             ))
     return answers
@@ -185,6 +209,7 @@ def supported_answers(
         if (
             field_id not in question.target_field_ids or field is None or answer.source != field.source
             or submitted.status != AnswerStatus.ANSWERED or saved.status != submitted.status
+            or saved.own_words != submitted.own_words
             or type(saved.value) is not type(submitted.value) or type(submitted.value) is not type(field.answer)
             or saved.value != submitted.value or submitted.value != _compatible_value(question, field)
         ):
