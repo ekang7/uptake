@@ -215,6 +215,8 @@ async def evaluate_loop(
 ) -> dict:
     if replay is None and (budget is None or budget.limit_usd > 100):
         raise ValueError("Live intake evaluation requires one shared budget capped at $100")
+    if record is not None and record.exists() and (not record.is_dir() or any(record.iterdir())):
+        raise ValueError("Intake evaluation recording requires a new or empty directory")
 
     targets = load_intake_form().target_fields
     fixtures = [Fixture.model_validate_json(path.read_bytes()) for path in sorted(labels_dir.glob("*.json"))]
@@ -241,7 +243,7 @@ async def evaluate_loop(
         questions_to_completion = None
         intake = None
         error = None
-        transport = httpx.ASGITransport(app=app)
+        transport = httpx.ASGITransport(app=app, raise_app_exceptions=False)
         async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
             response = await client.post(INTAKE_PATH, content=export.read_bytes(), headers={
                 "content-type": "application/octet-stream",

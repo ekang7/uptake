@@ -5,9 +5,10 @@ from types import SimpleNamespace
 from unittest.mock import MagicMock
 
 import pytest
+from fastapi import FastAPI, HTTPException
 from test_orchestrator import NAME, NOW, question
 
-from app import llm
+from app import llm, simulated_patient
 from app.config import Settings
 from app.ingest.portal import portal_message
 from app.intake_form import load_intake_form
@@ -44,6 +45,7 @@ def test_score_recorded_loop_with_frozen_patient(tmp_path, monkeypatch):
         "chat_messages": [{"uuid": "m1", "sender": "human", "text": "I need a routine check."}],
     }]))
     replay = tmp_path / "replay"
+    replay.mkdir()
     settings = Settings(
         _env_file=None, anthropic_api_key="fake",
         **{f"{agent}_model": agent for agent in llm.PROMPTS},
@@ -56,6 +58,7 @@ def test_score_recorded_loop_with_frozen_patient(tmp_path, monkeypatch):
     def respond(model, messages, **kwargs):
         payload = json.loads(messages[0]["content"])
         if model == "completeness":
+            assert kwargs["max_tokens"] == 8192
             output = {"fields": [
                 {"field_id": field["field_id"],
                  "status": "sufficient" if field["answers"] else "missing",
@@ -190,3 +193,53 @@ def test_missing_configured_export_has_fixture_validation_error(tmp_path):
     fixture = Fixture(patient_id="toy", last_message_at=NOW, exports={"claude": "missing.json"}, fields={})
     with pytest.raises(ValueError, match="toy needs an existing ChatGPT or Claude export"):
         fixture_export(tmp_path, fixture)
+
+
+def test_app_failure_preserves_every_fixture_row(tmp_path, monkeypatch):
+    labels = tmp_path / "labels"
+    labels.mkdir()
+    (tmp_path / "toy.json").write_text("[]")
+    fields = {
+        field_id: dict(expected="gap", answer_status="dont_know", evidence=[])
+        for field_id in load_intake_form().target_fields
+    }
+    for patient_id in ("before", "failure", "later"):
+        (labels / f"{patient_id}.json").write_text(json.dumps({
+            "patient_id": patient_id, "last_message_at": NOW.isoformat(),
+            "exports": {"claude": "toy.json"}, "fields": fields,
+        }))
+
+    responses = iter([HTTPException(400), RuntimeError("Synthetic application failure"), HTTPException(422)])
+
+    def create_app(**kwargs):
+        app = FastAPI()
+        error = next(responses)
+
+        @app.post("/api/intake")
+        async def intake():
+            raise error
+
+        return app
+
+    monkeypatch.setattr(simulated_patient, "create_app", create_app)
+    report = asyncio.run(evaluate_loop(tmp_path, labels, settings=Settings(_env_file=None), replay=tmp_path))
+    assert {key: row["error"] for key, row in report["fixtures"].items()} == {
+        "before": "Intake API returned HTTP 400",
+        "failure": "Intake API returned HTTP 500",
+        "later": "Intake API returned HTTP 422",
+    }
+    assert report["target_fields"] == 3 * len(fields)
+
+
+def test_live_capture_rejects_previous_recordings_before_processing(tmp_path):
+    record = tmp_path / "replay"
+    record.mkdir()
+    previous = record / "old.json"
+    previous.write_text("{}")
+    budget = llm.Budget(Decimal(1), Decimal(8), Decimal(40))
+    with pytest.raises(ValueError, match="new or empty directory"):
+        asyncio.run(evaluate_loop(
+            tmp_path, tmp_path / "labels", settings=Settings(_env_file=None), budget=budget, record=record,
+        ))
+    assert previous.read_text() == "{}"
+    assert budget.spent_usd == 0

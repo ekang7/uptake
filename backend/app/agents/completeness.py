@@ -83,7 +83,7 @@ def run_completeness(
     synthetic: bool = False,
     budget: llm.Budget | None = None,
     max_input_tokens: int | None = None,
-    max_output_tokens: int = 4096,
+    max_output_tokens: int = 8192,
     sufficient_evidence: dict[FieldId, list[FactEvidence]] | None = None,
 ) -> list[Gap]:
     """Check mapped facts, follow-up answers and the selected source transcript."""
