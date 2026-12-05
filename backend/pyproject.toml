@@ -13,6 +13,7 @@ dependencies = [
     "psycopg[binary]",
     "supabase",
     "reportlab",
+    "python-multipart>=0.0.34",
 ]
 
 [dependency-groups]

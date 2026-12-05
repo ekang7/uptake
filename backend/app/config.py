@@ -25,6 +25,7 @@ class Settings(BaseSettings):
 
     relevance_classifier_model: str = HAIKU
     safety_model: str = HAIKU
+    web_search_model: str = HAIKU  # forced tool_choice: Sonnet/Opus 5.5 reject it
     extractor_model: str = SONNET
     reconciler_model: str = SONNET
     completeness_model: str = SONNET
