@@ -76,7 +76,7 @@ def run_extraction(
     synthetic: bool = False,
     budget: llm.Budget | None = None,
     max_input_tokens: int | None = None,
-    max_output_tokens: int = 4096,
+    max_output_tokens: int = 8192,
 ) -> ExtractionResult:
     conversations: dict[tuple[Source, str], list[SourceMessage]] = {}
     identities = Counter((message.chat_id, message.id) for message in input.messages)

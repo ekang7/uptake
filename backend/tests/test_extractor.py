@@ -123,3 +123,19 @@ def test_normalization_only_attaches_an_exact_code_to_a_grounded_fact(monkeypatc
     calls.clear()
     assert extractor.run_extraction(input, replay=Path("unused"), synthetic=True).facts[0].normalized_code is None
     assert calls == []
+
+
+def test_extraction_passes_default_and_explicit_output_caps(monkeypatch):
+    caps = []
+
+    def complete(agent, input, output_type, **kwargs):
+        caps.append(kwargs["max_output_tokens"])
+        return output_type(facts=[])
+
+    monkeypatch.setattr(extractor.llm, "complete", complete)
+    input = extractor.ExtractionInput(messages=[message("a", "I have a rash.")])
+
+    extractor.run_extraction(input, replay=Path("unused"))
+    extractor.run_extraction(input, replay=Path("unused"), max_output_tokens=1024)
+
+    assert caps == [8192, 1024]
