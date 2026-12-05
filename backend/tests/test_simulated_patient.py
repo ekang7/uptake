@@ -70,7 +70,7 @@ def test_score_recorded_loop_with_frozen_patient(tmp_path, monkeypatch):
             template = question(NAME, text="What name do you go by?").model_dump(
                 mode="json", exclude={"kind", "evidence_snippets", "sources", "target_field_ids"},
             )
-            output = {"questions": [template | {"grounding": {"gap_index": fields.index(NAME)}}] if NAME in fields else []}
+            output = {"form_1": template | {"grounding": {"gap_index": fields.index(NAME)}} if NAME in fields else None}
         else:
             output = {
                 "classifier": {"relevant": True},

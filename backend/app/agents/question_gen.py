@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Any, Literal
 
 import httpx2 as httpx
-from pydantic import Field, StrictInt, ValidationError
+from pydantic import Field, RootModel, StrictInt, ValidationError
 
 from .. import llm
 from ..config import Settings
@@ -107,17 +107,20 @@ class QuestionDraft(Contract):
     grounding: FormTarget | CitationPair
 
 
-class ContextQuestionDraft(QuestionDraft):
-    grounding: CitationPair
+class FormQuestionDraft(QuestionDraft):
+    grounding: FormTarget
 
 
-class PlannedCandidates(QuestionCandidates):
-    context_question: Any = None
+class PlannedCandidates(RootModel[dict[str, Any]]):
+    pass
 
 
 class QuestionToolResult(Contract):
-    context_question: ContextQuestionDraft | None
-    questions: list[QuestionDraft] = Field(max_length=ROUND_SIZE)
+    context_or_form: QuestionDraft | None
+    form_1: FormQuestionDraft | None
+    form_2: FormQuestionDraft | None
+    form_3: FormQuestionDraft | None
+    form_4: FormQuestionDraft | None
 
 
 def _bound_question_schema(context: IndexedQuestionContext) -> dict | None:
@@ -127,22 +130,26 @@ def _bound_question_schema(context: IndexedQuestionContext) -> dict | None:
     if context.gaps:
         definitions["FormTarget"]["properties"]["gap_index"]["enum"] = list(range(len(context.gaps)))
         branches.append({"$ref": "#/$defs/FormTarget"})
+    else:
+        for name in schema["properties"]:
+            if name != "context_or_form":
+                schema["properties"][name] = {"type": "null"}
     if context.patient_excerpts and context.fetched_pages:
         properties = definitions["CitationPair"]["properties"]
         properties["patient_id"]["enum"] = list(context.patient_excerpts)
         properties["passage_id"]["enum"] = list(context.fetched_pages)
         branches.append({"$ref": "#/$defs/CitationPair"})
-    else:
-        schema["properties"]["context_question"] = {"type": "null"}
     if not branches:
         return None
     definitions["QuestionDraft"]["properties"]["grounding"] = {"anyOf": branches}
     return schema
 
 
-def _resolve_citations(raw: Any, context: IndexedQuestionContext, *, context_slot: bool = False) -> Any:
+def _resolve_citations(raw: Any, context: IndexedQuestionContext, slot: str) -> Any:
     try:
-        draft = (ContextQuestionDraft if context_slot else QuestionDraft).model_validate(raw)
+        if slot not in QuestionToolResult.model_fields:
+            raise KeyError(slot)
+        draft = (QuestionDraft if slot == "context_or_form" else FormQuestionDraft).model_validate(raw)
         base = draft.model_dump(exclude={"grounding"})
         if isinstance(draft.grounding, FormTarget):
             index = draft.grounding.gap_index
@@ -200,7 +207,7 @@ class _PagePassages(HTMLParser):
             self.passages.append(text[:500])
 
 
-def _page_excerpts(pages: dict[str, str], topic: str) -> dict[str, str]:
+def _page_excerpts(pages: dict[str, str], topic: str) -> dict[str, list[str]]:
     result = {}
     for url, html in pages.items():
         parser = _PagePassages()
@@ -212,7 +219,7 @@ def _page_excerpts(pages: dict[str, str], topic: str) -> dict[str, str]:
         passages = list(dict.fromkeys(parser.passages))
         passages.sort(key=lambda passage: topic.casefold() not in passage.casefold())
         if passages:
-            result[url] = "\n".join(passages[:12])
+            result[url] = passages[:12]
     return result
 
 
@@ -307,9 +314,8 @@ def run_question_generation(
             for message_id, quotes in excerpts.items() for quote in quotes
         ]
         page_options = [
-            ExternalSourceSnippet(source_url=url, quote=line)
-            for url, passage in _page_excerpts(pages, input.research_topic or "").items()
-            for line in passage.splitlines() if line.strip()
+            ExternalSourceSnippet(source_url=url, quote=passage)
+            for url, passages in _page_excerpts(pages, input.research_topic or "").items() for passage in passages
         ]
         indexed = IndexedQuestionContext(
             gaps=gaps, facts=input.facts, chief_complaint=input.chief_complaint, clinical_terms=terms,
@@ -321,9 +327,11 @@ def run_question_generation(
             return QuestionRound(questions=[], raw_count=0)
         candidates = llm.complete("question_generation", indexed, PlannedCandidates, **options,
                                   prompt_name="question_intake", strict_tool=True, tool_schema=schema)
-        records = [_resolve_citations(record, indexed) for record in candidates.questions]
-        if candidates.context_question is not None:
-            records.append(_resolve_citations(candidates.context_question, indexed, context_slot=True))
+        records = [
+            _resolve_citations(candidates.root[slot], indexed, slot)
+            for slot in sorted(candidates.root, key=lambda slot: (slot == "context_or_form", slot))
+            if candidates.root[slot] is not None
+        ]
     conditions = {
         _words(term) for term in [
             *terms, *(fact.name for fact in input.facts if fact.category == FactCategory.CONDITION),
