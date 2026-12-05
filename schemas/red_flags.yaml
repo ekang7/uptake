@@ -31,7 +31,7 @@ rules:
       - 'spreading .{0,60}fever'
   - id: sjs_ten
     patterns:
-      - 'skin .{0,20}(peeling|sloughing) (off)?'
+      - 'skin .{0,20}(peeling|sloughing)'
       - 'blister\w* .{0,60}(mouth|eyes|lips)'
   - id: breathing
     patterns:
