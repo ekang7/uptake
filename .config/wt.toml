@@ -1,0 +1,5 @@
+[pre-start]
+deps = "uv sync --locked --project backend && npm --prefix frontend ci"
+
+[pre-merge]
+test = "make test"
