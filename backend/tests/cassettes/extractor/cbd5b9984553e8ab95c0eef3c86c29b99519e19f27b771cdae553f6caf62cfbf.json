@@ -1,0 +1,144 @@
+{
+  "facts": [
+    {
+      "id": "f1",
+      "category": "symptom",
+      "name": "rash",
+      "normalized_code": null,
+      "attributes": {
+        "onset": null,
+        "location": null,
+        "duration": "week off",
+        "character": null,
+        "aggravating": null,
+        "relieving": null,
+        "timing": "improved during a week away from usual routine",
+        "severity_0_10": null,
+        "value": null
+      },
+      "negated": false,
+      "subject": "self",
+      "asserted_by": "patient",
+      "certainty": "confirmed",
+      "observed_at": null,
+      "reported_at": null,
+      "evidence": [
+        {
+          "chat_id": "7ce2ceb2-19cc-5226-a5bc-b85c32bf64a7",
+          "message_id": "6e6e7506-b968-5828-bcf5-493dba89311a",
+          "quote": "The rash almost went away during my week off."
+        }
+      ],
+      "field_ids": [
+        "chief_complaint.primary_dermatology_concern",
+        "subjective.presenting_concern.rash_history",
+        "subjective.presenting_concern.history_of_present_illness",
+        "subjective.presenting_concern.reason_for_dermatology_evaluation"
+      ],
+      "superseded_by": null
+    },
+    {
+      "id": "f2",
+      "category": "exposure",
+      "name": "similar rash in household or work contacts",
+      "normalized_code": null,
+      "attributes": {
+        "onset": null,
+        "location": null,
+        "duration": null,
+        "character": null,
+        "aggravating": null,
+        "relieving": null,
+        "timing": null,
+        "severity_0_10": null,
+        "value": null
+      },
+      "negated": true,
+      "subject": "other",
+      "asserted_by": "patient",
+      "certainty": "confirmed",
+      "observed_at": null,
+      "reported_at": null,
+      "evidence": [
+        {
+          "chat_id": "7ce2ceb2-19cc-5226-a5bc-b85c32bf64a7",
+          "message_id": "6e6e7506-b968-5828-bcf5-493dba89311a",
+          "quote": "Nobody at home or work has a similar rash."
+        }
+      ],
+      "field_ids": [
+        "subjective.exposures_and_risk.infectious_exposure_history",
+        "subjective.treatment_and_background.pertinent_negatives"
+      ],
+      "superseded_by": null
+    },
+    {
+      "id": "f3",
+      "category": "patient_question",
+      "name": "Why time away from routine improved the rash",
+      "normalized_code": null,
+      "attributes": {
+        "onset": null,
+        "location": null,
+        "duration": null,
+        "character": null,
+        "aggravating": null,
+        "relieving": null,
+        "timing": null,
+        "severity_0_10": null,
+        "value": null
+      },
+      "negated": false,
+      "subject": "self",
+      "asserted_by": "patient",
+      "certainty": "confirmed",
+      "observed_at": null,
+      "reported_at": null,
+      "evidence": [
+        {
+          "chat_id": "7ce2ceb2-19cc-5226-a5bc-b85c32bf64a7",
+          "message_id": "6e6e7506-b968-5828-bcf5-493dba89311a",
+          "quote": "Why would time away make a difference?"
+        }
+      ],
+      "field_ids": [
+        "patient_notes.patient_questions_and_goals"
+      ],
+      "superseded_by": null
+    },
+    {
+      "id": "f4",
+      "category": "patient_question",
+      "name": "Whether forum advice to change everything and see what sticks is good",
+      "normalized_code": null,
+      "attributes": {
+        "onset": null,
+        "location": null,
+        "duration": null,
+        "character": null,
+        "aggravating": null,
+        "relieving": null,
+        "timing": null,
+        "severity_0_10": null,
+        "value": null
+      },
+      "negated": false,
+      "subject": "self",
+      "asserted_by": "patient",
+      "certainty": "confirmed",
+      "observed_at": null,
+      "reported_at": null,
+      "evidence": [
+        {
+          "chat_id": "7ce2ceb2-19cc-5226-a5bc-b85c32bf64a7",
+          "message_id": "bec49a63-973b-5a38-8a5d-d468fd550deb",
+          "quote": "Is that good advice?"
+        }
+      ],
+      "field_ids": [
+        "patient_notes.patient_questions_and_goals"
+      ],
+      "superseded_by": null
+    }
+  ]
+}
