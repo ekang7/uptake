@@ -21,7 +21,7 @@ from .db import Database, MemoryDatabase
 from .ingest.chatgpt import parse_chatgpt
 from .ingest.claude import parse_claude
 from .ingest.paste import parse_pasted
-from .llm import CompletionError
+from .llm import Budget, CompletionError
 from .models import AnswerStatus, AnswerType, ChatId, Contract, NonBlank, SafetyFlag, SessionState
 from .orchestrator import ANSWER_OPTIONS, AnswerBatch, InteractiveIntake, InvalidAnswer, Orchestrator, StaleBatch
 from .outputs import IntakeOutput, PatientView
@@ -136,10 +136,11 @@ def create_app(
     replay: Path | None = None,
     screened_at: datetime | None = None,
     research_replay: ResearchReplay | None = None,
+    budget: Budget | None = None,
 ) -> FastAPI:
     app = FastAPI(title="Uptake")
     orchestrator = Orchestrator(
-        settings=settings, replay=replay, screened_at=screened_at, research_replay=research_replay,
+        settings=settings, replay=replay, screened_at=screened_at, research_replay=research_replay, budget=budget,
     )
 
     def repository() -> Database | MemoryDatabase:
@@ -182,7 +183,7 @@ def create_app(
                 or sum(len(message.text.encode("utf-8", errors="replace")) for message in messages) > MAX_PARSED_TEXT):
             raise HTTPException(413, "Input exceeds the size limit.")
 
-        chats = await run_in_threadpool(review_conversations, messages, settings=settings, replay=replay)
+        chats = await run_in_threadpool(review_conversations, messages, settings=settings, replay=replay, budget=budget)
         session_id = uuid4().hex
         token = token_urlsafe(32)
         await run_in_threadpool(repo.create_session, owner_key(token), session_id,
@@ -239,7 +240,7 @@ def create_app(
                     raise HTTPException(409, "This intake already has a selection.")
                 return None
             processed = process_selection(chats, [relevant[ident] for ident in chat_ids],
-                                          settings=settings, replay=replay, screened_at=screened_at)
+                                          settings=settings, replay=replay, screened_at=screened_at, budget=budget)
             if interactive:
                 intake = orchestrator.start(chat_ids, processed)
                 return intake.state, intake.model_dump(mode="json")
@@ -251,11 +252,11 @@ def create_app(
                 assert reconciled is not None
                 gaps = run_completeness(CompletenessInput(
                     facts=reconciled.facts, contradictions=reconciled.contradictions, transcript=processed.messages,
-                ), settings=settings, replay=replay)
+                ), settings=settings, replay=replay, budget=budget)
                 result = run_summarization(SummarizationInput(
                     facts=reconciled.facts, messages=processed.messages, contradictions=reconciled.contradictions,
                     open_gaps=gaps, red_flags=processed.safety.flags,
-                ), settings=settings, replay=replay)
+                ), settings=settings, replay=replay, budget=budget)
                 state = SessionState.RENDERED
             return state, FinishedIntake(selection=chat_ids, result=result).model_dump(mode="json")
 

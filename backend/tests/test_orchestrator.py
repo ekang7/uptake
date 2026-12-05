@@ -1,5 +1,6 @@
 import asyncio
 from datetime import UTC, datetime
+from decimal import Decimal
 
 import httpx2 as httpx
 import pytest
@@ -24,7 +25,17 @@ NAME = "patient_information.patient_details.name"
 
 def test_recorded_interactive_intake(monkeypatch):
     repo = MemoryDatabase()
-    app = create_app(test_repository=repo, replay=RECORDINGS, screened_at=NOW)
+    budget = llm.Budget(Decimal("1"), Decimal("8"), Decimal("40"))
+    calls = set()
+    complete = llm.complete
+
+    def check_budget(agent, *args, **kwargs):
+        assert kwargs["budget"] is budget
+        calls.add(agent)
+        return complete(agent, *args, **kwargs)
+
+    monkeypatch.setattr(llm, "complete", check_budget)
+    app = create_app(test_repository=repo, replay=RECORDINGS, screened_at=NOW, budget=budget)
     safety = flow.run_safety
     attempts = []
 
@@ -83,6 +94,8 @@ def test_recorded_interactive_intake(monkeypatch):
             assert (await client.get(f"{path}/exports/json")).json() == output
 
     asyncio.run(scenario())
+    assert {"classifier", "safety", "extraction", "completeness", "question_generation", "summarization"} <= calls
+    assert budget.spent_usd == 0
 
 
 def question(field, *, priority=1, text=None, answer_type="free_text", choices=None):
@@ -327,3 +340,47 @@ def test_opt_out_is_ingested_before_extraction(monkeypatch, stubs, status):
     result = stubs.submit(active, flow.AnswerBatch(round=1, answers=[{"question_id": "model-id", "status": status}]))
     assert result.state == "RENDERED"
     assert result.result.summary.open_gaps[0].terminal_answer_status == status
+
+
+@pytest.mark.parametrize(("name", "category", "replay", "expected_topic"), [
+    ("Recurring itchy RASH on both arms", "symptom", False, "rash"),
+    ("Painful acne along the jaw", "condition", False, "acne"),
+    ("Crash injury", "symptom", False, None),
+    ("Recurring itchy rash on both arms", "symptom", True, None),
+])
+def test_only_public_topics_get_a_fresh_live_round_budget(
+    monkeypatch, stubs, tmp_path, name, category, replay, expected_topic,
+):
+    original = processed()
+    source = original.messages[0]
+    original.reconciliation.facts = [ClinicalFact(
+        id="f1", category=category, name=name, attributes={}, negated=False,
+        subject="self", asserted_by="patient", certainty="confirmed", reported_at=source.timestamp,
+        evidence=[FactEvidence(message_id=source.id, chat_id=source.chat_id, quote=source.text)],
+    )]
+    gaps = [Gap(field_id=NAME, reason="missing", current_evidence=[])]
+    settings = flow.Settings(_env_file=None)
+    monkeypatch.setattr(flow, "Settings", lambda: settings)
+    monkeypatch.setattr(flow, "run_completeness", lambda input, **kwargs: gaps)
+    budgets = []
+
+    def generate(input, **kwargs):
+        assert input.research_topic == expected_topic
+        assert input.chief_complaint == name
+        assert kwargs["settings"] is (settings if expected_topic else None)
+        budget = kwargs["budget"]
+        if expected_topic:
+            assert budget.limit_usd == Decimal("10")
+            assert budget.input_usd_per_million == Decimal("8")
+            assert budget.output_usd_per_million == Decimal("40")
+        else:
+            assert budget is None
+        budgets.append(budget)
+        return QuestionRound(questions=[question(NAME)], raw_count=1)
+
+    monkeypatch.setattr(flow, "run_question_generation", generate)
+    orchestrator = flow.Orchestrator(replay=tmp_path if replay else None)
+    assert orchestrator.start(["selected"], original).state == "QUESTIONING"
+    assert orchestrator.start(["selected"], original).state == "QUESTIONING"
+    if expected_topic:
+        assert budgets[0] is not budgets[1]

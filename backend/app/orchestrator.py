@@ -1,6 +1,8 @@
 """Deterministic transitions for an interactive intake."""
 
+import re
 from datetime import UTC, date, datetime
+from decimal import Decimal
 from pathlib import Path
 from typing import Annotated, get_args
 
@@ -14,6 +16,7 @@ from .agents.safety import escalation_messages, run_safety
 from .agents.summarizer import SummarizationInput, run_summarization
 from .config import Settings
 from .ingest.portal import portal_message
+from .llm import Budget
 from .models import (
     Answer, AnswerStatus, AnswerType, ChatId, ClinicalFact, Contract, FollowUpQuestion,
     Gap, QuestionKind, Role, SafetyResult, SafetyStatus, SessionState, SourceMessage,
@@ -24,6 +27,10 @@ from .pipeline import ProcessedSelection
 ROUND_SIZE = 5
 MAX_ROUNDS = 4
 MAX_QUESTIONS = 20
+# Allow for the search wrapper's worst-case reservation before question generation.
+RESEARCH_ROUND_USD = Decimal("10")
+RESEARCH_INPUT_USD = Decimal("8")
+RESEARCH_OUTPUT_USD = Decimal("40")
 
 ANSWER_OPTIONS = {
     AnswerStatus.DONT_KNOW: "Not sure",
@@ -68,9 +75,10 @@ class Orchestrator:
     def __init__(
         self, *, settings: Settings | None = None, replay: Path | None = None,
         screened_at: datetime | None = None, research_replay: ResearchReplay | None = None,
+        budget: Budget | None = None,
     ):
         self.research_replay = research_replay
-        self.options = dict(settings=settings, replay=replay)
+        self.options = dict(settings=settings, replay=replay, budget=budget)
         self.screened_at = screened_at
 
     def start(self, selection: list[ChatId], processed: ProcessedSelection) -> InteractiveIntake:
@@ -167,20 +175,28 @@ class Orchestrator:
         remaining = min(ROUND_SIZE, MAX_QUESTIONS - len(history))
         open_gaps = [gap for gap in intake.gaps if gap.terminal_answer_status is None]
         if open_gaps and remaining > 0 and len(intake.batches) < MAX_ROUNDS:
-            complaint = next(
-                (
-                    fact.name for fact in reconciled.facts
-                    if fact.category == "symptom" and fact.asserted_by == "patient" and fact.subject == "self"
-                ),
-                "",
-            )
+            concerns = [
+                fact.name for fact in reconciled.facts
+                if fact.category in ("symptom", "condition") and fact.asserted_by == "patient"
+                and fact.subject == "self" and not fact.negated
+            ]
             topic = None
-            if self.options["replay"] is None or self.research_replay is not None:
-                topic = next((term for term in get_args(ResearchTopic) if term == complaint.casefold()), None)
+            options = self.options.copy()
+            # An offline round can research only when the tool responses were recorded.
+            if options["replay"] is None or self.research_replay is not None:
+                topic = next((
+                    term for concern in concerns for term in get_args(ResearchTopic)
+                    if re.search(rf"\b{re.escape(term)}\b", concern, re.IGNORECASE)
+                ), None)
+            if topic is not None and options["replay"] is None and self.research_replay is None:
+                if options["budget"] is None:
+                    options["budget"] = Budget(RESEARCH_ROUND_USD, RESEARCH_INPUT_USD, RESEARCH_OUTPUT_USD)
+                if options["settings"] is None:
+                    options["settings"] = Settings()
             generated = run_question_generation(QuestionInput(
-                gaps=open_gaps, facts=reconciled.facts, messages=messages, chief_complaint=complaint,
-                research_topic=topic,
-            ), research_replay=self.research_replay, **self.options)
+                gaps=open_gaps, facts=reconciled.facts, messages=messages,
+                chief_complaint=concerns[0] if concerns else "", research_topic=topic,
+            ), research_replay=self.research_replay, **options)
             available = {gap.field_id for gap in open_gaps}
             texts = {" ".join(question.text.casefold().split()) for question in history}
             batch = []
