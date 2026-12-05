@@ -94,5 +94,15 @@ def test_edited_branch_is_dropped():
     assert not any("isotretinoin" in m[1] for c in exports("p02").values() for m in c.values())
 
 
+def test_p03_keeps_recurrent_armpit_and_groin_nodules():
+    chats = exports("p03")
+    facts = load(ROOT / "patients" / "p03" / "labels.json")["facts"]
+    quotes = " ".join(f["quote"] for f in facts
+                      if not f["negated"] and f["subject"] == "self"
+                      and f["quote"] in chats[f["source"], f["chat_id"]][f["message_id"]][1])
+    for phrase in ("lump like a boil in my right armpit", "another one in my groin", "keeps happening in the same spots"):
+        assert phrase in quotes
+
+
 def test_hidradenitis_is_never_named():
     assert not any("hidradenitis" in m[1].lower() for c in exports("p03").values() for m in c.values())

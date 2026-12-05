@@ -124,6 +124,7 @@ patients:
         turns:
           - about: worries about marks
             say:
+              - {q: "I am really stressed about how my skin looks.", cat: symptom, name: stress about skin, f: [rospsych]}
               - {q: "The pimples are leaving dark marks and a few pitted scars.", cat: symptom, name: scarring and hyperpigmentation, f: [acne, lesion, rosacne]}
               - {q: "I have never taken any prescription for acne.", cat: medication, name: prescription acne medication, neg: true, f: [treat, negs]}
           - about: asks a question for the visit
@@ -356,7 +357,7 @@ patients:
         turns:
           - about: describes the scalp now
             say:
-              - {q: "There is one smooth round bald patch above my ear that is the only place I lose hair.", cat: symptom, name: focal bald patch, f: [hair, roshair]}
+              - {q: "Back in July too, the only place I was losing hair was one smooth round bald patch above my ear.", cat: symptom, name: focal bald patch, f: [hair, roshair]}
               - {q: "My scalp does not itch or hurt.", cat: symptom, name: scalp itch or pain, neg: true, f: [negs, roshair]}
           - about: mentions stress
             say:
@@ -448,7 +449,7 @@ patients:
   p10:  # parent's symptoms, AI suggestion, negation
     sex: F
     age: [28, 55]
-    record: {conditions: [chronic hives], medications: [loratadine], history: [mother has thinning toenails]}
+    record: {conditions: [chronic hives], medications: [loratadine], history: [mother has thick yellow crumbling toenails]}
     chats:
       - source: chatgpt
         date: 2026-06-30

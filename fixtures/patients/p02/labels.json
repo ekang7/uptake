@@ -67,6 +67,20 @@
    "source": "claude",
    "chat_id": "20de91c9-5aad-540f-81e3-bdc02e921959",
    "message_id": "e0dbca80-0263-5530-8d7d-ab6daa035c54",
+   "quote": "I am really stressed about how my skin looks.",
+   "category": "symptom",
+   "name": "stress about skin",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "review_of_systems.pertinent_positives_and_negatives.psychosocial_sleep_pain_functional_impact"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "20de91c9-5aad-540f-81e3-bdc02e921959",
+   "message_id": "e0dbca80-0263-5530-8d7d-ab6daa035c54",
    "quote": "The pimples are leaving dark marks and a few pitted scars.",
    "category": "symptom",
    "name": "scarring and hyperpigmentation",
@@ -200,10 +214,6 @@
   },
   {
    "field_id": "review_of_systems.pertinent_positives_and_negatives.sun_tanning_skin_cancer_immunosuppression",
-   "reason": "missing"
-  },
-  {
-   "field_id": "review_of_systems.pertinent_positives_and_negatives.psychosocial_sleep_pain_functional_impact",
    "reason": "missing"
   },
   {
