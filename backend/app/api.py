@@ -147,11 +147,13 @@ def create_app(
     screened_at: datetime | None = None,
     research_replay: ResearchReplay | None = None,
     budget: Budget | None = None,
+    record: Path | None = None,
 ) -> FastAPI:
+    if record is not None and test_repository is None:
+        raise ValueError("Recording requires a synthetic in-memory intake")
     app = FastAPI(title="Uptake")
-    orchestrator = Orchestrator(
-        settings=settings, replay=replay, screened_at=screened_at, research_replay=research_replay, budget=budget,
-    )
+    agent_options = dict(settings=settings, replay=replay, budget=budget, record=record)
+    orchestrator = Orchestrator(screened_at=screened_at, research_replay=research_replay, **agent_options)
 
     def repository() -> Database | MemoryDatabase:
         if test_repository is not None:
@@ -193,7 +195,7 @@ def create_app(
                 or sum(len(message.text.encode("utf-8", errors="replace")) for message in messages) > MAX_PARSED_TEXT):
             raise HTTPException(413, "Input exceeds the size limit.")
 
-        chats = await run_in_threadpool(review_conversations, messages, settings=settings, replay=replay, budget=budget)
+        chats = await run_in_threadpool(review_conversations, messages, **agent_options)
         session_id = uuid4().hex
         token = token_urlsafe(32)
         await run_in_threadpool(repo.create_session, owner_key(token), session_id,
@@ -250,7 +252,7 @@ def create_app(
                     raise HTTPException(409, "This intake already has a selection.")
                 return None
             processed = process_selection(chats, [relevant[ident] for ident in chat_ids],
-                                          settings=settings, replay=replay, screened_at=screened_at, budget=budget)
+                                          screened_at=screened_at, **agent_options)
             if interactive:
                 intake = orchestrator.start(chat_ids, processed)
                 return intake.state, intake.model_dump(mode="json")
@@ -262,11 +264,11 @@ def create_app(
                 assert reconciled is not None
                 gaps = run_completeness(CompletenessInput(
                     facts=reconciled.facts, contradictions=reconciled.contradictions, transcript=processed.messages,
-                ), settings=settings, replay=replay, budget=budget)
+                ), synthetic=record is not None, **agent_options)
                 result = run_summarization(SummarizationInput(
                     facts=reconciled.facts, messages=processed.messages, contradictions=reconciled.contradictions,
                     open_gaps=gaps, red_flags=processed.safety.flags,
-                ), settings=settings, replay=replay, budget=budget)
+                ), synthetic=record is not None, **agent_options)
                 state = SessionState.RENDERED
             return state, FinishedIntake(selection=chat_ids, result=result).model_dump(mode="json")
 

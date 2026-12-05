@@ -1,6 +1,7 @@
 """Write a scorecard containing only metrics that were measured."""
 
 import argparse
+import asyncio
 import json
 from collections.abc import Callable, Mapping
 from datetime import UTC, datetime
@@ -14,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 def write_scorecard(
-    metrics: Mapping[str, Callable[[], float | int]],
+    metrics: Mapping[str, Callable[[], object]],
     directory: Path = ROOT / "evals" / "results",
     *,
     mode: str | None = None,
@@ -36,7 +37,7 @@ def write_scorecard(
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Score the frozen M1 and M2 synthetic fixtures.")
+    parser = argparse.ArgumentParser(description="Score frozen synthetic fixtures for M1/M2 or the M6 intake loop.")
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--replay", type=Path, help="Directory of recorded synthetic provider responses")
     mode.add_argument("--live", action="store_true", help="Use the configured Claude models")
@@ -44,7 +45,15 @@ def main() -> int:
     parser.add_argument("--budget-usd", type=Decimal)
     parser.add_argument("--input-usd-per-million", type=Decimal)
     parser.add_argument("--output-usd-per-million", type=Decimal)
+    parser.add_argument("--intake-loop", action="store_true", help="Score M6 interactive intake")
+    parser.add_argument("--fixtures-dir", type=Path, help="Root for export paths in loop labels")
+    parser.add_argument("--labels-dir", type=Path, help="Directory of frozen loop labels")
+    parser.add_argument("--research-replay", type=Path, help="Optional frozen ResearchReplay JSON for M6")
     args = parser.parse_args()
+    if args.intake_loop and (args.fixtures_dir is None or args.labels_dir is None):
+        parser.error("--intake-loop requires --fixtures-dir and --labels-dir")
+    if not args.intake_loop and any((args.fixtures_dir, args.labels_dir, args.research_replay)):
+        parser.error("Fixture paths and research replay require --intake-loop")
     prices = (args.budget_usd, args.input_usd_per_million, args.output_usd_per_million)
     if args.live and any(value is None for value in prices):
         parser.error("Live evaluation requires a shared budget and conservative input/output prices")
@@ -52,8 +61,22 @@ def main() -> int:
         parser.error("Recording and budget options require --live")
     try:
         budget = Budget(*prices) if args.live else None
-        report = evaluate(budget=budget, replay=args.replay, record=args.record)
-    except (CompletionError, ValueError, InvalidOperation) as error:
+        if args.intake_loop:
+            from .agents.question_gen import ResearchReplay
+            from .config import Settings
+            from .simulated_patient import evaluate_loop
+
+            research = (
+                ResearchReplay.model_validate_json(args.research_replay.read_bytes())
+                if args.research_replay is not None else None
+            )
+            report = asyncio.run(evaluate_loop(
+                args.fixtures_dir, args.labels_dir, settings=Settings(_env_file=None),
+                budget=budget, replay=args.replay, record=args.record, research_replay=research,
+            ))
+        else:
+            report = evaluate(budget=budget, replay=args.replay, record=args.record)
+    except (CompletionError, ValueError, InvalidOperation, OSError) as error:
         parser.exit(1, f"Evaluation failed. {error}\n")
     write_scorecard(
         {name: lambda value=value: value for name, value in report.items()},

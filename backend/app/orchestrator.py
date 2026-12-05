@@ -11,12 +11,12 @@ from pydantic import Field
 from .agents.completeness import CompletenessInput, run_completeness
 from .agents.extractor import ExtractionInput, run_extraction
 from .agents.question_gen import QuestionInput, ResearchReplay, ResearchTopic, run_question_generation
-from .agents.reconciler import ReconciliationInput, ReconciliationResult, run_reconciliation
+from .agents.reconciler import ReconciliationInput, ReconciliationMatches, ReconciliationResult, run_reconciliation
 from .agents.safety import escalation_messages, run_safety
 from .agents.summarizer import SummarizationInput, run_summarization
 from .config import Settings
 from .ingest.portal import portal_message
-from .llm import Budget
+from .llm import Budget, has_replay_fixture
 from .models import (
     Answer, AnswerStatus, AnswerType, ChatId, ClinicalFact, Contract, FollowUpQuestion,
     Gap, QuestionKind, Role, SafetyResult, SafetyStatus, SessionState, SourceMessage,
@@ -77,9 +77,11 @@ class Orchestrator:
         self, *, settings: Settings | None = None, replay: Path | None = None,
         screened_at: datetime | None = None, research_replay: ResearchReplay | None = None,
         budget: Budget | None = None,
+        record: Path | None = None,
     ):
         self.research_replay = research_replay
-        self.options = dict(settings=settings, replay=replay, budget=budget)
+        self.options = dict(settings=settings, replay=replay, budget=budget, record=record)
+        self.synthetic = record is not None
         self.screened_at = screened_at
 
     def start(self, selection: list[ChatId], processed: ProcessedSelection) -> InteractiveIntake:
@@ -136,14 +138,21 @@ class Orchestrator:
             intake.state = SessionState.ESCALATED
             return intake
 
-        extracted = run_extraction(ExtractionInput(messages=messages), **self.options)
+        extracted = run_extraction(ExtractionInput(messages=messages), synthetic=self.synthetic, **self.options)
         # Stable IDs keep later reconciliation and output replays reproducible.
         intake.facts.extend(
             fact.model_copy(update={"id": f"portal-fact-{batch.round}-{index}"})
             for index, fact in enumerate(extracted.facts)
         )
         intake.state = SessionState.EXTRACTED
-        reconciled = run_reconciliation(ReconciliationInput(facts=intake.facts), **self.options)
+        reconciliation = ReconciliationInput(facts=intake.facts)
+        options = self.options.copy()
+        if (record := options["record"]) is not None and has_replay_fixture(
+            "reconciliation", reconciliation, ReconciliationMatches, record,
+        ):
+            # An answer batch can leave the reconciliation input unchanged.
+            options.update(replay=record, record=None)
+        reconciled = run_reconciliation(reconciliation, synthetic=self.synthetic, **options)
         return self._check(intake, reconciled)
 
     @staticmethod
@@ -171,7 +180,7 @@ class Orchestrator:
         intake.gaps = run_completeness(CompletenessInput(
             facts=reconciled.facts, contradictions=reconciled.contradictions,
             questions=history, answers=intake.answers, messages=intake.messages, transcript=intake.transcript,
-        ), **self.options)
+        ), synthetic=self.synthetic, **self.options)
         intake.state = SessionState.CHECKED
         remaining = min(ROUND_SIZE, MAX_QUESTIONS - len(history))
         open_gaps = [gap for gap in intake.gaps if gap.terminal_answer_status is None]
@@ -197,7 +206,7 @@ class Orchestrator:
             generated = run_question_generation(QuestionInput(
                 gaps=open_gaps, facts=reconciled.facts, messages=messages,
                 chief_complaint=concerns[0] if concerns else "", research_topic=topic,
-            ), research_replay=self.research_replay, **options)
+            ), research_replay=self.research_replay, synthetic=self.synthetic, **options)
             available = {gap.field_id for gap in open_gaps}
             texts = {" ".join(question.text.casefold().split()) for question in history}
             batch = []
@@ -225,6 +234,6 @@ class Orchestrator:
         intake.result = run_summarization(SummarizationInput(
             facts=reconciled.facts, messages=messages, contradictions=reconciled.contradictions,
             open_gaps=intake.gaps, red_flags=intake.safety.flags,
-        ), **self.options)
+        ), synthetic=self.synthetic, **self.options)
         intake.state = SessionState.RENDERED
         return intake

@@ -43,9 +43,10 @@ def review_conversations(
     settings: Settings | None = None,
     replay: Path | None = None,
     budget: Budget | None = None,
+    record: Path | None = None,
 ) -> list[ReviewedConversation]:
     if classifier is None:
-        classifier = LLMRelevanceClassifier(settings=settings, replay=replay, budget=budget)
+        classifier = LLMRelevanceClassifier(settings=settings, replay=replay, budget=budget, record=record)
     conversations: dict[ConversationId, list[SourceMessage]] = {}
     for message in messages:
         identity = ConversationId(source=message.source, chat_id=message.chat_id)
@@ -71,6 +72,7 @@ def process_selection(
     settings: Settings | None = None,
     replay: Path | None = None,
     budget: Budget | None = None,
+    record: Path | None = None,
 ) -> ProcessedSelection:
     """Use the server-held review and retain exact source messages with the result."""
     identities = set(selected)
@@ -81,7 +83,7 @@ def process_selection(
     if len({message.id for message in messages}) != len(messages):
         raise ValueError("Selected messages must have unique IDs for storage and evidence")
 
-    options = dict(settings=settings, replay=replay, budget=budget)
+    options = dict(settings=settings, replay=replay, budget=budget, record=record)
     safety = run_safety(messages, screened_at=screened_at, **options)
     result = ProcessedSelection(
         state=SessionState.ESCALATED if safety.status == SafetyStatus.ESCALATED else SessionState.SCREENED,
@@ -90,13 +92,13 @@ def process_selection(
     if result.state == SessionState.ESCALATED or not messages:
         return result
 
-    extraction = run_extraction(ExtractionInput(messages=messages), **options)
-    if replay is not None:
-        # Reconciliation replay keys include fact IDs, unlike provider candidate records.
+    extraction = run_extraction(ExtractionInput(messages=messages), synthetic=record is not None, **options)
+    if replay is not None or record is not None:
+        # Record and replay use matching fact IDs, unlike provider candidate records.
         extraction.facts = [
             fact.model_copy(update={"id": f"fact-{index}"}) for index, fact in enumerate(extraction.facts)
         ]
-    reconciliation = run_reconciliation(ReconciliationInput(facts=extraction.facts), **options)
+    reconciliation = run_reconciliation(ReconciliationInput(facts=extraction.facts), synthetic=record is not None, **options)
     return result.model_copy(update={
         "state": SessionState.EXTRACTED, "extraction": extraction, "reconciliation": reconciliation,
     })
