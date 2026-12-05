@@ -1,0 +1,27 @@
+{
+  "duplicates": [
+    {
+      "fact_ids": [
+        "cream-a",
+        "cream-b"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "fact_ids": [
+        "sev-jan",
+        "sev-mar"
+      ]
+    }
+  ],
+  "contradictions": [
+    {
+      "fact_ids": [
+        "onset-a",
+        "onset-b"
+      ],
+      "description": "The rash onset is recorded as \"The rash started two weeks ago\" (late April 2026) and as \"The rash has been going on since January\" (January 2026)."
+    }
+  ]
+}

@@ -10,7 +10,7 @@ from evals.metrics_gaps import gap_metrics
 
 ROOT = Path(__file__).resolve().parents[1]
 # Each metric takes the patient fixture directories and returns {name: score}.
-METRICS: list[Callable[[list[Path]], dict]] = [gap_metrics]
+METRICS: list[Callable[[list[Path]], dict]] = [gap_metrics, lambda p: __import__("evals.metrics_extraction").metrics_extraction.metric(p)]
 
 
 def main(argv: list[str] | None = None) -> Path:
