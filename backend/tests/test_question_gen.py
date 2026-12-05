@@ -493,6 +493,49 @@ def test_only_distinct_open_fields_without_supported_research_trigger_five_forms
     assert [q.kind for q in result.questions] == expected
 
 
+@pytest.mark.parametrize("eligible_count", [4, 5])
+@pytest.mark.parametrize("terminal_status", ["dont_know", "prefer_not_to_say"])
+def test_completed_research_without_usable_passages_offers_only_nonterminal_fields(
+    question_input, research_replay, monkeypatch, eligible_count, terminal_status,
+):
+    eligible = [Gap(field_id=f"field{i}", reason="missing", current_evidence=[]) for i in range(eligible_count)]
+    closed = Gap(field_id="declined", reason="missing", current_evidence=[], terminal_answer_status=terminal_status)
+    question_input.gaps = [closed, *eligible]
+    research_replay.pages[URL] = "<nav>No usable passage</nav>"
+
+    def complete(agent, context, output, **options):
+        assert context.patient_excerpts and not context.fetched_pages
+        assert context.clinical_terms == ["Contact dermatitis"]  # research ran
+        assert context.gaps == eligible
+        schema = options["tool_schema"]
+        offered = schema["$defs"]["FormTarget"]["properties"]["gap_index"]["enum"]
+        assert offered == list(range(eligible_count))
+        expected_prompt = "question_form_round" if eligible_count == 5 else "question_intake"
+        assert options["prompt_name"] == expected_prompt
+        return output.model_validate({f"form_{i+1}": draft_form(i, id=str(i)) for i in offered})
+
+    monkeypatch.setattr(llm, "complete", complete)
+    result = run_question_generation(question_input, research_replay=research_replay)
+    assert [q.target_field_ids for q in result.questions] == [[g.field_id] for g in eligible]
+    assert result.raw_count == eligible_count and result.rejected_count == 0
+
+
+def test_five_required_form_slots_still_reject_a_repeated_target(question_input, monkeypatch):
+    question_input.research_topic = None
+    question_input.gaps = [Gap(field_id=f"field{i}", reason="missing", current_evidence=[]) for i in range(5)]
+
+    def complete(agent, context, output, **options):
+        assert options["prompt_name"] == "question_form_round"
+        return output.model_validate({
+            f"form_{slot}": draft_form(index, id=str(slot)) for slot, index in enumerate([0, 1, 2, 3, 0], 1)
+        })
+
+    monkeypatch.setattr(llm, "complete", complete)
+    result = run_question_generation(question_input)
+    assert [q.target_field_ids for q in result.questions] == [[f"field{i}"] for i in range(4)]
+    assert result.raw_count == 5 and result.rejected_count == 1
+
+
 def test_archived_no_research_round_replays_exact_old_slots_and_prefers_current_recording(question_input, tmp_path, monkeypatch):
     question_input.research_topic = None
     question_input.gaps = [Gap(field_id=f"field{i}", reason="missing", current_evidence=[]) for i in range(5)]

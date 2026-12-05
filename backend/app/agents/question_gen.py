@@ -138,6 +138,7 @@ def _bound_question_schema(context: IndexedQuestionContext, *, five_forms: bool 
     if context.gaps:
         definitions["FormTarget"]["properties"]["gap_index"]["enum"] = list(range(len(context.gaps)))
         if five_forms:
+            # The per-round validator checks target uniqueness across the five slots.
             return schema
         branches.append({"$ref": "#/$defs/FormTarget"})
     else:
