@@ -123,12 +123,22 @@ class QuestionToolResult(Contract):
     form_4: FormQuestionDraft | None
 
 
-def _bound_question_schema(context: IndexedQuestionContext) -> dict | None:
-    schema = QuestionToolResult.model_json_schema()
+class FiveFormQuestions(Contract):
+    form_1: FormQuestionDraft
+    form_2: FormQuestionDraft
+    form_3: FormQuestionDraft
+    form_4: FormQuestionDraft
+    form_5: FormQuestionDraft
+
+
+def _bound_question_schema(context: IndexedQuestionContext, *, five_forms: bool = False) -> dict | None:
+    schema = (FiveFormQuestions if five_forms else QuestionToolResult).model_json_schema()
     definitions = schema["$defs"]
     branches = []
     if context.gaps:
         definitions["FormTarget"]["properties"]["gap_index"]["enum"] = list(range(len(context.gaps)))
+        if five_forms:
+            return schema
         branches.append({"$ref": "#/$defs/FormTarget"})
     else:
         for name in schema["properties"]:
@@ -145,9 +155,9 @@ def _bound_question_schema(context: IndexedQuestionContext) -> dict | None:
     return schema
 
 
-def _resolve_citations(raw: Any, context: IndexedQuestionContext, slot: str) -> Any:
+def _resolve_citations(raw: Any, context: IndexedQuestionContext, slot: str, offered_slots: dict) -> Any:
     try:
-        if slot not in QuestionToolResult.model_fields:
+        if slot not in offered_slots:
             raise KeyError(slot)
         draft = (QuestionDraft if slot == "context_or_form" else FormQuestionDraft).model_validate(raw)
         base = draft.model_dump(exclude={"grounding"})
@@ -322,13 +332,21 @@ def run_question_generation(
             patient_excerpts={f"p{i}": item for i, item in enumerate(patient_options)},
             fetched_pages={f"w{i}": item for i, item in enumerate(page_options)},
         )
-        schema = _bound_question_schema(indexed)
+        five_forms = len({gap.field_id for gap in gaps}) >= ROUND_SIZE and not (patient_options and page_options)
+        if five_forms and replay is not None and llm.has_replay_fixture(
+            "question_generation", indexed, PlannedCandidates, replay, prompt_name="question_intake",
+        ) and not llm.has_replay_fixture(
+            "question_generation", indexed, PlannedCandidates, replay, prompt_name="question_form_round",
+        ):
+            five_forms = False
+        schema = _bound_question_schema(indexed, five_forms=five_forms)
         if schema is None:
             return QuestionRound(questions=[], raw_count=0)
         candidates = llm.complete("question_generation", indexed, PlannedCandidates, **options,
-                                  prompt_name="question_intake", strict_tool=True, tool_schema=schema)
+                                  prompt_name="question_form_round" if five_forms else "question_intake",
+                                  strict_tool=True, tool_schema=schema)
         records = [
-            _resolve_citations(candidates.root[slot], indexed, slot)
+            _resolve_citations(candidates.root[slot], indexed, slot, schema["properties"])
             for slot in sorted(candidates.root, key=lambda slot: (slot == "context_or_form", slot))
             if candidates.root[slot] is not None
         ]

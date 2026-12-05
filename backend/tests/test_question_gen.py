@@ -350,7 +350,9 @@ def test_sixth_unoffered_question_is_counted_and_fails_round(question_input, mon
     question_input.gaps = [Gap(field_id=key, current_evidence=[], reason="missing") for key in keys]
     candidates = [draft_form(index=i, id=key, priority=(4 if i == 0 else 1))
                   for i, key in enumerate(keys)]
-    monkeypatch.setattr(llm, "complete", lambda agent, ctx, output, **kw: slot_response(questions=candidates))
+    monkeypatch.setattr(llm, "complete", lambda agent, ctx, output, **kw: output.model_validate({
+        f"form_{i}": draft for i, draft in enumerate(candidates, 1)
+    }))
     result = run_question_generation(question_input)
     assert [q.id for q in result.questions] == keys[:5]
     assert result.raw_count == 6 and result.rejected_count == 1
@@ -452,10 +454,60 @@ def test_null_context_slot_can_abstain_without_dropping_form_question(question_i
     assert score["question_raw_count"] == 1 and score["question_grounding_rate"] == 1
     assert score["question_context_count"] == 0
 
-def test_five_open_fields_can_be_filled_when_context_is_inapplicable(question_input, monkeypatch):
+
+def test_five_open_fields_require_five_form_slots_without_research(question_input, monkeypatch):
     question_input.research_topic = None
     question_input.gaps = [Gap(field_id=f"subjective.field{i}", reason="missing", current_evidence=[]) for i in range(5)]
-    monkeypatch.setattr(llm, "complete", lambda *a, **kw: slot_response([draft_form(i, id=str(i)) for i in range(5)]))
+
+    def complete(agent, context, output, **options):
+        schema = options["tool_schema"]
+        assert options["prompt_name"] == "question_form_round" and options["strict_tool"]
+        assert set(schema["properties"]) == set(schema["required"]) == {f"form_{i}" for i in range(1, 6)}
+        assert all(slot["$ref"] == "#/$defs/FormQuestionDraft" for slot in schema["properties"].values())
+        assert schema["$defs"]["FormTarget"]["properties"]["gap_index"]["enum"] == list(range(5))
+        return output.model_validate({f"form_{i+1}": draft_form(i, id=str(i)) for i in range(5)})
+
+    monkeypatch.setattr(llm, "complete", complete)
     result = run_question_generation(question_input)
-    assert len(result.questions) == result.raw_count == 5
-    assert score_questions({"form-round": result})["question_acceptance_passed"]
+    assert [q.target_field_ids for q in result.questions] == [[g.field_id] for g in question_input.gaps]
+    assert result.raw_count == 5 and score_questions({"form-round": result})["question_acceptance_passed"]
+
+
+@pytest.mark.parametrize("grounded_research", [True, False])
+def test_only_distinct_open_fields_without_supported_research_trigger_five_forms(
+    question_input, research_replay, monkeypatch, grounded_research,
+):
+    question_input.gaps.extend(Gap(field_id=f"field{i}", reason="missing", current_evidence=[]) for i in range(4))
+    if not grounded_research:
+        question_input.gaps[-1] = question_input.gaps[-2]
+        research_replay.pages[URL] = "<nav>No usable passage</nav>"
+
+    def complete(agent, context, output, **options):
+        assert options["prompt_name"] == "question_intake"
+        assert "context_or_form" in options["tool_schema"]["properties"]
+        return slot_response([draft_form()], draft_context() if grounded_research else None)
+
+    monkeypatch.setattr(llm, "complete", complete)
+    result = run_question_generation(question_input, research_replay=research_replay)
+    expected = ["form_filling", "context_enriching"] if grounded_research else ["form_filling"]
+    assert [q.kind for q in result.questions] == expected
+
+
+def test_archived_no_research_round_replays_exact_old_slots_and_prefers_current_recording(question_input, tmp_path, monkeypatch):
+    question_input.research_topic = None
+    question_input.gaps = [Gap(field_id=f"field{i}", reason="missing", current_evidence=[]) for i in range(5)]
+    indexed = IndexedQuestionContext(
+        gaps=question_input.gaps, facts=question_input.facts, chief_complaint=question_input.chief_complaint,
+        clinical_terms=[], patient_excerpts={"p0": {"message_id": "m1", "quote": QUOTE}}, fetched_pages={},
+    )
+    monkeypatch.setattr(llm, "Anthropic", lambda **kw: pytest.fail("replay contacted the provider"))
+    for prompt_name, last_slot in (("question_intake", "context_or_form"), ("question_form_round", "form_5")):
+        prompt = (llm.ROOT / "prompts" / f"{prompt_name}.md").read_text()
+        key = llm._replay_key("question_generation", llm._hash(prompt), llm._hash(llm._json(indexed.model_dump(mode="json"))),
+                              PlannedCandidates.model_json_schema())
+        raw = {f"form_{i+1}": draft_form(i, id=str(i)) for i in range(4)}
+        raw[last_slot] = draft_form(4, id=last_slot)
+        (tmp_path / f"{key}.json").write_text(json.dumps({"model": "synthetic", "output": raw}))
+        result = run_question_generation(question_input, replay=tmp_path)
+        assert [q.id for q in result.questions] == ["0", "1", "2", "3", last_slot]
+        assert result.raw_count == 5 and result.rejected_count == 0
