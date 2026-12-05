@@ -21,7 +21,8 @@ export function PlainSummary({ summary }: SummaryResponse) {
         <p className="text-sm text-stone-600 dark:text-stone-400">Shared with your clinician. Not a diagnosis or medical advice.</p>
       </header>
       <div className="space-y-5 px-5 py-4">
-        {sections.filter(([, items]) => items.length).map(([title, items]) => (
+        {sections.map(([title, items]): [string, string[]] => [title, [...new Set(items)]]) // one fact can back several fields
+          .filter(([, items]) => items.length).map(([title, items]) => (
           <section key={title}>
             <h3 className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-teal-800 dark:text-teal-300">{title}</h3>
             <ul className="space-y-1.5">
