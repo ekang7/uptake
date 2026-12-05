@@ -38,9 +38,9 @@ A milestone starts once every milestone in its `Depends on:` line meets its acce
 
 ## M3 — Vertical slice: outputs without follow-ups
 **Depends on:** M2
-- [ ] Summarizer → SOAP-shaped provider summary with sentence-level citations (SPEC §3[G])
-- [ ] Symptom timeline table + chart
-- [ ] Minimal UI: upload → pick conversations → view summary & timeline → PDF/JSON export
+- [x] Summarizer → SOAP-shaped provider summary with sentence-level citations (SPEC §3[G])
+- [x] Symptom timeline table + chart
+- [x] Minimal UI: upload → pick conversations → view summary & timeline → PDF/JSON export
 **Accept:** a fixture upload produces a summary in the browser where every HPI sentence links back to its source quote. O, A, P, and all `clinician_only` fields are empty (automated check).
 
 ## M4 — Completeness checker
