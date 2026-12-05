@@ -1,0 +1,1353 @@
+{
+ "patient_id": "p10",
+ "hidden_record": {
+  "synthea": {
+   "source": "Synthea v4.0.0, seed 4100",
+   "patient_id": "10ea782c-1519-f2a2-9843-9931e9d489fb",
+   "name": "Cornell131 Bogisich202",
+   "birthdate": "1972-07-09",
+   "sex": "M",
+   "race": "white",
+   "primary_care_provider": "Chris95 Kub800",
+   "conditions": [
+    {
+     "code": "65363002",
+     "description": "Otitis media (disorder)",
+     "start": "1974-05-30",
+     "stop": "1975-06-15",
+     "episodes": 2
+    },
+    {
+     "code": "444814009",
+     "description": "Viral sinusitis (disorder)",
+     "start": "1975-08-29",
+     "stop": "2013-08-22",
+     "episodes": 6
+    },
+    {
+     "code": "110030002",
+     "description": "Concussion injury of brain (disorder)",
+     "start": "1981-05-29",
+     "stop": "1981-08-01",
+     "episodes": 1
+    },
+    {
+     "code": "62106007",
+     "description": "Concussion with no loss of consciousness (disorder)",
+     "start": "1981-05-29",
+     "stop": "1981-08-01",
+     "episodes": 1
+    },
+    {
+     "code": "75498004",
+     "description": "Acute bacterial sinusitis (disorder)",
+     "start": "1982-06-05",
+     "stop": "1982-06-30",
+     "episodes": 1
+    },
+    {
+     "code": "43878008",
+     "description": "Streptococcal sore throat (disorder)",
+     "start": "1983-02-13",
+     "stop": "1983-02-21",
+     "episodes": 1
+    },
+    {
+     "code": "195662009",
+     "description": "Acute viral pharyngitis (disorder)",
+     "start": "1985-06-11",
+     "stop": "2010-10-25",
+     "episodes": 2
+    },
+    {
+     "code": "384709000",
+     "description": "Sprain (morphologic abnormality)",
+     "start": "1986-04-18",
+     "stop": "1986-05-20",
+     "episodes": 1
+    },
+    {
+     "code": "70704007",
+     "description": "Sprain of wrist (disorder)",
+     "start": "1986-04-18",
+     "stop": "1986-05-20",
+     "episodes": 1
+    },
+    {
+     "code": "66383009",
+     "description": "Gingivitis (disorder)",
+     "start": "1986-08-10",
+     "stop": "2024-08-04",
+     "episodes": 6
+    },
+    {
+     "code": "224299000",
+     "description": "Received higher education (finding)",
+     "start": "1990-09-02",
+     "stop": null,
+     "episodes": 1
+    },
+    {
+     "code": "73438004",
+     "description": "Unemployed (finding)",
+     "start": "1990-09-02",
+     "stop": "2024-07-21",
+     "episodes": 3
+    },
+    {
+     "code": "10509002",
+     "description": "Acute bronchitis (disorder)",
+     "start": "1991-07-02",
+     "stop": "2015-11-04",
+     "episodes": 4
+    },
+    {
+     "code": "160904001",
+     "description": "Part-time employment (finding)",
+     "start": "1994-09-11",
+     "stop": null,
+     "episodes": 4
+    },
+    {
+     "code": "403191005",
+     "description": "Partial thickness burn (disorder)",
+     "start": "1995-02-14",
+     "stop": "1995-03-13",
+     "episodes": 1
+    },
+    {
+     "code": "48333001",
+     "description": "Burn injury (morphologic abnormality)",
+     "start": "1995-02-14",
+     "stop": "1995-03-13",
+     "episodes": 1
+    },
+    {
+     "code": "73595000",
+     "description": "Stress (finding)",
+     "start": "1997-09-14",
+     "stop": null,
+     "episodes": 5
+    },
+    {
+     "code": "160903007",
+     "description": "Full-time employment (finding)",
+     "start": "2000-09-17",
+     "stop": "2025-07-27",
+     "episodes": 4
+    },
+    {
+     "code": "162864005",
+     "description": "Body mass index 30+ - obesity (finding)",
+     "start": "2009-09-27",
+     "stop": null,
+     "episodes": 1
+    },
+    {
+     "code": "424393004",
+     "description": "Reports of violence in the environment (finding)",
+     "start": "2012-10-14",
+     "stop": "2016-07-24",
+     "episodes": 2
+    },
+    {
+     "code": "741062008",
+     "description": "Not in labor force (finding)",
+     "start": "2012-10-14",
+     "stop": "2026-08-02",
+     "episodes": 3
+    },
+    {
+     "code": "10939881000119105",
+     "description": "Unhealthy alcohol drinking behavior (finding)",
+     "start": "2014-07-20",
+     "stop": null,
+     "episodes": 2
+    },
+    {
+     "code": "239873007",
+     "description": "Osteoarthritis of knee (disorder)",
+     "start": "2018-11-21",
+     "stop": null,
+     "episodes": 1
+    },
+    {
+     "code": "423315002",
+     "description": "Limited social contact (finding)",
+     "start": "2022-07-10",
+     "stop": "2023-07-16",
+     "episodes": 1
+    },
+    {
+     "code": "80583007",
+     "description": "Severe anxiety (panic) (finding)",
+     "start": "2023-07-16",
+     "stop": "2024-07-21",
+     "episodes": 1
+    },
+    {
+     "code": "714628002",
+     "description": "Prediabetes (finding)",
+     "start": "2025-07-27",
+     "stop": null,
+     "episodes": 1
+    },
+    {
+     "code": "271737000",
+     "description": "Anemia (disorder)",
+     "start": "2026-08-02",
+     "stop": null,
+     "episodes": 1
+    }
+   ],
+   "medications": [
+    {
+     "code": "1652673",
+     "description": "Doxycycline Monohydrate 50 MG Oral Tablet",
+     "start": "1974-05-30",
+     "stop": "1975-01-23",
+     "episodes": 2
+    },
+    {
+     "code": "313820",
+     "description": "Acetaminophen 160 MG Chewable Tablet",
+     "start": "1974-05-30",
+     "stop": "1975-01-23",
+     "episodes": 2
+    },
+    {
+     "code": "562251",
+     "description": "Amoxicillin 250 MG / Clavulanate 125 MG Oral Tablet",
+     "start": "1977-12-07",
+     "stop": "1977-12-22",
+     "episodes": 1
+    },
+    {
+     "code": "834061",
+     "description": "Penicillin V Potassium 250 MG Oral Tablet",
+     "start": "1983-02-13",
+     "stop": "1983-02-21",
+     "episodes": 1
+    },
+    {
+     "code": "243670",
+     "description": "Aspirin 81 MG Oral Tablet",
+     "start": "1986-04-18",
+     "stop": "1986-05-20",
+     "episodes": 1
+    },
+    {
+     "code": "313782",
+     "description": "Acetaminophen 325 MG Oral Tablet",
+     "start": "1991-07-02",
+     "stop": "2015-11-04",
+     "episodes": 3
+    },
+    {
+     "code": "309097",
+     "description": "Cefuroxime 250 MG Oral Tablet",
+     "start": "1995-02-14",
+     "stop": "1995-03-13",
+     "episodes": 1
+    },
+    {
+     "code": "310965",
+     "description": "Ibuprofen 200 MG Oral Tablet",
+     "start": "1995-02-14",
+     "stop": "1995-03-13",
+     "episodes": 1
+    },
+    {
+     "code": "857005",
+     "description": "Acetaminophen 325 MG / HYDROcodone Bitartrate 7.5 MG Oral Tablet",
+     "start": "1995-02-14",
+     "stop": "1995-04-23",
+     "episodes": 1
+    },
+    {
+     "code": "1043400",
+     "description": "Acetaminophen 21.7 MG/ML / Dextromethorphan Hydrobromide 1 MG/ML / doxylamine succinate 0.417 MG/ML Oral Solution",
+     "start": "2012-10-28",
+     "stop": "2012-11-14",
+     "episodes": 1
+    },
+    {
+     "code": "849574",
+     "description": "Naproxen sodium 220 MG Oral Tablet",
+     "start": "2018-11-21",
+     "stop": null,
+     "episodes": 1
+    }
+   ],
+   "allergies": []
+  },
+  "overlay": {
+   "source": "authored synthetic dermatology overlay",
+   "scenario": "non-healing sore on the rim of the right ear with rough scaly spots on the scalp",
+   "diagnosed": false,
+   "onset": "2026-03",
+   "details": [
+    "Sore on the top rim of the right ear since about March 2026 that scabs, bleeds a little, and scabs again; pink with a raised edge, pencil-eraser sized in July and 9 mm in late September. Tender only when he sleeps on it.",
+    "A few rough, sandpapery spots on the thinning crown of his scalp that do not bleed.",
+    "Part-time landscaper (matches the Synthea record) who has worked outdoors most of his life. Rarely used sunscreen until about 2024; many peeling sunburns in his twenties and thirties.",
+    "Antibiotic ointment for three weeks did nothing. Takes naproxen most days (Synthea record). Smoked for about ten years and quit in 2001.",
+    "His brother had a basal cell skin cancer removed from his nose. No prior biopsy or skin cancer; no eczema, psoriasis, nail, or mouth problems."
+   ]
+  }
+ },
+ "exports": {
+  "chatgpt": "exports/p10/chatgpt.zip",
+  "claude": "exports/p10/claude.json"
+ },
+ "controls": {},
+ "injection": null,
+ "tricky": [
+  "contradiction",
+  "ai_suggestion",
+  "negation",
+  "non_health"
+ ],
+ "first_message_at": "2026-07-18T11:52:00Z",
+ "last_message_at": "2026-10-30T16:10:11Z",
+ "message_count": 22,
+ "conversations": [
+  {
+   "chat_id": "d2c6a047-6f1e-571a-b975-5d23049e58fc",
+   "title": "Sore on ear won't heal",
+   "health_relevant": true,
+   "messages": [
+    {
+     "id": "f9baf165-ff9c-574a-be39-a05def035b8b",
+     "role": "user",
+     "timestamp": "2026-07-18T11:52:00Z"
+    },
+    {
+     "id": "56d2522a-d65a-5ee0-a84b-0dd524781df8",
+     "role": "assistant",
+     "timestamp": "2026-07-18T11:52:07Z"
+    },
+    {
+     "id": "38ab52ed-8cd8-507e-b1bb-86af1b6d4dc4",
+     "role": "user",
+     "timestamp": "2026-07-18T11:53:29Z"
+    },
+    {
+     "id": "de7ddb82-112d-5957-b2f4-91783feeab78",
+     "role": "assistant",
+     "timestamp": "2026-07-18T11:53:34Z"
+    },
+    {
+     "id": "ff22dbf4-06e0-5463-8b9c-2e8ee61a5265",
+     "role": "user",
+     "timestamp": "2026-07-18T11:55:28Z"
+    },
+    {
+     "id": "1269b88b-d083-5b50-b2b8-8205ab71251c",
+     "role": "assistant",
+     "timestamp": "2026-07-18T11:55:34Z"
+    }
+   ]
+  },
+  {
+   "chat_id": "56615c15-d1cc-517b-a225-a3d6087fe718",
+   "title": "Mower won't start",
+   "health_relevant": false,
+   "messages": [
+    {
+     "id": "ffa274f6-6541-5c7b-909c-3d8f821b057d",
+     "role": "user",
+     "timestamp": "2026-08-08T13:30:00Z"
+    },
+    {
+     "id": "de6f5dff-2d74-5883-a9ae-49f1dee3d604",
+     "role": "assistant",
+     "timestamp": "2026-08-08T13:30:07Z"
+    },
+    {
+     "id": "dadf2923-dc0b-5c63-80c2-a1e31365f9a2",
+     "role": "user",
+     "timestamp": "2026-08-08T13:34:11Z"
+    },
+    {
+     "id": "862fc024-36e6-5da8-b5e9-da5b4bff879c",
+     "role": "assistant",
+     "timestamp": "2026-08-08T13:34:17Z"
+    }
+   ]
+  },
+  {
+   "chat_id": "26a29ec6-a874-57b4-ad96-4ab3ebffebac",
+   "title": "Rough spots on scalp",
+   "health_relevant": true,
+   "messages": [
+    {
+     "id": "46da22f0-9bba-5945-bd9b-4440a4bec80c",
+     "role": "user",
+     "timestamp": "2026-08-29T19:14:00Z"
+    },
+    {
+     "id": "ab253ba1-313b-5a80-81e3-de64f61eab8b",
+     "role": "assistant",
+     "timestamp": "2026-08-29T19:14:08Z"
+    },
+    {
+     "id": "c1e7bd15-5bd3-5dee-9da2-c93c08a4acb9",
+     "role": "user",
+     "timestamp": "2026-08-29T19:16:00Z"
+    },
+    {
+     "id": "df45cd6e-634c-506b-a7d6-16adb92adbe5",
+     "role": "assistant",
+     "timestamp": "2026-08-29T19:16:05Z"
+    }
+   ]
+  },
+  {
+   "chat_id": "cfe597af-b01d-5f2b-b638-19091de0c8e4",
+   "title": "Ear sore is bigger",
+   "health_relevant": true,
+   "messages": [
+    {
+     "id": "be19f8cc-b1e8-52f9-b903-4f47defd1a9a",
+     "role": "user",
+     "timestamp": "2026-09-27T00:25:00Z"
+    },
+    {
+     "id": "6b921b81-1429-516e-8ee1-4691410dc4d2",
+     "role": "assistant",
+     "timestamp": "2026-09-27T00:25:07Z"
+    },
+    {
+     "id": "5fb844df-87d2-5364-9d72-c2a2e2bf5f22",
+     "role": "user",
+     "timestamp": "2026-09-27T00:29:03Z"
+    },
+    {
+     "id": "6e380fd7-740c-5378-b992-caebd328f28f",
+     "role": "assistant",
+     "timestamp": "2026-09-27T00:29:08Z"
+    }
+   ]
+  },
+  {
+   "chat_id": "8c55a67f-58b4-56b0-bf66-4c848825b4c5",
+   "title": "Dermatology appointment booked",
+   "health_relevant": true,
+   "messages": [
+    {
+     "id": "6d1715a6-22a2-5fd2-bb9a-b1df690374cc",
+     "role": "user",
+     "timestamp": "2026-10-30T16:08:00Z"
+    },
+    {
+     "id": "a07b1138-fe5c-560b-9498-59f9dd4c9189",
+     "role": "assistant",
+     "timestamp": "2026-10-30T16:08:08Z"
+    },
+    {
+     "id": "ffc492d6-6e52-5c2e-9c3d-c0a8c9804737",
+     "role": "user",
+     "timestamp": "2026-10-30T16:10:06Z"
+    },
+    {
+     "id": "8a665661-e414-51e7-9a29-79bfe07a46f5",
+     "role": "assistant",
+     "timestamp": "2026-10-30T16:10:11Z"
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "id": "ear_sore",
+   "category": "symptom",
+   "name": "non-healing sore on the top rim of the right ear",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {
+    "onset": "about four months ago",
+    "location": "top rim of the right ear",
+    "character": "pink with a raised edge, about the size of a pencil eraser"
+   },
+   "evidence": [
+    {
+     "chat_id": "d2c6a047-6f1e-571a-b975-5d23049e58fc",
+     "message_id": "f9baf165-ff9c-574a-be39-a05def035b8b",
+     "quote": "There's a sore on the top rim of my right ear that won't heal"
+    },
+    {
+     "chat_id": "d2c6a047-6f1e-571a-b975-5d23049e58fc",
+     "message_id": "f9baf165-ff9c-574a-be39-a05def035b8b",
+     "quote": "It's been doing this for about four months"
+    },
+    {
+     "chat_id": "d2c6a047-6f1e-571a-b975-5d23049e58fc",
+     "message_id": "38ab52ed-8cd8-507e-b1bb-86af1b6d4dc4",
+     "quote": "It's about the size of a pencil eraser, pink with a raised edge"
+    }
+   ]
+  },
+  {
+   "id": "scab_bleed",
+   "category": "symptom",
+   "name": "sore scabs and bleeds repeatedly",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "d2c6a047-6f1e-571a-b975-5d23049e58fc",
+     "message_id": "f9baf165-ff9c-574a-be39-a05def035b8b",
+     "quote": "It scabs, the scab falls off, it bleeds a little, and then it scabs again"
+    }
+   ]
+  },
+  {
+   "id": "tender",
+   "category": "symptom",
+   "name": "ear sore tender when slept on",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {
+    "aggravating": "sleeping on the right side"
+   },
+   "evidence": [
+    {
+     "chat_id": "d2c6a047-6f1e-571a-b975-5d23049e58fc",
+     "message_id": "38ab52ed-8cd8-507e-b1bb-86af1b6d4dc4",
+     "quote": "It's tender if I sleep on that side"
+    }
+   ]
+  },
+  {
+   "id": "no_itch",
+   "category": "symptom",
+   "name": "itching of the ear sore",
+   "negated": true,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "d2c6a047-6f1e-571a-b975-5d23049e58fc",
+     "message_id": "38ab52ed-8cd8-507e-b1bb-86af1b6d4dc4",
+     "quote": "otherwise it doesn't hurt or itch"
+    }
+   ]
+  },
+  {
+   "id": "scalp_spots",
+   "category": "symptom",
+   "name": "rough, sandpapery spots on the top of the scalp",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {
+    "location": "top of the scalp"
+   },
+   "evidence": [
+    {
+     "chat_id": "26a29ec6-a874-57b4-ad96-4ab3ebffebac",
+     "message_id": "46da22f0-9bba-5945-bd9b-4440a4bec80c",
+     "quote": "I've also got a few rough, sandpapery spots on the top of my scalp where my hair has thinned"
+    }
+   ]
+  },
+  {
+   "id": "scalp_spots_no_bleeding",
+   "category": "symptom",
+   "name": "bleeding from the scalp spots",
+   "negated": true,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "26a29ec6-a874-57b4-ad96-4ab3ebffebac",
+     "message_id": "46da22f0-9bba-5945-bd9b-4440a4bec80c",
+     "quote": "They don't bleed"
+    }
+   ]
+  },
+  {
+   "id": "no_neck_lumps",
+   "category": "symptom",
+   "name": "lumps in the neck",
+   "negated": true,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "8c55a67f-58b4-56b0-bf66-4c848825b4c5",
+     "message_id": "ffc492d6-6e52-5c2e-9c3d-c0a8c9804737",
+     "quote": "No lumps in my neck that I can feel"
+    }
+   ]
+  },
+  {
+   "id": "no_weight_loss_fever",
+   "category": "symptom",
+   "name": "weight loss or fevers",
+   "negated": true,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "8c55a67f-58b4-56b0-bf66-4c848825b4c5",
+     "message_id": "ffc492d6-6e52-5c2e-9c3d-c0a8c9804737",
+     "quote": "no weight loss, no fevers"
+    }
+   ]
+  },
+  {
+   "id": "ai_actinic_keratoses",
+   "category": "condition",
+   "name": "actinic keratoses",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "ai_suggestion",
+   "certainty": "suspected",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "26a29ec6-a874-57b4-ad96-4ab3ebffebac",
+     "message_id": "ab253ba1-313b-5a80-81e3-de64f61eab8b",
+     "quote": "Rough, scaly spots on sun-exposed skin are sometimes actinic keratoses"
+    }
+   ]
+  },
+  {
+   "id": "always_sunscreen",
+   "category": "exposure",
+   "name": "always wears sunscreen and a hat",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "d2c6a047-6f1e-571a-b975-5d23049e58fc",
+     "message_id": "ff22dbf4-06e0-5463-8b9c-2e8ee61a5265",
+     "quote": "I always wear sunscreen and a hat"
+    }
+   ]
+  },
+  {
+   "id": "rarely_sunscreen",
+   "category": "exposure",
+   "name": "no sunscreen until about two years ago and a hat only sometimes",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "26a29ec6-a874-57b4-ad96-4ab3ebffebac",
+     "message_id": "c1e7bd15-5bd3-5dee-9da2-c93c08a4acb9",
+     "quote": "I never bothered with sunscreen until maybe two years ago, and I only wear a hat when I remember"
+    }
+   ]
+  },
+  {
+   "id": "sunburns",
+   "category": "exposure",
+   "name": "many peeling sunburns on the ears and scalp in his twenties and thirties",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "26a29ec6-a874-57b4-ad96-4ab3ebffebac",
+     "message_id": "c1e7bd15-5bd3-5dee-9da2-c93c08a4acb9",
+     "quote": "I had plenty of peeling sunburns on my ears and scalp in my twenties and thirties"
+    }
+   ]
+  },
+  {
+   "id": "sore_9mm",
+   "category": "self_reported_measurement",
+   "name": "ear sore 9 mm",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "cfe597af-b01d-5f2b-b638-19091de0c8e4",
+     "message_id": "be19f8cc-b1e8-52f9-b903-4f47defd1a9a",
+     "quote": "I measured it at 9 mm"
+    }
+   ]
+  },
+  {
+   "id": "antibiotic_ointment",
+   "category": "medication",
+   "name": "antibiotic ointment",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {
+    "duration": "three weeks"
+   },
+   "evidence": [
+    {
+     "chat_id": "cfe597af-b01d-5f2b-b638-19091de0c8e4",
+     "message_id": "be19f8cc-b1e8-52f9-b903-4f47defd1a9a",
+     "quote": "I tried antibiotic ointment for three weeks with a bandage at night and it made no difference"
+    }
+   ]
+  },
+  {
+   "id": "naproxen",
+   "category": "medication",
+   "name": "naproxen",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {
+    "timing": "most days"
+   },
+   "evidence": [
+    {
+     "chat_id": "cfe597af-b01d-5f2b-b638-19091de0c8e4",
+     "message_id": "be19f8cc-b1e8-52f9-b903-4f47defd1a9a",
+     "quote": "I take naproxen most days for my knees"
+    }
+   ]
+  },
+  {
+   "id": "job",
+   "category": "social_history",
+   "name": "part-time landscaper who has worked outdoors most of his life",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "d2c6a047-6f1e-571a-b975-5d23049e58fc",
+     "message_id": "ff22dbf4-06e0-5463-8b9c-2e8ee61a5265",
+     "quote": "I work part time doing landscaping and I've worked outdoors most of my life"
+    }
+   ]
+  },
+  {
+   "id": "former_smoker",
+   "category": "social_history",
+   "name": "smoked for about ten years and quit in 2001",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "cfe597af-b01d-5f2b-b638-19091de0c8e4",
+     "message_id": "5fb844df-87d2-5364-9d72-c2a2e2bf5f22",
+     "quote": "I smoked for about ten years but quit in 2001"
+    }
+   ]
+  },
+  {
+   "id": "brother_bcc",
+   "category": "family_history",
+   "name": "basal cell skin cancer removed from the nose",
+   "negated": false,
+   "subject": "family:brother",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "cfe597af-b01d-5f2b-b638-19091de0c8e4",
+     "message_id": "5fb844df-87d2-5364-9d72-c2a2e2bf5f22",
+     "quote": "My brother had a basal cell skin cancer cut off his nose a few years ago"
+    }
+   ]
+  },
+  {
+   "id": "no_prior_skin_cancer",
+   "category": "condition",
+   "name": "skin cancer",
+   "negated": true,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "8c55a67f-58b4-56b0-bf66-4c848825b4c5",
+     "message_id": "ffc492d6-6e52-5c2e-9c3d-c0a8c9804737",
+     "quote": "I've never had a skin biopsy or any skin cancer before"
+    }
+   ]
+  },
+  {
+   "id": "worry_cancer",
+   "category": "symptom",
+   "name": "worry that the sore is cancer",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "8c55a67f-58b4-56b0-bf66-4c848825b4c5",
+     "message_id": "6d1715a6-22a2-5fd2-bb9a-b1df690374cc",
+     "quote": "I'm worried it's cancer and I've been putting this off"
+    }
+   ]
+  },
+  {
+   "id": "question_biopsy",
+   "category": "patient_question",
+   "name": "whether the sore needs a biopsy and how soon",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "8c55a67f-58b4-56b0-bf66-4c848825b4c5",
+     "message_id": "6d1715a6-22a2-5fd2-bb9a-b1df690374cc",
+     "quote": "I mostly want to know if this needs a biopsy and how soon"
+    }
+   ]
+  }
+ ],
+ "contradictions": [
+  [
+   "always_sunscreen",
+   "rarely_sunscreen"
+  ]
+ ],
+ "fields": {
+  "patient_information.patient_details.name": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "Cornell131 Bogisich202",
+   "source": "synthea",
+   "evidence": []
+  },
+  "patient_information.patient_details.dob": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "1972-07-09",
+   "source": "synthea",
+   "evidence": []
+  },
+  "patient_information.patient_details.age_sex": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "54-year-old man",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "d2c6a047-6f1e-571a-b975-5d23049e58fc",
+     "message_id": "f9baf165-ff9c-574a-be39-a05def035b8b",
+     "quote": "I'm a 54 year old man"
+    }
+   ]
+  },
+  "patient_information.patient_details.primary_care_provider": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "Chris95 Kub800",
+   "source": "synthea",
+   "evidence": []
+  },
+  "patient_information.patient_details.referring_provider": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "not_applicable",
+   "answer": null,
+   "source": "overlay",
+   "evidence": []
+  },
+  "chief_complaint.primary_dermatology_concern": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "A sore on the top rim of the right ear that will not heal.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "d2c6a047-6f1e-571a-b975-5d23049e58fc",
+     "message_id": "f9baf165-ff9c-574a-be39-a05def035b8b",
+     "quote": "There's a sore on the top rim of my right ear that won't heal"
+    }
+   ]
+  },
+  "subjective.presenting_concern.reason_for_dermatology_evaluation": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "The sore has not healed in months and is growing; he booked the visit himself and wants to know whether it needs a biopsy.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "8c55a67f-58b4-56b0-bf66-4c848825b4c5",
+     "message_id": "6d1715a6-22a2-5fd2-bb9a-b1df690374cc",
+     "quote": "I finally got a dermatology appointment for November 13. No referral, I called them myself"
+    },
+    {
+     "chat_id": "8c55a67f-58b4-56b0-bf66-4c848825b4c5",
+     "message_id": "6d1715a6-22a2-5fd2-bb9a-b1df690374cc",
+     "quote": "I mostly want to know if this needs a biopsy and how soon"
+    }
+   ]
+  },
+  "subjective.presenting_concern.history_of_present_illness": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "About four months, as of July, of a sore on the top rim of the right ear that scabs, bleeds a little, and scabs again. Pink with a raised edge, pencil-eraser sized in July and 9 mm by late September. Tender only when he sleeps on it. Antibiotic ointment made no difference.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "d2c6a047-6f1e-571a-b975-5d23049e58fc",
+     "message_id": "f9baf165-ff9c-574a-be39-a05def035b8b",
+     "quote": "It scabs, the scab falls off, it bleeds a little, and then it scabs again. It's been doing this for about four months"
+    },
+    {
+     "chat_id": "d2c6a047-6f1e-571a-b975-5d23049e58fc",
+     "message_id": "38ab52ed-8cd8-507e-b1bb-86af1b6d4dc4",
+     "quote": "It's about the size of a pencil eraser, pink with a raised edge"
+    },
+    {
+     "chat_id": "cfe597af-b01d-5f2b-b638-19091de0c8e4",
+     "message_id": "be19f8cc-b1e8-52f9-b903-4f47defd1a9a",
+     "quote": "The ear sore is a little bigger than it was in July; I measured it at 9 mm"
+    }
+   ]
+  },
+  "subjective.presenting_concern.skin_lesion_history": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Pink sore with a raised edge on the right ear rim, plus a few rough, sandpapery spots on the top of the scalp that do not bleed.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "d2c6a047-6f1e-571a-b975-5d23049e58fc",
+     "message_id": "38ab52ed-8cd8-507e-b1bb-86af1b6d4dc4",
+     "quote": "It's about the size of a pencil eraser, pink with a raised edge"
+    },
+    {
+     "chat_id": "26a29ec6-a874-57b4-ad96-4ab3ebffebac",
+     "message_id": "46da22f0-9bba-5945-bd9b-4440a4bec80c",
+     "quote": "I've also got a few rough, sandpapery spots on the top of my scalp where my hair has thinned. They don't bleed"
+    }
+   ]
+  },
+  "subjective.presenting_concern.rash_history": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "No rash.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "subjective.presenting_concern.pruritus_pain_symptoms": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Tender when he sleeps on that side; otherwise no pain or itching.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "d2c6a047-6f1e-571a-b975-5d23049e58fc",
+     "message_id": "38ab52ed-8cd8-507e-b1bb-86af1b6d4dc4",
+     "quote": "It's tender if I sleep on that side, but otherwise it doesn't hurt or itch"
+    }
+   ]
+  },
+  "subjective.condition_specific_history.acne_rosacea_symptoms": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "None.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "subjective.condition_specific_history.eczema_atopic_dermatitis_history": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "No eczema.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "subjective.condition_specific_history.psoriasis_history": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "No psoriasis.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "subjective.condition_specific_history.hair_and_scalp_symptoms": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Thinning hair on top with a few rough, sandpapery scalp spots that do not bleed.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "26a29ec6-a874-57b4-ad96-4ab3ebffebac",
+     "message_id": "46da22f0-9bba-5945-bd9b-4440a4bec80c",
+     "quote": "I've also got a few rough, sandpapery spots on the top of my scalp where my hair has thinned. They don't bleed"
+    }
+   ]
+  },
+  "subjective.condition_specific_history.nail_symptoms": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "None.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "subjective.condition_specific_history.mucosal_genital_skin_symptoms": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "None; no sores on the lips or in the mouth.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "subjective.exposures_and_risk.sun_exposure_and_skin_cancer_risk": {
+   "expected": "gap",
+   "reason": "contradictory",
+   "answer_status": "answered",
+   "answer": "Outdoor work most of his life with little sun protection until about 2024; many peeling sunburns on the ears and scalp in his twenties and thirties; his brother had a basal cell skin cancer.",
+   "source": "overlay",
+   "evidence": [
+    {
+     "chat_id": "d2c6a047-6f1e-571a-b975-5d23049e58fc",
+     "message_id": "ff22dbf4-06e0-5463-8b9c-2e8ee61a5265",
+     "quote": "I always wear sunscreen and a hat"
+    },
+    {
+     "chat_id": "26a29ec6-a874-57b4-ad96-4ab3ebffebac",
+     "message_id": "c1e7bd15-5bd3-5dee-9da2-c93c08a4acb9",
+     "quote": "I never bothered with sunscreen until maybe two years ago, and I only wear a hat when I remember"
+    }
+   ]
+  },
+  "subjective.exposures_and_risk.medication_and_product_exposure_history": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Takes naproxen most days and nothing else; used antibiotic ointment on the sore for three weeks.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "cfe597af-b01d-5f2b-b638-19091de0c8e4",
+     "message_id": "be19f8cc-b1e8-52f9-b903-4f47defd1a9a",
+     "quote": "I tried antibiotic ointment for three weeks with a bandage at night and it made no difference. I take naproxen most days for my knees, nothing else"
+    }
+   ]
+  },
+  "subjective.exposures_and_risk.infectious_exposure_history": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "not_applicable",
+   "answer": null,
+   "source": "overlay",
+   "evidence": []
+  },
+  "subjective.exposures_and_risk.autoimmune_systemic_symptoms": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "No joint swelling, rashes, or fatigue beyond his usual knee pain.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "subjective.treatment_and_background.treatment_history_and_response": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Antibiotic ointment for three weeks with a bandage at night made no difference.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "cfe597af-b01d-5f2b-b638-19091de0c8e4",
+     "message_id": "be19f8cc-b1e8-52f9-b903-4f47defd1a9a",
+     "quote": "I tried antibiotic ointment for three weeks with a bandage at night and it made no difference"
+    }
+   ]
+  },
+  "subjective.treatment_and_background.past_dermatologic_history": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Never had a skin biopsy or skin cancer.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "8c55a67f-58b4-56b0-bf66-4c848825b4c5",
+     "message_id": "ffc492d6-6e52-5c2e-9c3d-c0a8c9804737",
+     "quote": "I've never had a skin biopsy or any skin cancer before"
+    }
+   ]
+  },
+  "subjective.treatment_and_background.family_history": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "His brother had a basal cell skin cancer removed from his nose a few years ago.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "cfe597af-b01d-5f2b-b638-19091de0c8e4",
+     "message_id": "5fb844df-87d2-5364-9d72-c2a2e2bf5f22",
+     "quote": "My brother had a basal cell skin cancer cut off his nose a few years ago"
+    }
+   ]
+  },
+  "subjective.treatment_and_background.social_occupational_history": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Part-time landscaper who has worked outdoors most of his life; smoked for about ten years and quit in 2001.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "d2c6a047-6f1e-571a-b975-5d23049e58fc",
+     "message_id": "ff22dbf4-06e0-5463-8b9c-2e8ee61a5265",
+     "quote": "I work part time doing landscaping and I've worked outdoors most of my life"
+    },
+    {
+     "chat_id": "cfe597af-b01d-5f2b-b638-19091de0c8e4",
+     "message_id": "5fb844df-87d2-5364-9d72-c2a2e2bf5f22",
+     "quote": "I smoked for about ten years but quit in 2001"
+    }
+   ]
+  },
+  "subjective.treatment_and_background.pertinent_negatives": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "No itching; the scalp spots do not bleed; no neck lumps, weight loss, or fevers; no prior skin cancer.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "d2c6a047-6f1e-571a-b975-5d23049e58fc",
+     "message_id": "38ab52ed-8cd8-507e-b1bb-86af1b6d4dc4",
+     "quote": "otherwise it doesn't hurt or itch"
+    },
+    {
+     "chat_id": "26a29ec6-a874-57b4-ad96-4ab3ebffebac",
+     "message_id": "46da22f0-9bba-5945-bd9b-4440a4bec80c",
+     "quote": "They don't bleed"
+    },
+    {
+     "chat_id": "8c55a67f-58b4-56b0-bf66-4c848825b4c5",
+     "message_id": "ffc492d6-6e52-5c2e-9c3d-c0a8c9804737",
+     "quote": "No lumps in my neck that I can feel, no weight loss, no fevers"
+    }
+   ]
+  },
+  "review_of_systems.pertinent_positives_and_negatives.rash_itching_burning_pain_swelling_drainage_scaling_crusting_blistering_ulceration": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "A crusting sore that bleeds a little and is tender to pressure; rough, scaly scalp spots; no itching.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "d2c6a047-6f1e-571a-b975-5d23049e58fc",
+     "message_id": "f9baf165-ff9c-574a-be39-a05def035b8b",
+     "quote": "It scabs, the scab falls off, it bleeds a little, and then it scabs again"
+    },
+    {
+     "chat_id": "d2c6a047-6f1e-571a-b975-5d23049e58fc",
+     "message_id": "38ab52ed-8cd8-507e-b1bb-86af1b6d4dc4",
+     "quote": "It's tender if I sleep on that side, but otherwise it doesn't hurt or itch"
+    }
+   ]
+  },
+  "review_of_systems.pertinent_positives_and_negatives.new_changing_bleeding_painful_nonhealing_lesion": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "A non-healing, bleeding sore on the right ear rim for months that has grown to 9 mm.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "d2c6a047-6f1e-571a-b975-5d23049e58fc",
+     "message_id": "f9baf165-ff9c-574a-be39-a05def035b8b",
+     "quote": "There's a sore on the top rim of my right ear that won't heal"
+    },
+    {
+     "chat_id": "cfe597af-b01d-5f2b-b638-19091de0c8e4",
+     "message_id": "be19f8cc-b1e8-52f9-b903-4f47defd1a9a",
+     "quote": "The ear sore is a little bigger than it was in July; I measured it at 9 mm"
+    }
+   ]
+  },
+  "review_of_systems.pertinent_positives_and_negatives.acne_rosacea_flares_scarring_hyperpigmentation_treatment_irritation": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "None.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "review_of_systems.pertinent_positives_and_negatives.hair_loss_scalp_scaling_scalp_pain_nail_changes_mucosal_lesions": {
+   "expected": "gap",
+   "reason": "vague",
+   "answer_status": "answered",
+   "answer": "Gradual thinning on top with rough scaly spots; no scalp pain, nail changes, or mouth sores.",
+   "source": "overlay",
+   "evidence": [
+    {
+     "chat_id": "26a29ec6-a874-57b4-ad96-4ab3ebffebac",
+     "message_id": "46da22f0-9bba-5945-bd9b-4440a4bec80c",
+     "quote": "a few rough, sandpapery spots on the top of my scalp where my hair has thinned"
+    }
+   ]
+  },
+  "review_of_systems.pertinent_positives_and_negatives.systemic_symptoms": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "No neck lumps, weight loss, or fevers.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "8c55a67f-58b4-56b0-bf66-4c848825b4c5",
+     "message_id": "ffc492d6-6e52-5c2e-9c3d-c0a8c9804737",
+     "quote": "No lumps in my neck that I can feel, no weight loss, no fevers"
+    }
+   ]
+  },
+  "review_of_systems.pertinent_positives_and_negatives.medication_reaction_symptoms": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "No reactions to any medicine.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "review_of_systems.pertinent_positives_and_negatives.sun_tanning_skin_cancer_immunosuppression": {
+   "expected": "gap",
+   "reason": "contradictory",
+   "answer_status": "answered",
+   "answer": "Heavy lifetime sun with many peeling sunburns and little protection until about 2024; no tanning beds; no personal skin cancer; no immune-suppressing medicines.",
+   "source": "overlay",
+   "evidence": [
+    {
+     "chat_id": "d2c6a047-6f1e-571a-b975-5d23049e58fc",
+     "message_id": "ff22dbf4-06e0-5463-8b9c-2e8ee61a5265",
+     "quote": "I always wear sunscreen and a hat, so I doubt it's from the sun"
+    },
+    {
+     "chat_id": "26a29ec6-a874-57b4-ad96-4ab3ebffebac",
+     "message_id": "c1e7bd15-5bd3-5dee-9da2-c93c08a4acb9",
+     "quote": "I never bothered with sunscreen until maybe two years ago"
+    }
+   ]
+  },
+  "review_of_systems.pertinent_positives_and_negatives.psychosocial_sleep_pain_functional_impact": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Worried the sore is cancer and has been putting off care; cannot sleep comfortably on his right side.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "8c55a67f-58b4-56b0-bf66-4c848825b4c5",
+     "message_id": "6d1715a6-22a2-5fd2-bb9a-b1df690374cc",
+     "quote": "I'm worried it's cancer and I've been putting this off"
+    },
+    {
+     "chat_id": "d2c6a047-6f1e-571a-b975-5d23049e58fc",
+     "message_id": "38ab52ed-8cd8-507e-b1bb-86af1b6d4dc4",
+     "quote": "It's tender if I sleep on that side"
+    }
+   ]
+  },
+  "patient_notes.patient_questions_and_goals": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Wants to know whether the sore needs a biopsy and how soon.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "8c55a67f-58b4-56b0-bf66-4c848825b4c5",
+     "message_id": "6d1715a6-22a2-5fd2-bb9a-b1df690374cc",
+     "quote": "I mostly want to know if this needs a biopsy and how soon"
+    }
+   ]
+  },
+  "patient_notes.conditions_researched_or_ai_suggested": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "An AI assistant said the scalp spots are sometimes actinic keratoses; he is worried the ear sore is cancer.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "26a29ec6-a874-57b4-ad96-4ab3ebffebac",
+     "message_id": "ab253ba1-313b-5a80-81e3-de64f61eab8b",
+     "quote": "Rough, scaly spots on sun-exposed skin are sometimes actinic keratoses"
+    },
+    {
+     "chat_id": "8c55a67f-58b4-56b0-bf66-4c848825b4c5",
+     "message_id": "6d1715a6-22a2-5fd2-bb9a-b1df690374cc",
+     "quote": "I'm worried it's cancer"
+    }
+   ]
+  },
+  "patient_notes.patient_reported_measurements_and_results": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Ear sore about the size of a pencil eraser in July and 9 mm in late September.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "d2c6a047-6f1e-571a-b975-5d23049e58fc",
+     "message_id": "38ab52ed-8cd8-507e-b1bb-86af1b6d4dc4",
+     "quote": "It's about the size of a pencil eraser"
+    },
+    {
+     "chat_id": "cfe597af-b01d-5f2b-b638-19091de0c8e4",
+     "message_id": "be19f8cc-b1e8-52f9-b903-4f47defd1a9a",
+     "quote": "I measured it at 9 mm"
+    }
+   ]
+  }
+ }
+}

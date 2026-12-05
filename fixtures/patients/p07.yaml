@@ -1,0 +1,320 @@
+# p07: persistent facial redness with flushing; he first says he has put nothing on it, then reports months of steroid cream.
+overlay:
+  scenario: persistent central facial redness with flushing, small bumps, and gritty eyes
+  diagnosed: false
+  onset: "2025-07"
+  details:
+    - Cheeks and nose red most of the time since about mid 2025, with small bumps that come and go and no blackheads. Flushes with red wine, spicy food, and coming in from the cold; burns more than it itches.
+    - Gritty, dry eyes and red eyelid edges most days; no vision change.
+    - Has applied his wife's hydrocortisone cream to his cheeks nightly since about May 2026; redness now rebounds when he skips a day. Washes with bar soap.
+    - Out of work since April 2025 (matches the Synthea record); yard work and fishing most days without sunscreen. About two glasses of wine on weekends; never smoked.
+    - His father had a red, bumpy nose late in life. Teenage acne; no eczema, psoriasis, hair, nail, or mouth problems; no skin cancer.
+tricky: [contradiction, ai_suggestion, negation, non_health]
+conversations:
+  - key: face
+    title: Red face that won't go away
+    health: true
+    start: "2026-07-03T00:41:00Z"
+    messages:
+      - u: |-
+          49 year old man here. My cheeks and nose have been red pretty much all the time for the last year or so, and I get small pimple-like bumps on my cheeks that come and go. It's not like the acne I had as a kid, there are no blackheads. What is this?
+      - a: |-
+          Persistent redness of the central face with bumps that come and go is sometimes a condition called rosacea. Other possibilities include seborrheic dermatitis or a reaction to something applied to the skin. I can't diagnose this. Two questions that would help: does anything seem to set it off, and have you put anything on it?
+      - u: |-
+          It flushes hot when I drink red wine, eat spicy food, or come inside from the cold. It burns more than it itches. And no, I haven't put anything on it at all, I just wash with bar soap.
+      - a: |-
+          Those triggers are worth writing down for a clinician. A simple diary of flushing episodes and what came before them can be useful at an appointment.
+  - key: eyes
+    title: Gritty eyes
+    health: true
+    start: "2026-08-09T13:17:00Z"
+    messages:
+      - u: |-
+          Is it related that my eyes feel gritty and dry most days? My eyelids get red along the edges too.
+      - a: |-
+          Eye symptoms can accompany some facial skin conditions, and they are worth mentioning to both a dermatologist and an eye doctor. Have you noticed any change in your vision or any eye pain?
+      - u: |-
+          No vision changes and no eye pain, just the gritty feeling. I also don't have any rash on my scalp or body, it's only the face.
+      - a: |-
+          Good to know. Mention the eye symptoms at your visit even if they seem minor.
+  - key: draft
+    title: Fantasy football draft order
+    health: false
+    start: "2026-08-25T23:50:00Z"
+    messages:
+      - u: |-
+          Ten-team fantasy league, I have the sixth pick. Running back or wide receiver first?
+      - a: |-
+          At pick six in a ten-team league, take the best available of the two; the top tier of both positions is usually gone by pick five. If your league awards a full point per reception, lean wide receiver.
+      - u: |-
+          It's half a point per catch.
+      - a: |-
+          Then it's close to even. Take whichever top-six player falls to you, and take the other position in round two.
+  - key: cream
+    title: Redness comes back worse
+    health: true
+    start: "2026-09-14T02:05:00Z"
+    messages:
+      - u: |-
+          I should mention I've actually been using my wife's hydrocortisone cream on my cheeks every night since about May. It helped for the first couple of weeks, but now the redness comes back worse whenever I skip a day.
+      - a: |-
+          Thank you for telling me, because that is important for a dermatologist to know. Bring the tube so they can see the exact product and strength, and tell them how long you have used it. Is there anything in your daily routine that exposes your face to sun, wind, or heat?
+      - u: |-
+          I was laid off in April last year, so I've been doing a lot of yard work and fishing, out in the sun most days without sunscreen. I drink maybe two glasses of wine on weekends. Never smoked.
+      - a: |-
+          Sun exposure and alcohol are both worth listing with your other triggers.
+      - u: |-
+          My father had a big red bumpy nose in his later years. Nobody ever called it anything.
+      - a: |-
+          That family detail is worth passing along too.
+  - key: appt
+    title: Dermatologist next week
+    health: true
+    start: "2026-10-19T17:33:00Z"
+    messages:
+      - u: |-
+          I see a dermatologist on October 30. My wife pushed me to go because I've been avoiding going out; people keep asking if I'm sunburned or if I've been drinking. I want to know whether the redness is permanent and what I should stop putting on my face.
+      - a: |-
+          Those are good questions to lead with. Also bring your trigger notes, the cream, and your soap. Do you take any regular medicines, and have you had other symptoms such as fevers or joint pain?
+      - u: |-
+          No prescription medicines. I take ibuprofen now and then for my back. No allergies to any medicine that I know of. I haven't had fevers or joint pain.
+      - a: |-
+          That's everything a first visit usually needs. Good luck on the 30th.
+facts:
+  - key: facial_redness
+    category: symptom
+    name: persistent redness of the cheeks and nose
+    attributes: {onset: the last year or so, location: cheeks and nose, aggravating: "red wine, spicy food, coming inside from the cold"}
+    evidence:
+      - [face.1, "My cheeks and nose have been red pretty much all the time for the last year or so"]
+      - [face.3, "It flushes hot when I drink red wine, eat spicy food, or come inside from the cold"]
+  - key: cheek_bumps
+    category: symptom
+    name: small pimple-like bumps on the cheeks that come and go
+    evidence:
+      - [face.1, "I get small pimple-like bumps on my cheeks that come and go"]
+  - key: burning
+    category: symptom
+    name: facial burning
+    attributes: {character: burns more than it itches}
+    evidence:
+      - [face.3, "It burns more than it itches"]
+  - key: no_blackheads
+    category: symptom
+    name: blackheads
+    negated: true
+    evidence:
+      - [face.1, "there are no blackheads"]
+  - key: gritty_eyes
+    category: symptom
+    name: gritty, dry eyes with red eyelid edges
+    evidence:
+      - [eyes.1, "my eyes feel gritty and dry most days"]
+      - [eyes.1, "My eyelids get red along the edges too"]
+  - key: no_vision_change
+    category: symptom
+    name: vision changes
+    negated: true
+    evidence:
+      - [eyes.3, "No vision changes and no eye pain"]
+  - key: no_body_rash
+    category: symptom
+    name: rash on the scalp or body
+    negated: true
+    evidence:
+      - [eyes.3, "I also don't have any rash on my scalp or body"]
+  - key: no_fever_joint_pain
+    category: symptom
+    name: fevers or joint pain
+    negated: true
+    evidence:
+      - [appt.3, "I haven't had fevers or joint pain"]
+  - key: rebound_redness
+    category: symptom
+    name: redness returns worse when the cream is skipped
+    evidence:
+      - [cream.1, "now the redness comes back worse whenever I skip a day"]
+  - key: ai_rosacea
+    category: condition
+    name: rosacea
+    asserted_by: ai_suggestion
+    certainty: suspected
+    evidence:
+      - [face.2, "is sometimes a condition called rosacea"]
+  - key: no_topical_treatment
+    category: medication
+    name: anything applied to the face
+    negated: true
+    evidence:
+      - [face.3, "I haven't put anything on it at all"]
+  - key: hydrocortisone
+    category: medication
+    name: hydrocortisone cream
+    attributes: {onset: about May, location: cheeks, timing: every night}
+    evidence:
+      - [cream.1, "I've actually been using my wife's hydrocortisone cream on my cheeks every night since about May"]
+  - key: ibuprofen
+    category: medication
+    name: ibuprofen
+    attributes: {timing: now and then}
+    evidence:
+      - [appt.3, "I take ibuprofen now and then for my back"]
+  - key: no_drug_allergy
+    category: allergy
+    name: medication allergy
+    negated: true
+    evidence:
+      - [appt.3, "No allergies to any medicine that I know of"]
+  - key: bar_soap
+    category: exposure
+    name: washes his face with bar soap
+    evidence:
+      - [face.3, "I just wash with bar soap"]
+  - key: sun_exposure
+    category: exposure
+    name: outdoors most days without sunscreen
+    evidence:
+      - [cream.3, "out in the sun most days without sunscreen"]
+  - key: unemployed
+    category: social_history
+    name: laid off in April last year
+    evidence:
+      - [cream.3, "I was laid off in April last year"]
+  - key: alcohol
+    category: social_history
+    name: about two glasses of wine on weekends
+    evidence:
+      - [cream.3, "I drink maybe two glasses of wine on weekends"]
+  - key: never_smoked
+    category: social_history
+    name: smoking
+    negated: true
+    evidence:
+      - [cream.3, "Never smoked"]
+  - key: father_nose
+    category: family_history
+    name: red, bumpy nose in later life
+    subject: "family:father"
+    evidence:
+      - [cream.5, "My father had a big red bumpy nose in his later years"]
+  - key: question_permanent
+    category: patient_question
+    name: whether the redness is permanent
+    evidence:
+      - [appt.1, "I want to know whether the redness is permanent"]
+  - key: question_stop
+    category: patient_question
+    name: what he should stop putting on his face
+    evidence:
+      - [appt.1, "what I should stop putting on my face"]
+contradictions:
+  - [no_topical_treatment, hydrocortisone]
+fields:
+  age_sex:
+    known: 49-year-old man
+    evidence: [[face.1, "49 year old man here"]]
+  referring_provider: {gap: missing, status: not_applicable}
+  primary_dermatology_concern:
+    known: Cheeks and nose that are red nearly all the time, with small bumps that come and go.
+    evidence: [[face.1, "My cheeks and nose have been red pretty much all the time for the last year or so, and I get small pimple-like bumps on my cheeks that come and go"]]
+  reason_for_dermatology_evaluation:
+    known: His wife pushed him to go; he avoids going out because people comment on his red face, and he wants to know whether it is permanent.
+    evidence:
+      - [appt.1, "My wife pushed me to go because I've been avoiding going out"]
+      - [appt.1, "I want to know whether the redness is permanent"]
+  history_of_present_illness:
+    known: About a year of persistent redness of the cheeks and nose with small bumps that come and go and no blackheads. Flushes with red wine, spicy food, and coming in from the cold, and burns more than it itches. Redness now returns worse when he skips hydrocortisone cream.
+    evidence:
+      - [face.1, "My cheeks and nose have been red pretty much all the time for the last year or so"]
+      - [face.3, "It flushes hot when I drink red wine, eat spicy food, or come inside from the cold. It burns more than it itches"]
+      - [cream.1, "now the redness comes back worse whenever I skip a day"]
+  skin_lesion_history: {gap: missing, answer: "No moles or growths he is worried about."}
+  rash_history:
+    known: Redness limited to the face; no rash on the scalp or body.
+    evidence: [[eyes.3, "I also don't have any rash on my scalp or body, it's only the face"]]
+  pruritus_pain_symptoms:
+    known: Burns more than it itches.
+    evidence: [[face.3, "It burns more than it itches"]]
+  acne_rosacea_symptoms:
+    known: Persistent redness of the cheeks and nose, flushing with triggers, small bumps without blackheads, gritty eyes.
+    evidence:
+      - [face.1, "I get small pimple-like bumps on my cheeks that come and go"]
+      - [face.1, "there are no blackheads"]
+      - [eyes.1, "my eyes feel gritty and dry most days"]
+  eczema_atopic_dermatitis_history: {gap: missing, answer: "No eczema."}
+  psoriasis_history: {gap: missing, answer: "No psoriasis."}
+  hair_and_scalp_symptoms:
+    gap: vague
+    answer: No scalp flaking, itching, or hair loss.
+    evidence: [[eyes.3, "I also don't have any rash on my scalp or body"]]
+  nail_symptoms: {gap: missing, answer: "None."}
+  mucosal_genital_skin_symptoms: {gap: missing, answer: "No mouth sores or genital skin problems."}
+  sun_exposure_and_skin_cancer_risk:
+    gap: vague
+    answer: Outdoors most days for yard work and fishing without sunscreen; no tanning beds; no personal or family skin cancer.
+    evidence: [[cream.3, "out in the sun most days without sunscreen"]]
+  medication_and_product_exposure_history:
+    known: No prescription medicines; occasional ibuprofen. Uses bar soap on his face and has applied his wife's hydrocortisone cream nightly since about May.
+    evidence:
+      - [appt.3, "No prescription medicines. I take ibuprofen now and then for my back"]
+      - [face.3, "I just wash with bar soap"]
+      - [cream.1, "I've actually been using my wife's hydrocortisone cream on my cheeks every night since about May"]
+  infectious_exposure_history: {gap: missing, answer: "No known contact with skin infections."}
+  autoimmune_systemic_symptoms:
+    known: No fevers or joint pain.
+    evidence: [[appt.3, "I haven't had fevers or joint pain"]]
+  treatment_history_and_response:
+    gap: contradictory
+    answer: He has applied his wife's hydrocortisone cream to his cheeks nightly since about May 2026. It helped for two weeks and the redness now rebounds when he skips a day. Nothing else tried.
+    evidence:
+      - [face.3, "I haven't put anything on it at all"]
+      - [cream.1, "I've actually been using my wife's hydrocortisone cream on my cheeks every night since about May"]
+  past_dermatologic_history:
+    gap: vague
+    answer: Acne as a teenager; no other skin diagnoses and no skin cancer.
+    evidence: [[face.1, "It's not like the acne I had as a kid"]]
+  family_history:
+    known: His father had a big, red, bumpy nose in later life that was never given a name.
+    evidence: [[cream.5, "My father had a big red bumpy nose in his later years. Nobody ever called it anything"]]
+  social_occupational_history:
+    known: Laid off in April last year; does yard work and fishing most days. About two glasses of wine on weekends; never smoked.
+    evidence:
+      - [cream.3, "I was laid off in April last year, so I've been doing a lot of yard work and fishing"]
+      - [cream.3, "I drink maybe two glasses of wine on weekends. Never smoked"]
+  pertinent_negatives:
+    known: No blackheads, no vision change or eye pain, no rash on the scalp or body, no fevers or joint pain.
+    evidence:
+      - [face.1, "there are no blackheads"]
+      - [eyes.3, "No vision changes and no eye pain"]
+      - [eyes.3, "I also don't have any rash on my scalp or body"]
+      - [appt.3, "I haven't had fevers or joint pain"]
+  rash_itching_burning_pain_swelling_drainage_scaling_crusting_blistering_ulceration:
+    known: Facial redness that burns more than it itches.
+    evidence: [[face.3, "It burns more than it itches"]]
+  new_changing_bleeding_painful_nonhealing_lesion: {gap: missing, answer: "None."}
+  acne_rosacea_flares_scarring_hyperpigmentation_treatment_irritation:
+    known: Flushes with red wine, spicy food, and coming in from the cold; redness rebounds when he skips the hydrocortisone cream.
+    evidence:
+      - [face.3, "It flushes hot when I drink red wine, eat spicy food, or come inside from the cold"]
+      - [cream.1, "now the redness comes back worse whenever I skip a day"]
+  hair_loss_scalp_scaling_scalp_pain_nail_changes_mucosal_lesions: {gap: missing, answer: "None."}
+  systemic_symptoms:
+    known: No fevers or joint pain.
+    evidence: [[appt.3, "I haven't had fevers or joint pain"]]
+  medication_reaction_symptoms:
+    known: No known medication allergies.
+    evidence: [[appt.3, "No allergies to any medicine that I know of"]]
+  sun_tanning_skin_cancer_immunosuppression:
+    gap: vague
+    answer: Daily unprotected sun; no tanning beds, no skin cancer, and no immune-suppressing medicines.
+    evidence: [[cream.3, "out in the sun most days without sunscreen"]]
+  psychosocial_sleep_pain_functional_impact:
+    known: Avoids going out because people ask whether he is sunburned or has been drinking.
+    evidence: [[appt.1, "I've been avoiding going out; people keep asking if I'm sunburned or if I've been drinking"]]
+  patient_questions_and_goals:
+    known: Wants to know whether the redness is permanent and what he should stop putting on his face.
+    evidence: [[appt.1, "I want to know whether the redness is permanent and what I should stop putting on my face"]]
+  conditions_researched_or_ai_suggested:
+    known: An AI assistant raised rosacea as a possibility.
+    evidence: [[face.2, "is sometimes a condition called rosacea"]]
+  patient_reported_measurements_and_results: {gap: missing, status: not_applicable}

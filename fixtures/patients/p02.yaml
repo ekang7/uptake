@@ -1,0 +1,320 @@
+# p02: hand rash in a kitchen worker; he gives two different onsets.
+overlay:
+  scenario: itchy, cracked rash on both hands in a restaurant dishwasher
+  diagnosed: false
+  onset: "2026-02"
+  details:
+    - Mild dryness and redness began when he started dishwashing and prep work in February 2026; much worse, with cracked knuckles, after the kitchen changed degreaser in June 2026.
+    - Clears almost completely during time away from work and returns within two shifts.
+    - Contact dermatitis from wet cement about twenty years ago, which resolved after he left that job (matches the Synthea record, 2004 to 2006).
+    - Quit smoking in 2019. Does not know his family's medical history.
+    - No eczema or hay fever as a child, no psoriasis, no joint pain, no reactions to medicines, no skin cancer.
+tricky: [contradiction, ai_suggestion, negation, non_health]
+conversations:
+  - key: hands
+    title: Cracked itchy hands
+    health: true
+    start: "2026-07-14T23:20:00Z"
+    messages:
+      - u: |-
+          My hands are a mess. The backs of both hands and the skin between my fingers are red, dry and itchy, and the knuckles on my right hand have cracked open. It started about three weeks ago. I'm a 43 year old guy and I wash dishes and do prep in a restaurant kitchen.
+      - a: |-
+          That sounds painful, especially with cracked knuckles in a job where your hands are wet all day. Frequent hand washing, hot water, detergents and gloves are all common reasons for irritated skin on the hands, though I can't tell you the cause from a description. A few questions: Are there small blisters? Is the rash anywhere else on your body? And have you changed soaps, sanitizers or gloves recently?
+      - u: |-
+          No blisters, and it's only on my hands, nowhere else. The kitchen switched to a new degreaser soap in June, and I wear nitrile gloves for prep. Hand sanitizer burns like crazy on the cracks.
+      - a: |-
+          Thanks. A new degreaser plus wet work and gloves could each play a part. Two broad possibilities a clinician would consider are irritant contact dermatitis, where the skin barrier is worn down by water and soap, and allergic contact dermatitis, where the skin reacts to a specific ingredient or glove material. I can't tell which, if either, applies to you. In the meantime many people find that a plain fragrance-free ointment after every wash and at bedtime helps protect the skin.
+      - u: |-
+          I've been putting Vaseline on at night. I also used hydrocortisone 1% cream from the drugstore twice a day for a week and it barely did anything.
+      - a: |-
+          That's useful to know and worth telling a clinician, including how long you used it. If the cracks get more painful, swollen, warm, or start draining, that should be looked at promptly.
+      - u: |-
+          The itching wakes me up most nights. Other than that I feel fine, no fever or anything. I use two inhalers for emphysema, albuterol and a fluticasone salmeterol one. Could those have anything to do with it?
+      - a: |-
+          Inhalers like those aren't a usual cause of a rash limited to the hands, but keep them on your medication list for any visit. Itching that disturbs your sleep is a good reason to get this looked at rather than waiting it out.
+  - key: faucet
+    title: Leaky kitchen faucet
+    health: false
+    start: "2026-08-02T15:02:00Z"
+    messages:
+      - u: |-
+          My kitchen faucet drips from the spout even when the handle is fully off. Single handle, maybe ten years old. What's the likely fix?
+      - a: |-
+          On a single-handle faucet a drip from the spout usually means a worn cartridge. Shut off the water under the sink, remove the handle (there's usually a set screw under a small cap), pull the retaining clip or nut, and swap in a matching cartridge. Take the old one to the hardware store so you get the right model.
+      - u: |-
+          The set screw is stripped. Now what?
+      - a: |-
+          Try a screw extractor bit, or press a wide rubber band into the screw head for extra grip and turn slowly. If that fails, a small left-handed drill bit will often back the screw out as it bites.
+  - key: since
+    title: Hands not getting better
+    health: true
+    start: "2026-08-30T22:41:00Z"
+    messages:
+      - u: |-
+          Hands update. Honestly, thinking about it more, my hands have been bad ever since I started this dishwashing job in February. They just got a lot worse in June.
+      - a: |-
+          That's a helpful correction, and the timeline matters, so it's worth being clear about it when you're seen: some trouble since February, and much worse since June. Does it change on your days off?
+      - u: |-
+          Yes. I took a week off in early August to visit my brother and by the end of the week my hands were almost normal. Two shifts back and they were cracked again.
+      - a: |-
+          Improvement away from work and a quick return afterward is a pattern that clinicians pay attention to. It doesn't prove the cause, but it's worth writing down along with the products you handle at work.
+      - u: |-
+          I tried vinyl gloves instead of the nitrile ones for two weeks and it made no difference. I can't afford to lose this job, so I need to figure out what in that kitchen is doing this.
+      - a: |-
+          Understood. A dermatologist can sometimes use patch testing to check whether you're reacting to a specific substance. Bringing the product names or labels of the degreaser, soaps and gloves you use would make that visit more productive.
+  - key: past
+    title: Old hand rash
+    health: true
+    start: "2026-09-27T20:15:00Z"
+    messages:
+      - u: |-
+          Something I forgot. About twenty years ago I had a rash like this on my hands when I worked with wet cement. A doctor back then called it contact dermatitis, and it went away after I left that job.
+      - a: |-
+          That history is very relevant. A previous episode linked to work materials is exactly what a dermatologist would want to hear about. Do you remember whether any testing was done at the time, or what treatment you were given?
+      - u: |-
+          No tests that I remember. They gave me a cream, I don't know what it was. I quit smoking in 2019 if that matters for anything.
+      - a: |-
+          Thanks. Not remembering the cream is fine; just say so. And yes, mention that you quit smoking. Is there anything else going on with your skin, like changes in your nails or scalp?
+      - u: |-
+          Nails and scalp are fine. It's really just the hands. What does patch testing involve? Do I have to stop working for it?
+      - a: |-
+          Typically small patches with common allergens are taped to your back for about two days, then the skin is checked a couple of times over the following days. Most people keep working, but you need to keep your back dry and avoid heavy sweating while the patches are on. The clinic will give you exact instructions.
+  - key: visit
+    title: Dermatology visit prep
+    health: true
+    start: "2026-10-26T19:05:00Z"
+    messages:
+      - u: |-
+          I got a dermatology appointment for November 9. My goal is to find out what I'm reacting to so I can keep working in the kitchen. What should I bring?
+      - a: |-
+          Bring the names or photos of the labels of the degreaser, dish soap, sanitizer and gloves you use, a list of what you've tried and for how long, your timeline including the improvement during your week off, and your medication list. Photos of your hands at their worst are useful too.
+      - u: |-
+          Right now the right hand is worse than the left. The knuckles are split and they sting, I'd say the pain is a 5 out of 10 when I'm washing. I've been using a thick fragrance-free hand cream after every shift for a month, which helps a little.
+      - a: |-
+          Good, write that down as well. You're well prepared.
+facts:
+  - key: hand_rash
+    category: symptom
+    name: red, dry, itchy rash on both hands
+    attributes: {onset: about three weeks ago, location: backs of both hands and between the fingers}
+    evidence:
+      - [hands.1, "The backs of both hands and the skin between my fingers are red, dry and itchy"]
+      - [hands.1, "It started about three weeks ago"]
+  - key: hand_rash_since_february
+    category: symptom
+    name: red, dry, itchy rash on both hands
+    attributes: {onset: February, aggravating: dishwashing job}
+    evidence:
+      - [since.1, "my hands have been bad ever since I started this dishwashing job in February"]
+  - key: cracked_knuckles
+    category: symptom
+    name: cracked knuckles on the right hand
+    attributes: {location: right hand knuckles}
+    evidence:
+      - [hands.1, "the knuckles on my right hand have cracked open"]
+  - key: night_itch
+    category: symptom
+    name: itching that wakes him at night
+    attributes: {timing: most nights}
+    evidence:
+      - [hands.7, "The itching wakes me up most nights"]
+  - key: hand_pain
+    category: symptom
+    name: stinging pain in the split knuckles
+    attributes: {severity_0_10: 5.0, aggravating: washing}
+    evidence:
+      - [visit.3, "I'd say the pain is a 5 out of 10 when I'm washing"]
+  - key: better_off_work
+    category: symptom
+    name: hand rash improves away from work
+    attributes: {relieving: a week off work}
+    evidence:
+      - [since.3, "by the end of the week my hands were almost normal"]
+  - key: no_blisters
+    category: symptom
+    name: blisters
+    negated: true
+    evidence:
+      - [hands.3, "No blisters"]
+  - key: no_fever
+    category: symptom
+    name: fever
+    negated: true
+    evidence:
+      - [hands.7, "no fever or anything"]
+  - key: no_nail_scalp_changes
+    category: symptom
+    name: nail or scalp changes
+    negated: true
+    evidence:
+      - [past.5, "Nails and scalp are fine"]
+  - key: degreaser
+    category: exposure
+    name: new degreaser soap at work
+    attributes: {onset: June}
+    evidence:
+      - [hands.3, "The kitchen switched to a new degreaser soap in June"]
+  - key: nitrile_gloves
+    category: exposure
+    name: nitrile gloves
+    evidence:
+      - [hands.3, "I wear nitrile gloves for prep"]
+  - key: hydrocortisone
+    category: medication
+    name: hydrocortisone 1% cream
+    attributes: {duration: one week, timing: twice a day}
+    evidence:
+      - [hands.5, "I also used hydrocortisone 1% cream from the drugstore twice a day for a week and it barely did anything"]
+  - key: albuterol
+    category: medication
+    name: albuterol inhaler
+    evidence:
+      - [hands.7, "I use two inhalers for emphysema, albuterol and a fluticasone salmeterol one"]
+  - key: emphysema
+    category: condition
+    name: emphysema
+    evidence:
+      - [hands.7, "I use two inhalers for emphysema"]
+  - key: past_contact_dermatitis
+    category: condition
+    name: contact dermatitis
+    asserted_by: clinician_reported
+    attributes: {onset: about twenty years ago}
+    evidence:
+      - [past.1, "A doctor back then called it contact dermatitis, and it went away after I left that job"]
+  - key: ai_irritant
+    category: condition
+    name: irritant contact dermatitis
+    asserted_by: ai_suggestion
+    certainty: suspected
+    evidence:
+      - [hands.4, "irritant contact dermatitis"]
+  - key: ai_allergic
+    category: condition
+    name: allergic contact dermatitis
+    asserted_by: ai_suggestion
+    certainty: suspected
+    evidence:
+      - [hands.4, "allergic contact dermatitis"]
+  - key: job
+    category: social_history
+    name: washes dishes and does prep in a restaurant kitchen
+    evidence:
+      - [hands.1, "I wash dishes and do prep in a restaurant kitchen"]
+  - key: ex_smoker
+    category: social_history
+    name: quit smoking in 2019
+    evidence:
+      - [past.3, "I quit smoking in 2019"]
+  - key: goal_keep_job
+    category: goal
+    name: find what he is reacting to so he can keep working
+    evidence:
+      - [visit.1, "My goal is to find out what I'm reacting to so I can keep working in the kitchen"]
+  - key: question_patch_testing
+    category: patient_question
+    name: what patch testing involves
+    evidence:
+      - [past.5, "What does patch testing involve?"]
+contradictions:
+  - [hand_rash, hand_rash_since_february]
+fields:
+  age_sex:
+    known: 43-year-old man
+    evidence: [[hands.1, "I'm a 43 year old guy"]]
+  referring_provider: {gap: missing, status: not_applicable}
+  primary_dermatology_concern:
+    known: Red, dry, itchy, cracked skin on both hands.
+    evidence: [[hands.1, "The backs of both hands and the skin between my fingers are red, dry and itchy, and the knuckles on my right hand have cracked open"]]
+  reason_for_dermatology_evaluation:
+    known: Wants to find out what he is reacting to at work so he can keep his kitchen job.
+    evidence: [[visit.1, "My goal is to find out what I'm reacting to so I can keep working in the kitchen"]]
+  history_of_present_illness:
+    gap: contradictory
+    answer: Mild dryness and redness since he started dishwashing in February 2026; much worse, with cracking, since the kitchen changed degreaser in June 2026.
+    evidence:
+      - [hands.1, "It started about three weeks ago"]
+      - [since.1, "my hands have been bad ever since I started this dishwashing job in February"]
+  skin_lesion_history: {gap: missing, answer: "No moles or growths he is worried about."}
+  rash_history:
+    known: Backs of both hands and between the fingers, right worse than left, with split knuckles. Only on the hands. Nearly clears after a week off work and returns within two shifts.
+    evidence:
+      - [hands.3, "it's only on my hands, nowhere else"]
+      - [since.3, "by the end of the week my hands were almost normal. Two shifts back and they were cracked again"]
+      - [visit.3, "Right now the right hand is worse than the left"]
+  pruritus_pain_symptoms:
+    known: Itching wakes him most nights; sanitizer burns on the cracks; stinging pain 5 out of 10 when washing.
+    evidence:
+      - [hands.7, "The itching wakes me up most nights"]
+      - [hands.3, "Hand sanitizer burns like crazy on the cracks"]
+      - [visit.3, "I'd say the pain is a 5 out of 10 when I'm washing"]
+  acne_rosacea_symptoms: {gap: missing, answer: "None."}
+  eczema_atopic_dermatitis_history: {gap: missing, answer: "No eczema or hay fever as a child."}
+  psoriasis_history: {gap: missing, answer: "No psoriasis."}
+  hair_and_scalp_symptoms:
+    known: None.
+    evidence: [[past.5, "Nails and scalp are fine"]]
+  nail_symptoms:
+    known: None.
+    evidence: [[past.5, "Nails and scalp are fine"]]
+  mucosal_genital_skin_symptoms: {gap: missing, answer: "None."}
+  sun_exposure_and_skin_cancer_risk: {gap: missing, answer: "Works indoors; no skin cancer."}
+  medication_and_product_exposure_history:
+    known: New degreaser soap at work since June, nitrile gloves, hand sanitizer; uses albuterol and fluticasone-salmeterol inhalers.
+    evidence:
+      - [hands.3, "The kitchen switched to a new degreaser soap in June, and I wear nitrile gloves for prep"]
+      - [hands.7, "I use two inhalers for emphysema, albuterol and a fluticasone salmeterol one"]
+  infectious_exposure_history: {gap: missing, answer: "None known."}
+  autoimmune_systemic_symptoms: {gap: missing, answer: "No joint pain or other body-wide symptoms."}
+  treatment_history_and_response:
+    known: Vaseline at night; hydrocortisone 1% twice a day for a week barely helped; vinyl gloves for two weeks made no difference; a fragrance-free hand cream after shifts helps a little.
+    evidence:
+      - [hands.5, "I've been putting Vaseline on at night. I also used hydrocortisone 1% cream from the drugstore twice a day for a week and it barely did anything"]
+      - [since.5, "I tried vinyl gloves instead of the nitrile ones for two weeks and it made no difference"]
+      - [visit.3, "I've been using a thick fragrance-free hand cream after every shift for a month, which helps a little"]
+  past_dermatologic_history:
+    known: A similar hand rash about twenty years ago while working with wet cement, called contact dermatitis by a doctor; it cleared after he left that job.
+    evidence: [[past.1, "About twenty years ago I had a rash like this on my hands when I worked with wet cement. A doctor back then called it contact dermatitis, and it went away after I left that job"]]
+  family_history: {gap: missing, status: dont_know}
+  social_occupational_history:
+    known: Washes dishes and does prep in a restaurant kitchen; quit smoking in 2019.
+    evidence:
+      - [hands.1, "I wash dishes and do prep in a restaurant kitchen"]
+      - [past.3, "I quit smoking in 2019"]
+  pertinent_negatives:
+    known: No blisters, no rash outside the hands, no fever.
+    evidence:
+      - [hands.3, "No blisters, and it's only on my hands, nowhere else"]
+      - [hands.7, "no fever or anything"]
+  rash_itching_burning_pain_swelling_drainage_scaling_crusting_blistering_ulceration:
+    known: Itching, burning with sanitizer, dryness and cracking; no blisters.
+    evidence:
+      - [hands.1, "red, dry and itchy, and the knuckles on my right hand have cracked open"]
+      - [hands.3, "No blisters"]
+  new_changing_bleeding_painful_nonhealing_lesion: {gap: missing, answer: "None."}
+  acne_rosacea_flares_scarring_hyperpigmentation_treatment_irritation: {gap: missing, answer: "None."}
+  hair_loss_scalp_scaling_scalp_pain_nail_changes_mucosal_lesions:
+    gap: vague
+    answer: No hair loss, scalp or nail changes, and no mouth sores.
+    evidence: [[past.5, "Nails and scalp are fine"]]
+  systemic_symptoms:
+    known: Feels well; no fever.
+    evidence: [[hands.7, "Other than that I feel fine, no fever or anything"]]
+  medication_reaction_symptoms: {gap: missing, answer: "No reactions to any medicine."}
+  sun_tanning_skin_cancer_immunosuppression: {gap: missing, answer: "No tanning, no skin cancer; his only steroid is the inhaler."}
+  psychosocial_sleep_pain_functional_impact:
+    known: Itching wakes him most nights; worried about losing his job.
+    evidence:
+      - [hands.7, "The itching wakes me up most nights"]
+      - [since.5, "I can't afford to lose this job"]
+  patient_questions_and_goals:
+    known: Wants to identify what he is reacting to and keep working; asks what patch testing involves and whether he must stop working for it.
+    evidence:
+      - [visit.1, "My goal is to find out what I'm reacting to so I can keep working in the kitchen"]
+      - [past.5, "What does patch testing involve? Do I have to stop working for it?"]
+  conditions_researched_or_ai_suggested:
+    known: An AI assistant mentioned irritant and allergic contact dermatitis as possibilities.
+    evidence:
+      - [hands.4, "irritant contact dermatitis"]
+      - [hands.4, "allergic contact dermatitis"]
+  patient_reported_measurements_and_results: {gap: missing, status: not_applicable}

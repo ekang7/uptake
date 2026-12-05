@@ -1,0 +1,328 @@
+[
+ {
+  "uuid": "e459b44f-f569-50a4-8a9e-d9126706444d",
+  "name": "Mole looks different",
+  "created_at": "2026-07-11T20:15:00Z",
+  "updated_at": "2026-07-11T20:20:47Z",
+  "chat_messages": [
+   {
+    "uuid": "3617d5ee-6c34-58ce-938d-25d41a4ccbdb",
+    "sender": "human",
+    "text": "I'm a 35 year old woman and there's a mole on my left shoulder blade that my partner says looks different than it did last year. It used to be an even light brown and now one edge is darker and looks a bit ragged. Should I be worried?",
+    "content": [
+     {
+      "type": "text",
+      "text": "I'm a 35 year old woman and there's a mole on my left shoulder blade that my partner says looks different than it did last year. It used to be an even light brown and now one edge is darker and looks a bit ragged. Should I be worried?"
+     }
+    ],
+    "created_at": "2026-07-11T20:15:00Z",
+    "updated_at": "2026-07-11T20:15:00Z"
+   },
+   {
+    "uuid": "433ad281-4aa2-586e-881f-26ca6798f7ea",
+    "sender": "assistant",
+    "text": "A mole that changes in color or shape is worth having a clinician look at. I can't tell you what it is from a description. A few details would help you describe it at a visit:\n\n- Roughly how big is it?\n- Does it itch, hurt, or bleed?\n- How long have you had it?",
+    "content": [
+     {
+      "type": "text",
+      "text": "A mole that changes in color or shape is worth having a clinician look at. I can't tell you what it is from a description. A few details would help you describe it at a visit:\n\n- Roughly how big is it?\n- Does it itch, hurt, or bleed?\n- How long have you had it?"
+     }
+    ],
+    "created_at": "2026-07-11T20:15:08Z",
+    "updated_at": "2026-07-11T20:15:08Z"
+   },
+   {
+    "uuid": "91a4630d-2d20-558c-b0a4-e225acee4f26",
+    "sender": "human",
+    "text": "I measured it with a ruler and it's about 7 mm across. It doesn't itch, it doesn't hurt, and it has never bled. I've had it as long as I can remember.",
+    "content": [
+     {
+      "type": "text",
+      "text": "I measured it with a ruler and it's about 7 mm across. It doesn't itch, it doesn't hurt, and it has never bled. I've had it as long as I can remember."
+     }
+    ],
+    "created_at": "2026-07-11T20:16:54Z",
+    "updated_at": "2026-07-11T20:16:54Z"
+   },
+   {
+    "uuid": "1f9d3724-6d77-5e48-bef1-bb265730adc6",
+    "sender": "assistant",
+    "text": "Thanks. Taking a dated, well-lit photo next to a ruler every couple of weeks gives a dermatologist something concrete to compare. Have you had much sun exposure over the years?",
+    "content": [
+     {
+      "type": "text",
+      "text": "Thanks. Taking a dated, well-lit photo next to a ruler every couple of weeks gives a dermatologist something concrete to compare. Have you had much sun exposure over the years?"
+     }
+    ],
+    "created_at": "2026-07-11T20:17:00Z",
+    "updated_at": "2026-07-11T20:17:00Z"
+   },
+   {
+    "uuid": "489eb598-a459-5556-a8db-2f08c50ee033",
+    "sender": "human",
+    "text": "I burned a lot as a kid, at least three blistering sunburns, and I used tanning beds for about two years in college. I have fair skin and a lot of freckles.",
+    "content": [
+     {
+      "type": "text",
+      "text": "I burned a lot as a kid, at least three blistering sunburns, and I used tanning beds for about two years in college. I have fair skin and a lot of freckles."
+     }
+    ],
+    "created_at": "2026-07-11T20:20:41Z",
+    "updated_at": "2026-07-11T20:20:41Z"
+   },
+   {
+    "uuid": "6a16ab84-9ba2-5604-a1d3-d26cbe21d27a",
+    "sender": "assistant",
+    "text": "That history is useful to share. Together with the change you've noticed, it's a good reason to book a skin check rather than wait.",
+    "content": [
+     {
+      "type": "text",
+      "text": "That history is useful to share. Together with the change you've noticed, it's a good reason to book a skin check rather than wait."
+     }
+    ],
+    "created_at": "2026-07-11T20:20:47Z",
+    "updated_at": "2026-07-11T20:20:47Z"
+   }
+  ]
+ },
+ {
+  "uuid": "b694ff2d-d509-541f-819a-6e3318155645",
+  "name": "Getting dad to see a doctor",
+  "created_at": "2026-08-02T16:48:00Z",
+  "updated_at": "2026-08-02T16:50:41Z",
+  "chat_messages": [
+   {
+    "uuid": "193d2740-1e32-5cdd-af90-9c896306c837",
+    "sender": "human",
+    "text": "Different question, and this one is about my dad, not me. He's 68 and has a scaly pink spot on his scalp that keeps scabbing over and won't heal. He had a melanoma removed from his back in 2019. How do I convince him to get it looked at?",
+    "content": [
+     {
+      "type": "text",
+      "text": "Different question, and this one is about my dad, not me. He's 68 and has a scaly pink spot on his scalp that keeps scabbing over and won't heal. He had a melanoma removed from his back in 2019. How do I convince him to get it looked at?"
+     }
+    ],
+    "created_at": "2026-08-02T16:48:00Z",
+    "updated_at": "2026-08-02T16:48:00Z"
+   },
+   {
+    "uuid": "cda4dcd6-521b-52f2-a069-74f4d5a19841",
+    "sender": "assistant",
+    "text": "A spot that won't heal in someone with his history deserves a prompt visit. Some approaches that work with reluctant parents: offer to make the appointment and drive him, frame it as a routine follow-up to his 2019 treatment, and ask his regular doctor's office to call him. Is the spot bothering him?",
+    "content": [
+     {
+      "type": "text",
+      "text": "A spot that won't heal in someone with his history deserves a prompt visit. Some approaches that work with reluctant parents: offer to make the appointment and drive him, frame it as a routine follow-up to his 2019 treatment, and ask his regular doctor's office to call him. Is the spot bothering him?"
+     }
+    ],
+    "created_at": "2026-08-02T16:48:09Z",
+    "updated_at": "2026-08-02T16:48:09Z"
+   },
+   {
+    "uuid": "ab64333f-ab1d-5b54-81f6-0a276acf1214",
+    "sender": "human",
+    "text": "He says it stings when he combs his hair. He was a roofer for forty years and never wore a hat.",
+    "content": [
+     {
+      "type": "text",
+      "text": "He says it stings when he combs his hair. He was a roofer for forty years and never wore a hat."
+     }
+    ],
+    "created_at": "2026-08-02T16:50:35Z",
+    "updated_at": "2026-08-02T16:50:35Z"
+   },
+   {
+    "uuid": "d0d12dfd-9892-5ff9-a8a1-5a38475399d3",
+    "sender": "assistant",
+    "text": "Then the comb is a daily reminder you can use. You might say, \"Since it's bothering you every morning, let's have someone look at it.\"",
+    "content": [
+     {
+      "type": "text",
+      "text": "Then the comb is a daily reminder you can use. You might say, \"Since it's bothering you every morning, let's have someone look at it.\""
+     }
+    ],
+    "created_at": "2026-08-02T16:50:41Z",
+    "updated_at": "2026-08-02T16:50:41Z"
+   }
+  ]
+ },
+ {
+  "uuid": "bde3209e-e5fd-5e9b-8b26-94a9e67a677e",
+  "name": "Camping packing list",
+  "created_at": "2026-08-30T14:02:00Z",
+  "updated_at": "2026-08-30T14:04:07Z",
+  "chat_messages": [
+   {
+    "uuid": "91979d0e-8b10-5684-a53a-c0ca21ac07b2",
+    "sender": "human",
+    "text": "Make me a packing list for two nights of car camping with a dog.",
+    "content": [
+     {
+      "type": "text",
+      "text": "Make me a packing list for two nights of car camping with a dog."
+     }
+    ],
+    "created_at": "2026-08-30T14:02:00Z",
+    "updated_at": "2026-08-30T14:02:00Z"
+   },
+   {
+    "uuid": "34455fbe-8049-5550-9686-5a6d4f55405d",
+    "sender": "assistant",
+    "text": "Shelter and sleep: tent, footprint, sleeping bags, pads, pillows.\nKitchen: stove, fuel, lighter, pot, pan, cooler, water jug, dish soap.\nDog: leash, long line, collapsible bowl, food, bed, waste bags, towel.\nExtras: headlamps, camp chairs, first-aid kit, rain jackets.",
+    "content": [
+     {
+      "type": "text",
+      "text": "Shelter and sleep: tent, footprint, sleeping bags, pads, pillows.\nKitchen: stove, fuel, lighter, pot, pan, cooler, water jug, dish soap.\nDog: leash, long line, collapsible bowl, food, bed, waste bags, towel.\nExtras: headlamps, camp chairs, first-aid kit, rain jackets."
+     }
+    ],
+    "created_at": "2026-08-30T14:02:08Z",
+    "updated_at": "2026-08-30T14:02:08Z"
+   },
+   {
+    "uuid": "dace8294-8051-5f3a-8729-161285e78e60",
+    "sender": "human",
+    "text": "Add things for a rainy forecast.",
+    "content": [
+     {
+      "type": "text",
+      "text": "Add things for a rainy forecast."
+     }
+    ],
+    "created_at": "2026-08-30T14:04:01Z",
+    "updated_at": "2026-08-30T14:04:01Z"
+   },
+   {
+    "uuid": "4f595002-2de3-5e8c-9025-12af25814547",
+    "sender": "assistant",
+    "text": "Add a tarp with cord for a dry cooking area, extra socks, a dry bag for clothes, a second dog towel, and a deck of cards.",
+    "content": [
+     {
+      "type": "text",
+      "text": "Add a tarp with cord for a dry cooking area, extra socks, a dry bag for clothes, a second dog towel, and a deck of cards."
+     }
+    ],
+    "created_at": "2026-08-30T14:04:07Z",
+    "updated_at": "2026-08-30T14:04:07Z"
+   }
+  ]
+ },
+ {
+  "uuid": "8717bec2-45d7-597c-a298-33b2d91efedb",
+  "name": "Comparing mole photos",
+  "created_at": "2026-09-19T01:30:00Z",
+  "updated_at": "2026-09-19T01:31:09Z",
+  "chat_messages": [
+   {
+    "uuid": "7a74b60b-430a-5d6e-9c32-c5cef107b625",
+    "sender": "human",
+    "text": "I've been taking a photo of my shoulder mole every two weeks like you suggested. Comparing July to now, the dark edge has spread a little and it's now closer to 8 mm. Still no itching or bleeding.",
+    "content": [
+     {
+      "type": "text",
+      "text": "I've been taking a photo of my shoulder mole every two weeks like you suggested. Comparing July to now, the dark edge has spread a little and it's now closer to 8 mm. Still no itching or bleeding."
+     }
+    ],
+    "created_at": "2026-09-19T01:30:00Z",
+    "updated_at": "2026-09-19T01:30:00Z"
+   },
+   {
+    "uuid": "e47cc3af-10e1-58e9-91af-24362864f9b7",
+    "sender": "assistant",
+    "text": "It's good that you have dated photos, and a change over two months is worth showing a clinician soon. Have you been able to book a visit? It also helps to have your medication list and typical sun exposure ready.",
+    "content": [
+     {
+      "type": "text",
+      "text": "It's good that you have dated photos, and a change over two months is worth showing a clinician soon. Have you been able to book a visit? It also helps to have your medication list and typical sun exposure ready."
+     }
+    ],
+    "created_at": "2026-09-19T01:30:07Z",
+    "updated_at": "2026-09-19T01:30:07Z"
+   },
+   {
+    "uuid": "52b126ca-4faf-5330-8e3e-63c1f746d4f9",
+    "sender": "human",
+    "text": "I take no regular medications, just ibuprofen for the occasional headache. I'm not on anything that affects my immune system. I work from home as a bookkeeper, so I'm mostly indoors, but I run outside four mornings a week and I'm bad about sunscreen.",
+    "content": [
+     {
+      "type": "text",
+      "text": "I take no regular medications, just ibuprofen for the occasional headache. I'm not on anything that affects my immune system. I work from home as a bookkeeper, so I'm mostly indoors, but I run outside four mornings a week and I'm bad about sunscreen."
+     }
+    ],
+    "created_at": "2026-09-19T01:31:04Z",
+    "updated_at": "2026-09-19T01:31:04Z"
+   },
+   {
+    "uuid": "836b3e4d-5f76-57ad-8ff2-3d0dbbd97f50",
+    "sender": "assistant",
+    "text": "Noted. Bring the photos and that information with you. I'd encourage you to call your doctor this week.",
+    "content": [
+     {
+      "type": "text",
+      "text": "Noted. Bring the photos and that information with you. I'd encourage you to call your doctor this week."
+     }
+    ],
+    "created_at": "2026-09-19T01:31:09Z",
+    "updated_at": "2026-09-19T01:31:09Z"
+   }
+  ]
+ },
+ {
+  "uuid": "ecd86a01-b735-57f2-b898-c2a7af234e5d",
+  "name": "Questions about my mole appointment",
+  "created_at": "2026-10-24T22:20:00Z",
+  "updated_at": "2026-10-24T22:22:57Z",
+  "chat_messages": [
+   {
+    "uuid": "7e16ef40-c28d-5960-8906-3fb02f3e88f1",
+    "sender": "human",
+    "text": "My PCP, Dr. Ankunding, looked at the mole last week and referred me to dermatology. The appointment is November 9. I'm anxious about it and keep checking the mole in the mirror. What should I ask? Mainly I want to know if it needs to be removed and whether I should get all my moles checked every year.",
+    "content": [
+     {
+      "type": "text",
+      "text": "My PCP, Dr. Ankunding, looked at the mole last week and referred me to dermatology. The appointment is November 9. I'm anxious about it and keep checking the mole in the mirror. What should I ask? Mainly I want to know if it needs to be removed and whether I should get all my moles checked every year."
+     }
+    ],
+    "created_at": "2026-10-24T22:20:00Z",
+    "updated_at": "2026-10-24T22:20:00Z"
+   },
+   {
+    "uuid": "10c2ba27-cd45-5cf8-876a-fc93bda05419",
+    "sender": "assistant",
+    "text": "It's understandable to feel anxious while you wait. Questions to bring:\n\n1. Does this mole need a biopsy or removal?\n2. How often should I have a full skin check?\n3. What changes should I watch for between visits?\n\nThe dermatologist may ask whether other moles have changed and whether you've had skin problems before.",
+    "content": [
+     {
+      "type": "text",
+      "text": "It's understandable to feel anxious while you wait. Questions to bring:\n\n1. Does this mole need a biopsy or removal?\n2. How often should I have a full skin check?\n3. What changes should I watch for between visits?\n\nThe dermatologist may ask whether other moles have changed and whether you've had skin problems before."
+     }
+    ],
+    "created_at": "2026-10-24T22:20:09Z",
+    "updated_at": "2026-10-24T22:20:09Z"
+   },
+   {
+    "uuid": "12b346bd-170e-565f-86b9-0e933815cbed",
+    "sender": "human",
+    "text": "No other moles have changed that I've noticed. I have maybe 30 moles in total, mostly on my back and arms. I've never had a skin biopsy or seen a dermatologist before. I haven't lost weight and I feel fine otherwise.",
+    "content": [
+     {
+      "type": "text",
+      "text": "No other moles have changed that I've noticed. I have maybe 30 moles in total, mostly on my back and arms. I've never had a skin biopsy or seen a dermatologist before. I haven't lost weight and I feel fine otherwise."
+     }
+    ],
+    "created_at": "2026-10-24T22:22:52Z",
+    "updated_at": "2026-10-24T22:22:52Z"
+   },
+   {
+    "uuid": "ad87b0ea-84aa-5a5f-8b18-2cb59e0c8353",
+    "sender": "assistant",
+    "text": "That's a clear summary. Bring your photos and mention your father's history as well.",
+    "content": [
+     {
+      "type": "text",
+      "text": "That's a clear summary. Bring your photos and mention your father's history as well."
+     }
+    ],
+    "created_at": "2026-10-24T22:22:57Z",
+    "updated_at": "2026-10-24T22:22:57Z"
+   }
+  ]
+ }
+]

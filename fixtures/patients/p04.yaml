@@ -1,0 +1,318 @@
+# p04: scaly plaques on elbows, knees and scalp with nail changes; nobody has diagnosed them.
+overlay:
+  scenario: thick red scaly patches on both elbows and knees with scalp flaking and nail pitting
+  diagnosed: false
+  onset: "2025-07"
+  details:
+    - Patches appeared around July 2025 and have grown slowly; a new palm-sized patch came up on the lower back in September 2026 after he was laid off from a warehouse job.
+    - Several fingernails are pitted and the left ring fingernail is lifting and yellowish.
+    - Stiff, sore finger joints for about 30 minutes most mornings over the last few months; he has not mentioned this to anyone.
+    - Childhood eczema that cleared at about 17 (matches the Synthea atopic dermatitis record, 1973 to 1988).
+    - His father had scaly elbows all his life and was never evaluated. Served six years in the Army.
+    - Lisinopril gave him a lasting cough and lip swelling years ago (the Synthea record lists the allergy).
+    - No fever or weight loss; no mouth or genital sores; no tanning; no skin cancer.
+tricky: [ai_suggestion, negation, non_health]
+conversations:
+  - key: elbows
+    title: Scaly patches on elbows
+    health: true
+    start: "2026-07-20T00:32:00Z"
+    messages:
+      - u: |-
+          55 year old man here. For about a year I've had thick, red, scaly patches on both elbows and both knees, and they're slowly getting bigger. The scale is silvery white and flakes off on my clothes. Any idea what this is?
+      - a: |-
+          Thanks for the clear description. Thick, well-defined red patches with silvery scale on the elbows and knees are a pattern that's often seen with psoriasis, but several conditions can look alike, including some types of eczema and fungal infection, so it needs an in-person exam to be sure. Do the patches itch or hurt? And do you have anything similar on your scalp, nails, or elsewhere?
+      - u: |-
+          They itch a little, maybe a 3 out of 10, but they don't hurt. No blisters and no pus. My scalp is flaky along the hairline and behind my ears, which I assumed was dandruff.
+      - a: |-
+          That scalp detail is worth mentioning when you're seen, since scalp flaking can be part of the same picture or something separate. What have you tried so far, and what medicines do you take?
+      - u: |-
+          Hydrocortisone cream did nothing on the elbows. A coal tar shampoo helps my scalp a bit. I take amlodipine for blood pressure, sertraline, and hydrocodone with acetaminophen for my back. I'm allergic to lisinopril.
+      - a: |-
+          Good to know. Keep that list handy, because some treatments a dermatologist might consider can interact with other medicines or depend on kidney and liver health. I'd encourage you to book a visit rather than keep experimenting with over-the-counter creams.
+  - key: nails
+    title: Dents in fingernails
+    health: true
+    start: "2026-08-16T14:20:00Z"
+    messages:
+      - u: |-
+          Is it normal for fingernails to get little dents in them? Several of mine have tiny pits, and the nail on my left ring finger is lifting up at the tip.
+      - a: |-
+          Small pits and a nail lifting from the nail bed can happen for a number of reasons, including injury, fungal infection, and some skin conditions that also affect the nails. Since you mentioned scaly patches before, it's worth showing your nails to the dermatologist at the same visit. Have you injured that finger or noticed any discoloration?
+      - u: |-
+          No injury. The lifted part looks yellowish. I had eczema as a kid until I was about 17, but it never did anything to my nails and it looked nothing like these patches.
+      - a: |-
+          That's a useful comparison to share. A clinician can examine the nail and, if needed, take a small clipping to check for fungus.
+  - key: truck
+    title: Truck battery keeps dying
+    health: false
+    start: "2026-09-06T18:45:00Z"
+    messages:
+      - u: |-
+          My 2014 F-150 battery is dead every morning unless I drive it daily. Battery is 8 months old. How do I find the drain?
+      - a: |-
+          That sounds like a parasitic draw. With the truck off and doors closed, put a multimeter set to amps in series between the negative battery post and the negative cable. After the modules go to sleep, usually 20 to 40 minutes, a normal reading is under about 50 milliamps. If it's higher, pull fuses one at a time until the reading drops; the circuit on that fuse is your culprit.
+      - u: |-
+          Reading is 0.4 amps and it drops when I pull the radio fuse.
+      - a: |-
+          Then the radio circuit is the likely drain. An aftermarket stereo or amplifier wired to constant power is a common cause. Check whether the head unit's accessory wire is connected to a switched source, or have an audio shop test it.
+  - key: worse
+    title: Patches spreading
+    health: true
+    start: "2026-09-30T03:05:00Z"
+    messages:
+      - u: |-
+          The scaly patches got worse this month. There's a new one on my lower back about the size of my palm, and the ones on my elbows cracked and bled a little last week. I got laid off from my warehouse job at the start of September and I've been stressed out, could that be related?
+      - a: |-
+          I'm sorry about the job. Many people with long-term skin conditions report flares during stressful periods, though I can't say that's what happened here. Cracking and bleeding are worth telling the dermatologist about. Does anyone in your family have a similar skin problem?
+      - u: |-
+          My father had scaly elbows his whole life and never got it checked. I served in the Army for six years, if exposures from back then matter.
+      - a: |-
+          Both are worth mentioning. Family history in particular is something dermatologists ask about with this kind of rash. Is this affecting your daily life?
+      - u: |-
+          I wear long sleeves all the time now because people stare. It doesn't keep me up at night though.
+      - a: |-
+          Thanks. That helps a clinician understand how much it's affecting you.
+  - key: derm
+    title: Dermatology next week
+    health: true
+    start: "2026-10-29T17:12:00Z"
+    messages:
+      - u: |-
+          I see a dermatologist at the VA next Thursday about the scaly patches because they keep spreading. Two questions I want answered: is this psoriasis like you suggested, and is there a treatment that's safe with my kidneys? I was told I have stage 3 kidney disease.
+      - a: |-
+          Those are good questions to lead with. To be clear, I raised psoriasis only as one possibility; the dermatologist will make the call after examining you. Bring your medication list, mention the kidney disease and your lisinopril allergy, and show them your scalp and nails as well as the patches.
+      - u: |-
+          Will do. I measured the biggest elbow patch at about 6 cm across.
+      - a: |-
+          Great, note that along with when each patch first appeared.
+facts:
+  - key: plaques
+    category: symptom
+    name: thick, red, scaly patches
+    attributes: {onset: about a year ago, location: both elbows and both knees, character: silvery white scale}
+    evidence:
+      - [elbows.1, "For about a year I've had thick, red, scaly patches on both elbows and both knees"]
+      - [elbows.1, "The scale is silvery white and flakes off on my clothes"]
+  - key: new_back_patch
+    category: symptom
+    name: new scaly patch on the lower back
+    attributes: {onset: this month, location: lower back}
+    evidence:
+      - [worse.1, "There's a new one on my lower back about the size of my palm"]
+  - key: cracking_bleeding
+    category: symptom
+    name: elbow patches cracked and bled
+    evidence:
+      - [worse.1, "the ones on my elbows cracked and bled a little last week"]
+  - key: mild_itch
+    category: symptom
+    name: mild itch
+    attributes: {severity_0_10: 3.0}
+    evidence:
+      - [elbows.3, "They itch a little, maybe a 3 out of 10"]
+  - key: no_pain
+    category: symptom
+    name: pain in the patches
+    negated: true
+    evidence:
+      - [elbows.3, "they don't hurt"]
+  - key: no_blisters
+    category: symptom
+    name: blisters or pus
+    negated: true
+    evidence:
+      - [elbows.3, "No blisters and no pus"]
+  - key: scalp_flaking
+    category: symptom
+    name: flaky scalp
+    attributes: {location: along the hairline and behind the ears}
+    evidence:
+      - [elbows.3, "My scalp is flaky along the hairline and behind my ears"]
+  - key: nail_pits
+    category: symptom
+    name: tiny pits in several fingernails
+    evidence:
+      - [nails.1, "Several of mine have tiny pits"]
+  - key: nail_lifting
+    category: symptom
+    name: left ring fingernail lifting and yellowish
+    attributes: {location: left ring finger}
+    evidence:
+      - [nails.1, "the nail on my left ring finger is lifting up at the tip"]
+      - [nails.3, "The lifted part looks yellowish"]
+  - key: amlodipine
+    category: medication
+    name: amlodipine
+    evidence:
+      - [elbows.5, "I take amlodipine for blood pressure"]
+  - key: sertraline
+    category: medication
+    name: sertraline
+    evidence:
+      - [elbows.5, "sertraline"]
+  - key: hydrocodone
+    category: medication
+    name: hydrocodone with acetaminophen
+    evidence:
+      - [elbows.5, "hydrocodone with acetaminophen for my back"]
+  - key: coal_tar
+    category: medication
+    name: coal tar shampoo
+    evidence:
+      - [elbows.5, "A coal tar shampoo helps my scalp a bit"]
+  - key: lisinopril_allergy
+    category: allergy
+    name: lisinopril
+    evidence:
+      - [elbows.5, "I'm allergic to lisinopril"]
+  - key: childhood_eczema
+    category: condition
+    name: childhood eczema
+    attributes: {duration: until about age 17}
+    evidence:
+      - [nails.3, "I had eczema as a kid until I was about 17"]
+  - key: kidney_disease
+    category: condition
+    name: stage 3 kidney disease
+    asserted_by: clinician_reported
+    evidence:
+      - [derm.1, "I was told I have stage 3 kidney disease"]
+  - key: ai_psoriasis
+    category: condition
+    name: psoriasis
+    asserted_by: ai_suggestion
+    certainty: suspected
+    evidence:
+      - [elbows.2, "are a pattern that's often seen with psoriasis"]
+  - key: father_scaly_elbows
+    category: family_history
+    name: scaly elbows
+    subject: "family:father"
+    evidence:
+      - [worse.3, "My father had scaly elbows his whole life and never got it checked"]
+  - key: laid_off
+    category: social_history
+    name: laid off from a warehouse job in September
+    evidence:
+      - [worse.1, "I got laid off from my warehouse job at the start of September"]
+  - key: army
+    category: social_history
+    name: served six years in the Army
+    evidence:
+      - [worse.3, "I served in the Army for six years"]
+  - key: patch_size
+    category: self_reported_measurement
+    name: largest elbow patch about 6 cm across
+    evidence:
+      - [derm.3, "I measured the biggest elbow patch at about 6 cm across"]
+  - key: question_psoriasis
+    category: patient_question
+    name: whether this is psoriasis
+    evidence:
+      - [derm.1, "is this psoriasis like you suggested"]
+  - key: question_kidney_safe
+    category: patient_question
+    name: whether a treatment is safe with his kidneys
+    evidence:
+      - [derm.1, "is there a treatment that's safe with my kidneys"]
+fields:
+  age_sex:
+    known: 55-year-old man
+    evidence: [[elbows.1, "55 year old man here"]]
+  referring_provider: {gap: missing, status: not_applicable}
+  primary_dermatology_concern:
+    known: Thick, red, scaly patches on both elbows and knees that keep spreading.
+    evidence: [[elbows.1, "I've had thick, red, scaly patches on both elbows and both knees, and they're slowly getting bigger"]]
+  reason_for_dermatology_evaluation:
+    known: The patches keep spreading; he wants to know what they are and whether treatment is safe with his kidneys.
+    evidence: [[derm.1, "I see a dermatologist at the VA next Thursday about the scaly patches because they keep spreading"]]
+  history_of_present_illness:
+    known: About a year of slowly enlarging scaly patches on both elbows and knees. In September 2026 a new palm-sized patch appeared on the lower back and the elbow patches cracked and bled, after he was laid off.
+    evidence:
+      - [elbows.1, "For about a year I've had thick, red, scaly patches on both elbows and both knees, and they're slowly getting bigger"]
+      - [worse.1, "There's a new one on my lower back about the size of my palm, and the ones on my elbows cracked and bled a little last week"]
+  skin_lesion_history: {gap: missing, answer: "No moles or growths of concern."}
+  rash_history:
+    known: Thick red patches with silvery white scale on both elbows, both knees and the lower back; the largest elbow patch is about 6 cm across.
+    evidence:
+      - [elbows.1, "The scale is silvery white and flakes off on my clothes"]
+      - [worse.1, "There's a new one on my lower back about the size of my palm"]
+  pruritus_pain_symptoms:
+    known: Mild itch, about 3 out of 10; no pain.
+    evidence: [[elbows.3, "They itch a little, maybe a 3 out of 10, but they don't hurt"]]
+  acne_rosacea_symptoms: {gap: missing, answer: "None."}
+  eczema_atopic_dermatitis_history:
+    known: Eczema as a child until about age 17; it looked different from these patches.
+    evidence: [[nails.3, "I had eczema as a kid until I was about 17"]]
+  psoriasis_history: {gap: missing, answer: "Never diagnosed with psoriasis and never treated for it."}
+  hair_and_scalp_symptoms:
+    known: Flaky scalp along the hairline and behind the ears; coal tar shampoo helps a little.
+    evidence: [[elbows.3, "My scalp is flaky along the hairline and behind my ears"]]
+  nail_symptoms:
+    known: Tiny pits in several fingernails; the left ring fingernail is lifting at the tip and yellowish; no injury.
+    evidence:
+      - [nails.1, "Several of mine have tiny pits, and the nail on my left ring finger is lifting up at the tip"]
+      - [nails.3, "No injury. The lifted part looks yellowish"]
+  mucosal_genital_skin_symptoms: {gap: missing, answer: "None."}
+  sun_exposure_and_skin_cancer_risk: {gap: missing, answer: "Outdoor work in the Army years ago; no tanning; no skin cancer."}
+  medication_and_product_exposure_history:
+    known: Takes amlodipine, sertraline, and hydrocodone with acetaminophen; allergic to lisinopril; uses coal tar shampoo.
+    evidence: [[elbows.5, "I take amlodipine for blood pressure, sertraline, and hydrocodone with acetaminophen for my back. I'm allergic to lisinopril"]]
+  infectious_exposure_history: {gap: missing, answer: "None known."}
+  autoimmune_systemic_symptoms: {gap: missing, answer: "Stiff, sore finger joints for about 30 minutes most mornings over the last few months."}
+  treatment_history_and_response:
+    known: Hydrocortisone cream did nothing on the elbows; coal tar shampoo helps the scalp a little.
+    evidence: [[elbows.5, "Hydrocortisone cream did nothing on the elbows. A coal tar shampoo helps my scalp a bit"]]
+  past_dermatologic_history:
+    known: Childhood eczema until about age 17.
+    evidence: [[nails.3, "I had eczema as a kid until I was about 17"]]
+  family_history:
+    known: His father had scaly elbows all his life and was never evaluated.
+    evidence: [[worse.3, "My father had scaly elbows his whole life and never got it checked"]]
+  social_occupational_history:
+    known: Laid off from a warehouse job at the start of September 2026; served six years in the Army.
+    evidence:
+      - [worse.1, "I got laid off from my warehouse job at the start of September"]
+      - [worse.3, "I served in the Army for six years"]
+  pertinent_negatives:
+    known: No pain, no blisters, no pus; it does not disturb his sleep.
+    evidence:
+      - [elbows.3, "they don't hurt. No blisters and no pus"]
+      - [worse.5, "It doesn't keep me up at night though"]
+  rash_itching_burning_pain_swelling_drainage_scaling_crusting_blistering_ulceration:
+    known: Scaling, mild itch, and cracking with a little bleeding; no pain, blisters or pus.
+    evidence:
+      - [elbows.3, "They itch a little, maybe a 3 out of 10, but they don't hurt. No blisters and no pus"]
+      - [worse.1, "the ones on my elbows cracked and bled a little last week"]
+  new_changing_bleeding_painful_nonhealing_lesion: {gap: missing, answer: "No separate sore or mole; only the scaly patches."}
+  acne_rosacea_flares_scarring_hyperpigmentation_treatment_irritation: {gap: missing, answer: "None."}
+  hair_loss_scalp_scaling_scalp_pain_nail_changes_mucosal_lesions:
+    known: Scalp flaking and fingernail pitting with one lifting nail.
+    evidence:
+      - [elbows.3, "My scalp is flaky along the hairline and behind my ears"]
+      - [nails.1, "Several of mine have tiny pits"]
+  systemic_symptoms: {gap: missing, answer: "No fever or weight loss."}
+  medication_reaction_symptoms:
+    gap: vague
+    answer: Lisinopril gave him a lasting cough and lip swelling years ago; no reactions to his current medicines.
+    evidence: [[elbows.5, "I'm allergic to lisinopril"]]
+  sun_tanning_skin_cancer_immunosuppression: {gap: missing, answer: "No tanning, no skin cancer, no immune-suppressing medicines."}
+  psychosocial_sleep_pain_functional_impact:
+    known: Wears long sleeves all the time because people stare; stressed since losing his job; sleep is not affected.
+    evidence:
+      - [worse.5, "I wear long sleeves all the time now because people stare. It doesn't keep me up at night though"]
+      - [worse.1, "I've been stressed out"]
+  patient_questions_and_goals:
+    known: Asks whether this is psoriasis and whether there is a treatment that is safe with his kidneys.
+    evidence: [[derm.1, "is this psoriasis like you suggested, and is there a treatment that's safe with my kidneys?"]]
+  conditions_researched_or_ai_suggested:
+    known: An AI assistant raised psoriasis as one possibility; he had assumed the scalp flaking was dandruff.
+    evidence:
+      - [elbows.2, "are a pattern that's often seen with psoriasis"]
+      - [elbows.3, "which I assumed was dandruff"]
+  patient_reported_measurements_and_results:
+    known: Largest elbow patch about 6 cm across; says he was told he has stage 3 kidney disease.
+    evidence:
+      - [derm.3, "I measured the biggest elbow patch at about 6 cm across"]
+      - [derm.1, "I was told I have stage 3 kidney disease"]

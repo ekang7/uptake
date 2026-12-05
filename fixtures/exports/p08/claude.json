@@ -1,0 +1,328 @@
+[
+ {
+  "uuid": "9232d51b-72c0-5a04-8b93-a66c56227575",
+  "name": "Bald patch found by hairdresser",
+  "created_at": "2026-07-15T19:26:00Z",
+  "updated_at": "2026-07-15T19:27:28Z",
+  "chat_messages": [
+   {
+    "uuid": "69b4e4d4-9b54-57cd-af5d-4c9c601297f2",
+    "sender": "human",
+    "text": "My hairdresser found a completely bald patch on the back of my head last week. It's round, about the size of a quarter, and the skin there is smooth. I'm a 41 year old woman and I had no idea it was there. What causes this?",
+    "content": [
+     {
+      "type": "text",
+      "text": "My hairdresser found a completely bald patch on the back of my head last week. It's round, about the size of a quarter, and the skin there is smooth. I'm a 41 year old woman and I had no idea it was there. What causes this?"
+     }
+    ],
+    "created_at": "2026-07-15T19:26:00Z",
+    "updated_at": "2026-07-15T19:26:00Z"
+   },
+   {
+    "uuid": "ffa1514b-8725-53e6-b566-3d007acdcdc7",
+    "sender": "assistant",
+    "text": "That must have been a shock. Smooth, round patches of hair loss are sometimes caused by alopecia areata, a condition in which the immune system affects the hair follicles. Other causes include a fungal infection of the scalp or hair loss from tight hairstyles. I can't diagnose this. It would help to know:\n\n- Is the patch itchy, sore, or flaky?\n- Are there other patches?\n- Any changes in your eyebrows, eyelashes, or nails?",
+    "content": [
+     {
+      "type": "text",
+      "text": "That must have been a shock. Smooth, round patches of hair loss are sometimes caused by alopecia areata, a condition in which the immune system affects the hair follicles. Other causes include a fungal infection of the scalp or hair loss from tight hairstyles. I can't diagnose this. It would help to know:\n\n- Is the patch itchy, sore, or flaky?\n- Are there other patches?\n- Any changes in your eyebrows, eyelashes, or nails?"
+     }
+    ],
+    "created_at": "2026-07-15T19:26:11Z",
+    "updated_at": "2026-07-15T19:26:11Z"
+   },
+   {
+    "uuid": "0e3e8205-e658-522f-ae17-d5e86e110498",
+    "sender": "human",
+    "text": "It's not itchy or sore and there's no flaking. I checked and found a second, smaller patch above my left ear. My eyebrows and eyelashes are fine. My nails have some tiny dents in them, which I never thought about before.",
+    "content": [
+     {
+      "type": "text",
+      "text": "It's not itchy or sore and there's no flaking. I checked and found a second, smaller patch above my left ear. My eyebrows and eyelashes are fine. My nails have some tiny dents in them, which I never thought about before."
+     }
+    ],
+    "created_at": "2026-07-15T19:27:21Z",
+    "updated_at": "2026-07-15T19:27:21Z"
+   },
+   {
+    "uuid": "1d654517-50ac-5dc7-94f1-351d0f0567a2",
+    "sender": "assistant",
+    "text": "Thank you. A second patch and the nail changes are both details a dermatologist will want to hear. Photos of each patch next to a coin, repeated every few weeks, make it easier to show whether they are changing.",
+    "content": [
+     {
+      "type": "text",
+      "text": "Thank you. A second patch and the nail changes are both details a dermatologist will want to hear. Photos of each patch next to a coin, repeated every few weeks, make it easier to show whether they are changing."
+     }
+    ],
+    "created_at": "2026-07-15T19:27:28Z",
+    "updated_at": "2026-07-15T19:27:28Z"
+   }
+  ]
+ },
+ {
+  "uuid": "55d8e584-924c-5443-b75b-10d134273cac",
+  "name": "Mom's thinning hair",
+  "created_at": "2026-08-06T21:10:00Z",
+  "updated_at": "2026-08-06T21:12:40Z",
+  "chat_messages": [
+   {
+    "uuid": "e7d1bd92-90be-536a-ab7e-ddae63ad008a",
+    "sender": "human",
+    "text": "Asking about my mother now. She's 70 and her hair has been thinning all over the top of her head for years, and her scalp shows through at the part. She also takes levothyroxine for an underactive thyroid. Is that the same thing I have?",
+    "content": [
+     {
+      "type": "text",
+      "text": "Asking about my mother now. She's 70 and her hair has been thinning all over the top of her head for years, and her scalp shows through at the part. She also takes levothyroxine for an underactive thyroid. Is that the same thing I have?"
+     }
+    ],
+    "created_at": "2026-08-06T21:10:00Z",
+    "updated_at": "2026-08-06T21:10:00Z"
+   },
+   {
+    "uuid": "dedd7104-c894-5875-9f7c-480863525810",
+    "sender": "assistant",
+    "text": "Gradual thinning across the top of the head is a different pattern from sudden smooth round patches, so it may well have a different cause. I can't say what either of you has. Her history is still worth mentioning at your own appointment, because clinicians ask about thyroid conditions in the family.",
+    "content": [
+     {
+      "type": "text",
+      "text": "Gradual thinning across the top of the head is a different pattern from sudden smooth round patches, so it may well have a different cause. I can't say what either of you has. Her history is still worth mentioning at your own appointment, because clinicians ask about thyroid conditions in the family."
+     }
+    ],
+    "created_at": "2026-08-06T21:10:09Z",
+    "updated_at": "2026-08-06T21:10:09Z"
+   },
+   {
+    "uuid": "b5e43be7-e8d1-5915-a2cf-8024db9d5d33",
+    "sender": "human",
+    "text": "OK. For what it's worth my own thyroid was tested at my physical in March and it was normal.",
+    "content": [
+     {
+      "type": "text",
+      "text": "OK. For what it's worth my own thyroid was tested at my physical in March and it was normal."
+     }
+    ],
+    "created_at": "2026-08-06T21:12:35Z",
+    "updated_at": "2026-08-06T21:12:35Z"
+   },
+   {
+    "uuid": "ab3845a4-5ae0-552f-84b6-bfa8004bed1b",
+    "sender": "assistant",
+    "text": "That's a helpful result to bring up. If you can get a copy of the lab report, take it with you.",
+    "content": [
+     {
+      "type": "text",
+      "text": "That's a helpful result to bring up. If you can get a copy of the lab report, take it with you."
+     }
+    ],
+    "created_at": "2026-08-06T21:12:40Z",
+    "updated_at": "2026-08-06T21:12:40Z"
+   }
+  ]
+ },
+ {
+  "uuid": "b743e206-ffa8-5d66-8437-d5afc4c8a687",
+  "name": "Birthday party ideas",
+  "created_at": "2026-08-21T16:35:00Z",
+  "updated_at": "2026-08-21T16:37:15Z",
+  "chat_messages": [
+   {
+    "uuid": "898c11db-e629-53b7-8c09-9ede62ea1837",
+    "sender": "human",
+    "text": "I need ideas for an eight-year-old's birthday party at home for ten kids, under $150.",
+    "content": [
+     {
+      "type": "text",
+      "text": "I need ideas for an eight-year-old's birthday party at home for ten kids, under $150."
+     }
+    ],
+    "created_at": "2026-08-21T16:35:00Z",
+    "updated_at": "2026-08-21T16:35:00Z"
+   },
+   {
+    "uuid": "fa45e1c0-ee22-57d6-92a7-09c9819789c9",
+    "sender": "assistant",
+    "text": "Three themes that fit the budget:\n\n1. Backyard science lab: baking soda volcanoes, slime, and a paper airplane contest.\n2. Art studio: canvas boards, washable paint, and a gallery wall at pickup.\n3. Treasure hunt: clue cards around the yard that end at a box of small prizes.",
+    "content": [
+     {
+      "type": "text",
+      "text": "Three themes that fit the budget:\n\n1. Backyard science lab: baking soda volcanoes, slime, and a paper airplane contest.\n2. Art studio: canvas boards, washable paint, and a gallery wall at pickup.\n3. Treasure hunt: clue cards around the yard that end at a box of small prizes."
+     }
+    ],
+    "created_at": "2026-08-21T16:35:08Z",
+    "updated_at": "2026-08-21T16:35:08Z"
+   },
+   {
+    "uuid": "02f248b9-4a41-5507-9637-76403411d7eb",
+    "sender": "human",
+    "text": "Treasure hunt. Write the first three clues.",
+    "content": [
+     {
+      "type": "text",
+      "text": "Treasure hunt. Write the first three clues."
+     }
+    ],
+    "created_at": "2026-08-21T16:37:08Z",
+    "updated_at": "2026-08-21T16:37:08Z"
+   },
+   {
+    "uuid": "14f5b585-f955-5de3-bd32-7ea54ce92ecd",
+    "sender": "assistant",
+    "text": "1. \"I have hands but cannot clap; find me where the hours pass.\" (clock)\n2. \"I'm full of holes but still hold water.\" (sponge by the sink)\n3. \"Open me to find the cold; your next clue is next to the milk.\" (refrigerator)",
+    "content": [
+     {
+      "type": "text",
+      "text": "1. \"I have hands but cannot clap; find me where the hours pass.\" (clock)\n2. \"I'm full of holes but still hold water.\" (sponge by the sink)\n3. \"Open me to find the cold; your next clue is next to the milk.\" (refrigerator)"
+     }
+    ],
+    "created_at": "2026-08-21T16:37:15Z",
+    "updated_at": "2026-08-21T16:37:15Z"
+   }
+  ]
+ },
+ {
+  "uuid": "17ca27a9-4214-5926-9350-5b7ba6953d87",
+  "name": "Patch is getting bigger",
+  "created_at": "2026-09-17T03:12:00Z",
+  "updated_at": "2026-09-17T03:17:17Z",
+  "chat_messages": [
+   {
+    "uuid": "d91d9a83-ef84-5f57-8d9d-a727b617d5a0",
+    "sender": "human",
+    "text": "The first patch is bigger now, about 4 cm across, and I can see it when my hair is up. I've been under a lot of stress since I lost my job in March of last year. Could stress cause this?",
+    "content": [
+     {
+      "type": "text",
+      "text": "The first patch is bigger now, about 4 cm across, and I can see it when my hair is up. I've been under a lot of stress since I lost my job in March of last year. Could stress cause this?"
+     }
+    ],
+    "created_at": "2026-09-17T03:12:00Z",
+    "updated_at": "2026-09-17T03:12:00Z"
+   },
+   {
+    "uuid": "3a7298a4-4973-5113-92ad-95e4cefe4833",
+    "sender": "assistant",
+    "text": "People often report stress around the time hair loss starts, though the link is not well understood, and I can't say what caused yours. The growth of the patch is important to mention at your visit. How is this affecting you day to day?",
+    "content": [
+     {
+      "type": "text",
+      "text": "People often report stress around the time hair loss starts, though the link is not well understood, and I can't say what caused yours. The growth of the patch is important to mention at your visit. How is this affecting you day to day?"
+     }
+    ],
+    "created_at": "2026-09-17T03:12:07Z",
+    "updated_at": "2026-09-17T03:12:07Z"
+   },
+   {
+    "uuid": "989854d3-f04f-50be-8165-a249af1e09df",
+    "sender": "human",
+    "text": "I wear my hair down every day now and I turned down a video job interview because I was so self-conscious. I'm sleeping badly too.",
+    "content": [
+     {
+      "type": "text",
+      "text": "I wear my hair down every day now and I turned down a video job interview because I was so self-conscious. I'm sleeping badly too."
+     }
+    ],
+    "created_at": "2026-09-17T03:13:28Z",
+    "updated_at": "2026-09-17T03:13:28Z"
+   },
+   {
+    "uuid": "5f233c86-ef21-5cf8-a8bc-932ba297b73c",
+    "sender": "assistant",
+    "text": "I'm sorry. That is a real effect on your life, and it belongs in what you tell the dermatologist. Have you tried any treatment, and do you take any medicines or supplements?",
+    "content": [
+     {
+      "type": "text",
+      "text": "I'm sorry. That is a real effect on your life, and it belongs in what you tell the dermatologist. Have you tried any treatment, and do you take any medicines or supplements?"
+     }
+    ],
+    "created_at": "2026-09-17T03:13:34Z",
+    "updated_at": "2026-09-17T03:13:34Z"
+   },
+   {
+    "uuid": "eb730527-bd3d-5343-a443-d0f30db79185",
+    "sender": "human",
+    "text": "I haven't tried any treatment. I did start taking biotin gummies a month ago and I can't say they've done anything. The only medicine I take is my birth control pill, Jolivette.",
+    "content": [
+     {
+      "type": "text",
+      "text": "I haven't tried any treatment. I did start taking biotin gummies a month ago and I can't say they've done anything. The only medicine I take is my birth control pill, Jolivette."
+     }
+    ],
+    "created_at": "2026-09-17T03:17:12Z",
+    "updated_at": "2026-09-17T03:17:12Z"
+   },
+   {
+    "uuid": "68ce625a-a439-51b7-9203-2621b66987f3",
+    "sender": "assistant",
+    "text": "Thanks. Bring the supplement bottle and your pill pack to the appointment.",
+    "content": [
+     {
+      "type": "text",
+      "text": "Thanks. Bring the supplement bottle and your pill pack to the appointment."
+     }
+    ],
+    "created_at": "2026-09-17T03:17:17Z",
+    "updated_at": "2026-09-17T03:17:17Z"
+   }
+  ]
+ },
+ {
+  "uuid": "9faa905e-471a-5e6d-a150-60b52ae8509a",
+  "name": "Hair loss appointment questions",
+  "created_at": "2026-10-27T15:44:00Z",
+  "updated_at": "2026-10-27T15:47:07Z",
+  "chat_messages": [
+   {
+    "uuid": "d34a3d23-e4e6-5993-ad4d-a013b4940d0a",
+    "sender": "human",
+    "text": "My dermatology appointment is November 10; my PCP put in the referral. The questions I have are whether the hair will grow back and whether there's a way to stop new patches. Help me organize.",
+    "content": [
+     {
+      "type": "text",
+      "text": "My dermatology appointment is November 10; my PCP put in the referral. The questions I have are whether the hair will grow back and whether there's a way to stop new patches. Help me organize."
+     }
+    ],
+    "created_at": "2026-10-27T15:44:00Z",
+    "updated_at": "2026-10-27T15:44:00Z"
+   },
+   {
+    "uuid": "0fcde292-68cb-5709-bd3c-b7bce92c4b5f",
+    "sender": "assistant",
+    "text": "Here is a simple outline:\n\n1. Timeline: when each patch was found and how the first has grown.\n2. Questions: will it grow back, and can new patches be prevented?\n3. Background: medicines, supplements, and family history.\n\nFor the background, have you or relatives had eczema, thyroid disease, vitiligo, or autoimmune conditions?",
+    "content": [
+     {
+      "type": "text",
+      "text": "Here is a simple outline:\n\n1. Timeline: when each patch was found and how the first has grown.\n2. Questions: will it grow back, and can new patches be prevented?\n3. Background: medicines, supplements, and family history.\n\nFor the background, have you or relatives had eczema, thyroid disease, vitiligo, or autoimmune conditions?"
+     }
+    ],
+    "created_at": "2026-10-27T15:44:09Z",
+    "updated_at": "2026-10-27T15:44:09Z"
+   },
+   {
+    "uuid": "d7386c50-1f75-562d-933c-51cf6cae19e0",
+    "sender": "human",
+    "text": "I had eczema on my hands as a child and it went away. No vitiligo. My aunt on my mom's side has lupus. I haven't had joint pain, rashes, or fevers myself.",
+    "content": [
+     {
+      "type": "text",
+      "text": "I had eczema on my hands as a child and it went away. No vitiligo. My aunt on my mom's side has lupus. I haven't had joint pain, rashes, or fevers myself."
+     }
+    ],
+    "created_at": "2026-10-27T15:47:02Z",
+    "updated_at": "2026-10-27T15:47:02Z"
+   },
+   {
+    "uuid": "4654171a-ca2e-5a8c-90cb-65c98d372023",
+    "sender": "assistant",
+    "text": "That completes the outline. Add your mother's thyroid condition under family history as well.",
+    "content": [
+     {
+      "type": "text",
+      "text": "That completes the outline. Add your mother's thyroid condition under family history as well."
+     }
+    ],
+    "created_at": "2026-10-27T15:47:07Z",
+    "updated_at": "2026-10-27T15:47:07Z"
+   }
+  ]
+ }
+]

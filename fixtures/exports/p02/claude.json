@@ -1,0 +1,406 @@
+[
+ {
+  "uuid": "9c4b5e7e-a000-5c4a-816b-dfbbd748a901",
+  "name": "Cracked itchy hands",
+  "created_at": "2026-07-14T23:20:00Z",
+  "updated_at": "2026-07-14T23:27:23Z",
+  "chat_messages": [
+   {
+    "uuid": "e4278128-3aed-5f7b-8391-8e131ecef1d6",
+    "sender": "human",
+    "text": "My hands are a mess. The backs of both hands and the skin between my fingers are red, dry and itchy, and the knuckles on my right hand have cracked open. It started about three weeks ago. I'm a 43 year old guy and I wash dishes and do prep in a restaurant kitchen.",
+    "content": [
+     {
+      "type": "text",
+      "text": "My hands are a mess. The backs of both hands and the skin between my fingers are red, dry and itchy, and the knuckles on my right hand have cracked open. It started about three weeks ago. I'm a 43 year old guy and I wash dishes and do prep in a restaurant kitchen."
+     }
+    ],
+    "created_at": "2026-07-14T23:20:00Z",
+    "updated_at": "2026-07-14T23:20:00Z"
+   },
+   {
+    "uuid": "bc135db3-7965-54cc-b09f-48c0ea6424db",
+    "sender": "assistant",
+    "text": "That sounds painful, especially with cracked knuckles in a job where your hands are wet all day. Frequent hand washing, hot water, detergents and gloves are all common reasons for irritated skin on the hands, though I can't tell you the cause from a description. A few questions: Are there small blisters? Is the rash anywhere else on your body? And have you changed soaps, sanitizers or gloves recently?",
+    "content": [
+     {
+      "type": "text",
+      "text": "That sounds painful, especially with cracked knuckles in a job where your hands are wet all day. Frequent hand washing, hot water, detergents and gloves are all common reasons for irritated skin on the hands, though I can't tell you the cause from a description. A few questions: Are there small blisters? Is the rash anywhere else on your body? And have you changed soaps, sanitizers or gloves recently?"
+     }
+    ],
+    "created_at": "2026-07-14T23:20:10Z",
+    "updated_at": "2026-07-14T23:20:10Z"
+   },
+   {
+    "uuid": "118e8f1c-1655-5fac-81be-9d3360f74da0",
+    "sender": "human",
+    "text": "No blisters, and it's only on my hands, nowhere else. The kitchen switched to a new degreaser soap in June, and I wear nitrile gloves for prep. Hand sanitizer burns like crazy on the cracks.",
+    "content": [
+     {
+      "type": "text",
+      "text": "No blisters, and it's only on my hands, nowhere else. The kitchen switched to a new degreaser soap in June, and I wear nitrile gloves for prep. Hand sanitizer burns like crazy on the cracks."
+     }
+    ],
+    "created_at": "2026-07-14T23:20:59Z",
+    "updated_at": "2026-07-14T23:20:59Z"
+   },
+   {
+    "uuid": "d6b96d6e-7d2f-5f10-8b09-f5489c8e86be",
+    "sender": "assistant",
+    "text": "Thanks. A new degreaser plus wet work and gloves could each play a part. Two broad possibilities a clinician would consider are irritant contact dermatitis, where the skin barrier is worn down by water and soap, and allergic contact dermatitis, where the skin reacts to a specific ingredient or glove material. I can't tell which, if either, applies to you. In the meantime many people find that a plain fragrance-free ointment after every wash and at bedtime helps protect the skin.",
+    "content": [
+     {
+      "type": "text",
+      "text": "Thanks. A new degreaser plus wet work and gloves could each play a part. Two broad possibilities a clinician would consider are irritant contact dermatitis, where the skin barrier is worn down by water and soap, and allergic contact dermatitis, where the skin reacts to a specific ingredient or glove material. I can't tell which, if either, applies to you. In the meantime many people find that a plain fragrance-free ointment after every wash and at bedtime helps protect the skin."
+     }
+    ],
+    "created_at": "2026-07-14T23:21:11Z",
+    "updated_at": "2026-07-14T23:21:11Z"
+   },
+   {
+    "uuid": "e4d531e3-b119-51df-80d7-6ab216343fa9",
+    "sender": "human",
+    "text": "I've been putting Vaseline on at night. I also used hydrocortisone 1% cream from the drugstore twice a day for a week and it barely did anything.",
+    "content": [
+     {
+      "type": "text",
+      "text": "I've been putting Vaseline on at night. I also used hydrocortisone 1% cream from the drugstore twice a day for a week and it barely did anything."
+     }
+    ],
+    "created_at": "2026-07-14T23:23:19Z",
+    "updated_at": "2026-07-14T23:23:19Z"
+   },
+   {
+    "uuid": "fb4de061-6b38-59e3-937e-f9b0f8314102",
+    "sender": "assistant",
+    "text": "That's useful to know and worth telling a clinician, including how long you used it. If the cracks get more painful, swollen, warm, or start draining, that should be looked at promptly.",
+    "content": [
+     {
+      "type": "text",
+      "text": "That's useful to know and worth telling a clinician, including how long you used it. If the cracks get more painful, swollen, warm, or start draining, that should be looked at promptly."
+     }
+    ],
+    "created_at": "2026-07-14T23:23:26Z",
+    "updated_at": "2026-07-14T23:23:26Z"
+   },
+   {
+    "uuid": "c7849ff1-69b6-5fef-8350-af3aa2454d8e",
+    "sender": "human",
+    "text": "The itching wakes me up most nights. Other than that I feel fine, no fever or anything. I use two inhalers for emphysema, albuterol and a fluticasone salmeterol one. Could those have anything to do with it?",
+    "content": [
+     {
+      "type": "text",
+      "text": "The itching wakes me up most nights. Other than that I feel fine, no fever or anything. I use two inhalers for emphysema, albuterol and a fluticasone salmeterol one. Could those have anything to do with it?"
+     }
+    ],
+    "created_at": "2026-07-14T23:27:16Z",
+    "updated_at": "2026-07-14T23:27:16Z"
+   },
+   {
+    "uuid": "9b9971b9-259c-51c6-b9ce-e9f633c39be6",
+    "sender": "assistant",
+    "text": "Inhalers like those aren't a usual cause of a rash limited to the hands, but keep them on your medication list for any visit. Itching that disturbs your sleep is a good reason to get this looked at rather than waiting it out.",
+    "content": [
+     {
+      "type": "text",
+      "text": "Inhalers like those aren't a usual cause of a rash limited to the hands, but keep them on your medication list for any visit. Itching that disturbs your sleep is a good reason to get this looked at rather than waiting it out."
+     }
+    ],
+    "created_at": "2026-07-14T23:27:23Z",
+    "updated_at": "2026-07-14T23:27:23Z"
+   }
+  ]
+ },
+ {
+  "uuid": "5c6581e9-cd05-5160-b2e2-4533af10e4c2",
+  "name": "Leaky kitchen faucet",
+  "created_at": "2026-08-02T15:02:00Z",
+  "updated_at": "2026-08-02T15:04:55Z",
+  "chat_messages": [
+   {
+    "uuid": "a1cdd37c-a989-5645-9c34-718c5aa80cea",
+    "sender": "human",
+    "text": "My kitchen faucet drips from the spout even when the handle is fully off. Single handle, maybe ten years old. What's the likely fix?",
+    "content": [
+     {
+      "type": "text",
+      "text": "My kitchen faucet drips from the spout even when the handle is fully off. Single handle, maybe ten years old. What's the likely fix?"
+     }
+    ],
+    "created_at": "2026-08-02T15:02:00Z",
+    "updated_at": "2026-08-02T15:02:00Z"
+   },
+   {
+    "uuid": "769eb598-fd38-5682-9b30-5e0d6eb5414c",
+    "sender": "assistant",
+    "text": "On a single-handle faucet a drip from the spout usually means a worn cartridge. Shut off the water under the sink, remove the handle (there's usually a set screw under a small cap), pull the retaining clip or nut, and swap in a matching cartridge. Take the old one to the hardware store so you get the right model.",
+    "content": [
+     {
+      "type": "text",
+      "text": "On a single-handle faucet a drip from the spout usually means a worn cartridge. Shut off the water under the sink, remove the handle (there's usually a set screw under a small cap), pull the retaining clip or nut, and swap in a matching cartridge. Take the old one to the hardware store so you get the right model."
+     }
+    ],
+    "created_at": "2026-08-02T15:02:09Z",
+    "updated_at": "2026-08-02T15:02:09Z"
+   },
+   {
+    "uuid": "8212760b-5739-5e01-b887-64a2e3ec9daa",
+    "sender": "human",
+    "text": "The set screw is stripped. Now what?",
+    "content": [
+     {
+      "type": "text",
+      "text": "The set screw is stripped. Now what?"
+     }
+    ],
+    "created_at": "2026-08-02T15:04:48Z",
+    "updated_at": "2026-08-02T15:04:48Z"
+   },
+   {
+    "uuid": "52d83f9b-1f5a-5afe-a512-fe486402042d",
+    "sender": "assistant",
+    "text": "Try a screw extractor bit, or press a wide rubber band into the screw head for extra grip and turn slowly. If that fails, a small left-handed drill bit will often back the screw out as it bites.",
+    "content": [
+     {
+      "type": "text",
+      "text": "Try a screw extractor bit, or press a wide rubber band into the screw head for extra grip and turn slowly. If that fails, a small left-handed drill bit will often back the screw out as it bites."
+     }
+    ],
+    "created_at": "2026-08-02T15:04:55Z",
+    "updated_at": "2026-08-02T15:04:55Z"
+   }
+  ]
+ },
+ {
+  "uuid": "e5f37fa9-61ae-5012-b5a3-80a60666eb91",
+  "name": "Hands not getting better",
+  "created_at": "2026-08-30T22:41:00Z",
+  "updated_at": "2026-08-30T22:46:09Z",
+  "chat_messages": [
+   {
+    "uuid": "3986a729-0ab6-50c9-8f8d-5410970fca48",
+    "sender": "human",
+    "text": "Hands update. Honestly, thinking about it more, my hands have been bad ever since I started this dishwashing job in February. They just got a lot worse in June.",
+    "content": [
+     {
+      "type": "text",
+      "text": "Hands update. Honestly, thinking about it more, my hands have been bad ever since I started this dishwashing job in February. They just got a lot worse in June."
+     }
+    ],
+    "created_at": "2026-08-30T22:41:00Z",
+    "updated_at": "2026-08-30T22:41:00Z"
+   },
+   {
+    "uuid": "26833f5a-d3c0-5737-a77d-900217bc05b9",
+    "sender": "assistant",
+    "text": "That's a helpful correction, and the timeline matters, so it's worth being clear about it when you're seen: some trouble since February, and much worse since June. Does it change on your days off?",
+    "content": [
+     {
+      "type": "text",
+      "text": "That's a helpful correction, and the timeline matters, so it's worth being clear about it when you're seen: some trouble since February, and much worse since June. Does it change on your days off?"
+     }
+    ],
+    "created_at": "2026-08-30T22:41:07Z",
+    "updated_at": "2026-08-30T22:41:07Z"
+   },
+   {
+    "uuid": "077257a3-9309-51ea-9cdd-e6b423b003e7",
+    "sender": "human",
+    "text": "Yes. I took a week off in early August to visit my brother and by the end of the week my hands were almost normal. Two shifts back and they were cracked again.",
+    "content": [
+     {
+      "type": "text",
+      "text": "Yes. I took a week off in early August to visit my brother and by the end of the week my hands were almost normal. Two shifts back and they were cracked again."
+     }
+    ],
+    "created_at": "2026-08-30T22:45:08Z",
+    "updated_at": "2026-08-30T22:45:08Z"
+   },
+   {
+    "uuid": "26b52a5c-0d7f-5d05-b569-69d12845545a",
+    "sender": "assistant",
+    "text": "Improvement away from work and a quick return afterward is a pattern that clinicians pay attention to. It doesn't prove the cause, but it's worth writing down along with the products you handle at work.",
+    "content": [
+     {
+      "type": "text",
+      "text": "Improvement away from work and a quick return afterward is a pattern that clinicians pay attention to. It doesn't prove the cause, but it's worth writing down along with the products you handle at work."
+     }
+    ],
+    "created_at": "2026-08-30T22:45:15Z",
+    "updated_at": "2026-08-30T22:45:15Z"
+   },
+   {
+    "uuid": "85a1ebbc-8e7c-5a64-a788-e52256c0e14a",
+    "sender": "human",
+    "text": "I tried vinyl gloves instead of the nitrile ones for two weeks and it made no difference. I can't afford to lose this job, so I need to figure out what in that kitchen is doing this.",
+    "content": [
+     {
+      "type": "text",
+      "text": "I tried vinyl gloves instead of the nitrile ones for two weeks and it made no difference. I can't afford to lose this job, so I need to figure out what in that kitchen is doing this."
+     }
+    ],
+    "created_at": "2026-08-30T22:46:02Z",
+    "updated_at": "2026-08-30T22:46:02Z"
+   },
+   {
+    "uuid": "73d01b27-5e1c-52fd-9367-587f27a0b97d",
+    "sender": "assistant",
+    "text": "Understood. A dermatologist can sometimes use patch testing to check whether you're reacting to a specific substance. Bringing the product names or labels of the degreaser, soaps and gloves you use would make that visit more productive.",
+    "content": [
+     {
+      "type": "text",
+      "text": "Understood. A dermatologist can sometimes use patch testing to check whether you're reacting to a specific substance. Bringing the product names or labels of the degreaser, soaps and gloves you use would make that visit more productive."
+     }
+    ],
+    "created_at": "2026-08-30T22:46:09Z",
+    "updated_at": "2026-08-30T22:46:09Z"
+   }
+  ]
+ },
+ {
+  "uuid": "8b2b4a5e-f2db-5b57-9bda-a9e840af1209",
+  "name": "Old hand rash",
+  "created_at": "2026-09-27T20:15:00Z",
+  "updated_at": "2026-09-27T20:20:17Z",
+  "chat_messages": [
+   {
+    "uuid": "5eef376b-b6e6-518e-a235-bfc4ef5cf42a",
+    "sender": "human",
+    "text": "Something I forgot. About twenty years ago I had a rash like this on my hands when I worked with wet cement. A doctor back then called it contact dermatitis, and it went away after I left that job.",
+    "content": [
+     {
+      "type": "text",
+      "text": "Something I forgot. About twenty years ago I had a rash like this on my hands when I worked with wet cement. A doctor back then called it contact dermatitis, and it went away after I left that job."
+     }
+    ],
+    "created_at": "2026-09-27T20:15:00Z",
+    "updated_at": "2026-09-27T20:15:00Z"
+   },
+   {
+    "uuid": "dbc51bac-249a-5b23-a050-c68e0aec2740",
+    "sender": "assistant",
+    "text": "That history is very relevant. A previous episode linked to work materials is exactly what a dermatologist would want to hear about. Do you remember whether any testing was done at the time, or what treatment you were given?",
+    "content": [
+     {
+      "type": "text",
+      "text": "That history is very relevant. A previous episode linked to work materials is exactly what a dermatologist would want to hear about. Do you remember whether any testing was done at the time, or what treatment you were given?"
+     }
+    ],
+    "created_at": "2026-09-27T20:15:07Z",
+    "updated_at": "2026-09-27T20:15:07Z"
+   },
+   {
+    "uuid": "f4ca838a-72ff-5d61-a377-30484f2c59c8",
+    "sender": "human",
+    "text": "No tests that I remember. They gave me a cream, I don't know what it was. I quit smoking in 2019 if that matters for anything.",
+    "content": [
+     {
+      "type": "text",
+      "text": "No tests that I remember. They gave me a cream, I don't know what it was. I quit smoking in 2019 if that matters for anything."
+     }
+    ],
+    "created_at": "2026-09-27T20:16:16Z",
+    "updated_at": "2026-09-27T20:16:16Z"
+   },
+   {
+    "uuid": "ca723555-471a-52bc-955a-56e343984409",
+    "sender": "assistant",
+    "text": "Thanks. Not remembering the cream is fine; just say so. And yes, mention that you quit smoking. Is there anything else going on with your skin, like changes in your nails or scalp?",
+    "content": [
+     {
+      "type": "text",
+      "text": "Thanks. Not remembering the cream is fine; just say so. And yes, mention that you quit smoking. Is there anything else going on with your skin, like changes in your nails or scalp?"
+     }
+    ],
+    "created_at": "2026-09-27T20:16:23Z",
+    "updated_at": "2026-09-27T20:16:23Z"
+   },
+   {
+    "uuid": "32a325ce-8e99-56cf-a478-e1dd9e2091b6",
+    "sender": "human",
+    "text": "Nails and scalp are fine. It's really just the hands. What does patch testing involve? Do I have to stop working for it?",
+    "content": [
+     {
+      "type": "text",
+      "text": "Nails and scalp are fine. It's really just the hands. What does patch testing involve? Do I have to stop working for it?"
+     }
+    ],
+    "created_at": "2026-09-27T20:20:08Z",
+    "updated_at": "2026-09-27T20:20:08Z"
+   },
+   {
+    "uuid": "8985b64e-5733-554a-bb11-4f177fb573a4",
+    "sender": "assistant",
+    "text": "Typically small patches with common allergens are taped to your back for about two days, then the skin is checked a couple of times over the following days. Most people keep working, but you need to keep your back dry and avoid heavy sweating while the patches are on. The clinic will give you exact instructions.",
+    "content": [
+     {
+      "type": "text",
+      "text": "Typically small patches with common allergens are taped to your back for about two days, then the skin is checked a couple of times over the following days. Most people keep working, but you need to keep your back dry and avoid heavy sweating while the patches are on. The clinic will give you exact instructions."
+     }
+    ],
+    "created_at": "2026-09-27T20:20:17Z",
+    "updated_at": "2026-09-27T20:20:17Z"
+   }
+  ]
+ },
+ {
+  "uuid": "fc542cd5-32c6-5932-9f30-a79cb3077fb5",
+  "name": "Dermatology visit prep",
+  "created_at": "2026-10-26T19:05:00Z",
+  "updated_at": "2026-10-26T19:07:21Z",
+  "chat_messages": [
+   {
+    "uuid": "0da56a3c-8e8b-5bb4-802d-a52ab486a43c",
+    "sender": "human",
+    "text": "I got a dermatology appointment for November 9. My goal is to find out what I'm reacting to so I can keep working in the kitchen. What should I bring?",
+    "content": [
+     {
+      "type": "text",
+      "text": "I got a dermatology appointment for November 9. My goal is to find out what I'm reacting to so I can keep working in the kitchen. What should I bring?"
+     }
+    ],
+    "created_at": "2026-10-26T19:05:00Z",
+    "updated_at": "2026-10-26T19:05:00Z"
+   },
+   {
+    "uuid": "0ac54a63-b208-5507-8336-1426eb73238e",
+    "sender": "assistant",
+    "text": "Bring the names or photos of the labels of the degreaser, dish soap, sanitizer and gloves you use, a list of what you've tried and for how long, your timeline including the improvement during your week off, and your medication list. Photos of your hands at their worst are useful too.",
+    "content": [
+     {
+      "type": "text",
+      "text": "Bring the names or photos of the labels of the degreaser, dish soap, sanitizer and gloves you use, a list of what you've tried and for how long, your timeline including the improvement during your week off, and your medication list. Photos of your hands at their worst are useful too."
+     }
+    ],
+    "created_at": "2026-10-26T19:05:08Z",
+    "updated_at": "2026-10-26T19:05:08Z"
+   },
+   {
+    "uuid": "1a2dc39a-4e30-512c-94e2-b89ed2fca3a4",
+    "sender": "human",
+    "text": "Right now the right hand is worse than the left. The knuckles are split and they sting, I'd say the pain is a 5 out of 10 when I'm washing. I've been using a thick fragrance-free hand cream after every shift for a month, which helps a little.",
+    "content": [
+     {
+      "type": "text",
+      "text": "Right now the right hand is worse than the left. The knuckles are split and they sting, I'd say the pain is a 5 out of 10 when I'm washing. I've been using a thick fragrance-free hand cream after every shift for a month, which helps a little."
+     }
+    ],
+    "created_at": "2026-10-26T19:07:17Z",
+    "updated_at": "2026-10-26T19:07:17Z"
+   },
+   {
+    "uuid": "7661c496-3f60-5786-9015-3f4aacf25a0b",
+    "sender": "assistant",
+    "text": "Good, write that down as well. You're well prepared.",
+    "content": [
+     {
+      "type": "text",
+      "text": "Good, write that down as well. You're well prepared."
+     }
+    ],
+    "created_at": "2026-10-26T19:07:21Z",
+    "updated_at": "2026-10-26T19:07:21Z"
+   }
+  ]
+ }
+]

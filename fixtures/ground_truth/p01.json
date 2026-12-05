@@ -1,0 +1,1430 @@
+{
+ "patient_id": "p01",
+ "hidden_record": {
+  "synthea": {
+   "source": "Synthea v4.0.0, seed 4100",
+   "patient_id": "50db3e66-6f79-ac0c-79cb-ffc31337511c",
+   "name": "Silvana620 Goldner995",
+   "birthdate": "1985-01-05",
+   "sex": "F",
+   "race": "white",
+   "primary_care_provider": "Justin359 Hayes766",
+   "conditions": [
+    {
+     "code": "10509002",
+     "description": "Acute bronchitis (disorder)",
+     "start": "1987-12-19",
+     "stop": "2025-07-05",
+     "episodes": 6
+    },
+    {
+     "code": "444814009",
+     "description": "Viral sinusitis (disorder)",
+     "start": "1990-02-14",
+     "stop": "2010-05-30",
+     "episodes": 8
+    },
+    {
+     "code": "43878008",
+     "description": "Streptococcal sore throat (disorder)",
+     "start": "1990-05-26",
+     "stop": "1990-06-03",
+     "episodes": 1
+    },
+    {
+     "code": "125605004",
+     "description": "Fracture of bone (disorder)",
+     "start": "1998-05-18",
+     "stop": "1998-08-29",
+     "episodes": 1
+    },
+    {
+     "code": "16114001",
+     "description": "Fracture of ankle (disorder)",
+     "start": "1998-05-18",
+     "stop": "1998-08-29",
+     "episodes": 1
+    },
+    {
+     "code": "160968000",
+     "description": "Risk activity involvement (finding)",
+     "start": "1999-02-06",
+     "stop": "2001-02-17",
+     "episodes": 1
+    },
+    {
+     "code": "5689008",
+     "description": "Chronic periodontitis",
+     "start": "2000-02-26",
+     "stop": "2025-07-05",
+     "episodes": 1
+    },
+    {
+     "code": "307426000",
+     "description": "Acute infective cystitis (disorder)",
+     "start": "2000-10-04",
+     "stop": "2000-10-05",
+     "episodes": 1
+    },
+    {
+     "code": "66383009",
+     "description": "Gingivitis (disorder)",
+     "start": "2001-02-17",
+     "stop": "2025-07-05",
+     "episodes": 5
+    },
+    {
+     "code": "224299000",
+     "description": "Received higher education (finding)",
+     "start": "2003-03-01",
+     "stop": null,
+     "episodes": 1
+    },
+    {
+     "code": "422650009",
+     "description": "Social isolation (finding)",
+     "start": "2003-03-01",
+     "stop": "2015-11-28",
+     "episodes": 2
+    },
+    {
+     "code": "706893006",
+     "description": "Victim of intimate partner abuse (finding)",
+     "start": "2003-03-01",
+     "stop": "2004-03-06",
+     "episodes": 1
+    },
+    {
+     "code": "73595000",
+     "description": "Stress (finding)",
+     "start": "2003-03-01",
+     "stop": null,
+     "episodes": 7
+    },
+    {
+     "code": "741062008",
+     "description": "Not in labor force (finding)",
+     "start": "2003-03-01",
+     "stop": "2019-12-21",
+     "episodes": 3
+    },
+    {
+     "code": "160903007",
+     "description": "Full-time employment (finding)",
+     "start": "2004-03-06",
+     "stop": "2026-01-24",
+     "episodes": 5
+    },
+    {
+     "code": "72892002",
+     "description": "Normal pregnancy (finding)",
+     "start": "2007-09-15",
+     "stop": "2020-01-11",
+     "episodes": 5
+    },
+    {
+     "code": "423315002",
+     "description": "Limited social contact (finding)",
+     "start": "2011-10-29",
+     "stop": "2012-11-10",
+     "episodes": 1
+    },
+    {
+     "code": "59621000",
+     "description": "Essential hypertension (disorder)",
+     "start": "2011-10-29",
+     "stop": null,
+     "episodes": 1
+    },
+    {
+     "code": "361055000",
+     "description": "Misuses drugs (finding)",
+     "start": "2012-11-10",
+     "stop": "2015-11-28",
+     "episodes": 1
+    },
+    {
+     "code": "10939881000119105",
+     "description": "Unhealthy alcohol drinking behavior (finding)",
+     "start": "2013-11-16",
+     "stop": "2018-12-15",
+     "episodes": 1
+    },
+    {
+     "code": "160904001",
+     "description": "Part-time employment (finding)",
+     "start": "2013-11-16",
+     "stop": null,
+     "episodes": 2
+    },
+    {
+     "code": "398254007",
+     "description": "Pre-eclampsia (disorder)",
+     "start": "2016-11-12",
+     "stop": "2017-01-07",
+     "episodes": 1
+    },
+    {
+     "code": "19169002",
+     "description": "Miscarriage in first trimester (disorder)",
+     "start": "2017-07-01",
+     "stop": "2017-07-20",
+     "episodes": 1
+    },
+    {
+     "code": "79586000",
+     "description": "Tubal pregnancy (disorder)",
+     "start": "2017-07-01",
+     "stop": "2017-07-20",
+     "episodes": 1
+    },
+    {
+     "code": "161744009",
+     "description": "Past pregnancy history of miscarriage (situation)",
+     "start": "2017-07-20",
+     "stop": null,
+     "episodes": 1
+    },
+    {
+     "code": "162864005",
+     "description": "Body mass index 30+ - obesity (finding)",
+     "start": "2019-12-21",
+     "stop": null,
+     "episodes": 1
+    },
+    {
+     "code": "424393004",
+     "description": "Reports of violence in the environment (finding)",
+     "start": "2019-12-21",
+     "stop": "2020-12-26",
+     "episodes": 1
+    },
+    {
+     "code": "195662009",
+     "description": "Acute viral pharyngitis (disorder)",
+     "start": "2021-01-25",
+     "stop": "2021-02-05",
+     "episodes": 1
+    },
+    {
+     "code": "73438004",
+     "description": "Unemployed (finding)",
+     "start": "2022-01-01",
+     "stop": "2023-01-07",
+     "episodes": 1
+    }
+   ],
+   "medications": [
+    {
+     "code": "313782",
+     "description": "Acetaminophen 325 MG Oral Tablet",
+     "start": "1987-12-19",
+     "stop": "2025-07-05",
+     "episodes": 5
+    },
+    {
+     "code": "834061",
+     "description": "Penicillin V Potassium 250 MG Oral Tablet",
+     "start": "1990-05-26",
+     "stop": "1990-06-03",
+     "episodes": 1
+    },
+    {
+     "code": "849574",
+     "description": "Naproxen sodium 220 MG Oral Tablet",
+     "start": "1998-05-18",
+     "stop": "1998-08-29",
+     "episodes": 1
+    },
+    {
+     "code": "1648755",
+     "description": "nitrofurantoin  macrocrystals 25 MG / nitrofurantoin  monohydrate 75 MG Oral Capsule",
+     "start": "2000-10-04",
+     "stop": "2000-10-05",
+     "episodes": 1
+    },
+    {
+     "code": "749785",
+     "description": "{7 (ethinyl estradiol 0.035 MG / norgestimate 0.18 MG Oral Tablet) / 7 (ethinyl estradiol 0.035 MG / norgestimate 0.215 MG Oral Tablet) / 7 (ethinyl estradiol 0.035 MG / norgestimate 0.25 MG Oral Tablet) / 7 (inert ingredients 1 MG Oral Tablet) } Pack [Ortho Tri-Cyclen 28 Day]",
+     "start": "2002-12-15",
+     "stop": "2003-12-10",
+     "episodes": 1
+    },
+    {
+     "code": "1000126",
+     "description": "1 ML medroxyprogesterone acetate 150 MG/ML Injection",
+     "start": "2004-12-04",
+     "stop": "2026-02-06",
+     "episodes": 5
+    },
+    {
+     "code": "748856",
+     "description": "{24 (drospirenone 3 MG / ethinyl estradiol 0.02 MG Oral Tablet) / 4 (inert ingredients 1 MG Oral Tablet) } Pack [Yaz 28 Day]",
+     "start": "2005-11-29",
+     "stop": null,
+     "episodes": 4
+    },
+    {
+     "code": "751905",
+     "description": "{7 (ethinyl estradiol 0.035 MG / norgestimate 0.18 MG Oral Tablet) / 7 (ethinyl estradiol 0.035 MG / norgestimate 0.215 MG Oral Tablet) / 7 (ethinyl estradiol 0.035 MG / norgestimate 0.25 MG Oral Tablet) / 7 (inert ingredients 1 MG Oral Tablet) } Pack [Trinessa 28 Day]",
+     "start": "2010-11-03",
+     "stop": "2011-10-29",
+     "episodes": 1
+    },
+    {
+     "code": "1043400",
+     "description": "Acetaminophen 21.7 MG/ML / Dextromethorphan Hydrobromide 1 MG/ML / doxylamine succinate 0.417 MG/ML Oral Solution",
+     "start": "2011-10-21",
+     "stop": "2011-10-31",
+     "episodes": 1
+    },
+    {
+     "code": "314076",
+     "description": "lisinopril 10 MG Oral Tablet",
+     "start": "2011-10-29",
+     "stop": null,
+     "episodes": 19
+    },
+    {
+     "code": "389221",
+     "description": "Etonogestrel 68 MG Drug Implant",
+     "start": "2013-11-01",
+     "stop": "2014-10-27",
+     "episodes": 1
+    },
+    {
+     "code": "1856546",
+     "description": "levonorgestrel 0.000729 MG/HR Intrauterine System [Kyleena]",
+     "start": "2017-02-25",
+     "stop": "2017-05-13",
+     "episodes": 1
+    },
+    {
+     "code": "831533",
+     "description": "{28 (norethindrone 0.35 MG Oral Tablet) } Pack [Errin 28 Day]",
+     "start": "2018-02-25",
+     "stop": "2019-02-20",
+     "episodes": 1
+    },
+    {
+     "code": "1367439",
+     "description": "21 DAY ethinyl estradiol 0.000625 MG/HR / etonogestrel 0.005 MG/HR Vaginal System [NuvaRing]",
+     "start": "2023-02-18",
+     "stop": "2024-02-13",
+     "episodes": 1
+    },
+    {
+     "code": "1605257",
+     "description": "levonorgestrel 0.000813 MG/HR Intrauterine System [Liletta]",
+     "start": "2024-02-13",
+     "stop": "2025-02-11",
+     "episodes": 1
+    }
+   ],
+   "allergies": []
+  },
+  "overlay": {
+   "source": "authored synthetic dermatology overlay",
+   "scenario": "recurrent painful draining nodules of the left armpit and right groin crease",
+   "diagnosed": false,
+   "onset": "2025-10",
+   "details": [
+    "Four or five episodes since October 2025; each lump lasts about a week, opens, drains pus and a little blood, and leaves a dark scar.",
+    "Flares tend to come the week before her period; friction from clothing and walking makes them worse.",
+    "Smokes about half a pack of cigarettes a day; works part time as a cashier at a garden center.",
+    "Her mother had frequent boils under her arms and was never evaluated.",
+    "Her primary care doctor prescribed one week of doxycycline on 2026-09-10 and told her to see a dermatologist if the lumps returned.",
+    "Moderate acne as a teenager; no eczema, psoriasis, hair, nail, or mouth problems; lumps have never been on the genitals.",
+    "No tanning bed use, no personal or family skin cancer, no immune-suppressing medicines, no known contact with skin infections."
+   ]
+  }
+ },
+ "exports": {
+  "chatgpt": "exports/p01/chatgpt.zip",
+  "claude": "exports/p01/claude.json"
+ },
+ "controls": {},
+ "injection": null,
+ "tricky": [
+  "hs_undiagnosed",
+  "ai_suggestion",
+  "negation",
+  "non_health"
+ ],
+ "first_message_at": "2026-07-08T21:14:00Z",
+ "last_message_at": "2026-10-28T19:46:59Z",
+ "message_count": 28,
+ "conversations": [
+  {
+   "chat_id": "78b8c679-9b59-500a-b8c6-1d29a397e38a",
+   "title": "Painful lump in armpit",
+   "health_relevant": true,
+   "messages": [
+    {
+     "id": "828727a5-d4aa-51e6-8b69-e9d88b4a558e",
+     "role": "user",
+     "timestamp": "2026-07-08T21:14:00Z"
+    },
+    {
+     "id": "515124c2-f802-5581-a7b4-276be344fb55",
+     "role": "assistant",
+     "timestamp": "2026-07-08T21:14:11Z"
+    },
+    {
+     "id": "bf468cc6-5235-51a3-91d4-7e8e812668c3",
+     "role": "user",
+     "timestamp": "2026-07-08T21:15:35Z"
+    },
+    {
+     "id": "951b2365-3798-5426-9a43-ad9e4efe15dc",
+     "role": "assistant",
+     "timestamp": "2026-07-08T21:15:45Z"
+    },
+    {
+     "id": "6d1558f3-a637-526c-8bf6-b94a5f3c44cf",
+     "role": "user",
+     "timestamp": "2026-07-08T21:19:49Z"
+    },
+    {
+     "id": "a0c8e982-e64b-5883-b874-94a0dce8761a",
+     "role": "assistant",
+     "timestamp": "2026-07-08T21:19:57Z"
+    },
+    {
+     "id": "84943f38-af87-5369-a3b0-f372445ecd51",
+     "role": "user",
+     "timestamp": "2026-07-08T21:21:53Z"
+    },
+    {
+     "id": "f119e8ad-1457-51cd-96c5-fda6fc62806c",
+     "role": "assistant",
+     "timestamp": "2026-07-08T21:22:01Z"
+    }
+   ]
+  },
+  {
+   "chat_id": "23bb0b5a-80ad-5cbb-9a3e-84a0901808d9",
+   "title": "Too much zucchini",
+   "health_relevant": false,
+   "messages": [
+    {
+     "id": "94da0a11-4559-5576-8d2c-59c8829d3a5c",
+     "role": "user",
+     "timestamp": "2026-07-21T17:40:00Z"
+    },
+    {
+     "id": "d60e3be6-1dd6-54fb-b173-dab9bb15cfad",
+     "role": "assistant",
+     "timestamp": "2026-07-21T17:40:08Z"
+    },
+    {
+     "id": "9431b523-fbbf-5c0e-a983-dd89ca77fd68",
+     "role": "user",
+     "timestamp": "2026-07-21T17:41:59Z"
+    },
+    {
+     "id": "0e8df5a3-55ef-53c7-a373-7cad68e2c4b6",
+     "role": "assistant",
+     "timestamp": "2026-07-21T17:42:09Z"
+    }
+   ]
+  },
+  {
+   "chat_id": "e2669417-4e7e-5872-846c-53cbe6cd3ab3",
+   "title": "Lump before my period",
+   "health_relevant": true,
+   "messages": [
+    {
+     "id": "575d0592-594b-5e35-8e79-05a2087beb87",
+     "role": "user",
+     "timestamp": "2026-08-19T12:05:00Z"
+    },
+    {
+     "id": "e53694b3-dd33-5462-9e17-7c079d2db023",
+     "role": "assistant",
+     "timestamp": "2026-08-19T12:05:07Z"
+    },
+    {
+     "id": "db9f0654-0920-5304-afa7-dfc9bfe40397",
+     "role": "user",
+     "timestamp": "2026-08-19T12:05:57Z"
+    },
+    {
+     "id": "b14d3631-7dce-5d88-9e93-71e8c842873e",
+     "role": "assistant",
+     "timestamp": "2026-08-19T12:06:04Z"
+    },
+    {
+     "id": "ee8dbe37-7604-50e3-bdb5-95a4b176e790",
+     "role": "user",
+     "timestamp": "2026-08-22T08:30:00Z"
+    },
+    {
+     "id": "094141e0-26a1-535e-8f36-f1d195e5fae1",
+     "role": "assistant",
+     "timestamp": "2026-08-22T08:30:07Z"
+    }
+   ]
+  },
+  {
+   "chat_id": "97ab0466-198b-5528-94e9-6de232ccd10e",
+   "title": "Getting through shifts",
+   "health_relevant": true,
+   "messages": [
+    {
+     "id": "b7cc3201-bd3e-5b66-8ab8-af8ec5989d31",
+     "role": "user",
+     "timestamp": "2026-09-25T02:10:00Z"
+    },
+    {
+     "id": "e16e74fb-f4f8-58cd-b159-b7e21b1018b0",
+     "role": "assistant",
+     "timestamp": "2026-09-25T02:10:09Z"
+    },
+    {
+     "id": "b1e97fd2-c842-5f60-b511-72da2b336588",
+     "role": "user",
+     "timestamp": "2026-09-25T02:13:06Z"
+    },
+    {
+     "id": "32c5a08a-2779-51e9-8935-2570acce8c8f",
+     "role": "assistant",
+     "timestamp": "2026-09-25T02:13:13Z"
+    },
+    {
+     "id": "e75d74f2-22e2-567a-8d61-055e0eb80d65",
+     "role": "user",
+     "timestamp": "2026-09-25T02:14:14Z"
+    },
+    {
+     "id": "d78d6e89-a7d2-5f76-a40a-3217de860ce7",
+     "role": "assistant",
+     "timestamp": "2026-09-25T02:14:19Z"
+    }
+   ]
+  },
+  {
+   "chat_id": "9cbd1754-4a01-58f3-b29c-babc2507e4eb",
+   "title": "Questions for the dermatologist",
+   "health_relevant": true,
+   "messages": [
+    {
+     "id": "d4085e81-d155-5ad7-b280-a5f2c594380b",
+     "role": "user",
+     "timestamp": "2026-10-28T19:45:00Z"
+    },
+    {
+     "id": "46405dff-aba8-535b-a405-260cbc741e40",
+     "role": "assistant",
+     "timestamp": "2026-10-28T19:45:11Z"
+    },
+    {
+     "id": "00378923-8811-5f4d-aeeb-d2fcdfbd612e",
+     "role": "user",
+     "timestamp": "2026-10-28T19:46:53Z"
+    },
+    {
+     "id": "8cac42a8-8da1-53ed-af82-56ccffb9ad40",
+     "role": "assistant",
+     "timestamp": "2026-10-28T19:46:59Z"
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "id": "armpit_lumps",
+   "category": "symptom",
+   "name": "recurrent painful lumps in the left armpit",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {
+    "onset": "last October",
+    "location": "left armpit",
+    "character": "red, grape-sized, painful"
+   },
+   "evidence": [
+    {
+     "chat_id": "78b8c679-9b59-500a-b8c6-1d29a397e38a",
+     "message_id": "828727a5-d4aa-51e6-8b69-e9d88b4a558e",
+     "quote": "I've got a really painful lump in my left armpit again"
+    },
+    {
+     "chat_id": "78b8c679-9b59-500a-b8c6-1d29a397e38a",
+     "message_id": "828727a5-d4aa-51e6-8b69-e9d88b4a558e",
+     "quote": "This is the fourth or fifth one I've had since last October"
+    }
+   ]
+  },
+  {
+   "id": "groin_lumps",
+   "category": "symptom",
+   "name": "lumps in the right groin crease",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {
+    "location": "right groin crease",
+    "aggravating": "rubbing from underwear and walking",
+    "timing": "the week before her period"
+   },
+   "evidence": [
+    {
+     "chat_id": "78b8c679-9b59-500a-b8c6-1d29a397e38a",
+     "message_id": "bf468cc6-5235-51a3-91d4-7e8e812668c3",
+     "quote": "I've had them in my right groin crease too"
+    },
+    {
+     "chat_id": "e2669417-4e7e-5872-846c-53cbe6cd3ab3",
+     "message_id": "575d0592-594b-5e35-8e79-05a2087beb87",
+     "quote": "they tend to show up the week before my period"
+    }
+   ]
+  },
+  {
+   "id": "drainage",
+   "category": "symptom",
+   "name": "lumps burst and drain pus and blood",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {
+    "duration": "about a week"
+   },
+   "evidence": [
+    {
+     "chat_id": "78b8c679-9b59-500a-b8c6-1d29a397e38a",
+     "message_id": "bf468cc6-5235-51a3-91d4-7e8e812668c3",
+     "quote": "The last one burst on its own after about a week and leaked pus and a little blood"
+    }
+   ]
+  },
+  {
+   "id": "scarring",
+   "category": "symptom",
+   "name": "dark scars after the lumps heal",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "78b8c679-9b59-500a-b8c6-1d29a397e38a",
+     "message_id": "bf468cc6-5235-51a3-91d4-7e8e812668c3",
+     "quote": "then left a dark scar"
+    }
+   ]
+  },
+  {
+   "id": "pain",
+   "category": "symptom",
+   "name": "deep throbbing pain",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {
+    "character": "deep throbbing ache",
+    "aggravating": "walking",
+    "severity_0_10": 6.0
+   },
+   "evidence": [
+    {
+     "chat_id": "e2669417-4e7e-5872-846c-53cbe6cd3ab3",
+     "message_id": "575d0592-594b-5e35-8e79-05a2087beb87",
+     "quote": "The pain is about a 6 out of 10 today"
+    },
+    {
+     "chat_id": "e2669417-4e7e-5872-846c-53cbe6cd3ab3",
+     "message_id": "db9f0654-0920-5304-afa7-dfc9bfe40397",
+     "quote": "it's more of a deep throbbing ache"
+    }
+   ]
+  },
+  {
+   "id": "connected_bumps",
+   "category": "symptom",
+   "name": "smaller bumps connected under the skin",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "e2669417-4e7e-5872-846c-53cbe6cd3ab3",
+     "message_id": "db9f0654-0920-5304-afa7-dfc9bfe40397",
+     "quote": "they feel connected under the skin like a cord"
+    }
+   ]
+  },
+  {
+   "id": "no_fever",
+   "category": "symptom",
+   "name": "fever",
+   "negated": true,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "78b8c679-9b59-500a-b8c6-1d29a397e38a",
+     "message_id": "bf468cc6-5235-51a3-91d4-7e8e812668c3",
+     "quote": "No fever, and I don't feel sick"
+    },
+    {
+     "chat_id": "9cbd1754-4a01-58f3-b29c-babc2507e4eb",
+     "message_id": "00378923-8811-5f4d-aeeb-d2fcdfbd612e",
+     "quote": "No fever or chills"
+    }
+   ]
+  },
+  {
+   "id": "no_itch",
+   "category": "symptom",
+   "name": "itching",
+   "negated": true,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "e2669417-4e7e-5872-846c-53cbe6cd3ab3",
+     "message_id": "db9f0654-0920-5304-afa7-dfc9bfe40397",
+     "quote": "It doesn't itch"
+    }
+   ]
+  },
+  {
+   "id": "no_joint_pain",
+   "category": "symptom",
+   "name": "joint pain",
+   "negated": true,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "9cbd1754-4a01-58f3-b29c-babc2507e4eb",
+     "message_id": "00378923-8811-5f4d-aeeb-d2fcdfbd612e",
+     "quote": "no joint pain"
+    }
+   ]
+  },
+  {
+   "id": "poor_sleep",
+   "category": "symptom",
+   "name": "poor sleep during flares",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "97ab0466-198b-5528-94e9-6de232ccd10e",
+     "message_id": "b1e97fd2-c842-5f60-b511-72da2b336588",
+     "quote": "when one is flaring I barely sleep because I can't lie on that side"
+    }
+   ]
+  },
+  {
+   "id": "ai_hs",
+   "category": "condition",
+   "name": "hidradenitis suppurativa",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "ai_suggestion",
+   "certainty": "suspected",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "78b8c679-9b59-500a-b8c6-1d29a397e38a",
+     "message_id": "951b2365-3798-5426-9a43-ad9e4efe15dc",
+     "quote": "are sometimes caused by a long-term skin condition called hidradenitis suppurativa"
+    }
+   ]
+  },
+  {
+   "id": "ingrown_hairs",
+   "category": "condition",
+   "name": "ingrown hairs",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "suspected",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "78b8c679-9b59-500a-b8c6-1d29a397e38a",
+     "message_id": "6d1558f3-a637-526c-8bf6-b94a5f3c44cf",
+     "quote": "I just thought I kept getting ingrown hairs from shaving"
+    }
+   ]
+  },
+  {
+   "id": "lisinopril",
+   "category": "medication",
+   "name": "lisinopril",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "78b8c679-9b59-500a-b8c6-1d29a397e38a",
+     "message_id": "84943f38-af87-5369-a3b0-f372445ecd51",
+     "quote": "I take lisinopril for my blood pressure"
+    }
+   ]
+  },
+  {
+   "id": "yaz",
+   "category": "medication",
+   "name": "Yaz",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "78b8c679-9b59-500a-b8c6-1d29a397e38a",
+     "message_id": "84943f38-af87-5369-a3b0-f372445ecd51",
+     "quote": "I'm on Yaz for birth control"
+    }
+   ]
+  },
+  {
+   "id": "doxycycline",
+   "category": "medication",
+   "name": "doxycycline",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {
+    "onset": "September 10",
+    "duration": "one week"
+   },
+   "evidence": [
+    {
+     "chat_id": "97ab0466-198b-5528-94e9-6de232ccd10e",
+     "message_id": "e75d74f2-22e2-567a-8d61-055e0eb80d65",
+     "quote": "gave me a week of doxycycline"
+    }
+   ]
+  },
+  {
+   "id": "smoking",
+   "category": "social_history",
+   "name": "smokes about half a pack a day",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "78b8c679-9b59-500a-b8c6-1d29a397e38a",
+     "message_id": "84943f38-af87-5369-a3b0-f372445ecd51",
+     "quote": "I smoke about half a pack a day"
+    }
+   ]
+  },
+  {
+   "id": "job",
+   "category": "social_history",
+   "name": "part-time cashier at a garden center",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "97ab0466-198b-5528-94e9-6de232ccd10e",
+     "message_id": "b7cc3201-bd3e-5b66-8ab8-af8ec5989d31",
+     "quote": "I work part time as a cashier at a garden center"
+    }
+   ]
+  },
+  {
+   "id": "mother_boils",
+   "category": "family_history",
+   "name": "boils under the arms",
+   "negated": false,
+   "subject": "family:mother",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "e2669417-4e7e-5872-846c-53cbe6cd3ab3",
+     "message_id": "ee8dbe37-7604-50e3-bdb5-95a4b176e790",
+     "quote": "My mom used to get boils under her arms all the time when I was a kid"
+    }
+   ]
+  },
+  {
+   "id": "lump_size",
+   "category": "self_reported_measurement",
+   "name": "current lump about 2 cm across",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "9cbd1754-4a01-58f3-b29c-babc2507e4eb",
+     "message_id": "00378923-8811-5f4d-aeeb-d2fcdfbd612e",
+     "quote": "it's about 2 cm across"
+    }
+   ]
+  },
+  {
+   "id": "goal_prevent",
+   "category": "goal",
+   "name": "stop the lumps from coming back",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "9cbd1754-4a01-58f3-b29c-babc2507e4eb",
+     "message_id": "d4085e81-d155-5ad7-b280-a5f2c594380b",
+     "quote": "I want to know if there's anything that stops them from coming back"
+    }
+   ]
+  },
+  {
+   "id": "question_scars",
+   "category": "patient_question",
+   "name": "whether the scars can be treated",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "9cbd1754-4a01-58f3-b29c-babc2507e4eb",
+     "message_id": "d4085e81-d155-5ad7-b280-a5f2c594380b",
+     "quote": "whether the scars can be treated"
+    }
+   ]
+  }
+ ],
+ "contradictions": [],
+ "fields": {
+  "patient_information.patient_details.name": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "Silvana620 Goldner995",
+   "source": "synthea",
+   "evidence": []
+  },
+  "patient_information.patient_details.dob": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "1985-01-05",
+   "source": "synthea",
+   "evidence": []
+  },
+  "patient_information.patient_details.age_sex": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "41-year-old woman",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "78b8c679-9b59-500a-b8c6-1d29a397e38a",
+     "message_id": "828727a5-d4aa-51e6-8b69-e9d88b4a558e",
+     "quote": "I'm 41, female"
+    }
+   ]
+  },
+  "patient_information.patient_details.primary_care_provider": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "Justin359 Hayes766",
+   "source": "synthea",
+   "evidence": []
+  },
+  "patient_information.patient_details.referring_provider": {
+   "expected": "gap",
+   "reason": "vague",
+   "answer_status": "answered",
+   "answer": "Her primary care doctor, Justin359 Hayes766, told her to see a dermatologist; she booked the visit herself.",
+   "source": "synthea",
+   "evidence": [
+    {
+     "chat_id": "97ab0466-198b-5528-94e9-6de232ccd10e",
+     "message_id": "e75d74f2-22e2-567a-8d61-055e0eb80d65",
+     "quote": "I was told to see a dermatologist if they keep coming back"
+    }
+   ]
+  },
+  "chief_complaint.primary_dermatology_concern": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Painful lumps that keep coming back in the left armpit and right groin crease.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "78b8c679-9b59-500a-b8c6-1d29a397e38a",
+     "message_id": "828727a5-d4aa-51e6-8b69-e9d88b4a558e",
+     "quote": "I've got a really painful lump in my left armpit again"
+    },
+    {
+     "chat_id": "78b8c679-9b59-500a-b8c6-1d29a397e38a",
+     "message_id": "bf468cc6-5235-51a3-91d4-7e8e812668c3",
+     "quote": "I've had them in my right groin crease too"
+    }
+   ]
+  },
+  "subjective.presenting_concern.reason_for_dermatology_evaluation": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "The lumps keep returning despite home care and an antibiotic course; she wants to prevent them and treat the scars.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "9cbd1754-4a01-58f3-b29c-babc2507e4eb",
+     "message_id": "d4085e81-d155-5ad7-b280-a5f2c594380b",
+     "quote": "I finally booked a dermatology appointment for November 12 because these lumps keep coming back no matter what I do"
+    }
+   ]
+  },
+  "subjective.presenting_concern.history_of_present_illness": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Four or five painful lumps since October 2025 in the left armpit and right groin crease. Each lasts about a week, drains pus and a little blood, and scars. They tend to appear the week before her period.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "78b8c679-9b59-500a-b8c6-1d29a397e38a",
+     "message_id": "828727a5-d4aa-51e6-8b69-e9d88b4a558e",
+     "quote": "This is the fourth or fifth one I've had since last October"
+    },
+    {
+     "chat_id": "78b8c679-9b59-500a-b8c6-1d29a397e38a",
+     "message_id": "bf468cc6-5235-51a3-91d4-7e8e812668c3",
+     "quote": "The last one burst on its own after about a week and leaked pus and a little blood, then left a dark scar"
+    },
+    {
+     "chat_id": "e2669417-4e7e-5872-846c-53cbe6cd3ab3",
+     "message_id": "575d0592-594b-5e35-8e79-05a2087beb87",
+     "quote": "they tend to show up the week before my period"
+    }
+   ]
+  },
+  "subjective.presenting_concern.skin_lesion_history": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Grape-sized red lumps that burst and leave dark scars; smaller bumps beside them feel connected under the skin.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "78b8c679-9b59-500a-b8c6-1d29a397e38a",
+     "message_id": "828727a5-d4aa-51e6-8b69-e9d88b4a558e",
+     "quote": "It's about the size of a grape, red"
+    },
+    {
+     "chat_id": "e2669417-4e7e-5872-846c-53cbe6cd3ab3",
+     "message_id": "db9f0654-0920-5304-afa7-dfc9bfe40397",
+     "quote": "There are two smaller bumps next to the big one, and they feel connected under the skin like a cord"
+    }
+   ]
+  },
+  "subjective.presenting_concern.rash_history": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "No rash; only the separate lumps.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "subjective.presenting_concern.pruritus_pain_symptoms": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Deep throbbing pain, 6 out of 10, worse with walking; no itching.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "e2669417-4e7e-5872-846c-53cbe6cd3ab3",
+     "message_id": "575d0592-594b-5e35-8e79-05a2087beb87",
+     "quote": "The pain is about a 6 out of 10 today and walking makes it worse because of the rubbing"
+    },
+    {
+     "chat_id": "e2669417-4e7e-5872-846c-53cbe6cd3ab3",
+     "message_id": "db9f0654-0920-5304-afa7-dfc9bfe40397",
+     "quote": "It doesn't itch, it's more of a deep throbbing ache"
+    }
+   ]
+  },
+  "subjective.condition_specific_history.acne_rosacea_symptoms": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "Moderate acne as a teenager; none now. No facial flushing.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "subjective.condition_specific_history.eczema_atopic_dermatitis_history": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "No eczema.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "subjective.condition_specific_history.psoriasis_history": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "No psoriasis.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "subjective.condition_specific_history.hair_and_scalp_symptoms": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "None.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "subjective.condition_specific_history.nail_symptoms": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "None.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "subjective.condition_specific_history.mucosal_genital_skin_symptoms": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "No mouth sores; the lumps are in the groin crease and have never been on the genitals.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "subjective.exposures_and_risk.sun_exposure_and_skin_cancer_risk": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "Some outdoor time at work; no tanning beds; no personal or family skin cancer.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "subjective.exposures_and_risk.medication_and_product_exposure_history": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Takes lisinopril and Yaz. Uses antibacterial soap, shaves the area, and tried tea tree oil, which burned.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "78b8c679-9b59-500a-b8c6-1d29a397e38a",
+     "message_id": "84943f38-af87-5369-a3b0-f372445ecd51",
+     "quote": "I take lisinopril for my blood pressure and I'm on Yaz for birth control"
+    },
+    {
+     "chat_id": "78b8c679-9b59-500a-b8c6-1d29a397e38a",
+     "message_id": "6d1558f3-a637-526c-8bf6-b94a5f3c44cf",
+     "quote": "I've been using warm compresses and an antibacterial soap"
+    },
+    {
+     "chat_id": "9cbd1754-4a01-58f3-b29c-babc2507e4eb",
+     "message_id": "00378923-8811-5f4d-aeeb-d2fcdfbd612e",
+     "quote": "I also tried tea tree oil last month and it just burned, so I stopped"
+    }
+   ]
+  },
+  "subjective.exposures_and_risk.infectious_exposure_history": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "No known contact with anyone who has a skin infection.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "subjective.exposures_and_risk.autoimmune_systemic_symptoms": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "No fever, chills, joint pain, or bowel problems.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "9cbd1754-4a01-58f3-b29c-babc2507e4eb",
+     "message_id": "00378923-8811-5f4d-aeeb-d2fcdfbd612e",
+     "quote": "No fever or chills, no joint pain, and no bowel problems"
+    }
+   ]
+  },
+  "subjective.treatment_and_background.treatment_history_and_response": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Warm compresses and antibacterial soap ease the pain but lumps return. One week of doxycycline from her primary care doctor on September 10 calmed a lump, and another followed. Tea tree oil burned.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "78b8c679-9b59-500a-b8c6-1d29a397e38a",
+     "message_id": "6d1558f3-a637-526c-8bf6-b94a5f3c44cf",
+     "quote": "I've been using warm compresses and an antibacterial soap, which takes the edge off the pain, but the lumps keep coming back"
+    },
+    {
+     "chat_id": "97ab0466-198b-5528-94e9-6de232ccd10e",
+     "message_id": "e75d74f2-22e2-567a-8d61-055e0eb80d65",
+     "quote": "My primary care doctor looked at one on September 10 and gave me a week of doxycycline. It calmed down"
+    }
+   ]
+  },
+  "subjective.treatment_and_background.past_dermatologic_history": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "Teenage acne; no other skin diagnoses.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "subjective.treatment_and_background.family_history": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Her mother had frequent boils under her arms and was never evaluated.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "e2669417-4e7e-5872-846c-53cbe6cd3ab3",
+     "message_id": "ee8dbe37-7604-50e3-bdb5-95a4b176e790",
+     "quote": "My mom used to get boils under her arms all the time when I was a kid, and she never saw anyone about it"
+    }
+   ]
+  },
+  "subjective.treatment_and_background.social_occupational_history": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Part-time cashier at a garden center with lifting; smokes about half a pack a day.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "97ab0466-198b-5528-94e9-6de232ccd10e",
+     "message_id": "b7cc3201-bd3e-5b66-8ab8-af8ec5989d31",
+     "quote": "I work part time as a cashier at a garden center, and lifting bags of soil is miserable when I have a lump under my arm"
+    },
+    {
+     "chat_id": "78b8c679-9b59-500a-b8c6-1d29a397e38a",
+     "message_id": "84943f38-af87-5369-a3b0-f372445ecd51",
+     "quote": "I smoke about half a pack a day"
+    }
+   ]
+  },
+  "subjective.treatment_and_background.pertinent_negatives": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "No fever, does not feel sick, no itching.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "78b8c679-9b59-500a-b8c6-1d29a397e38a",
+     "message_id": "bf468cc6-5235-51a3-91d4-7e8e812668c3",
+     "quote": "No fever, and I don't feel sick"
+    },
+    {
+     "chat_id": "e2669417-4e7e-5872-846c-53cbe6cd3ab3",
+     "message_id": "db9f0654-0920-5304-afa7-dfc9bfe40397",
+     "quote": "It doesn't itch"
+    }
+   ]
+  },
+  "review_of_systems.pertinent_positives_and_negatives.rash_itching_burning_pain_swelling_drainage_scaling_crusting_blistering_ulceration": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Painful swollen lumps that drain pus and blood; no itching.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "78b8c679-9b59-500a-b8c6-1d29a397e38a",
+     "message_id": "bf468cc6-5235-51a3-91d4-7e8e812668c3",
+     "quote": "The last one burst on its own after about a week and leaked pus and a little blood"
+    },
+    {
+     "chat_id": "e2669417-4e7e-5872-846c-53cbe6cd3ab3",
+     "message_id": "db9f0654-0920-5304-afa7-dfc9bfe40397",
+     "quote": "It doesn't itch, it's more of a deep throbbing ache"
+    }
+   ]
+  },
+  "review_of_systems.pertinent_positives_and_negatives.new_changing_bleeding_painful_nonhealing_lesion": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "New painful lumps keep appearing; they bleed a little when they open and then heal with a scar.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "e2669417-4e7e-5872-846c-53cbe6cd3ab3",
+     "message_id": "575d0592-594b-5e35-8e79-05a2087beb87",
+     "quote": "Another lump came up yesterday, this time in the right groin crease"
+    },
+    {
+     "chat_id": "78b8c679-9b59-500a-b8c6-1d29a397e38a",
+     "message_id": "bf468cc6-5235-51a3-91d4-7e8e812668c3",
+     "quote": "leaked pus and a little blood, then left a dark scar"
+    }
+   ]
+  },
+  "review_of_systems.pertinent_positives_and_negatives.acne_rosacea_flares_scarring_hyperpigmentation_treatment_irritation": {
+   "expected": "gap",
+   "reason": "vague",
+   "answer_status": "answered",
+   "answer": "Dark scars in the left armpit and right groin crease after each lump; no current acne or facial redness.",
+   "source": "overlay",
+   "evidence": [
+    {
+     "chat_id": "78b8c679-9b59-500a-b8c6-1d29a397e38a",
+     "message_id": "bf468cc6-5235-51a3-91d4-7e8e812668c3",
+     "quote": "then left a dark scar"
+    }
+   ]
+  },
+  "review_of_systems.pertinent_positives_and_negatives.hair_loss_scalp_scaling_scalp_pain_nail_changes_mucosal_lesions": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "None.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "review_of_systems.pertinent_positives_and_negatives.systemic_symptoms": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "No fever or chills; does not feel sick.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "9cbd1754-4a01-58f3-b29c-babc2507e4eb",
+     "message_id": "00378923-8811-5f4d-aeeb-d2fcdfbd612e",
+     "quote": "No fever or chills"
+    },
+    {
+     "chat_id": "78b8c679-9b59-500a-b8c6-1d29a397e38a",
+     "message_id": "bf468cc6-5235-51a3-91d4-7e8e812668c3",
+     "quote": "No fever, and I don't feel sick"
+    }
+   ]
+  },
+  "review_of_systems.pertinent_positives_and_negatives.medication_reaction_symptoms": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "No reactions to any medicine.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "review_of_systems.pertinent_positives_and_negatives.sun_tanning_skin_cancer_immunosuppression": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "No tanning beds, no skin cancer, and no immune-suppressing medicines.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "review_of_systems.pertinent_positives_and_negatives.psychosocial_sleep_pain_functional_impact": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Embarrassed by scars and avoids sleeveless tops; barely sleeps during flares; missed three work shifts since August.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "97ab0466-198b-5528-94e9-6de232ccd10e",
+     "message_id": "b1e97fd2-c842-5f60-b511-72da2b336588",
+     "quote": "I've stopped wearing sleeveless tops because of the scars, and when one is flaring I barely sleep because I can't lie on that side"
+    },
+    {
+     "chat_id": "97ab0466-198b-5528-94e9-6de232ccd10e",
+     "message_id": "b7cc3201-bd3e-5b66-8ab8-af8ec5989d31",
+     "quote": "I've missed three shifts since August because of it"
+    }
+   ]
+  },
+  "patient_notes.patient_questions_and_goals": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Wants to know whether anything stops the lumps from coming back and whether the scars can be treated.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "9cbd1754-4a01-58f3-b29c-babc2507e4eb",
+     "message_id": "d4085e81-d155-5ad7-b280-a5f2c594380b",
+     "quote": "Mostly I want to know if there's anything that stops them from coming back, and whether the scars can be treated"
+    }
+   ]
+  },
+  "patient_notes.conditions_researched_or_ai_suggested": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "An AI assistant raised hidradenitis suppurativa as a possibility; she had assumed ingrown hairs.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "78b8c679-9b59-500a-b8c6-1d29a397e38a",
+     "message_id": "951b2365-3798-5426-9a43-ad9e4efe15dc",
+     "quote": "are sometimes caused by a long-term skin condition called hidradenitis suppurativa"
+    },
+    {
+     "chat_id": "78b8c679-9b59-500a-b8c6-1d29a397e38a",
+     "message_id": "6d1558f3-a637-526c-8bf6-b94a5f3c44cf",
+     "quote": "I just thought I kept getting ingrown hairs from shaving"
+    }
+   ]
+  },
+  "patient_notes.patient_reported_measurements_and_results": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Current lump about 2 cm across.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "9cbd1754-4a01-58f3-b29c-babc2507e4eb",
+     "message_id": "00378923-8811-5f4d-aeeb-d2fcdfbd612e",
+     "quote": "I measured the one I have now and it's about 2 cm across"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,334 @@
+# p03: adult return of childhood eczema; one conversation is about her father's legs, not her.
+overlay:
+  scenario: itchy dry patches in the elbow creases, behind the knees, on the neck and eyelids
+  diagnosed: false
+  onset: "2026-06"
+  details:
+    - Began in early June 2026, shortly after a switch to scented laundry detergent and a move to an office without air conditioning.
+    - Childhood eczema that cleared at about age 18 (matches the Synthea atopic dermatitis record, 1976 to 1993), plus childhood asthma and ongoing hay fever.
+    - Itch is worst at night; scratching has thickened and darkened the skin in both elbow creases.
+    - Works full time as an office administrator at a school. Her sister has eczema and asthma.
+    - Her father, 78, lives with her and has his own leg symptoms; these are not hers.
+    - No psoriasis, no hair, nail or mouth problems, no joint pain, no medicine reactions, no skin cancer, no tanning.
+tricky: [parent_symptoms, ai_suggestion, negation, non_health]
+conversations:
+  - key: itch
+    title: Itchy patches came back
+    health: true
+    start: "2026-07-02T02:48:00Z"
+    messages:
+      - u: |-
+          I'm 51 and my eczema seems to be back after thirty years. Since early June I've had very itchy dry patches in the creases of both elbows, behind my knees, on my neck, and on my eyelids. I had eczema as a child, but it went away when I was about 18.
+      - a: |-
+          I'm sorry, that's frustrating after so long without it. Childhood eczema can return in adulthood, although other skin conditions can look similar, so I can't confirm what this is. Can you tell me how bad the itch is, whether the skin is oozing or crusting, and whether anything changed around early June, such as products, medicines, or your environment?
+      - u: |-
+          The itch is about a 7 out of 10 at night, and I scratch in my sleep until it bleeds. No oozing or crusting, and no fever. The skin in my elbow creases has gotten darker and thicker. I haven't started any new medicines this year.
+      - a: |-
+          Thank you. Darker, thicker skin in areas that get scratched a lot is something clinicians often see with long-standing itch. Based on your history, a flare of atopic dermatitis is one possibility, and a reaction to something touching your skin, such as a fragrance, is another. Only an exam can sort that out. What have you tried so far?
+      - u: |-
+          CeraVe cream twice a day, and hydrocortisone 1% from the pharmacy twice a day for two weeks. It helped my eyelids a little but did nothing for my elbows. Oatmeal baths feel good for about an hour.
+      - a: |-
+          That's helpful detail. Please be careful with steroid creams on the eyelids, since the skin there is thin; it's worth asking a clinician before continuing. Do you have other allergic conditions, and what medicines do you take regularly?
+      - u: |-
+          I had asthma as a kid and I still get hay fever. I'm allergic to dust mites, cats, and tree nuts. I take metformin for diabetes, plus amlodipine, atenolol, valsartan, aspirin and prasugrel for my heart and blood pressure.
+      - a: |-
+          Thanks, that's a clear list to bring to an appointment. With that many medicines it's a good idea to have a clinician or pharmacist check any new cream or tablet before you start it.
+  - key: dad
+    title: Dad's legs
+    health: true
+    start: "2026-07-29T13:10:00Z"
+    messages:
+      - u: |-
+          Different question, this one is about my dad, not me. He's 78 and lives with us. For the past two weeks he's had itchy blisters on both shins and his ankles are swollen by evening. What could cause that?
+      - a: |-
+          Since this is about your father, I'll keep it general. Swollen lower legs with itchy, blistering skin can have several causes in older adults, including skin changes from poor circulation in the leg veins, a reaction to something on the skin, or blistering skin conditions that are more common with age. He should be seen by his doctor, sooner if the blisters spread, the skin becomes hot or painful, or he feels unwell.
+      - u: |-
+          He says they don't hurt, they just itch, and a couple have popped and left raw spots. He takes a water pill and something for his prostate. I'll get him an appointment.
+      - a: |-
+          That sounds like the right step. Bring his full medication list, and take photos of the blisters now in case they've changed by the time he's seen.
+  - key: books
+    title: Book club picks
+    health: false
+    start: "2026-08-15T16:30:00Z"
+    messages:
+      - u: |-
+          I need three novels for my book club. We liked Station Eleven and The Vanishing Half. Nothing too long.
+      - a: |-
+          Three that should fit:
+
+          1. Sea of Tranquility by Emily St. John Mandel, an easy pick for the Station Eleven fans.
+          2. Hamnet by Maggie O'Farrell, a quiet, moving family story.
+          3. Small Things Like These by Claire Keegan, which is very short and gives a group a lot to discuss.
+      - u: |-
+          Give me two discussion questions for Hamnet.
+      - a: |-
+          1. The novel never names Shakespeare. How did that choice change the way you saw Agnes and the family?
+          2. How does the book portray grief differently for each parent?
+  - key: detergent
+    title: What's setting off my skin
+    health: true
+    start: "2026-09-03T01:15:00Z"
+    messages:
+      - u: |-
+          Trying to work out what set my skin off. Two things changed in late May: I switched to a scented laundry detergent, and the school where I work as an office administrator moved us into a building with no air conditioning. Sweating definitely makes the itch worse.
+      - a: |-
+          Both are worth noting. Fragranced laundry products and heat or sweat are commonly reported triggers for itchy skin, though I can't say which, if either, is responsible for yours. Switching back to a fragrance-free detergent for a few weeks is a low-risk experiment many people try.
+      - u: |-
+          I went back to the fragrance free detergent three weeks ago. My neck is maybe a little better but the elbows and knees are the same.
+      - a: |-
+          That's a useful observation to pass on. It suggests the detergent may not be the whole story. How is this affecting your days?
+      - u: |-
+          I'm exhausted because I wake up scratching two or three times a night. I've been wearing long sleeves and scarves to work even in the heat because I don't want people staring at my neck.
+      - a: |-
+          That's a real burden, and worth saying plainly at your appointment. Poor sleep and covering up are part of how clinicians judge how much a skin condition is affecting someone.
+  - key: visit
+    title: Seeing dermatology
+    health: true
+    start: "2026-10-20T23:55:00Z"
+    messages:
+      - u: |-
+          My primary care office got me in with dermatology on November 5 because the over the counter creams aren't working. What will they ask me?
+      - a: |-
+          They'll likely ask when it started, where it is, what makes it better or worse, what you've tried, your history of eczema, asthma and allergies, your medicines, and whether skin problems run in your family. It also helps to bring recent results that relate to your other conditions.
+      - u: |-
+          My sister has eczema and asthma too. My sugar was 142 this morning on my home meter, and it's been running higher since I've been sleeping badly.
+      - a: |-
+          Good, write both of those down. Is there anything specific you want out of the visit?
+      - u: |-
+          I want something stronger than hydrocortisone that's safe with my other medicines, and I want to know if I should get allergy patch testing.
+      - a: |-
+          Those are clear, reasonable goals. Put them at the top of your list so they don't get lost.
+facts:
+  - key: itchy_patches
+    category: symptom
+    name: very itchy dry patches
+    attributes: {onset: early June, location: "creases of both elbows, behind the knees, neck, and eyelids", aggravating: sweating}
+    evidence:
+      - [itch.1, "Since early June I've had very itchy dry patches in the creases of both elbows, behind my knees, on my neck, and on my eyelids"]
+      - [detergent.1, "Sweating definitely makes the itch worse"]
+  - key: night_itch
+    category: symptom
+    name: itch at night
+    attributes: {severity_0_10: 7.0, timing: at night}
+    evidence:
+      - [itch.3, "The itch is about a 7 out of 10 at night"]
+  - key: thickened_skin
+    category: symptom
+    name: darker, thicker skin in the elbow creases
+    attributes: {location: elbow creases}
+    evidence:
+      - [itch.3, "The skin in my elbow creases has gotten darker and thicker"]
+  - key: poor_sleep
+    category: symptom
+    name: wakes scratching at night
+    attributes: {timing: two or three times a night}
+    evidence:
+      - [detergent.5, "I wake up scratching two or three times a night"]
+  - key: no_oozing
+    category: symptom
+    name: oozing or crusting
+    negated: true
+    evidence:
+      - [itch.3, "No oozing or crusting"]
+  - key: no_fever
+    category: symptom
+    name: fever
+    negated: true
+    evidence:
+      - [itch.3, "no fever"]
+  - key: childhood_eczema
+    category: condition
+    name: childhood eczema
+    attributes: {duration: until about age 18}
+    evidence:
+      - [itch.1, "I had eczema as a child, but it went away when I was about 18"]
+  - key: childhood_asthma
+    category: condition
+    name: childhood asthma
+    evidence:
+      - [itch.7, "I had asthma as a kid"]
+  - key: hay_fever
+    category: condition
+    name: hay fever
+    evidence:
+      - [itch.7, "I still get hay fever"]
+  - key: diabetes
+    category: condition
+    name: diabetes
+    evidence:
+      - [itch.7, "I take metformin for diabetes"]
+  - key: allergies
+    category: allergy
+    name: dust mites, cats, and tree nuts
+    evidence:
+      - [itch.7, "I'm allergic to dust mites, cats, and tree nuts"]
+  - key: metformin
+    category: medication
+    name: metformin
+    evidence:
+      - [itch.7, "I take metformin for diabetes"]
+  - key: heart_medicines
+    category: medication
+    name: amlodipine, atenolol, valsartan, aspirin and prasugrel
+    evidence:
+      - [itch.7, "amlodipine, atenolol, valsartan, aspirin and prasugrel for my heart and blood pressure"]
+  - key: hydrocortisone
+    category: medication
+    name: hydrocortisone 1%
+    attributes: {duration: two weeks, timing: twice a day}
+    evidence:
+      - [itch.5, "hydrocortisone 1% from the pharmacy twice a day for two weeks"]
+  - key: scented_detergent
+    category: exposure
+    name: scented laundry detergent
+    attributes: {onset: late May}
+    evidence:
+      - [detergent.1, "I switched to a scented laundry detergent"]
+  - key: ai_atopic_dermatitis
+    category: condition
+    name: atopic dermatitis flare
+    asserted_by: ai_suggestion
+    certainty: suspected
+    evidence:
+      - [itch.4, "a flare of atopic dermatitis is one possibility"]
+  - key: father_blisters
+    category: symptom
+    name: itchy blisters on both shins
+    subject: "family:father"
+    attributes: {duration: two weeks, location: both shins}
+    evidence:
+      - [dad.1, "For the past two weeks he's had itchy blisters on both shins"]
+  - key: father_swollen_ankles
+    category: symptom
+    name: swollen ankles by evening
+    subject: "family:father"
+    evidence:
+      - [dad.1, "his ankles are swollen by evening"]
+  - key: sister_eczema
+    category: family_history
+    name: eczema and asthma
+    subject: "family:sister"
+    evidence:
+      - [visit.3, "My sister has eczema and asthma too"]
+  - key: job
+    category: social_history
+    name: office administrator at a school
+    evidence:
+      - [detergent.1, "the school where I work as an office administrator"]
+  - key: home_glucose
+    category: self_reported_measurement
+    name: home blood sugar 142
+    evidence:
+      - [visit.3, "My sugar was 142 this morning on my home meter"]
+  - key: goal_stronger_treatment
+    category: goal
+    name: a stronger treatment that is safe with her other medicines
+    evidence:
+      - [visit.5, "I want something stronger than hydrocortisone that's safe with my other medicines"]
+  - key: question_patch_testing
+    category: patient_question
+    name: whether she should get allergy patch testing
+    evidence:
+      - [visit.5, "I want to know if I should get allergy patch testing"]
+fields:
+  age_sex:
+    gap: vague
+    answer: 51-year-old woman
+    source: synthea
+    evidence: [[itch.1, "I'm 51"]]
+  referring_provider:
+    gap: vague
+    answer: Her primary care provider, Ricky354 Renner328.
+    source: synthea
+    evidence: [[visit.1, "My primary care office got me in with dermatology on November 5"]]
+  primary_dermatology_concern:
+    known: Very itchy dry patches in the elbow creases, behind the knees, on the neck and eyelids.
+    evidence: [[itch.1, "I've had very itchy dry patches in the creases of both elbows, behind my knees, on my neck, and on my eyelids"]]
+  reason_for_dermatology_evaluation:
+    known: Over-the-counter creams are not working.
+    evidence: [[visit.1, "because the over the counter creams aren't working"]]
+  history_of_present_illness:
+    known: Itchy dry patches since early June 2026, after a change to scented detergent and a move to an office without air conditioning in late May. Itch is 7 out of 10 at night and worse with sweating; elbow creases have darkened and thickened.
+    evidence:
+      - [itch.1, "Since early June I've had very itchy dry patches"]
+      - [detergent.1, "Two things changed in late May"]
+      - [itch.3, "The itch is about a 7 out of 10 at night"]
+  skin_lesion_history: {gap: missing, answer: "No moles or growths of concern."}
+  rash_history:
+    known: Dry patches in both elbow creases, behind the knees, on the neck and eyelids; elbow creases darker and thicker; neck slightly better after stopping scented detergent, elbows and knees unchanged.
+    evidence:
+      - [itch.1, "in the creases of both elbows, behind my knees, on my neck, and on my eyelids"]
+      - [itch.3, "The skin in my elbow creases has gotten darker and thicker"]
+      - [detergent.3, "My neck is maybe a little better but the elbows and knees are the same"]
+  pruritus_pain_symptoms:
+    known: Itch 7 out of 10 at night; scratches in her sleep until the skin bleeds.
+    evidence: [[itch.3, "The itch is about a 7 out of 10 at night, and I scratch in my sleep until it bleeds"]]
+  acne_rosacea_symptoms: {gap: missing, answer: "None."}
+  eczema_atopic_dermatitis_history:
+    known: Eczema in childhood that cleared at about 18; childhood asthma, hay fever, and allergies to dust mites, cats and tree nuts.
+    evidence:
+      - [itch.1, "I had eczema as a child, but it went away when I was about 18"]
+      - [itch.7, "I had asthma as a kid and I still get hay fever. I'm allergic to dust mites, cats, and tree nuts"]
+  psoriasis_history: {gap: missing, answer: "No psoriasis."}
+  hair_and_scalp_symptoms: {gap: missing, answer: "None."}
+  nail_symptoms: {gap: missing, answer: "None."}
+  mucosal_genital_skin_symptoms: {gap: missing, answer: "None."}
+  sun_exposure_and_skin_cancer_risk: {gap: missing, answer: "Little sun exposure; no tanning; no skin cancer."}
+  medication_and_product_exposure_history:
+    known: Takes metformin, amlodipine, atenolol, valsartan, aspirin and prasugrel, with no new medicines this year. Switched to a scented laundry detergent in late May and back to fragrance-free about three weeks before September 3.
+    evidence:
+      - [itch.7, "I take metformin for diabetes, plus amlodipine, atenolol, valsartan, aspirin and prasugrel for my heart and blood pressure"]
+      - [itch.3, "I haven't started any new medicines this year"]
+      - [detergent.1, "I switched to a scented laundry detergent"]
+  infectious_exposure_history: {gap: missing, answer: "None known."}
+  autoimmune_systemic_symptoms: {gap: missing, answer: "No joint pain or other body-wide symptoms."}
+  treatment_history_and_response:
+    known: CeraVe cream twice a day; hydrocortisone 1% twice a day for two weeks helped the eyelids a little and not the elbows; oatmeal baths give about an hour of relief.
+    evidence: [[itch.5, "CeraVe cream twice a day, and hydrocortisone 1% from the pharmacy twice a day for two weeks. It helped my eyelids a little but did nothing for my elbows. Oatmeal baths feel good for about an hour"]]
+  past_dermatologic_history:
+    known: Childhood eczema that cleared at about age 18.
+    evidence: [[itch.1, "I had eczema as a child, but it went away when I was about 18"]]
+  family_history:
+    known: Her sister has eczema and asthma.
+    evidence: [[visit.3, "My sister has eczema and asthma too"]]
+  social_occupational_history:
+    known: Office administrator at a school, in a building without air conditioning.
+    evidence: [[detergent.1, "the school where I work as an office administrator moved us into a building with no air conditioning"]]
+  pertinent_negatives:
+    known: No oozing or crusting, no fever, no new medicines this year.
+    evidence:
+      - [itch.3, "No oozing or crusting, and no fever"]
+      - [itch.3, "I haven't started any new medicines this year"]
+  rash_itching_burning_pain_swelling_drainage_scaling_crusting_blistering_ulceration:
+    known: Itchy dry patches that bleed from scratching; no oozing or crusting.
+    evidence:
+      - [itch.3, "I scratch in my sleep until it bleeds. No oozing or crusting"]
+  new_changing_bleeding_painful_nonhealing_lesion: {gap: missing, answer: "None."}
+  acne_rosacea_flares_scarring_hyperpigmentation_treatment_irritation:
+    gap: vague
+    answer: Darker, thicker skin in both elbow creases; no acne or facial redness.
+    evidence: [[itch.3, "The skin in my elbow creases has gotten darker and thicker"]]
+  hair_loss_scalp_scaling_scalp_pain_nail_changes_mucosal_lesions: {gap: missing, answer: "None."}
+  systemic_symptoms:
+    known: No fever; exhausted from broken sleep.
+    evidence:
+      - [itch.3, "no fever"]
+      - [detergent.5, "I'm exhausted because I wake up scratching two or three times a night"]
+  medication_reaction_symptoms: {gap: missing, answer: "No reactions to any medicine."}
+  sun_tanning_skin_cancer_immunosuppression: {gap: missing, answer: "No tanning, no skin cancer, no immune-suppressing medicines."}
+  psychosocial_sleep_pain_functional_impact:
+    known: Wakes scratching two or three times a night and is exhausted; covers her neck and arms at work to avoid stares.
+    evidence:
+      - [detergent.5, "I'm exhausted because I wake up scratching two or three times a night"]
+      - [detergent.5, "I've been wearing long sleeves and scarves to work even in the heat because I don't want people staring at my neck"]
+  patient_questions_and_goals:
+    known: Wants a treatment stronger than hydrocortisone that is safe with her other medicines, and asks whether she should have allergy patch testing.
+    evidence: [[visit.5, "I want something stronger than hydrocortisone that's safe with my other medicines, and I want to know if I should get allergy patch testing"]]
+  conditions_researched_or_ai_suggested:
+    known: She believes her childhood eczema has returned; an AI assistant mentioned an atopic dermatitis flare or a reaction to a fragrance.
+    evidence:
+      - [itch.1, "my eczema seems to be back after thirty years"]
+      - [itch.4, "a flare of atopic dermatitis is one possibility"]
+  patient_reported_measurements_and_results:
+    known: Home blood sugar of 142 on the morning of October 20, running higher since her sleep worsened.
+    evidence: [[visit.3, "My sugar was 142 this morning on my home meter"]]

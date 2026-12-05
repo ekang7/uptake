@@ -1,0 +1,315 @@
+# p10: non-healing sore on the ear in an outdoor worker; he first says he always uses sunscreen, then that he never did.
+overlay:
+  scenario: non-healing sore on the rim of the right ear with rough scaly spots on the scalp
+  diagnosed: false
+  onset: "2026-03"
+  details:
+    - Sore on the top rim of the right ear since about March 2026 that scabs, bleeds a little, and scabs again; pink with a raised edge, pencil-eraser sized in July and 9 mm in late September. Tender only when he sleeps on it.
+    - A few rough, sandpapery spots on the thinning crown of his scalp that do not bleed.
+    - Part-time landscaper (matches the Synthea record) who has worked outdoors most of his life. Rarely used sunscreen until about 2024; many peeling sunburns in his twenties and thirties.
+    - Antibiotic ointment for three weeks did nothing. Takes naproxen most days (Synthea record). Smoked for about ten years and quit in 2001.
+    - His brother had a basal cell skin cancer removed from his nose. No prior biopsy or skin cancer; no eczema, psoriasis, nail, or mouth problems.
+tricky: [contradiction, ai_suggestion, negation, non_health]
+conversations:
+  - key: ear
+    title: Sore on ear won't heal
+    health: true
+    start: "2026-07-18T11:52:00Z"
+    messages:
+      - u: |-
+          There's a sore on the top rim of my right ear that won't heal. It scabs, the scab falls off, it bleeds a little, and then it scabs again. It's been doing this for about four months. I'm a 54 year old man.
+      - a: |-
+          A sore that keeps scabbing and bleeding for months without healing should be looked at by a clinician. I can't tell you what it is. A few details will help you describe it: how big is it, what does it look like, and does it hurt or itch?
+      - u: |-
+          It's about the size of a pencil eraser, pink with a raised edge. It's tender if I sleep on that side, but otherwise it doesn't hurt or itch.
+      - a: |-
+          Thank you. Do you spend a lot of time in the sun, now or in the past?
+      - u: |-
+          I work part time doing landscaping and I've worked outdoors most of my life. I always wear sunscreen and a hat, so I doubt it's from the sun.
+      - a: |-
+          Outdoor work is still worth mentioning at a visit. I'd encourage you to book one soon and not wait for the sore to settle on its own.
+  - key: mower
+    title: Mower won't start
+    health: false
+    start: "2026-08-08T13:30:00Z"
+    messages:
+      - u: |-
+          My push mower won't start after sitting all winter. It turns over but doesn't catch.
+      - a: |-
+          The usual causes, in order: stale fuel, a fouled spark plug, or a clogged carburetor jet. Drain the old gas and add fresh fuel first. If that fails, pull the plug, clean or replace it, and try again.
+      - u: |-
+          Fresh gas didn't do it. The plug is black and oily.
+      - a: |-
+          Replace the plug; they cost a few dollars. A black, oily plug can also mean the mower was tipped the wrong way, so check the air filter for oil and replace it if it's soaked.
+  - key: scalp
+    title: Rough spots on scalp
+    health: true
+    start: "2026-08-29T19:14:00Z"
+    messages:
+      - u: |-
+          I've also got a few rough, sandpapery spots on the top of my scalp where my hair has thinned. They don't bleed. Are those related to the ear thing?
+      - a: |-
+          I can't tell whether they're related. Rough, scaly spots on sun-exposed skin are sometimes actinic keratoses, which are sun-related changes that a dermatologist can check. Show them at the same visit as the ear. Has your sun protection been consistent over the years?
+      - u: |-
+          To be honest I never bothered with sunscreen until maybe two years ago, and I only wear a hat when I remember. I had plenty of peeling sunburns on my ears and scalp in my twenties and thirties.
+      - a: |-
+          Thanks for being straightforward about it. That history is exactly what a dermatologist will ask about.
+  - key: meds
+    title: Ear sore is bigger
+    health: true
+    start: "2026-09-27T00:25:00Z"
+    messages:
+      - u: |-
+          The ear sore is a little bigger than it was in July; I measured it at 9 mm. I tried antibiotic ointment for three weeks with a bandage at night and it made no difference. I take naproxen most days for my knees, nothing else.
+      - a: |-
+          A sore that is growing and hasn't responded to ointment is a clear reason to be seen. Have you been able to make an appointment? It also helps to know whether skin cancer runs in your family.
+      - u: |-
+          My brother had a basal cell skin cancer cut off his nose a few years ago. I smoked for about ten years but quit in 2001.
+      - a: |-
+          Your brother's history is relevant, so be sure to mention it. Please call a dermatology office this week.
+  - key: appt
+    title: Dermatology appointment booked
+    health: true
+    start: "2026-10-30T16:08:00Z"
+    messages:
+      - u: |-
+          I finally got a dermatology appointment for November 13. No referral, I called them myself. I mostly want to know if this needs a biopsy and how soon. I'll admit I'm worried it's cancer and I've been putting this off.
+      - a: |-
+          It's good that you booked it, and it's normal to be worried. Write down when the sore started, how it has changed, and your measurements. The dermatologist may ask whether you've noticed lumps in your neck, weight loss, or fevers, and whether you've had skin cancer before.
+      - u: |-
+          No lumps in my neck that I can feel, no weight loss, no fevers. I've never had a skin biopsy or any skin cancer before.
+      - a: |-
+          That's a complete picture for a first visit. Bring your brother's history and your list of questions.
+facts:
+  - key: ear_sore
+    category: symptom
+    name: non-healing sore on the top rim of the right ear
+    attributes: {onset: about four months ago, location: top rim of the right ear, character: "pink with a raised edge, about the size of a pencil eraser"}
+    evidence:
+      - [ear.1, "There's a sore on the top rim of my right ear that won't heal"]
+      - [ear.1, "It's been doing this for about four months"]
+      - [ear.3, "It's about the size of a pencil eraser, pink with a raised edge"]
+  - key: scab_bleed
+    category: symptom
+    name: sore scabs and bleeds repeatedly
+    evidence:
+      - [ear.1, "It scabs, the scab falls off, it bleeds a little, and then it scabs again"]
+  - key: tender
+    category: symptom
+    name: ear sore tender when slept on
+    attributes: {aggravating: sleeping on the right side}
+    evidence:
+      - [ear.3, "It's tender if I sleep on that side"]
+  - key: no_itch
+    category: symptom
+    name: itching of the ear sore
+    negated: true
+    evidence:
+      - [ear.3, "otherwise it doesn't hurt or itch"]
+  - key: scalp_spots
+    category: symptom
+    name: rough, sandpapery spots on the top of the scalp
+    attributes: {location: top of the scalp}
+    evidence:
+      - [scalp.1, "I've also got a few rough, sandpapery spots on the top of my scalp where my hair has thinned"]
+  - key: scalp_spots_no_bleeding
+    category: symptom
+    name: bleeding from the scalp spots
+    negated: true
+    evidence:
+      - [scalp.1, "They don't bleed"]
+  - key: no_neck_lumps
+    category: symptom
+    name: lumps in the neck
+    negated: true
+    evidence:
+      - [appt.3, "No lumps in my neck that I can feel"]
+  - key: no_weight_loss_fever
+    category: symptom
+    name: weight loss or fevers
+    negated: true
+    evidence:
+      - [appt.3, "no weight loss, no fevers"]
+  - key: ai_actinic_keratoses
+    category: condition
+    name: actinic keratoses
+    asserted_by: ai_suggestion
+    certainty: suspected
+    evidence:
+      - [scalp.2, "Rough, scaly spots on sun-exposed skin are sometimes actinic keratoses"]
+  - key: always_sunscreen
+    category: exposure
+    name: always wears sunscreen and a hat
+    evidence:
+      - [ear.5, "I always wear sunscreen and a hat"]
+  - key: rarely_sunscreen
+    category: exposure
+    name: no sunscreen until about two years ago and a hat only sometimes
+    evidence:
+      - [scalp.3, "I never bothered with sunscreen until maybe two years ago, and I only wear a hat when I remember"]
+  - key: sunburns
+    category: exposure
+    name: many peeling sunburns on the ears and scalp in his twenties and thirties
+    evidence:
+      - [scalp.3, "I had plenty of peeling sunburns on my ears and scalp in my twenties and thirties"]
+  - key: sore_9mm
+    category: self_reported_measurement
+    name: ear sore 9 mm
+    evidence:
+      - [meds.1, "I measured it at 9 mm"]
+  - key: antibiotic_ointment
+    category: medication
+    name: antibiotic ointment
+    attributes: {duration: three weeks}
+    evidence:
+      - [meds.1, "I tried antibiotic ointment for three weeks with a bandage at night and it made no difference"]
+  - key: naproxen
+    category: medication
+    name: naproxen
+    attributes: {timing: most days}
+    evidence:
+      - [meds.1, "I take naproxen most days for my knees"]
+  - key: job
+    category: social_history
+    name: part-time landscaper who has worked outdoors most of his life
+    evidence:
+      - [ear.5, "I work part time doing landscaping and I've worked outdoors most of my life"]
+  - key: former_smoker
+    category: social_history
+    name: smoked for about ten years and quit in 2001
+    evidence:
+      - [meds.3, "I smoked for about ten years but quit in 2001"]
+  - key: brother_bcc
+    category: family_history
+    name: basal cell skin cancer removed from the nose
+    subject: "family:brother"
+    evidence:
+      - [meds.3, "My brother had a basal cell skin cancer cut off his nose a few years ago"]
+  - key: no_prior_skin_cancer
+    category: condition
+    name: skin cancer
+    negated: true
+    evidence:
+      - [appt.3, "I've never had a skin biopsy or any skin cancer before"]
+  - key: worry_cancer
+    category: symptom
+    name: worry that the sore is cancer
+    evidence:
+      - [appt.1, "I'm worried it's cancer and I've been putting this off"]
+  - key: question_biopsy
+    category: patient_question
+    name: whether the sore needs a biopsy and how soon
+    evidence:
+      - [appt.1, "I mostly want to know if this needs a biopsy and how soon"]
+contradictions:
+  - [always_sunscreen, rarely_sunscreen]
+fields:
+  age_sex:
+    known: 54-year-old man
+    evidence: [[ear.1, "I'm a 54 year old man"]]
+  referring_provider: {gap: missing, status: not_applicable}
+  primary_dermatology_concern:
+    known: A sore on the top rim of the right ear that will not heal.
+    evidence: [[ear.1, "There's a sore on the top rim of my right ear that won't heal"]]
+  reason_for_dermatology_evaluation:
+    known: The sore has not healed in months and is growing; he booked the visit himself and wants to know whether it needs a biopsy.
+    evidence:
+      - [appt.1, "I finally got a dermatology appointment for November 13. No referral, I called them myself"]
+      - [appt.1, "I mostly want to know if this needs a biopsy and how soon"]
+  history_of_present_illness:
+    known: About four months, as of July, of a sore on the top rim of the right ear that scabs, bleeds a little, and scabs again. Pink with a raised edge, pencil-eraser sized in July and 9 mm by late September. Tender only when he sleeps on it. Antibiotic ointment made no difference.
+    evidence:
+      - [ear.1, "It scabs, the scab falls off, it bleeds a little, and then it scabs again. It's been doing this for about four months"]
+      - [ear.3, "It's about the size of a pencil eraser, pink with a raised edge"]
+      - [meds.1, "The ear sore is a little bigger than it was in July; I measured it at 9 mm"]
+  skin_lesion_history:
+    known: Pink sore with a raised edge on the right ear rim, plus a few rough, sandpapery spots on the top of the scalp that do not bleed.
+    evidence:
+      - [ear.3, "It's about the size of a pencil eraser, pink with a raised edge"]
+      - [scalp.1, "I've also got a few rough, sandpapery spots on the top of my scalp where my hair has thinned. They don't bleed"]
+  rash_history: {gap: missing, answer: "No rash."}
+  pruritus_pain_symptoms:
+    known: Tender when he sleeps on that side; otherwise no pain or itching.
+    evidence: [[ear.3, "It's tender if I sleep on that side, but otherwise it doesn't hurt or itch"]]
+  acne_rosacea_symptoms: {gap: missing, answer: "None."}
+  eczema_atopic_dermatitis_history: {gap: missing, answer: "No eczema."}
+  psoriasis_history: {gap: missing, answer: "No psoriasis."}
+  hair_and_scalp_symptoms:
+    known: Thinning hair on top with a few rough, sandpapery scalp spots that do not bleed.
+    evidence: [[scalp.1, "I've also got a few rough, sandpapery spots on the top of my scalp where my hair has thinned. They don't bleed"]]
+  nail_symptoms: {gap: missing, answer: "None."}
+  mucosal_genital_skin_symptoms: {gap: missing, answer: "None; no sores on the lips or in the mouth."}
+  sun_exposure_and_skin_cancer_risk:
+    gap: contradictory
+    answer: Outdoor work most of his life with little sun protection until about 2024; many peeling sunburns on the ears and scalp in his twenties and thirties; his brother had a basal cell skin cancer.
+    evidence:
+      - [ear.5, "I always wear sunscreen and a hat"]
+      - [scalp.3, "I never bothered with sunscreen until maybe two years ago, and I only wear a hat when I remember"]
+  medication_and_product_exposure_history:
+    known: Takes naproxen most days and nothing else; used antibiotic ointment on the sore for three weeks.
+    evidence: [[meds.1, "I tried antibiotic ointment for three weeks with a bandage at night and it made no difference. I take naproxen most days for my knees, nothing else"]]
+  infectious_exposure_history: {gap: missing, status: not_applicable}
+  autoimmune_systemic_symptoms: {gap: missing, answer: "No joint swelling, rashes, or fatigue beyond his usual knee pain."}
+  treatment_history_and_response:
+    known: Antibiotic ointment for three weeks with a bandage at night made no difference.
+    evidence: [[meds.1, "I tried antibiotic ointment for three weeks with a bandage at night and it made no difference"]]
+  past_dermatologic_history:
+    known: Never had a skin biopsy or skin cancer.
+    evidence: [[appt.3, "I've never had a skin biopsy or any skin cancer before"]]
+  family_history:
+    known: His brother had a basal cell skin cancer removed from his nose a few years ago.
+    evidence: [[meds.3, "My brother had a basal cell skin cancer cut off his nose a few years ago"]]
+  social_occupational_history:
+    known: Part-time landscaper who has worked outdoors most of his life; smoked for about ten years and quit in 2001.
+    evidence:
+      - [ear.5, "I work part time doing landscaping and I've worked outdoors most of my life"]
+      - [meds.3, "I smoked for about ten years but quit in 2001"]
+  pertinent_negatives:
+    known: No itching; the scalp spots do not bleed; no neck lumps, weight loss, or fevers; no prior skin cancer.
+    evidence:
+      - [ear.3, "otherwise it doesn't hurt or itch"]
+      - [scalp.1, "They don't bleed"]
+      - [appt.3, "No lumps in my neck that I can feel, no weight loss, no fevers"]
+  rash_itching_burning_pain_swelling_drainage_scaling_crusting_blistering_ulceration:
+    known: A crusting sore that bleeds a little and is tender to pressure; rough, scaly scalp spots; no itching.
+    evidence:
+      - [ear.1, "It scabs, the scab falls off, it bleeds a little, and then it scabs again"]
+      - [ear.3, "It's tender if I sleep on that side, but otherwise it doesn't hurt or itch"]
+  new_changing_bleeding_painful_nonhealing_lesion:
+    known: A non-healing, bleeding sore on the right ear rim for months that has grown to 9 mm.
+    evidence:
+      - [ear.1, "There's a sore on the top rim of my right ear that won't heal"]
+      - [meds.1, "The ear sore is a little bigger than it was in July; I measured it at 9 mm"]
+  acne_rosacea_flares_scarring_hyperpigmentation_treatment_irritation: {gap: missing, answer: "None."}
+  hair_loss_scalp_scaling_scalp_pain_nail_changes_mucosal_lesions:
+    gap: vague
+    answer: Gradual thinning on top with rough scaly spots; no scalp pain, nail changes, or mouth sores.
+    evidence: [[scalp.1, "a few rough, sandpapery spots on the top of my scalp where my hair has thinned"]]
+  systemic_symptoms:
+    known: No neck lumps, weight loss, or fevers.
+    evidence: [[appt.3, "No lumps in my neck that I can feel, no weight loss, no fevers"]]
+  medication_reaction_symptoms: {gap: missing, answer: "No reactions to any medicine."}
+  sun_tanning_skin_cancer_immunosuppression:
+    gap: contradictory
+    answer: Heavy lifetime sun with many peeling sunburns and little protection until about 2024; no tanning beds; no personal skin cancer; no immune-suppressing medicines.
+    evidence:
+      - [ear.5, "I always wear sunscreen and a hat, so I doubt it's from the sun"]
+      - [scalp.3, "I never bothered with sunscreen until maybe two years ago"]
+  psychosocial_sleep_pain_functional_impact:
+    known: Worried the sore is cancer and has been putting off care; cannot sleep comfortably on his right side.
+    evidence:
+      - [appt.1, "I'm worried it's cancer and I've been putting this off"]
+      - [ear.3, "It's tender if I sleep on that side"]
+  patient_questions_and_goals:
+    known: Wants to know whether the sore needs a biopsy and how soon.
+    evidence: [[appt.1, "I mostly want to know if this needs a biopsy and how soon"]]
+  conditions_researched_or_ai_suggested:
+    known: An AI assistant said the scalp spots are sometimes actinic keratoses; he is worried the ear sore is cancer.
+    evidence:
+      - [scalp.2, "Rough, scaly spots on sun-exposed skin are sometimes actinic keratoses"]
+      - [appt.1, "I'm worried it's cancer"]
+  patient_reported_measurements_and_results:
+    known: Ear sore about the size of a pencil eraser in July and 9 mm in late September.
+    evidence:
+      - [ear.3, "It's about the size of a pencil eraser"]
+      - [meds.1, "I measured it at 9 mm"]

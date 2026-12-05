@@ -1,0 +1,354 @@
+[
+ {
+  "uuid": "509b63e5-f1f6-5337-95b4-7e820ef9f90a",
+  "name": "Scaly patches on elbows",
+  "created_at": "2026-07-20T00:32:00Z",
+  "updated_at": "2026-07-20T00:40:13Z",
+  "chat_messages": [
+   {
+    "uuid": "9ef640ce-6a7e-5440-9b65-81076d9cad3c",
+    "sender": "human",
+    "text": "55 year old man here. For about a year I've had thick, red, scaly patches on both elbows and both knees, and they're slowly getting bigger. The scale is silvery white and flakes off on my clothes. Any idea what this is?",
+    "content": [
+     {
+      "type": "text",
+      "text": "55 year old man here. For about a year I've had thick, red, scaly patches on both elbows and both knees, and they're slowly getting bigger. The scale is silvery white and flakes off on my clothes. Any idea what this is?"
+     }
+    ],
+    "created_at": "2026-07-20T00:32:00Z",
+    "updated_at": "2026-07-20T00:32:00Z"
+   },
+   {
+    "uuid": "01305601-1e8e-58ca-abe1-c96a7c5cccb8",
+    "sender": "assistant",
+    "text": "Thanks for the clear description. Thick, well-defined red patches with silvery scale on the elbows and knees are a pattern that's often seen with psoriasis, but several conditions can look alike, including some types of eczema and fungal infection, so it needs an in-person exam to be sure. Do the patches itch or hurt? And do you have anything similar on your scalp, nails, or elsewhere?",
+    "content": [
+     {
+      "type": "text",
+      "text": "Thanks for the clear description. Thick, well-defined red patches with silvery scale on the elbows and knees are a pattern that's often seen with psoriasis, but several conditions can look alike, including some types of eczema and fungal infection, so it needs an in-person exam to be sure. Do the patches itch or hurt? And do you have anything similar on your scalp, nails, or elsewhere?"
+     }
+    ],
+    "created_at": "2026-07-20T00:32:10Z",
+    "updated_at": "2026-07-20T00:32:10Z"
+   },
+   {
+    "uuid": "8cd938d9-0741-5f56-9e24-bb1d6cc8da59",
+    "sender": "human",
+    "text": "They itch a little, maybe a 3 out of 10, but they don't hurt. No blisters and no pus. My scalp is flaky along the hairline and behind my ears, which I assumed was dandruff.",
+    "content": [
+     {
+      "type": "text",
+      "text": "They itch a little, maybe a 3 out of 10, but they don't hurt. No blisters and no pus. My scalp is flaky along the hairline and behind my ears, which I assumed was dandruff."
+     }
+    ],
+    "created_at": "2026-07-20T00:36:03Z",
+    "updated_at": "2026-07-20T00:36:03Z"
+   },
+   {
+    "uuid": "036303bf-f00d-52f0-94e4-9cf4f273ddce",
+    "sender": "assistant",
+    "text": "That scalp detail is worth mentioning when you're seen, since scalp flaking can be part of the same picture or something separate. What have you tried so far, and what medicines do you take?",
+    "content": [
+     {
+      "type": "text",
+      "text": "That scalp detail is worth mentioning when you're seen, since scalp flaking can be part of the same picture or something separate. What have you tried so far, and what medicines do you take?"
+     }
+    ],
+    "created_at": "2026-07-20T00:36:10Z",
+    "updated_at": "2026-07-20T00:36:10Z"
+   },
+   {
+    "uuid": "dd7ac900-ffbb-5ef4-84e7-a0e71da5c7f2",
+    "sender": "human",
+    "text": "Hydrocortisone cream did nothing on the elbows. A coal tar shampoo helps my scalp a bit. I take amlodipine for blood pressure, sertraline, and hydrocodone with acetaminophen for my back. I'm allergic to lisinopril.",
+    "content": [
+     {
+      "type": "text",
+      "text": "Hydrocortisone cream did nothing on the elbows. A coal tar shampoo helps my scalp a bit. I take amlodipine for blood pressure, sertraline, and hydrocodone with acetaminophen for my back. I'm allergic to lisinopril."
+     }
+    ],
+    "created_at": "2026-07-20T00:40:05Z",
+    "updated_at": "2026-07-20T00:40:05Z"
+   },
+   {
+    "uuid": "cae61752-62f8-52ad-8919-824903160a19",
+    "sender": "assistant",
+    "text": "Good to know. Keep that list handy, because some treatments a dermatologist might consider can interact with other medicines or depend on kidney and liver health. I'd encourage you to book a visit rather than keep experimenting with over-the-counter creams.",
+    "content": [
+     {
+      "type": "text",
+      "text": "Good to know. Keep that list handy, because some treatments a dermatologist might consider can interact with other medicines or depend on kidney and liver health. I'd encourage you to book a visit rather than keep experimenting with over-the-counter creams."
+     }
+    ],
+    "created_at": "2026-07-20T00:40:13Z",
+    "updated_at": "2026-07-20T00:40:13Z"
+   }
+  ]
+ },
+ {
+  "uuid": "d49f60ba-5895-54ad-857e-dfbdc64a721d",
+  "name": "Dents in fingernails",
+  "created_at": "2026-08-16T14:20:00Z",
+  "updated_at": "2026-08-16T14:23:23Z",
+  "chat_messages": [
+   {
+    "uuid": "6955c367-69b3-58f0-924e-f917de05cde3",
+    "sender": "human",
+    "text": "Is it normal for fingernails to get little dents in them? Several of mine have tiny pits, and the nail on my left ring finger is lifting up at the tip.",
+    "content": [
+     {
+      "type": "text",
+      "text": "Is it normal for fingernails to get little dents in them? Several of mine have tiny pits, and the nail on my left ring finger is lifting up at the tip."
+     }
+    ],
+    "created_at": "2026-08-16T14:20:00Z",
+    "updated_at": "2026-08-16T14:20:00Z"
+   },
+   {
+    "uuid": "1c0069e3-dc2c-5aa7-8b95-5a119070c743",
+    "sender": "assistant",
+    "text": "Small pits and a nail lifting from the nail bed can happen for a number of reasons, including injury, fungal infection, and some skin conditions that also affect the nails. Since you mentioned scaly patches before, it's worth showing your nails to the dermatologist at the same visit. Have you injured that finger or noticed any discoloration?",
+    "content": [
+     {
+      "type": "text",
+      "text": "Small pits and a nail lifting from the nail bed can happen for a number of reasons, including injury, fungal infection, and some skin conditions that also affect the nails. Since you mentioned scaly patches before, it's worth showing your nails to the dermatologist at the same visit. Have you injured that finger or noticed any discoloration?"
+     }
+    ],
+    "created_at": "2026-08-16T14:20:09Z",
+    "updated_at": "2026-08-16T14:20:09Z"
+   },
+   {
+    "uuid": "774334ae-b121-597b-8da0-d6f9c4b7f810",
+    "sender": "human",
+    "text": "No injury. The lifted part looks yellowish. I had eczema as a kid until I was about 17, but it never did anything to my nails and it looked nothing like these patches.",
+    "content": [
+     {
+      "type": "text",
+      "text": "No injury. The lifted part looks yellowish. I had eczema as a kid until I was about 17, but it never did anything to my nails and it looked nothing like these patches."
+     }
+    ],
+    "created_at": "2026-08-16T14:23:17Z",
+    "updated_at": "2026-08-16T14:23:17Z"
+   },
+   {
+    "uuid": "15dc8d21-ec3f-581b-80a8-98e4724fd718",
+    "sender": "assistant",
+    "text": "That's a useful comparison to share. A clinician can examine the nail and, if needed, take a small clipping to check for fungus.",
+    "content": [
+     {
+      "type": "text",
+      "text": "That's a useful comparison to share. A clinician can examine the nail and, if needed, take a small clipping to check for fungus."
+     }
+    ],
+    "created_at": "2026-08-16T14:23:23Z",
+    "updated_at": "2026-08-16T14:23:23Z"
+   }
+  ]
+ },
+ {
+  "uuid": "a4ad75fa-a04c-5ca0-aacc-bbf430463827",
+  "name": "Truck battery keeps dying",
+  "created_at": "2026-09-06T18:45:00Z",
+  "updated_at": "2026-09-06T18:49:01Z",
+  "chat_messages": [
+   {
+    "uuid": "2b31a4c3-2f61-5711-91aa-d5eb72aa7f0d",
+    "sender": "human",
+    "text": "My 2014 F-150 battery is dead every morning unless I drive it daily. Battery is 8 months old. How do I find the drain?",
+    "content": [
+     {
+      "type": "text",
+      "text": "My 2014 F-150 battery is dead every morning unless I drive it daily. Battery is 8 months old. How do I find the drain?"
+     }
+    ],
+    "created_at": "2026-09-06T18:45:00Z",
+    "updated_at": "2026-09-06T18:45:00Z"
+   },
+   {
+    "uuid": "05b13e8c-a647-50e1-aee5-c901a3520bba",
+    "sender": "assistant",
+    "text": "That sounds like a parasitic draw. With the truck off and doors closed, put a multimeter set to amps in series between the negative battery post and the negative cable. After the modules go to sleep, usually 20 to 40 minutes, a normal reading is under about 50 milliamps. If it's higher, pull fuses one at a time until the reading drops; the circuit on that fuse is your culprit.",
+    "content": [
+     {
+      "type": "text",
+      "text": "That sounds like a parasitic draw. With the truck off and doors closed, put a multimeter set to amps in series between the negative battery post and the negative cable. After the modules go to sleep, usually 20 to 40 minutes, a normal reading is under about 50 milliamps. If it's higher, pull fuses one at a time until the reading drops; the circuit on that fuse is your culprit."
+     }
+    ],
+    "created_at": "2026-09-06T18:45:10Z",
+    "updated_at": "2026-09-06T18:45:10Z"
+   },
+   {
+    "uuid": "ee713e16-2e15-58e7-86f2-f8b7ec061e8d",
+    "sender": "human",
+    "text": "Reading is 0.4 amps and it drops when I pull the radio fuse.",
+    "content": [
+     {
+      "type": "text",
+      "text": "Reading is 0.4 amps and it drops when I pull the radio fuse."
+     }
+    ],
+    "created_at": "2026-09-06T18:48:54Z",
+    "updated_at": "2026-09-06T18:48:54Z"
+   },
+   {
+    "uuid": "33daaefe-9319-5cf9-b010-3e6aea17f482",
+    "sender": "assistant",
+    "text": "Then the radio circuit is the likely drain. An aftermarket stereo or amplifier wired to constant power is a common cause. Check whether the head unit's accessory wire is connected to a switched source, or have an audio shop test it.",
+    "content": [
+     {
+      "type": "text",
+      "text": "Then the radio circuit is the likely drain. An aftermarket stereo or amplifier wired to constant power is a common cause. Check whether the head unit's accessory wire is connected to a switched source, or have an audio shop test it."
+     }
+    ],
+    "created_at": "2026-09-06T18:49:01Z",
+    "updated_at": "2026-09-06T18:49:01Z"
+   }
+  ]
+ },
+ {
+  "uuid": "10f7d346-398d-56d7-b127-e0691f0f6814",
+  "name": "Patches spreading",
+  "created_at": "2026-09-30T03:05:00Z",
+  "updated_at": "2026-09-30T03:10:35Z",
+  "chat_messages": [
+   {
+    "uuid": "44792981-a54a-54b0-bc04-a0fddd96e564",
+    "sender": "human",
+    "text": "The scaly patches got worse this month. There's a new one on my lower back about the size of my palm, and the ones on my elbows cracked and bled a little last week. I got laid off from my warehouse job at the start of September and I've been stressed out, could that be related?",
+    "content": [
+     {
+      "type": "text",
+      "text": "The scaly patches got worse this month. There's a new one on my lower back about the size of my palm, and the ones on my elbows cracked and bled a little last week. I got laid off from my warehouse job at the start of September and I've been stressed out, could that be related?"
+     }
+    ],
+    "created_at": "2026-09-30T03:05:00Z",
+    "updated_at": "2026-09-30T03:05:00Z"
+   },
+   {
+    "uuid": "0612a42f-cd11-51a6-a621-9d90b1bf6ae9",
+    "sender": "assistant",
+    "text": "I'm sorry about the job. Many people with long-term skin conditions report flares during stressful periods, though I can't say that's what happened here. Cracking and bleeding are worth telling the dermatologist about. Does anyone in your family have a similar skin problem?",
+    "content": [
+     {
+      "type": "text",
+      "text": "I'm sorry about the job. Many people with long-term skin conditions report flares during stressful periods, though I can't say that's what happened here. Cracking and bleeding are worth telling the dermatologist about. Does anyone in your family have a similar skin problem?"
+     }
+    ],
+    "created_at": "2026-09-30T03:05:08Z",
+    "updated_at": "2026-09-30T03:05:08Z"
+   },
+   {
+    "uuid": "9bd2a6fa-b80a-5c5a-b1e4-cafe2fb28c81",
+    "sender": "human",
+    "text": "My father had scaly elbows his whole life and never got it checked. I served in the Army for six years, if exposures from back then matter.",
+    "content": [
+     {
+      "type": "text",
+      "text": "My father had scaly elbows his whole life and never got it checked. I served in the Army for six years, if exposures from back then matter."
+     }
+    ],
+    "created_at": "2026-09-30T03:07:07Z",
+    "updated_at": "2026-09-30T03:07:07Z"
+   },
+   {
+    "uuid": "08a2efd5-dcfd-5300-81df-b97694a74b22",
+    "sender": "assistant",
+    "text": "Both are worth mentioning. Family history in particular is something dermatologists ask about with this kind of rash. Is this affecting your daily life?",
+    "content": [
+     {
+      "type": "text",
+      "text": "Both are worth mentioning. Family history in particular is something dermatologists ask about with this kind of rash. Is this affecting your daily life?"
+     }
+    ],
+    "created_at": "2026-09-30T03:07:13Z",
+    "updated_at": "2026-09-30T03:07:13Z"
+   },
+   {
+    "uuid": "d08578b3-4c31-58e3-9ecd-729fcbda463c",
+    "sender": "human",
+    "text": "I wear long sleeves all the time now because people stare. It doesn't keep me up at night though.",
+    "content": [
+     {
+      "type": "text",
+      "text": "I wear long sleeves all the time now because people stare. It doesn't keep me up at night though."
+     }
+    ],
+    "created_at": "2026-09-30T03:10:30Z",
+    "updated_at": "2026-09-30T03:10:30Z"
+   },
+   {
+    "uuid": "0576c889-1145-5c5f-ac86-5ff1cfdc1189",
+    "sender": "assistant",
+    "text": "Thanks. That helps a clinician understand how much it's affecting you.",
+    "content": [
+     {
+      "type": "text",
+      "text": "Thanks. That helps a clinician understand how much it's affecting you."
+     }
+    ],
+    "created_at": "2026-09-30T03:10:35Z",
+    "updated_at": "2026-09-30T03:10:35Z"
+   }
+  ]
+ },
+ {
+  "uuid": "46e12422-115d-562a-a3d2-ff40f39ece1a",
+  "name": "Dermatology next week",
+  "created_at": "2026-10-29T17:12:00Z",
+  "updated_at": "2026-10-29T17:14:33Z",
+  "chat_messages": [
+   {
+    "uuid": "1b786ee7-76d6-505f-9484-ade5aacbc70b",
+    "sender": "human",
+    "text": "I see a dermatologist at the VA next Thursday about the scaly patches because they keep spreading. Two questions I want answered: is this psoriasis like you suggested, and is there a treatment that's safe with my kidneys? I was told I have stage 3 kidney disease.",
+    "content": [
+     {
+      "type": "text",
+      "text": "I see a dermatologist at the VA next Thursday about the scaly patches because they keep spreading. Two questions I want answered: is this psoriasis like you suggested, and is there a treatment that's safe with my kidneys? I was told I have stage 3 kidney disease."
+     }
+    ],
+    "created_at": "2026-10-29T17:12:00Z",
+    "updated_at": "2026-10-29T17:12:00Z"
+   },
+   {
+    "uuid": "295c480f-df1a-57e8-b5d7-730eda49530b",
+    "sender": "assistant",
+    "text": "Those are good questions to lead with. To be clear, I raised psoriasis only as one possibility; the dermatologist will make the call after examining you. Bring your medication list, mention the kidney disease and your lisinopril allergy, and show them your scalp and nails as well as the patches.",
+    "content": [
+     {
+      "type": "text",
+      "text": "Those are good questions to lead with. To be clear, I raised psoriasis only as one possibility; the dermatologist will make the call after examining you. Bring your medication list, mention the kidney disease and your lisinopril allergy, and show them your scalp and nails as well as the patches."
+     }
+    ],
+    "created_at": "2026-10-29T17:12:08Z",
+    "updated_at": "2026-10-29T17:12:08Z"
+   },
+   {
+    "uuid": "1fa5750e-ad28-5fea-b388-8ec34638fbe9",
+    "sender": "human",
+    "text": "Will do. I measured the biggest elbow patch at about 6 cm across.",
+    "content": [
+     {
+      "type": "text",
+      "text": "Will do. I measured the biggest elbow patch at about 6 cm across."
+     }
+    ],
+    "created_at": "2026-10-29T17:14:29Z",
+    "updated_at": "2026-10-29T17:14:29Z"
+   },
+   {
+    "uuid": "c0ce028e-02f0-5653-8cda-dad0a1fa09f4",
+    "sender": "assistant",
+    "text": "Great, note that along with when each patch first appeared.",
+    "content": [
+     {
+      "type": "text",
+      "text": "Great, note that along with when each patch first appeared."
+     }
+    ],
+    "created_at": "2026-10-29T17:14:33Z",
+    "updated_at": "2026-10-29T17:14:33Z"
+   }
+  ]
+ }
+]

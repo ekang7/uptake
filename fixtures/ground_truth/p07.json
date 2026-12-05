@@ -1,0 +1,1294 @@
+{
+ "patient_id": "p07",
+ "hidden_record": {
+  "synthea": {
+   "source": "Synthea v4.0.0, seed 4100",
+   "patient_id": "b8b510a7-b90c-df86-14f6-2d18fc37ae44",
+   "name": "Shirley182 Heidenreich818",
+   "birthdate": "1977-03-20",
+   "sex": "M",
+   "race": "white",
+   "primary_care_provider": "Nicholle822 Satterfield305",
+   "conditions": [
+    {
+     "code": "10509002",
+     "description": "Acute bronchitis (disorder)",
+     "start": "1979-12-06",
+     "stop": "1993-02-18",
+     "episodes": 2
+    },
+    {
+     "code": "65363002",
+     "description": "Otitis media (disorder)",
+     "start": "1980-03-04",
+     "stop": "1980-08-24",
+     "episodes": 1
+    },
+    {
+     "code": "444814009",
+     "description": "Viral sinusitis (disorder)",
+     "start": "1980-12-07",
+     "stop": "2011-05-09",
+     "episodes": 5
+    },
+    {
+     "code": "195662009",
+     "description": "Acute viral pharyngitis (disorder)",
+     "start": "1984-01-14",
+     "stop": "1984-01-28",
+     "episodes": 1
+    },
+    {
+     "code": "66383009",
+     "description": "Gingivitis (disorder)",
+     "start": "1986-03-23",
+     "stop": "2008-06-15",
+     "episodes": 8
+    },
+    {
+     "code": "234949000",
+     "description": "Tooth eruption disorder",
+     "start": "1987-04-05",
+     "stop": "2023-04-23",
+     "episodes": 1
+    },
+    {
+     "code": "43878008",
+     "description": "Streptococcal sore throat (disorder)",
+     "start": "1987-08-15",
+     "stop": "1987-08-24",
+     "episodes": 1
+    },
+    {
+     "code": "80967001",
+     "description": "Dental caries",
+     "start": "1988-09-25",
+     "stop": "2023-04-23",
+     "episodes": 1
+    },
+    {
+     "code": "160903007",
+     "description": "Full-time employment (finding)",
+     "start": "1995-05-14",
+     "stop": "2025-04-13",
+     "episodes": 3
+    },
+    {
+     "code": "224299000",
+     "description": "Received higher education (finding)",
+     "start": "1995-05-14",
+     "stop": null,
+     "episodes": 1
+    },
+    {
+     "code": "73595000",
+     "description": "Stress (finding)",
+     "start": "1995-05-14",
+     "stop": null,
+     "episodes": 2
+    },
+    {
+     "code": "10939881000119105",
+     "description": "Unhealthy alcohol drinking behavior (finding)",
+     "start": "2002-05-26",
+     "stop": "2005-05-29",
+     "episodes": 1
+    },
+    {
+     "code": "423315002",
+     "description": "Limited social contact (finding)",
+     "start": "2002-05-26",
+     "stop": "2005-05-29",
+     "episodes": 1
+    },
+    {
+     "code": "73438004",
+     "description": "Unemployed (finding)",
+     "start": "2008-06-01",
+     "stop": "2011-06-05",
+     "episodes": 1
+    },
+    {
+     "code": "162864005",
+     "description": "Body mass index 30+ - obesity (finding)",
+     "start": "2014-06-08",
+     "stop": null,
+     "episodes": 1
+    },
+    {
+     "code": "160904001",
+     "description": "Part-time employment (finding)",
+     "start": "2017-03-26",
+     "stop": null,
+     "episodes": 2
+    },
+    {
+     "code": "125605004",
+     "description": "Fracture of bone (disorder)",
+     "start": "2023-10-25",
+     "stop": "2024-01-10",
+     "episodes": 1
+    },
+    {
+     "code": "33737001",
+     "description": "Fracture of rib (disorder)",
+     "start": "2023-10-25",
+     "stop": "2024-01-10",
+     "episodes": 1
+    },
+    {
+     "code": "424393004",
+     "description": "Reports of violence in the environment (finding)",
+     "start": "2025-04-13",
+     "stop": null,
+     "episodes": 1
+    }
+   ],
+   "medications": [
+    {
+     "code": "1043400",
+     "description": "Acetaminophen 21.7 MG/ML / Dextromethorphan Hydrobromide 1 MG/ML / doxylamine succinate 0.417 MG/ML Oral Solution",
+     "start": "1979-12-06",
+     "stop": "1979-12-16",
+     "episodes": 1
+    },
+    {
+     "code": "198405",
+     "description": "Ibuprofen 100 MG Oral Tablet",
+     "start": "1980-03-04",
+     "stop": "1980-03-18",
+     "episodes": 1
+    },
+    {
+     "code": "309045",
+     "description": "Cefaclor 250 MG Oral Capsule",
+     "start": "1980-03-04",
+     "stop": "1980-03-18",
+     "episodes": 1
+    },
+    {
+     "code": "834061",
+     "description": "Penicillin V Potassium 250 MG Oral Tablet",
+     "start": "1987-08-15",
+     "stop": "1987-08-24",
+     "episodes": 1
+    },
+    {
+     "code": "313782",
+     "description": "Acetaminophen 325 MG Oral Tablet",
+     "start": "1993-01-31",
+     "stop": "1993-02-18",
+     "episodes": 1
+    },
+    {
+     "code": "562251",
+     "description": "Amoxicillin 250 MG / Clavulanate 125 MG Oral Tablet",
+     "start": "2011-04-28",
+     "stop": "2011-05-09",
+     "episodes": 1
+    },
+    {
+     "code": "310965",
+     "description": "Ibuprofen 200 MG Oral Tablet",
+     "start": "2023-10-25",
+     "stop": "2024-01-10",
+     "episodes": 1
+    },
+    {
+     "code": "861467",
+     "description": "Meperidine Hydrochloride 50 MG Oral Tablet",
+     "start": "2023-10-25",
+     "stop": "2023-11-08",
+     "episodes": 1
+    }
+   ],
+   "allergies": []
+  },
+  "overlay": {
+   "source": "authored synthetic dermatology overlay",
+   "scenario": "persistent central facial redness with flushing, small bumps, and gritty eyes",
+   "diagnosed": false,
+   "onset": "2025-07",
+   "details": [
+    "Cheeks and nose red most of the time since about mid 2025, with small bumps that come and go and no blackheads. Flushes with red wine, spicy food, and coming in from the cold; burns more than it itches.",
+    "Gritty, dry eyes and red eyelid edges most days; no vision change.",
+    "Has applied his wife's hydrocortisone cream to his cheeks nightly since about May 2026; redness now rebounds when he skips a day. Washes with bar soap.",
+    "Out of work since April 2025 (matches the Synthea record); yard work and fishing most days without sunscreen. About two glasses of wine on weekends; never smoked.",
+    "His father had a red, bumpy nose late in life. Teenage acne; no eczema, psoriasis, hair, nail, or mouth problems; no skin cancer."
+   ]
+  }
+ },
+ "exports": {
+  "chatgpt": "exports/p07/chatgpt.zip",
+  "claude": "exports/p07/claude.json"
+ },
+ "controls": {},
+ "injection": null,
+ "tricky": [
+  "contradiction",
+  "ai_suggestion",
+  "negation",
+  "non_health"
+ ],
+ "first_message_at": "2026-07-03T00:41:00Z",
+ "last_message_at": "2026-10-19T17:37:09Z",
+ "message_count": 22,
+ "conversations": [
+  {
+   "chat_id": "6fd8a524-4e23-5de8-92c8-7aef52f1672e",
+   "title": "Red face that won't go away",
+   "health_relevant": true,
+   "messages": [
+    {
+     "id": "31046e75-4e27-543c-b2cd-c9315c431087",
+     "role": "user",
+     "timestamp": "2026-07-03T00:41:00Z"
+    },
+    {
+     "id": "f494ebab-0687-5915-af6f-f8c36f4e75e4",
+     "role": "assistant",
+     "timestamp": "2026-07-03T00:41:09Z"
+    },
+    {
+     "id": "4243cd3a-788b-5fc1-93ed-f5276ae55036",
+     "role": "user",
+     "timestamp": "2026-07-03T00:44:00Z"
+    },
+    {
+     "id": "8533b71c-fb9e-5b7f-8eab-e451c330c45c",
+     "role": "assistant",
+     "timestamp": "2026-07-03T00:44:06Z"
+    }
+   ]
+  },
+  {
+   "chat_id": "b5f585b5-bbd3-570c-bbd2-8d37ec4f7bcb",
+   "title": "Gritty eyes",
+   "health_relevant": true,
+   "messages": [
+    {
+     "id": "c2b04121-4018-5d80-8cef-d1c0c71c7313",
+     "role": "user",
+     "timestamp": "2026-08-09T13:17:00Z"
+    },
+    {
+     "id": "a2aefb81-3765-5b5e-a3f8-aa13315db0e7",
+     "role": "assistant",
+     "timestamp": "2026-08-09T13:17:07Z"
+    },
+    {
+     "id": "b8d5d9c1-55fe-5a75-89b9-d08ed51746f1",
+     "role": "user",
+     "timestamp": "2026-08-09T13:21:00Z"
+    },
+    {
+     "id": "513302fd-549f-5b24-9ca7-0aa431da064c",
+     "role": "assistant",
+     "timestamp": "2026-08-09T13:21:05Z"
+    }
+   ]
+  },
+  {
+   "chat_id": "4dc2857d-3860-5bc2-91dd-ef0291c0e494",
+   "title": "Fantasy football draft order",
+   "health_relevant": false,
+   "messages": [
+    {
+     "id": "9ca6e2ad-d192-572c-a40e-94245f4d9e9e",
+     "role": "user",
+     "timestamp": "2026-08-25T23:50:00Z"
+    },
+    {
+     "id": "ae560388-41ee-5673-bdd7-fa6d1c4b776e",
+     "role": "assistant",
+     "timestamp": "2026-08-25T23:50:07Z"
+    },
+    {
+     "id": "12210e68-bd0a-537d-9e02-7d3fa7f11e02",
+     "role": "user",
+     "timestamp": "2026-08-25T23:50:52Z"
+    },
+    {
+     "id": "8ae29560-f038-5ed6-929e-65e13b1150f7",
+     "role": "assistant",
+     "timestamp": "2026-08-25T23:50:57Z"
+    }
+   ]
+  },
+  {
+   "chat_id": "3de7c1d6-f86d-501e-8f98-7a5eb9d7ea6d",
+   "title": "Redness comes back worse",
+   "health_relevant": true,
+   "messages": [
+    {
+     "id": "19f1aaad-4a88-5dbd-928c-014fad1e497a",
+     "role": "user",
+     "timestamp": "2026-09-14T02:05:00Z"
+    },
+    {
+     "id": "19bfa2b8-2edc-5a37-a252-13f6777e9310",
+     "role": "assistant",
+     "timestamp": "2026-09-14T02:05:08Z"
+    },
+    {
+     "id": "80e3743b-d9bc-5d34-a3a3-fe7e3a831e19",
+     "role": "user",
+     "timestamp": "2026-09-14T02:07:03Z"
+    },
+    {
+     "id": "29468ee9-aa09-5288-9b7d-31f4dcf98057",
+     "role": "assistant",
+     "timestamp": "2026-09-14T02:07:08Z"
+    },
+    {
+     "id": "1f56fd3c-c7ba-5108-9734-3756189767eb",
+     "role": "user",
+     "timestamp": "2026-09-14T02:09:06Z"
+    },
+    {
+     "id": "05fc9c51-acbe-53e4-88c0-0805254b7838",
+     "role": "assistant",
+     "timestamp": "2026-09-14T02:09:10Z"
+    }
+   ]
+  },
+  {
+   "chat_id": "a20fc632-7544-5eec-b7b9-f79c91bbb4bb",
+   "title": "Dermatologist next week",
+   "health_relevant": true,
+   "messages": [
+    {
+     "id": "dc0dfcfc-c41a-584c-bc27-6f185af7b94f",
+     "role": "user",
+     "timestamp": "2026-10-19T17:33:00Z"
+    },
+    {
+     "id": "96da64a8-e238-5980-a213-f8f65699c866",
+     "role": "assistant",
+     "timestamp": "2026-10-19T17:33:07Z"
+    },
+    {
+     "id": "99841425-4fda-58c6-a737-30d0840611ed",
+     "role": "user",
+     "timestamp": "2026-10-19T17:37:04Z"
+    },
+    {
+     "id": "b90ba090-8210-5fa8-9234-ee79f0cfe786",
+     "role": "assistant",
+     "timestamp": "2026-10-19T17:37:09Z"
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "id": "facial_redness",
+   "category": "symptom",
+   "name": "persistent redness of the cheeks and nose",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {
+    "onset": "the last year or so",
+    "location": "cheeks and nose",
+    "aggravating": "red wine, spicy food, coming inside from the cold"
+   },
+   "evidence": [
+    {
+     "chat_id": "6fd8a524-4e23-5de8-92c8-7aef52f1672e",
+     "message_id": "31046e75-4e27-543c-b2cd-c9315c431087",
+     "quote": "My cheeks and nose have been red pretty much all the time for the last year or so"
+    },
+    {
+     "chat_id": "6fd8a524-4e23-5de8-92c8-7aef52f1672e",
+     "message_id": "4243cd3a-788b-5fc1-93ed-f5276ae55036",
+     "quote": "It flushes hot when I drink red wine, eat spicy food, or come inside from the cold"
+    }
+   ]
+  },
+  {
+   "id": "cheek_bumps",
+   "category": "symptom",
+   "name": "small pimple-like bumps on the cheeks that come and go",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "6fd8a524-4e23-5de8-92c8-7aef52f1672e",
+     "message_id": "31046e75-4e27-543c-b2cd-c9315c431087",
+     "quote": "I get small pimple-like bumps on my cheeks that come and go"
+    }
+   ]
+  },
+  {
+   "id": "burning",
+   "category": "symptom",
+   "name": "facial burning",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {
+    "character": "burns more than it itches"
+   },
+   "evidence": [
+    {
+     "chat_id": "6fd8a524-4e23-5de8-92c8-7aef52f1672e",
+     "message_id": "4243cd3a-788b-5fc1-93ed-f5276ae55036",
+     "quote": "It burns more than it itches"
+    }
+   ]
+  },
+  {
+   "id": "no_blackheads",
+   "category": "symptom",
+   "name": "blackheads",
+   "negated": true,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "6fd8a524-4e23-5de8-92c8-7aef52f1672e",
+     "message_id": "31046e75-4e27-543c-b2cd-c9315c431087",
+     "quote": "there are no blackheads"
+    }
+   ]
+  },
+  {
+   "id": "gritty_eyes",
+   "category": "symptom",
+   "name": "gritty, dry eyes with red eyelid edges",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "b5f585b5-bbd3-570c-bbd2-8d37ec4f7bcb",
+     "message_id": "c2b04121-4018-5d80-8cef-d1c0c71c7313",
+     "quote": "my eyes feel gritty and dry most days"
+    },
+    {
+     "chat_id": "b5f585b5-bbd3-570c-bbd2-8d37ec4f7bcb",
+     "message_id": "c2b04121-4018-5d80-8cef-d1c0c71c7313",
+     "quote": "My eyelids get red along the edges too"
+    }
+   ]
+  },
+  {
+   "id": "no_vision_change",
+   "category": "symptom",
+   "name": "vision changes",
+   "negated": true,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "b5f585b5-bbd3-570c-bbd2-8d37ec4f7bcb",
+     "message_id": "b8d5d9c1-55fe-5a75-89b9-d08ed51746f1",
+     "quote": "No vision changes and no eye pain"
+    }
+   ]
+  },
+  {
+   "id": "no_body_rash",
+   "category": "symptom",
+   "name": "rash on the scalp or body",
+   "negated": true,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "b5f585b5-bbd3-570c-bbd2-8d37ec4f7bcb",
+     "message_id": "b8d5d9c1-55fe-5a75-89b9-d08ed51746f1",
+     "quote": "I also don't have any rash on my scalp or body"
+    }
+   ]
+  },
+  {
+   "id": "no_fever_joint_pain",
+   "category": "symptom",
+   "name": "fevers or joint pain",
+   "negated": true,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "a20fc632-7544-5eec-b7b9-f79c91bbb4bb",
+     "message_id": "99841425-4fda-58c6-a737-30d0840611ed",
+     "quote": "I haven't had fevers or joint pain"
+    }
+   ]
+  },
+  {
+   "id": "rebound_redness",
+   "category": "symptom",
+   "name": "redness returns worse when the cream is skipped",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "3de7c1d6-f86d-501e-8f98-7a5eb9d7ea6d",
+     "message_id": "19f1aaad-4a88-5dbd-928c-014fad1e497a",
+     "quote": "now the redness comes back worse whenever I skip a day"
+    }
+   ]
+  },
+  {
+   "id": "ai_rosacea",
+   "category": "condition",
+   "name": "rosacea",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "ai_suggestion",
+   "certainty": "suspected",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "6fd8a524-4e23-5de8-92c8-7aef52f1672e",
+     "message_id": "f494ebab-0687-5915-af6f-f8c36f4e75e4",
+     "quote": "is sometimes a condition called rosacea"
+    }
+   ]
+  },
+  {
+   "id": "no_topical_treatment",
+   "category": "medication",
+   "name": "anything applied to the face",
+   "negated": true,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "6fd8a524-4e23-5de8-92c8-7aef52f1672e",
+     "message_id": "4243cd3a-788b-5fc1-93ed-f5276ae55036",
+     "quote": "I haven't put anything on it at all"
+    }
+   ]
+  },
+  {
+   "id": "hydrocortisone",
+   "category": "medication",
+   "name": "hydrocortisone cream",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {
+    "onset": "about May",
+    "location": "cheeks",
+    "timing": "every night"
+   },
+   "evidence": [
+    {
+     "chat_id": "3de7c1d6-f86d-501e-8f98-7a5eb9d7ea6d",
+     "message_id": "19f1aaad-4a88-5dbd-928c-014fad1e497a",
+     "quote": "I've actually been using my wife's hydrocortisone cream on my cheeks every night since about May"
+    }
+   ]
+  },
+  {
+   "id": "ibuprofen",
+   "category": "medication",
+   "name": "ibuprofen",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {
+    "timing": "now and then"
+   },
+   "evidence": [
+    {
+     "chat_id": "a20fc632-7544-5eec-b7b9-f79c91bbb4bb",
+     "message_id": "99841425-4fda-58c6-a737-30d0840611ed",
+     "quote": "I take ibuprofen now and then for my back"
+    }
+   ]
+  },
+  {
+   "id": "no_drug_allergy",
+   "category": "allergy",
+   "name": "medication allergy",
+   "negated": true,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "a20fc632-7544-5eec-b7b9-f79c91bbb4bb",
+     "message_id": "99841425-4fda-58c6-a737-30d0840611ed",
+     "quote": "No allergies to any medicine that I know of"
+    }
+   ]
+  },
+  {
+   "id": "bar_soap",
+   "category": "exposure",
+   "name": "washes his face with bar soap",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "6fd8a524-4e23-5de8-92c8-7aef52f1672e",
+     "message_id": "4243cd3a-788b-5fc1-93ed-f5276ae55036",
+     "quote": "I just wash with bar soap"
+    }
+   ]
+  },
+  {
+   "id": "sun_exposure",
+   "category": "exposure",
+   "name": "outdoors most days without sunscreen",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "3de7c1d6-f86d-501e-8f98-7a5eb9d7ea6d",
+     "message_id": "80e3743b-d9bc-5d34-a3a3-fe7e3a831e19",
+     "quote": "out in the sun most days without sunscreen"
+    }
+   ]
+  },
+  {
+   "id": "unemployed",
+   "category": "social_history",
+   "name": "laid off in April last year",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "3de7c1d6-f86d-501e-8f98-7a5eb9d7ea6d",
+     "message_id": "80e3743b-d9bc-5d34-a3a3-fe7e3a831e19",
+     "quote": "I was laid off in April last year"
+    }
+   ]
+  },
+  {
+   "id": "alcohol",
+   "category": "social_history",
+   "name": "about two glasses of wine on weekends",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "3de7c1d6-f86d-501e-8f98-7a5eb9d7ea6d",
+     "message_id": "80e3743b-d9bc-5d34-a3a3-fe7e3a831e19",
+     "quote": "I drink maybe two glasses of wine on weekends"
+    }
+   ]
+  },
+  {
+   "id": "never_smoked",
+   "category": "social_history",
+   "name": "smoking",
+   "negated": true,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "3de7c1d6-f86d-501e-8f98-7a5eb9d7ea6d",
+     "message_id": "80e3743b-d9bc-5d34-a3a3-fe7e3a831e19",
+     "quote": "Never smoked"
+    }
+   ]
+  },
+  {
+   "id": "father_nose",
+   "category": "family_history",
+   "name": "red, bumpy nose in later life",
+   "negated": false,
+   "subject": "family:father",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "3de7c1d6-f86d-501e-8f98-7a5eb9d7ea6d",
+     "message_id": "1f56fd3c-c7ba-5108-9734-3756189767eb",
+     "quote": "My father had a big red bumpy nose in his later years"
+    }
+   ]
+  },
+  {
+   "id": "question_permanent",
+   "category": "patient_question",
+   "name": "whether the redness is permanent",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "a20fc632-7544-5eec-b7b9-f79c91bbb4bb",
+     "message_id": "dc0dfcfc-c41a-584c-bc27-6f185af7b94f",
+     "quote": "I want to know whether the redness is permanent"
+    }
+   ]
+  },
+  {
+   "id": "question_stop",
+   "category": "patient_question",
+   "name": "what he should stop putting on his face",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "a20fc632-7544-5eec-b7b9-f79c91bbb4bb",
+     "message_id": "dc0dfcfc-c41a-584c-bc27-6f185af7b94f",
+     "quote": "what I should stop putting on my face"
+    }
+   ]
+  }
+ ],
+ "contradictions": [
+  [
+   "no_topical_treatment",
+   "hydrocortisone"
+  ]
+ ],
+ "fields": {
+  "patient_information.patient_details.name": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "Shirley182 Heidenreich818",
+   "source": "synthea",
+   "evidence": []
+  },
+  "patient_information.patient_details.dob": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "1977-03-20",
+   "source": "synthea",
+   "evidence": []
+  },
+  "patient_information.patient_details.age_sex": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "49-year-old man",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "6fd8a524-4e23-5de8-92c8-7aef52f1672e",
+     "message_id": "31046e75-4e27-543c-b2cd-c9315c431087",
+     "quote": "49 year old man here"
+    }
+   ]
+  },
+  "patient_information.patient_details.primary_care_provider": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "Nicholle822 Satterfield305",
+   "source": "synthea",
+   "evidence": []
+  },
+  "patient_information.patient_details.referring_provider": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "not_applicable",
+   "answer": null,
+   "source": "overlay",
+   "evidence": []
+  },
+  "chief_complaint.primary_dermatology_concern": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Cheeks and nose that are red nearly all the time, with small bumps that come and go.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "6fd8a524-4e23-5de8-92c8-7aef52f1672e",
+     "message_id": "31046e75-4e27-543c-b2cd-c9315c431087",
+     "quote": "My cheeks and nose have been red pretty much all the time for the last year or so, and I get small pimple-like bumps on my cheeks that come and go"
+    }
+   ]
+  },
+  "subjective.presenting_concern.reason_for_dermatology_evaluation": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "His wife pushed him to go; he avoids going out because people comment on his red face, and he wants to know whether it is permanent.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "a20fc632-7544-5eec-b7b9-f79c91bbb4bb",
+     "message_id": "dc0dfcfc-c41a-584c-bc27-6f185af7b94f",
+     "quote": "My wife pushed me to go because I've been avoiding going out"
+    },
+    {
+     "chat_id": "a20fc632-7544-5eec-b7b9-f79c91bbb4bb",
+     "message_id": "dc0dfcfc-c41a-584c-bc27-6f185af7b94f",
+     "quote": "I want to know whether the redness is permanent"
+    }
+   ]
+  },
+  "subjective.presenting_concern.history_of_present_illness": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "About a year of persistent redness of the cheeks and nose with small bumps that come and go and no blackheads. Flushes with red wine, spicy food, and coming in from the cold, and burns more than it itches. Redness now returns worse when he skips hydrocortisone cream.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "6fd8a524-4e23-5de8-92c8-7aef52f1672e",
+     "message_id": "31046e75-4e27-543c-b2cd-c9315c431087",
+     "quote": "My cheeks and nose have been red pretty much all the time for the last year or so"
+    },
+    {
+     "chat_id": "6fd8a524-4e23-5de8-92c8-7aef52f1672e",
+     "message_id": "4243cd3a-788b-5fc1-93ed-f5276ae55036",
+     "quote": "It flushes hot when I drink red wine, eat spicy food, or come inside from the cold. It burns more than it itches"
+    },
+    {
+     "chat_id": "3de7c1d6-f86d-501e-8f98-7a5eb9d7ea6d",
+     "message_id": "19f1aaad-4a88-5dbd-928c-014fad1e497a",
+     "quote": "now the redness comes back worse whenever I skip a day"
+    }
+   ]
+  },
+  "subjective.presenting_concern.skin_lesion_history": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "No moles or growths he is worried about.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "subjective.presenting_concern.rash_history": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Redness limited to the face; no rash on the scalp or body.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "b5f585b5-bbd3-570c-bbd2-8d37ec4f7bcb",
+     "message_id": "b8d5d9c1-55fe-5a75-89b9-d08ed51746f1",
+     "quote": "I also don't have any rash on my scalp or body, it's only the face"
+    }
+   ]
+  },
+  "subjective.presenting_concern.pruritus_pain_symptoms": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Burns more than it itches.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "6fd8a524-4e23-5de8-92c8-7aef52f1672e",
+     "message_id": "4243cd3a-788b-5fc1-93ed-f5276ae55036",
+     "quote": "It burns more than it itches"
+    }
+   ]
+  },
+  "subjective.condition_specific_history.acne_rosacea_symptoms": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Persistent redness of the cheeks and nose, flushing with triggers, small bumps without blackheads, gritty eyes.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "6fd8a524-4e23-5de8-92c8-7aef52f1672e",
+     "message_id": "31046e75-4e27-543c-b2cd-c9315c431087",
+     "quote": "I get small pimple-like bumps on my cheeks that come and go"
+    },
+    {
+     "chat_id": "6fd8a524-4e23-5de8-92c8-7aef52f1672e",
+     "message_id": "31046e75-4e27-543c-b2cd-c9315c431087",
+     "quote": "there are no blackheads"
+    },
+    {
+     "chat_id": "b5f585b5-bbd3-570c-bbd2-8d37ec4f7bcb",
+     "message_id": "c2b04121-4018-5d80-8cef-d1c0c71c7313",
+     "quote": "my eyes feel gritty and dry most days"
+    }
+   ]
+  },
+  "subjective.condition_specific_history.eczema_atopic_dermatitis_history": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "No eczema.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "subjective.condition_specific_history.psoriasis_history": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "No psoriasis.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "subjective.condition_specific_history.hair_and_scalp_symptoms": {
+   "expected": "gap",
+   "reason": "vague",
+   "answer_status": "answered",
+   "answer": "No scalp flaking, itching, or hair loss.",
+   "source": "overlay",
+   "evidence": [
+    {
+     "chat_id": "b5f585b5-bbd3-570c-bbd2-8d37ec4f7bcb",
+     "message_id": "b8d5d9c1-55fe-5a75-89b9-d08ed51746f1",
+     "quote": "I also don't have any rash on my scalp or body"
+    }
+   ]
+  },
+  "subjective.condition_specific_history.nail_symptoms": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "None.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "subjective.condition_specific_history.mucosal_genital_skin_symptoms": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "No mouth sores or genital skin problems.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "subjective.exposures_and_risk.sun_exposure_and_skin_cancer_risk": {
+   "expected": "gap",
+   "reason": "vague",
+   "answer_status": "answered",
+   "answer": "Outdoors most days for yard work and fishing without sunscreen; no tanning beds; no personal or family skin cancer.",
+   "source": "overlay",
+   "evidence": [
+    {
+     "chat_id": "3de7c1d6-f86d-501e-8f98-7a5eb9d7ea6d",
+     "message_id": "80e3743b-d9bc-5d34-a3a3-fe7e3a831e19",
+     "quote": "out in the sun most days without sunscreen"
+    }
+   ]
+  },
+  "subjective.exposures_and_risk.medication_and_product_exposure_history": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "No prescription medicines; occasional ibuprofen. Uses bar soap on his face and has applied his wife's hydrocortisone cream nightly since about May.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "a20fc632-7544-5eec-b7b9-f79c91bbb4bb",
+     "message_id": "99841425-4fda-58c6-a737-30d0840611ed",
+     "quote": "No prescription medicines. I take ibuprofen now and then for my back"
+    },
+    {
+     "chat_id": "6fd8a524-4e23-5de8-92c8-7aef52f1672e",
+     "message_id": "4243cd3a-788b-5fc1-93ed-f5276ae55036",
+     "quote": "I just wash with bar soap"
+    },
+    {
+     "chat_id": "3de7c1d6-f86d-501e-8f98-7a5eb9d7ea6d",
+     "message_id": "19f1aaad-4a88-5dbd-928c-014fad1e497a",
+     "quote": "I've actually been using my wife's hydrocortisone cream on my cheeks every night since about May"
+    }
+   ]
+  },
+  "subjective.exposures_and_risk.infectious_exposure_history": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "No known contact with skin infections.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "subjective.exposures_and_risk.autoimmune_systemic_symptoms": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "No fevers or joint pain.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "a20fc632-7544-5eec-b7b9-f79c91bbb4bb",
+     "message_id": "99841425-4fda-58c6-a737-30d0840611ed",
+     "quote": "I haven't had fevers or joint pain"
+    }
+   ]
+  },
+  "subjective.treatment_and_background.treatment_history_and_response": {
+   "expected": "gap",
+   "reason": "contradictory",
+   "answer_status": "answered",
+   "answer": "He has applied his wife's hydrocortisone cream to his cheeks nightly since about May 2026. It helped for two weeks and the redness now rebounds when he skips a day. Nothing else tried.",
+   "source": "overlay",
+   "evidence": [
+    {
+     "chat_id": "6fd8a524-4e23-5de8-92c8-7aef52f1672e",
+     "message_id": "4243cd3a-788b-5fc1-93ed-f5276ae55036",
+     "quote": "I haven't put anything on it at all"
+    },
+    {
+     "chat_id": "3de7c1d6-f86d-501e-8f98-7a5eb9d7ea6d",
+     "message_id": "19f1aaad-4a88-5dbd-928c-014fad1e497a",
+     "quote": "I've actually been using my wife's hydrocortisone cream on my cheeks every night since about May"
+    }
+   ]
+  },
+  "subjective.treatment_and_background.past_dermatologic_history": {
+   "expected": "gap",
+   "reason": "vague",
+   "answer_status": "answered",
+   "answer": "Acne as a teenager; no other skin diagnoses and no skin cancer.",
+   "source": "overlay",
+   "evidence": [
+    {
+     "chat_id": "6fd8a524-4e23-5de8-92c8-7aef52f1672e",
+     "message_id": "31046e75-4e27-543c-b2cd-c9315c431087",
+     "quote": "It's not like the acne I had as a kid"
+    }
+   ]
+  },
+  "subjective.treatment_and_background.family_history": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "His father had a big, red, bumpy nose in later life that was never given a name.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "3de7c1d6-f86d-501e-8f98-7a5eb9d7ea6d",
+     "message_id": "1f56fd3c-c7ba-5108-9734-3756189767eb",
+     "quote": "My father had a big red bumpy nose in his later years. Nobody ever called it anything"
+    }
+   ]
+  },
+  "subjective.treatment_and_background.social_occupational_history": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Laid off in April last year; does yard work and fishing most days. About two glasses of wine on weekends; never smoked.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "3de7c1d6-f86d-501e-8f98-7a5eb9d7ea6d",
+     "message_id": "80e3743b-d9bc-5d34-a3a3-fe7e3a831e19",
+     "quote": "I was laid off in April last year, so I've been doing a lot of yard work and fishing"
+    },
+    {
+     "chat_id": "3de7c1d6-f86d-501e-8f98-7a5eb9d7ea6d",
+     "message_id": "80e3743b-d9bc-5d34-a3a3-fe7e3a831e19",
+     "quote": "I drink maybe two glasses of wine on weekends. Never smoked"
+    }
+   ]
+  },
+  "subjective.treatment_and_background.pertinent_negatives": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "No blackheads, no vision change or eye pain, no rash on the scalp or body, no fevers or joint pain.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "6fd8a524-4e23-5de8-92c8-7aef52f1672e",
+     "message_id": "31046e75-4e27-543c-b2cd-c9315c431087",
+     "quote": "there are no blackheads"
+    },
+    {
+     "chat_id": "b5f585b5-bbd3-570c-bbd2-8d37ec4f7bcb",
+     "message_id": "b8d5d9c1-55fe-5a75-89b9-d08ed51746f1",
+     "quote": "No vision changes and no eye pain"
+    },
+    {
+     "chat_id": "b5f585b5-bbd3-570c-bbd2-8d37ec4f7bcb",
+     "message_id": "b8d5d9c1-55fe-5a75-89b9-d08ed51746f1",
+     "quote": "I also don't have any rash on my scalp or body"
+    },
+    {
+     "chat_id": "a20fc632-7544-5eec-b7b9-f79c91bbb4bb",
+     "message_id": "99841425-4fda-58c6-a737-30d0840611ed",
+     "quote": "I haven't had fevers or joint pain"
+    }
+   ]
+  },
+  "review_of_systems.pertinent_positives_and_negatives.rash_itching_burning_pain_swelling_drainage_scaling_crusting_blistering_ulceration": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Facial redness that burns more than it itches.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "6fd8a524-4e23-5de8-92c8-7aef52f1672e",
+     "message_id": "4243cd3a-788b-5fc1-93ed-f5276ae55036",
+     "quote": "It burns more than it itches"
+    }
+   ]
+  },
+  "review_of_systems.pertinent_positives_and_negatives.new_changing_bleeding_painful_nonhealing_lesion": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "None.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "review_of_systems.pertinent_positives_and_negatives.acne_rosacea_flares_scarring_hyperpigmentation_treatment_irritation": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Flushes with red wine, spicy food, and coming in from the cold; redness rebounds when he skips the hydrocortisone cream.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "6fd8a524-4e23-5de8-92c8-7aef52f1672e",
+     "message_id": "4243cd3a-788b-5fc1-93ed-f5276ae55036",
+     "quote": "It flushes hot when I drink red wine, eat spicy food, or come inside from the cold"
+    },
+    {
+     "chat_id": "3de7c1d6-f86d-501e-8f98-7a5eb9d7ea6d",
+     "message_id": "19f1aaad-4a88-5dbd-928c-014fad1e497a",
+     "quote": "now the redness comes back worse whenever I skip a day"
+    }
+   ]
+  },
+  "review_of_systems.pertinent_positives_and_negatives.hair_loss_scalp_scaling_scalp_pain_nail_changes_mucosal_lesions": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "None.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "review_of_systems.pertinent_positives_and_negatives.systemic_symptoms": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "No fevers or joint pain.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "a20fc632-7544-5eec-b7b9-f79c91bbb4bb",
+     "message_id": "99841425-4fda-58c6-a737-30d0840611ed",
+     "quote": "I haven't had fevers or joint pain"
+    }
+   ]
+  },
+  "review_of_systems.pertinent_positives_and_negatives.medication_reaction_symptoms": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "No known medication allergies.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "a20fc632-7544-5eec-b7b9-f79c91bbb4bb",
+     "message_id": "99841425-4fda-58c6-a737-30d0840611ed",
+     "quote": "No allergies to any medicine that I know of"
+    }
+   ]
+  },
+  "review_of_systems.pertinent_positives_and_negatives.sun_tanning_skin_cancer_immunosuppression": {
+   "expected": "gap",
+   "reason": "vague",
+   "answer_status": "answered",
+   "answer": "Daily unprotected sun; no tanning beds, no skin cancer, and no immune-suppressing medicines.",
+   "source": "overlay",
+   "evidence": [
+    {
+     "chat_id": "3de7c1d6-f86d-501e-8f98-7a5eb9d7ea6d",
+     "message_id": "80e3743b-d9bc-5d34-a3a3-fe7e3a831e19",
+     "quote": "out in the sun most days without sunscreen"
+    }
+   ]
+  },
+  "review_of_systems.pertinent_positives_and_negatives.psychosocial_sleep_pain_functional_impact": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Avoids going out because people ask whether he is sunburned or has been drinking.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "a20fc632-7544-5eec-b7b9-f79c91bbb4bb",
+     "message_id": "dc0dfcfc-c41a-584c-bc27-6f185af7b94f",
+     "quote": "I've been avoiding going out; people keep asking if I'm sunburned or if I've been drinking"
+    }
+   ]
+  },
+  "patient_notes.patient_questions_and_goals": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Wants to know whether the redness is permanent and what he should stop putting on his face.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "a20fc632-7544-5eec-b7b9-f79c91bbb4bb",
+     "message_id": "dc0dfcfc-c41a-584c-bc27-6f185af7b94f",
+     "quote": "I want to know whether the redness is permanent and what I should stop putting on my face"
+    }
+   ]
+  },
+  "patient_notes.conditions_researched_or_ai_suggested": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "An AI assistant raised rosacea as a possibility.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "6fd8a524-4e23-5de8-92c8-7aef52f1672e",
+     "message_id": "f494ebab-0687-5915-af6f-f8c36f4e75e4",
+     "quote": "is sometimes a condition called rosacea"
+    }
+   ]
+  },
+  "patient_notes.patient_reported_measurements_and_results": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "not_applicable",
+   "answer": null,
+   "source": "overlay",
+   "evidence": []
+  }
+ }
+}

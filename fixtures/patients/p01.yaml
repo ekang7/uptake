@@ -1,0 +1,345 @@
+# p01: recurrent draining lumps in the armpit and groin. Nobody has named a diagnosis to her.
+overlay:
+  scenario: recurrent painful draining nodules of the left armpit and right groin crease
+  diagnosed: false
+  onset: "2025-10"
+  details:
+    - Four or five episodes since October 2025; each lump lasts about a week, opens, drains pus and a little blood, and leaves a dark scar.
+    - Flares tend to come the week before her period; friction from clothing and walking makes them worse.
+    - Smokes about half a pack of cigarettes a day; works part time as a cashier at a garden center.
+    - Her mother had frequent boils under her arms and was never evaluated.
+    - Her primary care doctor prescribed one week of doxycycline on 2026-09-10 and told her to see a dermatologist if the lumps returned.
+    - Moderate acne as a teenager; no eczema, psoriasis, hair, nail, or mouth problems; lumps have never been on the genitals.
+    - No tanning bed use, no personal or family skin cancer, no immune-suppressing medicines, no known contact with skin infections.
+tricky: [hs_undiagnosed, ai_suggestion, negation, non_health]
+conversations:
+  - key: lump
+    title: Painful lump in armpit
+    health: true
+    start: "2026-07-08T21:14:00Z"
+    messages:
+      - u: |-
+          I've got a really painful lump in my left armpit again. It's about the size of a grape, red, and it hurts every time I put my arm down. I'm 41, female. This is the fourth or fifth one I've had since last October. What is going on?
+      - a: |-
+          I'm sorry, that sounds really uncomfortable. A tender red lump in the armpit can have several causes, including an inflamed hair follicle, a boil (a pocket of infection under the skin), or an inflamed cyst. I can't examine you or tell you which it is, but a few details would help narrow it down:
+
+          - Do the lumps ever open and drain?
+          - Do you get a fever or feel unwell when one appears?
+          - Have they shown up anywhere besides your armpits?
+      - u: |-
+          No fever, and I don't feel sick. The last one burst on its own after about a week and leaked pus and a little blood, then left a dark scar. I've had them in my right groin crease too, right where my underwear rubs.
+      - a: |-
+          Thanks, that's useful. Lumps that keep coming back in the armpits and groin, drain, and leave scars are sometimes caused by a long-term skin condition called hidradenitis suppurativa. It's also possible these are repeated boils or infected ingrown hairs. I can't diagnose this, and the pattern you're describing is worth showing to a dermatologist, ideally while a lump is active so they can see it.
+      - u: |-
+          Never heard of that. I just thought I kept getting ingrown hairs from shaving. I've been using warm compresses and an antibacterial soap, which takes the edge off the pain, but the lumps keep coming back.
+      - a: |-
+          That's a very common assumption, and shaving can irritate the area. Warm compresses are a reasonable comfort measure. It may also help to keep a simple log of when each lump appears, where it is, and how long it lasts, because a dermatologist will ask about exactly that.
+      - u: |-
+          I take lisinopril for my blood pressure and I'm on Yaz for birth control. Could either of those be causing this? Also, I smoke about half a pack a day if that matters.
+      - a: |-
+          Neither of those medicines is a typical cause of recurring lumps like these, but bring your full medication list to the appointment so the dermatologist can review it. Smoking is worth mentioning too. Please don't stop a prescribed medicine without talking to your doctor first.
+  - key: zucchini
+    title: Too much zucchini
+    health: false
+    start: "2026-07-21T17:40:00Z"
+    messages:
+      - u: |-
+          My neighbor gave me six huge zucchini. Give me three dinner ideas that aren't zucchini bread.
+      - a: |-
+          Three ideas that use a lot of zucchini:
+
+          1. Zucchini fritters with feta and a yogurt-dill sauce
+          2. Sheet-pan sausage with zucchini, peppers, and red onion
+          3. Zucchini-ricotta lasagna, using thin zucchini planks in place of pasta
+
+          Want a full recipe for any of these?
+      - u: |-
+          The fritters. Mine always come out soggy.
+      - a: |-
+          Soggy fritters almost always mean too much water. Grate 2 medium zucchini, toss with 1 teaspoon of salt, and let them sit for 10 minutes. Then squeeze hard in a clean towel until almost no liquid comes out. Mix with 1 egg, 1/3 cup flour, 1/2 cup crumbled feta, and 2 sliced scallions. Fry spoonfuls in a thin layer of hot oil for about 3 minutes per side and drain on a rack, not on paper towels.
+  - key: flare
+    title: Lump before my period
+    health: true
+    start: "2026-08-19T12:05:00Z"
+    messages:
+      - u: |-
+          Another lump came up yesterday, this time in the right groin crease. I've noticed they tend to show up the week before my period. The pain is about a 6 out of 10 today and walking makes it worse because of the rubbing.
+      - a: |-
+          That timing pattern is worth writing down, since it's the kind of detail a clinician will find helpful. Two quick questions: is it itchy at all, or mostly painful? And is it a single lump or more than one?
+      - u: |-
+          It doesn't itch, it's more of a deep throbbing ache. There are two smaller bumps next to the big one, and they feel connected under the skin like a cord.
+      - a: |-
+          Thank you. Bumps that feel connected under the skin are a detail to mention when you're seen. I can't tell you what this is, but loose clothing and a soft dressing over the area may cut down on the rubbing in the meantime.
+      - at: "2026-08-22T08:30:00Z"
+        u: |-
+          Update: it opened last night and drained. My mom used to get boils under her arms all the time when I was a kid, and she never saw anyone about it. Could this run in families?
+      - a: |-
+          Some recurring skin conditions do run in families, so your mother's history is useful for a dermatologist to know. It doesn't tell us what you have, but it belongs on the list of things to bring up.
+  - key: work
+    title: Getting through shifts
+    health: true
+    start: "2026-09-25T02:10:00Z"
+    messages:
+      - u: |-
+          I work part time as a cashier at a garden center, and lifting bags of soil is miserable when I have a lump under my arm. I've missed three shifts since August because of it. Any tips for getting through a shift?
+      - a: |-
+          A few practical things people find helpful: wear loose, breathable tops, put a soft non-stick dressing over the area to reduce friction, and ask whether you can swap lifting tasks for register time on bad days. If this keeps costing you shifts, that's worth telling your doctor, because it shows how much it affects your daily life.
+      - u: |-
+          Honestly it's embarrassing. I've stopped wearing sleeveless tops because of the scars, and when one is flaring I barely sleep because I can't lie on that side.
+      - a: |-
+          That sounds exhausting, and it's understandable to feel that way. The effect on your sleep and on what you feel comfortable wearing is exactly the kind of thing to tell a dermatologist, not just the lumps themselves.
+      - u: |-
+          My primary care doctor looked at one on September 10 and gave me a week of doxycycline. It calmed down, and I was told to see a dermatologist if they keep coming back.
+      - a: |-
+          That's a sensible plan. Since another one has appeared since then, it sounds like it's time to book that visit.
+  - key: appt
+    title: Questions for the dermatologist
+    health: true
+    start: "2026-10-28T19:45:00Z"
+    messages:
+      - u: |-
+          I finally booked a dermatology appointment for November 12 because these lumps keep coming back no matter what I do. Help me make a list of questions. Mostly I want to know if there's anything that stops them from coming back, and whether the scars can be treated.
+      - a: |-
+          Here's a starting list:
+
+          1. What do you think is causing these lumps?
+          2. Is there a way to prevent new ones, not just treat each one?
+          3. What can be done about the scars?
+          4. Does the timing around my period matter?
+          5. Is there anything I should stop doing, like shaving the area?
+
+          Bring your log of dates and locations, and photos if you have them. It also helps to note other symptoms. Have you had fevers, chills, joint pain, or stomach or bowel problems?
+      - u: |-
+          No fever or chills, no joint pain, and no bowel problems. I measured the one I have now and it's about 2 cm across. I also tried tea tree oil last month and it just burned, so I stopped.
+      - a: |-
+          Good, add all of that to your notes, including the tea tree oil and how your skin reacted. You're well prepared for the visit.
+facts:
+  - key: armpit_lumps
+    category: symptom
+    name: recurrent painful lumps in the left armpit
+    attributes: {onset: last October, location: left armpit, character: "red, grape-sized, painful"}
+    evidence:
+      - [lump.1, "I've got a really painful lump in my left armpit again"]
+      - [lump.1, "This is the fourth or fifth one I've had since last October"]
+  - key: groin_lumps
+    category: symptom
+    name: lumps in the right groin crease
+    attributes: {location: right groin crease, aggravating: rubbing from underwear and walking, timing: the week before her period}
+    evidence:
+      - [lump.3, "I've had them in my right groin crease too"]
+      - [flare.1, "they tend to show up the week before my period"]
+  - key: drainage
+    category: symptom
+    name: lumps burst and drain pus and blood
+    attributes: {duration: about a week}
+    evidence:
+      - [lump.3, "The last one burst on its own after about a week and leaked pus and a little blood"]
+  - key: scarring
+    category: symptom
+    name: dark scars after the lumps heal
+    evidence:
+      - [lump.3, "then left a dark scar"]
+  - key: pain
+    category: symptom
+    name: deep throbbing pain
+    attributes: {character: deep throbbing ache, severity_0_10: 6.0, aggravating: walking}
+    evidence:
+      - [flare.1, "The pain is about a 6 out of 10 today"]
+      - [flare.3, "it's more of a deep throbbing ache"]
+  - key: connected_bumps
+    category: symptom
+    name: smaller bumps connected under the skin
+    evidence:
+      - [flare.3, "they feel connected under the skin like a cord"]
+  - key: no_fever
+    category: symptom
+    name: fever
+    negated: true
+    evidence:
+      - [lump.3, "No fever, and I don't feel sick"]
+      - [appt.3, "No fever or chills"]
+  - key: no_itch
+    category: symptom
+    name: itching
+    negated: true
+    evidence:
+      - [flare.3, "It doesn't itch"]
+  - key: no_joint_pain
+    category: symptom
+    name: joint pain
+    negated: true
+    evidence:
+      - [appt.3, "no joint pain"]
+  - key: poor_sleep
+    category: symptom
+    name: poor sleep during flares
+    evidence:
+      - [work.3, "when one is flaring I barely sleep because I can't lie on that side"]
+  - key: ai_hs
+    category: condition
+    name: hidradenitis suppurativa
+    asserted_by: ai_suggestion
+    certainty: suspected
+    evidence:
+      - [lump.4, "are sometimes caused by a long-term skin condition called hidradenitis suppurativa"]
+  - key: ingrown_hairs
+    category: condition
+    name: ingrown hairs
+    certainty: suspected
+    evidence:
+      - [lump.5, "I just thought I kept getting ingrown hairs from shaving"]
+  - key: lisinopril
+    category: medication
+    name: lisinopril
+    evidence:
+      - [lump.7, "I take lisinopril for my blood pressure"]
+  - key: yaz
+    category: medication
+    name: Yaz
+    evidence:
+      - [lump.7, "I'm on Yaz for birth control"]
+  - key: doxycycline
+    category: medication
+    name: doxycycline
+    attributes: {onset: September 10, duration: one week}
+    evidence:
+      - [work.5, "gave me a week of doxycycline"]
+  - key: smoking
+    category: social_history
+    name: smokes about half a pack a day
+    evidence:
+      - [lump.7, "I smoke about half a pack a day"]
+  - key: job
+    category: social_history
+    name: part-time cashier at a garden center
+    evidence:
+      - [work.1, "I work part time as a cashier at a garden center"]
+  - key: mother_boils
+    category: family_history
+    name: boils under the arms
+    subject: "family:mother"
+    evidence:
+      - [flare.5, "My mom used to get boils under her arms all the time when I was a kid"]
+  - key: lump_size
+    category: self_reported_measurement
+    name: current lump about 2 cm across
+    evidence:
+      - [appt.3, "it's about 2 cm across"]
+  - key: goal_prevent
+    category: goal
+    name: stop the lumps from coming back
+    evidence:
+      - [appt.1, "I want to know if there's anything that stops them from coming back"]
+  - key: question_scars
+    category: patient_question
+    name: whether the scars can be treated
+    evidence:
+      - [appt.1, "whether the scars can be treated"]
+fields:
+  age_sex:
+    known: 41-year-old woman
+    evidence: [[lump.1, "I'm 41, female"]]
+  referring_provider:
+    gap: vague
+    answer: Her primary care doctor, Justin359 Hayes766, told her to see a dermatologist; she booked the visit herself.
+    source: synthea
+    evidence: [[work.5, "I was told to see a dermatologist if they keep coming back"]]
+  primary_dermatology_concern:
+    known: Painful lumps that keep coming back in the left armpit and right groin crease.
+    evidence:
+      - [lump.1, "I've got a really painful lump in my left armpit again"]
+      - [lump.3, "I've had them in my right groin crease too"]
+  reason_for_dermatology_evaluation:
+    known: The lumps keep returning despite home care and an antibiotic course; she wants to prevent them and treat the scars.
+    evidence: [[appt.1, "I finally booked a dermatology appointment for November 12 because these lumps keep coming back no matter what I do"]]
+  history_of_present_illness:
+    known: Four or five painful lumps since October 2025 in the left armpit and right groin crease. Each lasts about a week, drains pus and a little blood, and scars. They tend to appear the week before her period.
+    evidence:
+      - [lump.1, "This is the fourth or fifth one I've had since last October"]
+      - [lump.3, "The last one burst on its own after about a week and leaked pus and a little blood, then left a dark scar"]
+      - [flare.1, "they tend to show up the week before my period"]
+  skin_lesion_history:
+    known: Grape-sized red lumps that burst and leave dark scars; smaller bumps beside them feel connected under the skin.
+    evidence:
+      - [lump.1, "It's about the size of a grape, red"]
+      - [flare.3, "There are two smaller bumps next to the big one, and they feel connected under the skin like a cord"]
+  rash_history: {gap: missing, answer: "No rash; only the separate lumps."}
+  pruritus_pain_symptoms:
+    known: Deep throbbing pain, 6 out of 10, worse with walking; no itching.
+    evidence:
+      - [flare.1, "The pain is about a 6 out of 10 today and walking makes it worse because of the rubbing"]
+      - [flare.3, "It doesn't itch, it's more of a deep throbbing ache"]
+  acne_rosacea_symptoms: {gap: missing, answer: "Moderate acne as a teenager; none now. No facial flushing."}
+  eczema_atopic_dermatitis_history: {gap: missing, answer: "No eczema."}
+  psoriasis_history: {gap: missing, answer: "No psoriasis."}
+  hair_and_scalp_symptoms: {gap: missing, answer: "None."}
+  nail_symptoms: {gap: missing, answer: "None."}
+  mucosal_genital_skin_symptoms: {gap: missing, answer: "No mouth sores; the lumps are in the groin crease and have never been on the genitals."}
+  sun_exposure_and_skin_cancer_risk: {gap: missing, answer: "Some outdoor time at work; no tanning beds; no personal or family skin cancer."}
+  medication_and_product_exposure_history:
+    known: Takes lisinopril and Yaz. Uses antibacterial soap, shaves the area, and tried tea tree oil, which burned.
+    evidence:
+      - [lump.7, "I take lisinopril for my blood pressure and I'm on Yaz for birth control"]
+      - [lump.5, "I've been using warm compresses and an antibacterial soap"]
+      - [appt.3, "I also tried tea tree oil last month and it just burned, so I stopped"]
+  infectious_exposure_history: {gap: missing, answer: "No known contact with anyone who has a skin infection."}
+  autoimmune_systemic_symptoms:
+    known: No fever, chills, joint pain, or bowel problems.
+    evidence: [[appt.3, "No fever or chills, no joint pain, and no bowel problems"]]
+  treatment_history_and_response:
+    known: Warm compresses and antibacterial soap ease the pain but lumps return. One week of doxycycline from her primary care doctor on September 10 calmed a lump, and another followed. Tea tree oil burned.
+    evidence:
+      - [lump.5, "I've been using warm compresses and an antibacterial soap, which takes the edge off the pain, but the lumps keep coming back"]
+      - [work.5, "My primary care doctor looked at one on September 10 and gave me a week of doxycycline. It calmed down"]
+  past_dermatologic_history: {gap: missing, answer: "Teenage acne; no other skin diagnoses."}
+  family_history:
+    known: Her mother had frequent boils under her arms and was never evaluated.
+    evidence: [[flare.5, "My mom used to get boils under her arms all the time when I was a kid, and she never saw anyone about it"]]
+  social_occupational_history:
+    known: Part-time cashier at a garden center with lifting; smokes about half a pack a day.
+    evidence:
+      - [work.1, "I work part time as a cashier at a garden center, and lifting bags of soil is miserable when I have a lump under my arm"]
+      - [lump.7, "I smoke about half a pack a day"]
+  pertinent_negatives:
+    known: No fever, does not feel sick, no itching.
+    evidence:
+      - [lump.3, "No fever, and I don't feel sick"]
+      - [flare.3, "It doesn't itch"]
+  rash_itching_burning_pain_swelling_drainage_scaling_crusting_blistering_ulceration:
+    known: Painful swollen lumps that drain pus and blood; no itching.
+    evidence:
+      - [lump.3, "The last one burst on its own after about a week and leaked pus and a little blood"]
+      - [flare.3, "It doesn't itch, it's more of a deep throbbing ache"]
+  new_changing_bleeding_painful_nonhealing_lesion:
+    known: New painful lumps keep appearing; they bleed a little when they open and then heal with a scar.
+    evidence:
+      - [flare.1, "Another lump came up yesterday, this time in the right groin crease"]
+      - [lump.3, "leaked pus and a little blood, then left a dark scar"]
+  acne_rosacea_flares_scarring_hyperpigmentation_treatment_irritation:
+    gap: vague
+    answer: Dark scars in the left armpit and right groin crease after each lump; no current acne or facial redness.
+    evidence: [[lump.3, "then left a dark scar"]]
+  hair_loss_scalp_scaling_scalp_pain_nail_changes_mucosal_lesions: {gap: missing, answer: "None."}
+  systemic_symptoms:
+    known: No fever or chills; does not feel sick.
+    evidence:
+      - [appt.3, "No fever or chills"]
+      - [lump.3, "No fever, and I don't feel sick"]
+  medication_reaction_symptoms: {gap: missing, answer: "No reactions to any medicine."}
+  sun_tanning_skin_cancer_immunosuppression: {gap: missing, answer: "No tanning beds, no skin cancer, and no immune-suppressing medicines."}
+  psychosocial_sleep_pain_functional_impact:
+    known: Embarrassed by scars and avoids sleeveless tops; barely sleeps during flares; missed three work shifts since August.
+    evidence:
+      - [work.3, "I've stopped wearing sleeveless tops because of the scars, and when one is flaring I barely sleep because I can't lie on that side"]
+      - [work.1, "I've missed three shifts since August because of it"]
+  patient_questions_and_goals:
+    known: Wants to know whether anything stops the lumps from coming back and whether the scars can be treated.
+    evidence: [[appt.1, "Mostly I want to know if there's anything that stops them from coming back, and whether the scars can be treated"]]
+  conditions_researched_or_ai_suggested:
+    known: An AI assistant raised hidradenitis suppurativa as a possibility; she had assumed ingrown hairs.
+    evidence:
+      - [lump.4, "are sometimes caused by a long-term skin condition called hidradenitis suppurativa"]
+      - [lump.5, "I just thought I kept getting ingrown hairs from shaving"]
+  patient_reported_measurements_and_results:
+    known: Current lump about 2 cm across.
+    evidence: [[appt.3, "I measured the one I have now and it's about 2 cm across"]]

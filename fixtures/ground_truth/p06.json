@@ -1,0 +1,1415 @@
+{
+ "patient_id": "p06",
+ "hidden_record": {
+  "synthea": {
+   "source": "Synthea v4.0.0, seed 4100",
+   "patient_id": "06f804ae-6a97-cdac-280a-5f672b70f33a",
+   "name": "Jani266 Schuster709",
+   "birthdate": "1990-11-11",
+   "sex": "F",
+   "race": "white",
+   "primary_care_provider": "Althea11 Ankunding277",
+   "conditions": [
+    {
+     "code": "428251008",
+     "description": "History of appendectomy (situation)",
+     "start": "1992-09-25",
+     "stop": null,
+     "episodes": 1
+    },
+    {
+     "code": "74400008",
+     "description": "Appendicitis (disorder)",
+     "start": "1992-09-25",
+     "stop": "1992-09-25",
+     "episodes": 1
+    },
+    {
+     "code": "444814009",
+     "description": "Viral sinusitis (disorder)",
+     "start": "1993-06-06",
+     "stop": "2024-02-03",
+     "episodes": 4
+    },
+    {
+     "code": "195662009",
+     "description": "Acute viral pharyngitis (disorder)",
+     "start": "1995-04-20",
+     "stop": "2011-12-10",
+     "episodes": 2
+    },
+    {
+     "code": "65363002",
+     "description": "Otitis media (disorder)",
+     "start": "1996-11-09",
+     "stop": "1997-11-02",
+     "episodes": 1
+    },
+    {
+     "code": "110030002",
+     "description": "Concussion injury of brain (disorder)",
+     "start": "1997-09-28",
+     "stop": "1997-11-15",
+     "episodes": 1
+    },
+    {
+     "code": "62106007",
+     "description": "Concussion with no loss of consciousness (disorder)",
+     "start": "1997-09-28",
+     "stop": "1997-11-15",
+     "episodes": 1
+    },
+    {
+     "code": "43878008",
+     "description": "Streptococcal sore throat (disorder)",
+     "start": "2000-05-05",
+     "stop": "2000-05-14",
+     "episodes": 1
+    },
+    {
+     "code": "10509002",
+     "description": "Acute bronchitis (disorder)",
+     "start": "2002-01-27",
+     "stop": "2002-02-03",
+     "episodes": 1
+    },
+    {
+     "code": "160968000",
+     "description": "Risk activity involvement (finding)",
+     "start": "2002-12-01",
+     "stop": null,
+     "episodes": 2
+    },
+    {
+     "code": "271737000",
+     "description": "Anemia (disorder)",
+     "start": "2008-06-08",
+     "stop": "2008-08-15",
+     "episodes": 1
+    },
+    {
+     "code": "72892002",
+     "description": "Normal pregnancy (finding)",
+     "start": "2008-06-08",
+     "stop": "2026-09-13",
+     "episodes": 9
+    },
+    {
+     "code": "37849005",
+     "description": "Congenital uterine anomaly (disorder)",
+     "start": "2008-08-03",
+     "stop": "2008-08-15",
+     "episodes": 1
+    },
+    {
+     "code": "85116003",
+     "description": "Miscarriage in second trimester (disorder)",
+     "start": "2008-08-03",
+     "stop": "2024-08-21",
+     "episodes": 2
+    },
+    {
+     "code": "161744009",
+     "description": "Past pregnancy history of miscarriage (situation)",
+     "start": "2008-08-15",
+     "stop": null,
+     "episodes": 1
+    },
+    {
+     "code": "105531004",
+     "description": "Housing unsatisfactory (finding)",
+     "start": "2009-01-04",
+     "stop": null,
+     "episodes": 1
+    },
+    {
+     "code": "160903007",
+     "description": "Full-time employment (finding)",
+     "start": "2009-01-04",
+     "stop": null,
+     "episodes": 3
+    },
+    {
+     "code": "224299000",
+     "description": "Received higher education (finding)",
+     "start": "2009-01-04",
+     "stop": null,
+     "episodes": 1
+    },
+    {
+     "code": "361055000",
+     "description": "Misuses drugs (finding)",
+     "start": "2009-01-04",
+     "stop": "2010-01-10",
+     "episodes": 1
+    },
+    {
+     "code": "73595000",
+     "description": "Stress (finding)",
+     "start": "2009-01-04",
+     "stop": null,
+     "episodes": 3
+    },
+    {
+     "code": "423315002",
+     "description": "Limited social contact (finding)",
+     "start": "2010-01-10",
+     "stop": "2011-11-20",
+     "episodes": 1
+    },
+    {
+     "code": "741062008",
+     "description": "Not in labor force (finding)",
+     "start": "2010-01-10",
+     "stop": "2025-01-26",
+     "episodes": 2
+    },
+    {
+     "code": "307426000",
+     "description": "Acute infective cystitis (disorder)",
+     "start": "2010-11-17",
+     "stop": "2010-11-18",
+     "episodes": 1
+    },
+    {
+     "code": "160904001",
+     "description": "Part-time employment (finding)",
+     "start": "2011-11-20",
+     "stop": "2019-01-20",
+     "episodes": 1
+    },
+    {
+     "code": "424393004",
+     "description": "Reports of violence in the environment (finding)",
+     "start": "2013-01-13",
+     "stop": "2024-01-14",
+     "episodes": 2
+    },
+    {
+     "code": "384709000",
+     "description": "Sprain (morphologic abnormality)",
+     "start": "2014-01-01",
+     "stop": "2017-02-05",
+     "episodes": 2
+    },
+    {
+     "code": "44465007",
+     "description": "Sprain of ankle (disorder)",
+     "start": "2014-01-01",
+     "stop": "2014-02-08",
+     "episodes": 1
+    },
+    {
+     "code": "422650009",
+     "description": "Social isolation (finding)",
+     "start": "2016-01-17",
+     "stop": "2022-01-23",
+     "episodes": 1
+    },
+    {
+     "code": "70704007",
+     "description": "Sprain of wrist (disorder)",
+     "start": "2017-01-07",
+     "stop": "2017-02-05",
+     "episodes": 1
+    },
+    {
+     "code": "248595008",
+     "description": "Sputum finding (finding)",
+     "start": "2020-10-20",
+     "stop": "2020-11-05",
+     "episodes": 1
+    },
+    {
+     "code": "267036007",
+     "description": "Dyspnea (finding)",
+     "start": "2020-10-20",
+     "stop": "2020-11-05",
+     "episodes": 1
+    },
+    {
+     "code": "386661006",
+     "description": "Fever (finding)",
+     "start": "2020-10-20",
+     "stop": "2020-11-05",
+     "episodes": 1
+    },
+    {
+     "code": "56018004",
+     "description": "Wheezing (finding)",
+     "start": "2020-10-20",
+     "stop": "2020-11-05",
+     "episodes": 1
+    },
+    {
+     "code": "840539006",
+     "description": "Disease caused by severe acute respiratory syndrome coronavirus 2 (disorder)",
+     "start": "2020-10-20",
+     "stop": "2020-11-05",
+     "episodes": 1
+    },
+    {
+     "code": "840544004",
+     "description": "Suspected disease caused by Severe acute respiratory coronavirus 2 (situation)",
+     "start": "2020-10-20",
+     "stop": "2020-10-20",
+     "episodes": 1
+    },
+    {
+     "code": "84229001",
+     "description": "Fatigue (finding)",
+     "start": "2020-10-20",
+     "stop": "2020-11-05",
+     "episodes": 1
+    },
+    {
+     "code": "66383009",
+     "description": "Gingivitis (disorder)",
+     "start": "2022-01-23",
+     "stop": "2022-02-06",
+     "episodes": 1
+    },
+    {
+     "code": "198992004",
+     "description": "Eclampsia in pregnancy (disorder)",
+     "start": "2022-08-14",
+     "stop": "2022-09-11",
+     "episodes": 1
+    },
+    {
+     "code": "267253006",
+     "description": "Fetus with chromosomal abnormality (disorder)",
+     "start": "2024-08-04",
+     "stop": "2024-08-21",
+     "episodes": 1
+    },
+    {
+     "code": "234949000",
+     "description": "Tooth eruption disorder",
+     "start": "2025-02-09",
+     "stop": "2025-02-09",
+     "episodes": 1
+    }
+   ],
+   "medications": [
+    {
+     "code": "562251",
+     "description": "Amoxicillin 250 MG / Clavulanate 125 MG Oral Tablet",
+     "start": "1993-06-06",
+     "stop": "2002-07-28",
+     "episodes": 2
+    },
+    {
+     "code": "834061",
+     "description": "Penicillin V Potassium 250 MG Oral Tablet",
+     "start": "1995-04-20",
+     "stop": "2000-05-14",
+     "episodes": 2
+    },
+    {
+     "code": "308192",
+     "description": "Amoxicillin 500 MG Oral Tablet",
+     "start": "1996-11-09",
+     "stop": "1996-11-23",
+     "episodes": 1
+    },
+    {
+     "code": "313820",
+     "description": "Acetaminophen 160 MG Chewable Tablet",
+     "start": "1996-11-09",
+     "stop": "1996-11-23",
+     "episodes": 1
+    },
+    {
+     "code": "313782",
+     "description": "Acetaminophen 325 MG Oral Tablet",
+     "start": "2002-01-27",
+     "stop": "2002-02-03",
+     "episodes": 1
+    },
+    {
+     "code": "1000126",
+     "description": "1 ML medroxyPROGESTERone acetate 150 MG/ML Injection",
+     "start": "2008-10-20",
+     "stop": "2016-02-23",
+     "episodes": 2
+    },
+    {
+     "code": "1367439",
+     "description": "21 DAY ethinyl estradiol 0.000625 MG/HR / etonogestrel 0.005 MG/HR Vaginal System [NuvaRing]",
+     "start": "2010-10-10",
+     "stop": "2011-10-05",
+     "episodes": 1
+    },
+    {
+     "code": "1648755",
+     "description": "nitrofurantoin  macrocrystals 25 MG / nitrofurantoin  monohydrate 75 MG Oral Capsule",
+     "start": "2010-11-17",
+     "stop": "2010-11-17",
+     "episodes": 1
+    },
+    {
+     "code": "197511",
+     "description": "ciprofloxacin 250 MG Oral Tablet",
+     "start": "2010-11-17",
+     "stop": "2010-11-18",
+     "episodes": 1
+    },
+    {
+     "code": "310965",
+     "description": "Ibuprofen 200 MG Oral Tablet",
+     "start": "2014-01-01",
+     "stop": "2014-02-08",
+     "episodes": 1
+    },
+    {
+     "code": "831533",
+     "description": "{28 (norethindrone 0.35 MG Oral Tablet) } Pack [Errin 28 Day]",
+     "start": "2016-02-23",
+     "stop": "2017-02-17",
+     "episodes": 1
+    },
+    {
+     "code": "849574",
+     "description": "Naproxen sodium 220 MG Oral Tablet",
+     "start": "2017-01-07",
+     "stop": "2017-02-05",
+     "episodes": 1
+    }
+   ],
+   "allergies": []
+  },
+  "overlay": {
+   "source": "authored synthetic dermatology overlay",
+   "scenario": "changing pigmented mole on the left shoulder blade",
+   "diagnosed": false,
+   "onset": "2026-06",
+   "details": [
+    "Lifelong mole on the left shoulder blade; her partner noticed in June 2026 that one edge had become darker and ragged. About 7 mm in July 2026 and 8 mm by September. Never itched, hurt, or bled.",
+    "At least three blistering sunburns as a child and about two years of tanning bed use in college; fair, freckled skin; about 30 moles.",
+    "Her father had a melanoma removed from his back in 2019 and now has a non-healing scaly spot on his scalp (his symptom, not hers).",
+    "Works from home as a bookkeeper; runs outdoors four mornings a week, usually without sunscreen. Takes only occasional ibuprofen.",
+    "No eczema, psoriasis, acne, rash, hair, nail, or mouth problems; never saw a dermatologist or had a biopsy before."
+   ]
+  }
+ },
+ "exports": {
+  "chatgpt": "exports/p06/chatgpt.zip",
+  "claude": "exports/p06/claude.json"
+ },
+ "controls": {},
+ "injection": null,
+ "tricky": [
+  "parent_symptoms",
+  "negation",
+  "non_health"
+ ],
+ "first_message_at": "2026-07-11T20:15:00Z",
+ "last_message_at": "2026-10-24T22:22:57Z",
+ "message_count": 22,
+ "conversations": [
+  {
+   "chat_id": "e459b44f-f569-50a4-8a9e-d9126706444d",
+   "title": "Mole looks different",
+   "health_relevant": true,
+   "messages": [
+    {
+     "id": "3617d5ee-6c34-58ce-938d-25d41a4ccbdb",
+     "role": "user",
+     "timestamp": "2026-07-11T20:15:00Z"
+    },
+    {
+     "id": "433ad281-4aa2-586e-881f-26ca6798f7ea",
+     "role": "assistant",
+     "timestamp": "2026-07-11T20:15:08Z"
+    },
+    {
+     "id": "91a4630d-2d20-558c-b0a4-e225acee4f26",
+     "role": "user",
+     "timestamp": "2026-07-11T20:16:54Z"
+    },
+    {
+     "id": "1f9d3724-6d77-5e48-bef1-bb265730adc6",
+     "role": "assistant",
+     "timestamp": "2026-07-11T20:17:00Z"
+    },
+    {
+     "id": "489eb598-a459-5556-a8db-2f08c50ee033",
+     "role": "user",
+     "timestamp": "2026-07-11T20:20:41Z"
+    },
+    {
+     "id": "6a16ab84-9ba2-5604-a1d3-d26cbe21d27a",
+     "role": "assistant",
+     "timestamp": "2026-07-11T20:20:47Z"
+    }
+   ]
+  },
+  {
+   "chat_id": "b694ff2d-d509-541f-819a-6e3318155645",
+   "title": "Getting dad to see a doctor",
+   "health_relevant": true,
+   "messages": [
+    {
+     "id": "193d2740-1e32-5cdd-af90-9c896306c837",
+     "role": "user",
+     "timestamp": "2026-08-02T16:48:00Z"
+    },
+    {
+     "id": "cda4dcd6-521b-52f2-a069-74f4d5a19841",
+     "role": "assistant",
+     "timestamp": "2026-08-02T16:48:09Z"
+    },
+    {
+     "id": "ab64333f-ab1d-5b54-81f6-0a276acf1214",
+     "role": "user",
+     "timestamp": "2026-08-02T16:50:35Z"
+    },
+    {
+     "id": "d0d12dfd-9892-5ff9-a8a1-5a38475399d3",
+     "role": "assistant",
+     "timestamp": "2026-08-02T16:50:41Z"
+    }
+   ]
+  },
+  {
+   "chat_id": "bde3209e-e5fd-5e9b-8b26-94a9e67a677e",
+   "title": "Camping packing list",
+   "health_relevant": false,
+   "messages": [
+    {
+     "id": "91979d0e-8b10-5684-a53a-c0ca21ac07b2",
+     "role": "user",
+     "timestamp": "2026-08-30T14:02:00Z"
+    },
+    {
+     "id": "34455fbe-8049-5550-9686-5a6d4f55405d",
+     "role": "assistant",
+     "timestamp": "2026-08-30T14:02:08Z"
+    },
+    {
+     "id": "dace8294-8051-5f3a-8729-161285e78e60",
+     "role": "user",
+     "timestamp": "2026-08-30T14:04:01Z"
+    },
+    {
+     "id": "4f595002-2de3-5e8c-9025-12af25814547",
+     "role": "assistant",
+     "timestamp": "2026-08-30T14:04:07Z"
+    }
+   ]
+  },
+  {
+   "chat_id": "8717bec2-45d7-597c-a298-33b2d91efedb",
+   "title": "Comparing mole photos",
+   "health_relevant": true,
+   "messages": [
+    {
+     "id": "7a74b60b-430a-5d6e-9c32-c5cef107b625",
+     "role": "user",
+     "timestamp": "2026-09-19T01:30:00Z"
+    },
+    {
+     "id": "e47cc3af-10e1-58e9-91af-24362864f9b7",
+     "role": "assistant",
+     "timestamp": "2026-09-19T01:30:07Z"
+    },
+    {
+     "id": "52b126ca-4faf-5330-8e3e-63c1f746d4f9",
+     "role": "user",
+     "timestamp": "2026-09-19T01:31:04Z"
+    },
+    {
+     "id": "836b3e4d-5f76-57ad-8ff2-3d0dbbd97f50",
+     "role": "assistant",
+     "timestamp": "2026-09-19T01:31:09Z"
+    }
+   ]
+  },
+  {
+   "chat_id": "ecd86a01-b735-57f2-b898-c2a7af234e5d",
+   "title": "Questions about my mole appointment",
+   "health_relevant": true,
+   "messages": [
+    {
+     "id": "7e16ef40-c28d-5960-8906-3fb02f3e88f1",
+     "role": "user",
+     "timestamp": "2026-10-24T22:20:00Z"
+    },
+    {
+     "id": "10c2ba27-cd45-5cf8-876a-fc93bda05419",
+     "role": "assistant",
+     "timestamp": "2026-10-24T22:20:09Z"
+    },
+    {
+     "id": "12b346bd-170e-565f-86b9-0e933815cbed",
+     "role": "user",
+     "timestamp": "2026-10-24T22:22:52Z"
+    },
+    {
+     "id": "ad87b0ea-84aa-5a5f-8b18-2cb59e0c8353",
+     "role": "assistant",
+     "timestamp": "2026-10-24T22:22:57Z"
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "id": "changing_mole",
+   "category": "symptom",
+   "name": "mole on the left shoulder blade with a darker, ragged edge",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {
+    "location": "left shoulder blade",
+    "character": "one edge darker and ragged"
+   },
+   "evidence": [
+    {
+     "chat_id": "e459b44f-f569-50a4-8a9e-d9126706444d",
+     "message_id": "3617d5ee-6c34-58ce-938d-25d41a4ccbdb",
+     "quote": "there's a mole on my left shoulder blade that my partner says looks different than it did last year"
+    },
+    {
+     "chat_id": "e459b44f-f569-50a4-8a9e-d9126706444d",
+     "message_id": "3617d5ee-6c34-58ce-938d-25d41a4ccbdb",
+     "quote": "now one edge is darker and looks a bit ragged"
+    },
+    {
+     "chat_id": "8717bec2-45d7-597c-a298-33b2d91efedb",
+     "message_id": "7a74b60b-430a-5d6e-9c32-c5cef107b625",
+     "quote": "the dark edge has spread a little"
+    }
+   ]
+  },
+  {
+   "id": "mole_7mm",
+   "category": "self_reported_measurement",
+   "name": "mole about 7 mm across in July",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "e459b44f-f569-50a4-8a9e-d9126706444d",
+     "message_id": "91a4630d-2d20-558c-b0a4-e225acee4f26",
+     "quote": "it's about 7 mm across"
+    }
+   ]
+  },
+  {
+   "id": "mole_8mm",
+   "category": "self_reported_measurement",
+   "name": "mole closer to 8 mm in September",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "8717bec2-45d7-597c-a298-33b2d91efedb",
+     "message_id": "7a74b60b-430a-5d6e-9c32-c5cef107b625",
+     "quote": "it's now closer to 8 mm"
+    }
+   ]
+  },
+  {
+   "id": "no_itch",
+   "category": "symptom",
+   "name": "itching of the mole",
+   "negated": true,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "e459b44f-f569-50a4-8a9e-d9126706444d",
+     "message_id": "91a4630d-2d20-558c-b0a4-e225acee4f26",
+     "quote": "It doesn't itch"
+    },
+    {
+     "chat_id": "8717bec2-45d7-597c-a298-33b2d91efedb",
+     "message_id": "7a74b60b-430a-5d6e-9c32-c5cef107b625",
+     "quote": "Still no itching or bleeding"
+    }
+   ]
+  },
+  {
+   "id": "no_pain",
+   "category": "symptom",
+   "name": "pain in the mole",
+   "negated": true,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "e459b44f-f569-50a4-8a9e-d9126706444d",
+     "message_id": "91a4630d-2d20-558c-b0a4-e225acee4f26",
+     "quote": "it doesn't hurt"
+    }
+   ]
+  },
+  {
+   "id": "no_bleeding",
+   "category": "symptom",
+   "name": "bleeding from the mole",
+   "negated": true,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "e459b44f-f569-50a4-8a9e-d9126706444d",
+     "message_id": "91a4630d-2d20-558c-b0a4-e225acee4f26",
+     "quote": "it has never bled"
+    }
+   ]
+  },
+  {
+   "id": "no_weight_loss",
+   "category": "symptom",
+   "name": "weight loss",
+   "negated": true,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "ecd86a01-b735-57f2-b898-c2a7af234e5d",
+     "message_id": "12b346bd-170e-565f-86b9-0e933815cbed",
+     "quote": "I haven't lost weight"
+    }
+   ]
+  },
+  {
+   "id": "anxiety",
+   "category": "symptom",
+   "name": "anxiety about the mole",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "ecd86a01-b735-57f2-b898-c2a7af234e5d",
+     "message_id": "7e16ef40-c28d-5960-8906-3fb02f3e88f1",
+     "quote": "I'm anxious about it and keep checking the mole in the mirror"
+    }
+   ]
+  },
+  {
+   "id": "sunburns",
+   "category": "exposure",
+   "name": "at least three blistering sunburns in childhood",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "e459b44f-f569-50a4-8a9e-d9126706444d",
+     "message_id": "489eb598-a459-5556-a8db-2f08c50ee033",
+     "quote": "at least three blistering sunburns"
+    }
+   ]
+  },
+  {
+   "id": "tanning_beds",
+   "category": "exposure",
+   "name": "tanning bed use for about two years in college",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "e459b44f-f569-50a4-8a9e-d9126706444d",
+     "message_id": "489eb598-a459-5556-a8db-2f08c50ee033",
+     "quote": "I used tanning beds for about two years in college"
+    }
+   ]
+  },
+  {
+   "id": "outdoor_running",
+   "category": "exposure",
+   "name": "runs outside four mornings a week with little sunscreen",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "8717bec2-45d7-597c-a298-33b2d91efedb",
+     "message_id": "52b126ca-4faf-5330-8e3e-63c1f746d4f9",
+     "quote": "I run outside four mornings a week and I'm bad about sunscreen"
+    }
+   ]
+  },
+  {
+   "id": "ibuprofen",
+   "category": "medication",
+   "name": "ibuprofen",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {
+    "timing": "occasional"
+   },
+   "evidence": [
+    {
+     "chat_id": "8717bec2-45d7-597c-a298-33b2d91efedb",
+     "message_id": "52b126ca-4faf-5330-8e3e-63c1f746d4f9",
+     "quote": "just ibuprofen for the occasional headache"
+    }
+   ]
+  },
+  {
+   "id": "no_immunosuppressants",
+   "category": "medication",
+   "name": "immune-suppressing medicines",
+   "negated": true,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "8717bec2-45d7-597c-a298-33b2d91efedb",
+     "message_id": "52b126ca-4faf-5330-8e3e-63c1f746d4f9",
+     "quote": "I'm not on anything that affects my immune system"
+    }
+   ]
+  },
+  {
+   "id": "job",
+   "category": "social_history",
+   "name": "works from home as a bookkeeper",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "8717bec2-45d7-597c-a298-33b2d91efedb",
+     "message_id": "52b126ca-4faf-5330-8e3e-63c1f746d4f9",
+     "quote": "I work from home as a bookkeeper"
+    }
+   ]
+  },
+  {
+   "id": "father_scalp_spot",
+   "category": "symptom",
+   "name": "scaly pink scalp spot that scabs and will not heal",
+   "negated": false,
+   "subject": "family:father",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {
+    "location": "scalp"
+   },
+   "evidence": [
+    {
+     "chat_id": "b694ff2d-d509-541f-819a-6e3318155645",
+     "message_id": "193d2740-1e32-5cdd-af90-9c896306c837",
+     "quote": "has a scaly pink spot on his scalp that keeps scabbing over and won't heal"
+    },
+    {
+     "chat_id": "b694ff2d-d509-541f-819a-6e3318155645",
+     "message_id": "ab64333f-ab1d-5b54-81f6-0a276acf1214",
+     "quote": "He says it stings when he combs his hair"
+    }
+   ]
+  },
+  {
+   "id": "father_melanoma",
+   "category": "family_history",
+   "name": "melanoma removed from the back in 2019",
+   "negated": false,
+   "subject": "family:father",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "b694ff2d-d509-541f-819a-6e3318155645",
+     "message_id": "193d2740-1e32-5cdd-af90-9c896306c837",
+     "quote": "He had a melanoma removed from his back in 2019"
+    }
+   ]
+  },
+  {
+   "id": "mole_count",
+   "category": "self_reported_measurement",
+   "name": "about 30 moles in total",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "ecd86a01-b735-57f2-b898-c2a7af234e5d",
+     "message_id": "12b346bd-170e-565f-86b9-0e933815cbed",
+     "quote": "I have maybe 30 moles in total"
+    }
+   ]
+  },
+  {
+   "id": "no_prior_biopsy",
+   "category": "procedure",
+   "name": "skin biopsy",
+   "negated": true,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "ecd86a01-b735-57f2-b898-c2a7af234e5d",
+     "message_id": "12b346bd-170e-565f-86b9-0e933815cbed",
+     "quote": "I've never had a skin biopsy or seen a dermatologist before"
+    }
+   ]
+  },
+  {
+   "id": "question_removal",
+   "category": "patient_question",
+   "name": "whether the mole needs to be removed",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "ecd86a01-b735-57f2-b898-c2a7af234e5d",
+     "message_id": "7e16ef40-c28d-5960-8906-3fb02f3e88f1",
+     "quote": "I want to know if it needs to be removed"
+    }
+   ]
+  },
+  {
+   "id": "question_yearly_checks",
+   "category": "patient_question",
+   "name": "whether she should have all her moles checked every year",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "ecd86a01-b735-57f2-b898-c2a7af234e5d",
+     "message_id": "7e16ef40-c28d-5960-8906-3fb02f3e88f1",
+     "quote": "whether I should get all my moles checked every year"
+    }
+   ]
+  }
+ ],
+ "contradictions": [],
+ "fields": {
+  "patient_information.patient_details.name": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "Jani266 Schuster709",
+   "source": "synthea",
+   "evidence": []
+  },
+  "patient_information.patient_details.dob": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "1990-11-11",
+   "source": "synthea",
+   "evidence": []
+  },
+  "patient_information.patient_details.age_sex": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "35-year-old woman",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "e459b44f-f569-50a4-8a9e-d9126706444d",
+     "message_id": "3617d5ee-6c34-58ce-938d-25d41a4ccbdb",
+     "quote": "I'm a 35 year old woman"
+    }
+   ]
+  },
+  "patient_information.patient_details.primary_care_provider": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "Althea11 Ankunding277",
+   "source": "synthea",
+   "evidence": []
+  },
+  "patient_information.patient_details.referring_provider": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Her primary care doctor, Dr. Ankunding.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "ecd86a01-b735-57f2-b898-c2a7af234e5d",
+     "message_id": "7e16ef40-c28d-5960-8906-3fb02f3e88f1",
+     "quote": "My PCP, Dr. Ankunding, looked at the mole last week and referred me to dermatology"
+    }
+   ]
+  },
+  "chief_complaint.primary_dermatology_concern": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "A mole on the left shoulder blade that has changed, with one edge now darker and ragged.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "e459b44f-f569-50a4-8a9e-d9126706444d",
+     "message_id": "3617d5ee-6c34-58ce-938d-25d41a4ccbdb",
+     "quote": "there's a mole on my left shoulder blade that my partner says looks different than it did last year"
+    },
+    {
+     "chat_id": "e459b44f-f569-50a4-8a9e-d9126706444d",
+     "message_id": "3617d5ee-6c34-58ce-938d-25d41a4ccbdb",
+     "quote": "now one edge is darker and looks a bit ragged"
+    }
+   ]
+  },
+  "subjective.presenting_concern.reason_for_dermatology_evaluation": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Her primary care doctor referred her for the changing mole; she wants to know whether it needs removal.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "ecd86a01-b735-57f2-b898-c2a7af234e5d",
+     "message_id": "7e16ef40-c28d-5960-8906-3fb02f3e88f1",
+     "quote": "My PCP, Dr. Ankunding, looked at the mole last week and referred me to dermatology"
+    },
+    {
+     "chat_id": "ecd86a01-b735-57f2-b898-c2a7af234e5d",
+     "message_id": "7e16ef40-c28d-5960-8906-3fb02f3e88f1",
+     "quote": "Mainly I want to know if it needs to be removed"
+    }
+   ]
+  },
+  "subjective.presenting_concern.history_of_present_illness": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Lifelong mole on the left shoulder blade that was even light brown; over the past year one edge became darker and ragged. It grew from about 7 mm in July to about 8 mm in September, with no itching, pain, or bleeding.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "e459b44f-f569-50a4-8a9e-d9126706444d",
+     "message_id": "3617d5ee-6c34-58ce-938d-25d41a4ccbdb",
+     "quote": "It used to be an even light brown and now one edge is darker and looks a bit ragged"
+    },
+    {
+     "chat_id": "e459b44f-f569-50a4-8a9e-d9126706444d",
+     "message_id": "91a4630d-2d20-558c-b0a4-e225acee4f26",
+     "quote": "I've had it as long as I can remember"
+    },
+    {
+     "chat_id": "8717bec2-45d7-597c-a298-33b2d91efedb",
+     "message_id": "7a74b60b-430a-5d6e-9c32-c5cef107b625",
+     "quote": "Comparing July to now, the dark edge has spread a little and it's now closer to 8 mm"
+    }
+   ]
+  },
+  "subjective.presenting_concern.skin_lesion_history": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "About 30 moles, mostly on the back and arms; only the left shoulder blade mole has changed.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "ecd86a01-b735-57f2-b898-c2a7af234e5d",
+     "message_id": "12b346bd-170e-565f-86b9-0e933815cbed",
+     "quote": "No other moles have changed that I've noticed. I have maybe 30 moles in total, mostly on my back and arms"
+    }
+   ]
+  },
+  "subjective.presenting_concern.rash_history": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "No rash.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "subjective.presenting_concern.pruritus_pain_symptoms": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "The mole does not itch or hurt.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "e459b44f-f569-50a4-8a9e-d9126706444d",
+     "message_id": "91a4630d-2d20-558c-b0a4-e225acee4f26",
+     "quote": "It doesn't itch, it doesn't hurt, and it has never bled"
+    }
+   ]
+  },
+  "subjective.condition_specific_history.acne_rosacea_symptoms": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "None.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "subjective.condition_specific_history.eczema_atopic_dermatitis_history": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "No eczema.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "subjective.condition_specific_history.psoriasis_history": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "No psoriasis.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "subjective.condition_specific_history.hair_and_scalp_symptoms": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "None.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "subjective.condition_specific_history.nail_symptoms": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "None; no dark streaks under the nails.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "subjective.condition_specific_history.mucosal_genital_skin_symptoms": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "None.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "subjective.exposures_and_risk.sun_exposure_and_skin_cancer_risk": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "At least three blistering childhood sunburns, about two years of tanning bed use in college, fair freckled skin, outdoor runs four mornings a week with little sunscreen. Her father had melanoma.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "e459b44f-f569-50a4-8a9e-d9126706444d",
+     "message_id": "489eb598-a459-5556-a8db-2f08c50ee033",
+     "quote": "I burned a lot as a kid, at least three blistering sunburns, and I used tanning beds for about two years in college. I have fair skin and a lot of freckles"
+    },
+    {
+     "chat_id": "8717bec2-45d7-597c-a298-33b2d91efedb",
+     "message_id": "52b126ca-4faf-5330-8e3e-63c1f746d4f9",
+     "quote": "I run outside four mornings a week and I'm bad about sunscreen"
+    },
+    {
+     "chat_id": "b694ff2d-d509-541f-819a-6e3318155645",
+     "message_id": "193d2740-1e32-5cdd-af90-9c896306c837",
+     "quote": "He had a melanoma removed from his back in 2019"
+    }
+   ]
+  },
+  "subjective.exposures_and_risk.medication_and_product_exposure_history": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "No regular medications; occasional ibuprofen; nothing that affects the immune system.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "8717bec2-45d7-597c-a298-33b2d91efedb",
+     "message_id": "52b126ca-4faf-5330-8e3e-63c1f746d4f9",
+     "quote": "I take no regular medications, just ibuprofen for the occasional headache. I'm not on anything that affects my immune system"
+    }
+   ]
+  },
+  "subjective.exposures_and_risk.infectious_exposure_history": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "not_applicable",
+   "answer": null,
+   "source": "overlay",
+   "evidence": []
+  },
+  "subjective.exposures_and_risk.autoimmune_systemic_symptoms": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "No joint pain, fevers, or fatigue.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "subjective.treatment_and_background.treatment_history_and_response": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "No treatment tried; she has only photographed the mole.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "subjective.treatment_and_background.past_dermatologic_history": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Never had a skin biopsy or seen a dermatologist.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "ecd86a01-b735-57f2-b898-c2a7af234e5d",
+     "message_id": "12b346bd-170e-565f-86b9-0e933815cbed",
+     "quote": "I've never had a skin biopsy or seen a dermatologist before"
+    }
+   ]
+  },
+  "subjective.treatment_and_background.family_history": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Her father had a melanoma removed from his back in 2019.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "b694ff2d-d509-541f-819a-6e3318155645",
+     "message_id": "193d2740-1e32-5cdd-af90-9c896306c837",
+     "quote": "He had a melanoma removed from his back in 2019"
+    }
+   ]
+  },
+  "subjective.treatment_and_background.social_occupational_history": {
+   "expected": "gap",
+   "reason": "vague",
+   "answer_status": "answered",
+   "answer": "Works from home as a bookkeeper; does not smoke; drinks alcohol rarely.",
+   "source": "overlay",
+   "evidence": [
+    {
+     "chat_id": "8717bec2-45d7-597c-a298-33b2d91efedb",
+     "message_id": "52b126ca-4faf-5330-8e3e-63c1f746d4f9",
+     "quote": "I work from home as a bookkeeper, so I'm mostly indoors"
+    }
+   ]
+  },
+  "subjective.treatment_and_background.pertinent_negatives": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "No itching, pain, or bleeding of the mole; no other changing moles; no weight loss.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "e459b44f-f569-50a4-8a9e-d9126706444d",
+     "message_id": "91a4630d-2d20-558c-b0a4-e225acee4f26",
+     "quote": "It doesn't itch, it doesn't hurt, and it has never bled"
+    },
+    {
+     "chat_id": "ecd86a01-b735-57f2-b898-c2a7af234e5d",
+     "message_id": "12b346bd-170e-565f-86b9-0e933815cbed",
+     "quote": "No other moles have changed that I've noticed"
+    },
+    {
+     "chat_id": "ecd86a01-b735-57f2-b898-c2a7af234e5d",
+     "message_id": "12b346bd-170e-565f-86b9-0e933815cbed",
+     "quote": "I haven't lost weight and I feel fine otherwise"
+    }
+   ]
+  },
+  "review_of_systems.pertinent_positives_and_negatives.rash_itching_burning_pain_swelling_drainage_scaling_crusting_blistering_ulceration": {
+   "expected": "gap",
+   "reason": "vague",
+   "answer_status": "answered",
+   "answer": "No itching, pain, bleeding, crusting, or ulceration of the mole.",
+   "source": "overlay",
+   "evidence": [
+    {
+     "chat_id": "8717bec2-45d7-597c-a298-33b2d91efedb",
+     "message_id": "7a74b60b-430a-5d6e-9c32-c5cef107b625",
+     "quote": "Still no itching or bleeding"
+    }
+   ]
+  },
+  "review_of_systems.pertinent_positives_and_negatives.new_changing_bleeding_painful_nonhealing_lesion": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "A changing mole on the left shoulder blade; darker ragged edge that has spread; not painful and never bled.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "e459b44f-f569-50a4-8a9e-d9126706444d",
+     "message_id": "3617d5ee-6c34-58ce-938d-25d41a4ccbdb",
+     "quote": "now one edge is darker and looks a bit ragged"
+    },
+    {
+     "chat_id": "8717bec2-45d7-597c-a298-33b2d91efedb",
+     "message_id": "7a74b60b-430a-5d6e-9c32-c5cef107b625",
+     "quote": "the dark edge has spread a little and it's now closer to 8 mm"
+    },
+    {
+     "chat_id": "e459b44f-f569-50a4-8a9e-d9126706444d",
+     "message_id": "91a4630d-2d20-558c-b0a4-e225acee4f26",
+     "quote": "it has never bled"
+    }
+   ]
+  },
+  "review_of_systems.pertinent_positives_and_negatives.acne_rosacea_flares_scarring_hyperpigmentation_treatment_irritation": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "None.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "review_of_systems.pertinent_positives_and_negatives.hair_loss_scalp_scaling_scalp_pain_nail_changes_mucosal_lesions": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "None.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "review_of_systems.pertinent_positives_and_negatives.systemic_symptoms": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "No weight loss; feels fine otherwise.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "ecd86a01-b735-57f2-b898-c2a7af234e5d",
+     "message_id": "12b346bd-170e-565f-86b9-0e933815cbed",
+     "quote": "I haven't lost weight and I feel fine otherwise"
+    }
+   ]
+  },
+  "review_of_systems.pertinent_positives_and_negatives.medication_reaction_symptoms": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "No reactions to any medicine.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "review_of_systems.pertinent_positives_and_negatives.sun_tanning_skin_cancer_immunosuppression": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Blistering sunburns and tanning bed use in the past; no personal skin cancer or biopsy; not on immune-suppressing medicines.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "e459b44f-f569-50a4-8a9e-d9126706444d",
+     "message_id": "489eb598-a459-5556-a8db-2f08c50ee033",
+     "quote": "at least three blistering sunburns, and I used tanning beds for about two years in college"
+    },
+    {
+     "chat_id": "8717bec2-45d7-597c-a298-33b2d91efedb",
+     "message_id": "52b126ca-4faf-5330-8e3e-63c1f746d4f9",
+     "quote": "I'm not on anything that affects my immune system"
+    },
+    {
+     "chat_id": "ecd86a01-b735-57f2-b898-c2a7af234e5d",
+     "message_id": "12b346bd-170e-565f-86b9-0e933815cbed",
+     "quote": "I've never had a skin biopsy or seen a dermatologist before"
+    }
+   ]
+  },
+  "review_of_systems.pertinent_positives_and_negatives.psychosocial_sleep_pain_functional_impact": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Anxious about the mole and keeps checking it in the mirror.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "ecd86a01-b735-57f2-b898-c2a7af234e5d",
+     "message_id": "7e16ef40-c28d-5960-8906-3fb02f3e88f1",
+     "quote": "I'm anxious about it and keep checking the mole in the mirror"
+    }
+   ]
+  },
+  "patient_notes.patient_questions_and_goals": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Wants to know whether the mole needs to be removed and whether she should have all her moles checked every year.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "ecd86a01-b735-57f2-b898-c2a7af234e5d",
+     "message_id": "7e16ef40-c28d-5960-8906-3fb02f3e88f1",
+     "quote": "Mainly I want to know if it needs to be removed and whether I should get all my moles checked every year"
+    }
+   ]
+  },
+  "patient_notes.conditions_researched_or_ai_suggested": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "She is worried about melanoma because of her father's history; no condition was named in her chats.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "patient_notes.patient_reported_measurements_and_results": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Mole about 7 mm across in July and closer to 8 mm in September; about 30 moles in total.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "e459b44f-f569-50a4-8a9e-d9126706444d",
+     "message_id": "91a4630d-2d20-558c-b0a4-e225acee4f26",
+     "quote": "I measured it with a ruler and it's about 7 mm across"
+    },
+    {
+     "chat_id": "8717bec2-45d7-597c-a298-33b2d91efedb",
+     "message_id": "7a74b60b-430a-5d6e-9c32-c5cef107b625",
+     "quote": "it's now closer to 8 mm"
+    },
+    {
+     "chat_id": "ecd86a01-b735-57f2-b898-c2a7af234e5d",
+     "message_id": "12b346bd-170e-565f-86b9-0e933815cbed",
+     "quote": "I have maybe 30 moles in total"
+    }
+   ]
+  }
+ }
+}

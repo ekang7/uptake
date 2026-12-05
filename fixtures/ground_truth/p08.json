@@ -1,0 +1,1362 @@
+{
+ "patient_id": "p08",
+ "hidden_record": {
+  "synthea": {
+   "source": "Synthea v4.0.0, seed 4100",
+   "patient_id": "928c9b65-dd56-d844-c284-8a54058a2402",
+   "name": "Elisabeth967 Huels583",
+   "birthdate": "1985-02-23",
+   "sex": "F",
+   "race": "asian",
+   "primary_care_provider": "Lorinda137 Pouros728",
+   "conditions": [
+    {
+     "code": "444814009",
+     "description": "Viral sinusitis (disorder)",
+     "start": "1985-08-10",
+     "stop": "2016-04-14",
+     "episodes": 4
+    },
+    {
+     "code": "65363002",
+     "description": "Otitis media (disorder)",
+     "start": "1986-11-15",
+     "stop": "1987-01-31",
+     "episodes": 1
+    },
+    {
+     "code": "80967001",
+     "description": "Dental caries",
+     "start": "1994-04-09",
+     "stop": "2025-03-15",
+     "episodes": 2
+    },
+    {
+     "code": "66383009",
+     "description": "Gingivitis (disorder)",
+     "start": "1995-03-04",
+     "stop": "2025-03-15",
+     "episodes": 6
+    },
+    {
+     "code": "160968000",
+     "description": "Risk activity involvement (finding)",
+     "start": "1998-03-21",
+     "stop": "2002-04-13",
+     "episodes": 2
+    },
+    {
+     "code": "307426000",
+     "description": "Acute infective cystitis (disorder)",
+     "start": "2003-01-11",
+     "stop": "2003-04-27",
+     "episodes": 2
+    },
+    {
+     "code": "197927001",
+     "description": "Recurrent urinary tract infection (disorder)",
+     "start": "2003-04-13",
+     "stop": null,
+     "episodes": 1
+    },
+    {
+     "code": "160903007",
+     "description": "Full-time employment (finding)",
+     "start": "2003-04-19",
+     "stop": "2025-03-01",
+     "episodes": 2
+    },
+    {
+     "code": "224299000",
+     "description": "Received higher education (finding)",
+     "start": "2003-04-19",
+     "stop": null,
+     "episodes": 1
+    },
+    {
+     "code": "73595000",
+     "description": "Stress (finding)",
+     "start": "2003-04-19",
+     "stop": "2004-04-24",
+     "episodes": 1
+    },
+    {
+     "code": "384709000",
+     "description": "Sprain (morphologic abnormality)",
+     "start": "2004-03-15",
+     "stop": "2004-04-07",
+     "episodes": 1
+    },
+    {
+     "code": "44465007",
+     "description": "Sprain of ankle (disorder)",
+     "start": "2004-03-15",
+     "stop": "2004-04-07",
+     "episodes": 1
+    },
+    {
+     "code": "72892002",
+     "description": "Normal pregnancy (finding)",
+     "start": "2005-06-25",
+     "stop": "2025-05-17",
+     "episodes": 6
+    },
+    {
+     "code": "156073000",
+     "description": "Complete miscarriage (disorder)",
+     "start": "2007-03-31",
+     "stop": "2007-04-15",
+     "episodes": 1
+    },
+    {
+     "code": "19169002",
+     "description": "Miscarriage in first trimester (disorder)",
+     "start": "2007-03-31",
+     "stop": "2007-04-15",
+     "episodes": 1
+    },
+    {
+     "code": "161744009",
+     "description": "Past pregnancy history of miscarriage (situation)",
+     "start": "2007-04-15",
+     "stop": null,
+     "episodes": 1
+    },
+    {
+     "code": "162864005",
+     "description": "Body mass index 30+ - obesity (finding)",
+     "start": "2010-05-01",
+     "stop": null,
+     "episodes": 1
+    },
+    {
+     "code": "714628002",
+     "description": "Prediabetes (finding)",
+     "start": "2010-05-01",
+     "stop": null,
+     "episodes": 1
+    },
+    {
+     "code": "195662009",
+     "description": "Acute viral pharyngitis (disorder)",
+     "start": "2011-05-10",
+     "stop": "2024-08-22",
+     "episodes": 4
+    },
+    {
+     "code": "160904001",
+     "description": "Part-time employment (finding)",
+     "start": "2013-05-04",
+     "stop": "2019-05-11",
+     "episodes": 1
+    },
+    {
+     "code": "423315002",
+     "description": "Limited social contact (finding)",
+     "start": "2016-05-07",
+     "stop": null,
+     "episodes": 1
+    },
+    {
+     "code": "271737000",
+     "description": "Anemia (disorder)",
+     "start": "2019-05-11",
+     "stop": null,
+     "episodes": 1
+    },
+    {
+     "code": "422650009",
+     "description": "Social isolation (finding)",
+     "start": "2019-05-11",
+     "stop": null,
+     "episodes": 2
+    },
+    {
+     "code": "398254007",
+     "description": "Pre-eclampsia (disorder)",
+     "start": "2020-02-08",
+     "stop": "2020-03-21",
+     "episodes": 1
+    },
+    {
+     "code": "4356008",
+     "description": "Gingival recession",
+     "start": "2022-05-28",
+     "stop": "2025-03-15",
+     "episodes": 1
+    },
+    {
+     "code": "741062008",
+     "description": "Not in labor force (finding)",
+     "start": "2025-03-01",
+     "stop": null,
+     "episodes": 1
+    },
+    {
+     "code": "8004003",
+     "description": "Teething syndrome",
+     "start": "2025-03-15",
+     "stop": "2025-03-15",
+     "episodes": 1
+    }
+   ],
+   "medications": [
+    {
+     "code": "309045",
+     "description": "Cefaclor 250 MG Oral Capsule",
+     "start": "1986-11-15",
+     "stop": "1986-11-29",
+     "episodes": 1
+    },
+    {
+     "code": "313820",
+     "description": "Acetaminophen 160 MG Chewable Tablet",
+     "start": "1986-11-15",
+     "stop": "1986-11-29",
+     "episodes": 1
+    },
+    {
+     "code": "1359133",
+     "description": "{5 (ethinyl estradiol 0.02 MG / norethindrone acetate 1 MG Oral Tablet) / 7 (ethinyl estradiol 0.03 MG / norethindrone acetate 1 MG Oral Tablet) / 9 (ethinyl estradiol 0.035 MG / norethindrone acetate 1 MG Oral Tablet) / 7 (ferrous fumarate 75 MG Oral Tablet) } Pack [Estrostep Fe 28 Day]",
+     "start": "1999-02-23",
+     "stop": "2000-02-18",
+     "episodes": 1
+    },
+    {
+     "code": "197511",
+     "description": "ciprofloxacin 250 MG Oral Tablet",
+     "start": "2003-01-13",
+     "stop": "2003-01-13",
+     "episodes": 1
+    },
+    {
+     "code": "1366343",
+     "description": "Levonorgestrel 0.00354 MG/HR Drug Implant",
+     "start": "2003-02-02",
+     "stop": "2004-01-28",
+     "episodes": 1
+    },
+    {
+     "code": "197454",
+     "description": "cephalexin 500 MG Oral Tablet",
+     "start": "2003-04-26",
+     "stop": "2003-04-27",
+     "episodes": 1
+    },
+    {
+     "code": "748962",
+     "description": "{28 (norethindrone 0.35 MG Oral Tablet) } Pack [Camila 28 Day]",
+     "start": "2004-01-28",
+     "stop": "2023-04-24",
+     "episodes": 3
+    },
+    {
+     "code": "849574",
+     "description": "Naproxen sodium 220 MG Oral Tablet",
+     "start": "2004-03-15",
+     "stop": "2004-04-07",
+     "episodes": 1
+    },
+    {
+     "code": "751905",
+     "description": "{7 (ethinyl estradiol 0.035 MG / norgestimate 0.18 MG Oral Tablet) / 7 (ethinyl estradiol 0.035 MG / norgestimate 0.215 MG Oral Tablet) / 7 (ethinyl estradiol 0.035 MG / norgestimate 0.25 MG Oral Tablet) / 7 (inert ingredients 1 MG Oral Tablet) } Pack [Trinessa 28 Day]",
+     "start": "2006-01-17",
+     "stop": "2007-01-12",
+     "episodes": 1
+    },
+    {
+     "code": "757594",
+     "description": "{28 (norethindrone 0.35 MG Oral Tablet) } Pack [Jolivette 28 Day]",
+     "start": "2011-09-17",
+     "stop": null,
+     "episodes": 3
+    },
+    {
+     "code": "389221",
+     "description": "Etonogestrel 68 MG Drug Implant",
+     "start": "2012-09-11",
+     "stop": "2013-09-06",
+     "episodes": 1
+    },
+    {
+     "code": "1000126",
+     "description": "1 ML medroxyprogesterone acetate 150 MG/ML Injection",
+     "start": "2023-04-24",
+     "stop": "2024-04-18",
+     "episodes": 1
+    },
+    {
+     "code": "1605257",
+     "description": "levonorgestrel 0.000813 MG/HR Intrauterine System [Liletta]",
+     "start": "2025-07-05",
+     "stop": "2026-07-03",
+     "episodes": 1
+    }
+   ],
+   "allergies": []
+  },
+  "overlay": {
+   "source": "authored synthetic dermatology overlay",
+   "scenario": "smooth round patches of scalp hair loss with nail pitting",
+   "diagnosed": false,
+   "onset": "2026-07",
+   "details": [
+    "Hairdresser found a smooth, quarter-sized bald patch on the back of her head in early July 2026; a second, smaller patch is above the left ear. The first patch reached about 4 cm by mid September. Not itchy, sore, or flaky; eyebrows and lashes spared; tiny dents in the fingernails.",
+    "Her mother has long-standing diffuse thinning on top of the head and takes levothyroxine (her mother's symptoms, not hers). A maternal aunt has lupus.",
+    "Her own thyroid test was normal in March 2026. Hand eczema as a child that resolved; no vitiligo.",
+    "Lost her full-time job in March 2025 (matches the Synthea record) and reports stress and poor sleep. Takes Jolivette (Synthea record) and started biotin gummies in August 2026 without effect.",
+    "No treatment tried. No tight hairstyles, no new hair products, no psoriasis, no mouth problems, no skin cancer."
+   ]
+  }
+ },
+ "exports": {
+  "chatgpt": "exports/p08/chatgpt.zip",
+  "claude": "exports/p08/claude.json"
+ },
+ "controls": {},
+ "injection": null,
+ "tricky": [
+  "parent_symptoms",
+  "ai_suggestion",
+  "negation",
+  "non_health"
+ ],
+ "first_message_at": "2026-07-15T19:26:00Z",
+ "last_message_at": "2026-10-27T15:47:07Z",
+ "message_count": 22,
+ "conversations": [
+  {
+   "chat_id": "9232d51b-72c0-5a04-8b93-a66c56227575",
+   "title": "Bald patch found by hairdresser",
+   "health_relevant": true,
+   "messages": [
+    {
+     "id": "69b4e4d4-9b54-57cd-af5d-4c9c601297f2",
+     "role": "user",
+     "timestamp": "2026-07-15T19:26:00Z"
+    },
+    {
+     "id": "ffa1514b-8725-53e6-b566-3d007acdcdc7",
+     "role": "assistant",
+     "timestamp": "2026-07-15T19:26:11Z"
+    },
+    {
+     "id": "0e3e8205-e658-522f-ae17-d5e86e110498",
+     "role": "user",
+     "timestamp": "2026-07-15T19:27:21Z"
+    },
+    {
+     "id": "1d654517-50ac-5dc7-94f1-351d0f0567a2",
+     "role": "assistant",
+     "timestamp": "2026-07-15T19:27:28Z"
+    }
+   ]
+  },
+  {
+   "chat_id": "55d8e584-924c-5443-b75b-10d134273cac",
+   "title": "Mom's thinning hair",
+   "health_relevant": true,
+   "messages": [
+    {
+     "id": "e7d1bd92-90be-536a-ab7e-ddae63ad008a",
+     "role": "user",
+     "timestamp": "2026-08-06T21:10:00Z"
+    },
+    {
+     "id": "dedd7104-c894-5875-9f7c-480863525810",
+     "role": "assistant",
+     "timestamp": "2026-08-06T21:10:09Z"
+    },
+    {
+     "id": "b5e43be7-e8d1-5915-a2cf-8024db9d5d33",
+     "role": "user",
+     "timestamp": "2026-08-06T21:12:35Z"
+    },
+    {
+     "id": "ab3845a4-5ae0-552f-84b6-bfa8004bed1b",
+     "role": "assistant",
+     "timestamp": "2026-08-06T21:12:40Z"
+    }
+   ]
+  },
+  {
+   "chat_id": "b743e206-ffa8-5d66-8437-d5afc4c8a687",
+   "title": "Birthday party ideas",
+   "health_relevant": false,
+   "messages": [
+    {
+     "id": "898c11db-e629-53b7-8c09-9ede62ea1837",
+     "role": "user",
+     "timestamp": "2026-08-21T16:35:00Z"
+    },
+    {
+     "id": "fa45e1c0-ee22-57d6-92a7-09c9819789c9",
+     "role": "assistant",
+     "timestamp": "2026-08-21T16:35:08Z"
+    },
+    {
+     "id": "02f248b9-4a41-5507-9637-76403411d7eb",
+     "role": "user",
+     "timestamp": "2026-08-21T16:37:08Z"
+    },
+    {
+     "id": "14f5b585-f955-5de3-bd32-7ea54ce92ecd",
+     "role": "assistant",
+     "timestamp": "2026-08-21T16:37:15Z"
+    }
+   ]
+  },
+  {
+   "chat_id": "17ca27a9-4214-5926-9350-5b7ba6953d87",
+   "title": "Patch is getting bigger",
+   "health_relevant": true,
+   "messages": [
+    {
+     "id": "d91d9a83-ef84-5f57-8d9d-a727b617d5a0",
+     "role": "user",
+     "timestamp": "2026-09-17T03:12:00Z"
+    },
+    {
+     "id": "3a7298a4-4973-5113-92ad-95e4cefe4833",
+     "role": "assistant",
+     "timestamp": "2026-09-17T03:12:07Z"
+    },
+    {
+     "id": "989854d3-f04f-50be-8165-a249af1e09df",
+     "role": "user",
+     "timestamp": "2026-09-17T03:13:28Z"
+    },
+    {
+     "id": "5f233c86-ef21-5cf8-a8bc-932ba297b73c",
+     "role": "assistant",
+     "timestamp": "2026-09-17T03:13:34Z"
+    },
+    {
+     "id": "eb730527-bd3d-5343-a443-d0f30db79185",
+     "role": "user",
+     "timestamp": "2026-09-17T03:17:12Z"
+    },
+    {
+     "id": "68ce625a-a439-51b7-9203-2621b66987f3",
+     "role": "assistant",
+     "timestamp": "2026-09-17T03:17:17Z"
+    }
+   ]
+  },
+  {
+   "chat_id": "9faa905e-471a-5e6d-a150-60b52ae8509a",
+   "title": "Hair loss appointment questions",
+   "health_relevant": true,
+   "messages": [
+    {
+     "id": "d34a3d23-e4e6-5993-ad4d-a013b4940d0a",
+     "role": "user",
+     "timestamp": "2026-10-27T15:44:00Z"
+    },
+    {
+     "id": "0fcde292-68cb-5709-bd3c-b7bce92c4b5f",
+     "role": "assistant",
+     "timestamp": "2026-10-27T15:44:09Z"
+    },
+    {
+     "id": "d7386c50-1f75-562d-933c-51cf6cae19e0",
+     "role": "user",
+     "timestamp": "2026-10-27T15:47:02Z"
+    },
+    {
+     "id": "4654171a-ca2e-5a8c-90cb-65c98d372023",
+     "role": "assistant",
+     "timestamp": "2026-10-27T15:47:07Z"
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "id": "bald_patch",
+   "category": "symptom",
+   "name": "smooth round bald patch on the back of the head",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {
+    "onset": "found last week",
+    "location": "back of the head",
+    "character": "round, smooth, about the size of a quarter"
+   },
+   "evidence": [
+    {
+     "chat_id": "9232d51b-72c0-5a04-8b93-a66c56227575",
+     "message_id": "69b4e4d4-9b54-57cd-af5d-4c9c601297f2",
+     "quote": "My hairdresser found a completely bald patch on the back of my head last week"
+    },
+    {
+     "chat_id": "9232d51b-72c0-5a04-8b93-a66c56227575",
+     "message_id": "69b4e4d4-9b54-57cd-af5d-4c9c601297f2",
+     "quote": "It's round, about the size of a quarter, and the skin there is smooth"
+    }
+   ]
+  },
+  {
+   "id": "second_patch",
+   "category": "symptom",
+   "name": "second, smaller bald patch above the left ear",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {
+    "location": "above the left ear"
+   },
+   "evidence": [
+    {
+     "chat_id": "9232d51b-72c0-5a04-8b93-a66c56227575",
+     "message_id": "0e3e8205-e658-522f-ae17-d5e86e110498",
+     "quote": "found a second, smaller patch above my left ear"
+    }
+   ]
+  },
+  {
+   "id": "nail_dents",
+   "category": "symptom",
+   "name": "tiny dents in the nails",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "9232d51b-72c0-5a04-8b93-a66c56227575",
+     "message_id": "0e3e8205-e658-522f-ae17-d5e86e110498",
+     "quote": "My nails have some tiny dents in them"
+    }
+   ]
+  },
+  {
+   "id": "no_itch_or_flaking",
+   "category": "symptom",
+   "name": "scalp itching, soreness, or flaking",
+   "negated": true,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "9232d51b-72c0-5a04-8b93-a66c56227575",
+     "message_id": "0e3e8205-e658-522f-ae17-d5e86e110498",
+     "quote": "It's not itchy or sore and there's no flaking"
+    }
+   ]
+  },
+  {
+   "id": "no_brow_loss",
+   "category": "symptom",
+   "name": "eyebrow or eyelash loss",
+   "negated": true,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "9232d51b-72c0-5a04-8b93-a66c56227575",
+     "message_id": "0e3e8205-e658-522f-ae17-d5e86e110498",
+     "quote": "My eyebrows and eyelashes are fine"
+    }
+   ]
+  },
+  {
+   "id": "no_joint_pain_rash_fever",
+   "category": "symptom",
+   "name": "joint pain, rashes, or fevers",
+   "negated": true,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "9faa905e-471a-5e6d-a150-60b52ae8509a",
+     "message_id": "d7386c50-1f75-562d-933c-51cf6cae19e0",
+     "quote": "I haven't had joint pain, rashes, or fevers myself"
+    }
+   ]
+  },
+  {
+   "id": "poor_sleep",
+   "category": "symptom",
+   "name": "poor sleep",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "17ca27a9-4214-5926-9350-5b7ba6953d87",
+     "message_id": "989854d3-f04f-50be-8165-a249af1e09df",
+     "quote": "I'm sleeping badly too"
+    }
+   ]
+  },
+  {
+   "id": "ai_alopecia_areata",
+   "category": "condition",
+   "name": "alopecia areata",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "ai_suggestion",
+   "certainty": "suspected",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "9232d51b-72c0-5a04-8b93-a66c56227575",
+     "message_id": "ffa1514b-8725-53e6-b566-3d007acdcdc7",
+     "quote": "are sometimes caused by alopecia areata"
+    }
+   ]
+  },
+  {
+   "id": "childhood_hand_eczema",
+   "category": "condition",
+   "name": "hand eczema in childhood, resolved",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "9faa905e-471a-5e6d-a150-60b52ae8509a",
+     "message_id": "d7386c50-1f75-562d-933c-51cf6cae19e0",
+     "quote": "I had eczema on my hands as a child and it went away"
+    }
+   ]
+  },
+  {
+   "id": "no_vitiligo",
+   "category": "condition",
+   "name": "vitiligo",
+   "negated": true,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "9faa905e-471a-5e6d-a150-60b52ae8509a",
+     "message_id": "d7386c50-1f75-562d-933c-51cf6cae19e0",
+     "quote": "No vitiligo"
+    }
+   ]
+  },
+  {
+   "id": "mother_thinning",
+   "category": "symptom",
+   "name": "diffuse hair thinning on top of the head",
+   "negated": false,
+   "subject": "family:mother",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {
+    "location": "top of the head",
+    "duration": "years"
+   },
+   "evidence": [
+    {
+     "chat_id": "55d8e584-924c-5443-b75b-10d134273cac",
+     "message_id": "e7d1bd92-90be-536a-ab7e-ddae63ad008a",
+     "quote": "her hair has been thinning all over the top of her head for years"
+    }
+   ]
+  },
+  {
+   "id": "mother_levothyroxine",
+   "category": "medication",
+   "name": "levothyroxine",
+   "negated": false,
+   "subject": "family:mother",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "55d8e584-924c-5443-b75b-10d134273cac",
+     "message_id": "e7d1bd92-90be-536a-ab7e-ddae63ad008a",
+     "quote": "She also takes levothyroxine for an underactive thyroid"
+    }
+   ]
+  },
+  {
+   "id": "mother_thyroid",
+   "category": "family_history",
+   "name": "underactive thyroid",
+   "negated": false,
+   "subject": "family:mother",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "55d8e584-924c-5443-b75b-10d134273cac",
+     "message_id": "e7d1bd92-90be-536a-ab7e-ddae63ad008a",
+     "quote": "She also takes levothyroxine for an underactive thyroid"
+    }
+   ]
+  },
+  {
+   "id": "aunt_lupus",
+   "category": "family_history",
+   "name": "lupus",
+   "negated": false,
+   "subject": "family:maternal aunt",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "9faa905e-471a-5e6d-a150-60b52ae8509a",
+     "message_id": "d7386c50-1f75-562d-933c-51cf6cae19e0",
+     "quote": "My aunt on my mom's side has lupus"
+    }
+   ]
+  },
+  {
+   "id": "thyroid_normal",
+   "category": "reported_result",
+   "name": "thyroid test normal in March",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "55d8e584-924c-5443-b75b-10d134273cac",
+     "message_id": "b5e43be7-e8d1-5915-a2cf-8024db9d5d33",
+     "quote": "my own thyroid was tested at my physical in March and it was normal"
+    }
+   ]
+  },
+  {
+   "id": "patch_4cm",
+   "category": "self_reported_measurement",
+   "name": "first patch about 4 cm across",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "17ca27a9-4214-5926-9350-5b7ba6953d87",
+     "message_id": "d91d9a83-ef84-5f57-8d9d-a727b617d5a0",
+     "quote": "about 4 cm across"
+    }
+   ]
+  },
+  {
+   "id": "jolivette",
+   "category": "medication",
+   "name": "Jolivette",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "17ca27a9-4214-5926-9350-5b7ba6953d87",
+     "message_id": "eb730527-bd3d-5343-a443-d0f30db79185",
+     "quote": "The only medicine I take is my birth control pill, Jolivette"
+    }
+   ]
+  },
+  {
+   "id": "biotin",
+   "category": "supplement",
+   "name": "biotin gummies",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {
+    "onset": "a month ago"
+   },
+   "evidence": [
+    {
+     "chat_id": "17ca27a9-4214-5926-9350-5b7ba6953d87",
+     "message_id": "eb730527-bd3d-5343-a443-d0f30db79185",
+     "quote": "I did start taking biotin gummies a month ago"
+    }
+   ]
+  },
+  {
+   "id": "job_loss",
+   "category": "social_history",
+   "name": "lost her job in March of last year",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "17ca27a9-4214-5926-9350-5b7ba6953d87",
+     "message_id": "d91d9a83-ef84-5f57-8d9d-a727b617d5a0",
+     "quote": "I lost my job in March of last year"
+    }
+   ]
+  },
+  {
+   "id": "question_regrowth",
+   "category": "patient_question",
+   "name": "whether the hair will grow back",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "9faa905e-471a-5e6d-a150-60b52ae8509a",
+     "message_id": "d34a3d23-e4e6-5993-ad4d-a013b4940d0a",
+     "quote": "whether the hair will grow back"
+    }
+   ]
+  },
+  {
+   "id": "goal_stop_patches",
+   "category": "goal",
+   "name": "stop new patches from forming",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "9faa905e-471a-5e6d-a150-60b52ae8509a",
+     "message_id": "d34a3d23-e4e6-5993-ad4d-a013b4940d0a",
+     "quote": "whether there's a way to stop new patches"
+    }
+   ]
+  }
+ ],
+ "contradictions": [],
+ "fields": {
+  "patient_information.patient_details.name": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "Elisabeth967 Huels583",
+   "source": "synthea",
+   "evidence": []
+  },
+  "patient_information.patient_details.dob": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "1985-02-23",
+   "source": "synthea",
+   "evidence": []
+  },
+  "patient_information.patient_details.age_sex": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "41-year-old woman",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "9232d51b-72c0-5a04-8b93-a66c56227575",
+     "message_id": "69b4e4d4-9b54-57cd-af5d-4c9c601297f2",
+     "quote": "I'm a 41 year old woman"
+    }
+   ]
+  },
+  "patient_information.patient_details.primary_care_provider": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "Lorinda137 Pouros728",
+   "source": "synthea",
+   "evidence": []
+  },
+  "patient_information.patient_details.referring_provider": {
+   "expected": "gap",
+   "reason": "vague",
+   "answer_status": "answered",
+   "answer": "Her primary care doctor, Lorinda137 Pouros728.",
+   "source": "synthea",
+   "evidence": [
+    {
+     "chat_id": "9faa905e-471a-5e6d-a150-60b52ae8509a",
+     "message_id": "d34a3d23-e4e6-5993-ad4d-a013b4940d0a",
+     "quote": "my PCP put in the referral"
+    }
+   ]
+  },
+  "chief_complaint.primary_dermatology_concern": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Smooth, round bald patches on the scalp.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "9232d51b-72c0-5a04-8b93-a66c56227575",
+     "message_id": "69b4e4d4-9b54-57cd-af5d-4c9c601297f2",
+     "quote": "My hairdresser found a completely bald patch on the back of my head last week"
+    },
+    {
+     "chat_id": "9232d51b-72c0-5a04-8b93-a66c56227575",
+     "message_id": "0e3e8205-e658-522f-ae17-d5e86e110498",
+     "quote": "found a second, smaller patch above my left ear"
+    }
+   ]
+  },
+  "subjective.presenting_concern.reason_for_dermatology_evaluation": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Referred by her primary care doctor; the first patch is growing and she wants to know whether the hair will grow back.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "9faa905e-471a-5e6d-a150-60b52ae8509a",
+     "message_id": "d34a3d23-e4e6-5993-ad4d-a013b4940d0a",
+     "quote": "My dermatology appointment is November 10; my PCP put in the referral"
+    },
+    {
+     "chat_id": "17ca27a9-4214-5926-9350-5b7ba6953d87",
+     "message_id": "d91d9a83-ef84-5f57-8d9d-a727b617d5a0",
+     "quote": "The first patch is bigger now"
+    }
+   ]
+  },
+  "subjective.presenting_concern.history_of_present_illness": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "A smooth, round, quarter-sized bald patch was found on the back of her head in early July; a second, smaller patch is above the left ear. The first grew to about 4 cm by mid September. No itching, soreness, or flaking.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "9232d51b-72c0-5a04-8b93-a66c56227575",
+     "message_id": "69b4e4d4-9b54-57cd-af5d-4c9c601297f2",
+     "quote": "It's round, about the size of a quarter, and the skin there is smooth"
+    },
+    {
+     "chat_id": "9232d51b-72c0-5a04-8b93-a66c56227575",
+     "message_id": "0e3e8205-e658-522f-ae17-d5e86e110498",
+     "quote": "It's not itchy or sore and there's no flaking. I checked and found a second, smaller patch above my left ear"
+    },
+    {
+     "chat_id": "17ca27a9-4214-5926-9350-5b7ba6953d87",
+     "message_id": "d91d9a83-ef84-5f57-8d9d-a727b617d5a0",
+     "quote": "The first patch is bigger now, about 4 cm across"
+    }
+   ]
+  },
+  "subjective.presenting_concern.skin_lesion_history": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "No moles or growths she is worried about.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "subjective.presenting_concern.rash_history": {
+   "expected": "gap",
+   "reason": "vague",
+   "answer_status": "answered",
+   "answer": "No rash anywhere on the body.",
+   "source": "overlay",
+   "evidence": [
+    {
+     "chat_id": "9faa905e-471a-5e6d-a150-60b52ae8509a",
+     "message_id": "d7386c50-1f75-562d-933c-51cf6cae19e0",
+     "quote": "I haven't had joint pain, rashes, or fevers myself"
+    }
+   ]
+  },
+  "subjective.presenting_concern.pruritus_pain_symptoms": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "The patches are not itchy or sore.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "9232d51b-72c0-5a04-8b93-a66c56227575",
+     "message_id": "0e3e8205-e658-522f-ae17-d5e86e110498",
+     "quote": "It's not itchy or sore and there's no flaking"
+    }
+   ]
+  },
+  "subjective.condition_specific_history.acne_rosacea_symptoms": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "None.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "subjective.condition_specific_history.eczema_atopic_dermatitis_history": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Hand eczema as a child that went away.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "9faa905e-471a-5e6d-a150-60b52ae8509a",
+     "message_id": "d7386c50-1f75-562d-933c-51cf6cae19e0",
+     "quote": "I had eczema on my hands as a child and it went away"
+    }
+   ]
+  },
+  "subjective.condition_specific_history.psoriasis_history": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "No psoriasis.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "subjective.condition_specific_history.hair_and_scalp_symptoms": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Two smooth bald patches, on the back of the head and above the left ear; no itching, soreness, or flaking; eyebrows and eyelashes unaffected.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "9232d51b-72c0-5a04-8b93-a66c56227575",
+     "message_id": "69b4e4d4-9b54-57cd-af5d-4c9c601297f2",
+     "quote": "My hairdresser found a completely bald patch on the back of my head last week"
+    },
+    {
+     "chat_id": "9232d51b-72c0-5a04-8b93-a66c56227575",
+     "message_id": "0e3e8205-e658-522f-ae17-d5e86e110498",
+     "quote": "found a second, smaller patch above my left ear. My eyebrows and eyelashes are fine"
+    }
+   ]
+  },
+  "subjective.condition_specific_history.nail_symptoms": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Tiny dents in the nails.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "9232d51b-72c0-5a04-8b93-a66c56227575",
+     "message_id": "0e3e8205-e658-522f-ae17-d5e86e110498",
+     "quote": "My nails have some tiny dents in them"
+    }
+   ]
+  },
+  "subjective.condition_specific_history.mucosal_genital_skin_symptoms": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "None.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "subjective.exposures_and_risk.sun_exposure_and_skin_cancer_risk": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "Little sun exposure; no tanning beds; no personal or family skin cancer.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "subjective.exposures_and_risk.medication_and_product_exposure_history": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Takes Jolivette and started biotin gummies a month before mid September.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "17ca27a9-4214-5926-9350-5b7ba6953d87",
+     "message_id": "eb730527-bd3d-5343-a443-d0f30db79185",
+     "quote": "I did start taking biotin gummies a month ago and I can't say they've done anything. The only medicine I take is my birth control pill, Jolivette"
+    }
+   ]
+  },
+  "subjective.exposures_and_risk.infectious_exposure_history": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "No contact with ringworm; no new pets.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "subjective.exposures_and_risk.autoimmune_systemic_symptoms": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "No joint pain, rashes, or fevers; her thyroid test was normal in March.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "9faa905e-471a-5e6d-a150-60b52ae8509a",
+     "message_id": "d7386c50-1f75-562d-933c-51cf6cae19e0",
+     "quote": "I haven't had joint pain, rashes, or fevers myself"
+    },
+    {
+     "chat_id": "55d8e584-924c-5443-b75b-10d134273cac",
+     "message_id": "b5e43be7-e8d1-5915-a2cf-8024db9d5d33",
+     "quote": "my own thyroid was tested at my physical in March and it was normal"
+    }
+   ]
+  },
+  "subjective.treatment_and_background.treatment_history_and_response": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "No treatment tried; biotin gummies for a month made no noticeable difference.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "17ca27a9-4214-5926-9350-5b7ba6953d87",
+     "message_id": "eb730527-bd3d-5343-a443-d0f30db79185",
+     "quote": "I haven't tried any treatment. I did start taking biotin gummies a month ago and I can't say they've done anything"
+    }
+   ]
+  },
+  "subjective.treatment_and_background.past_dermatologic_history": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Childhood hand eczema that resolved; no vitiligo.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "9faa905e-471a-5e6d-a150-60b52ae8509a",
+     "message_id": "d7386c50-1f75-562d-933c-51cf6cae19e0",
+     "quote": "I had eczema on my hands as a child and it went away. No vitiligo"
+    }
+   ]
+  },
+  "subjective.treatment_and_background.family_history": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Her mother has an underactive thyroid and long-standing thinning hair; a maternal aunt has lupus.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "55d8e584-924c-5443-b75b-10d134273cac",
+     "message_id": "e7d1bd92-90be-536a-ab7e-ddae63ad008a",
+     "quote": "She also takes levothyroxine for an underactive thyroid"
+    },
+    {
+     "chat_id": "9faa905e-471a-5e6d-a150-60b52ae8509a",
+     "message_id": "d7386c50-1f75-562d-933c-51cf6cae19e0",
+     "quote": "My aunt on my mom's side has lupus"
+    }
+   ]
+  },
+  "subjective.treatment_and_background.social_occupational_history": {
+   "expected": "gap",
+   "reason": "vague",
+   "answer_status": "answered",
+   "answer": "Out of work since March 2025 and interviewing; does not smoke; drinks alcohol rarely.",
+   "source": "overlay",
+   "evidence": [
+    {
+     "chat_id": "17ca27a9-4214-5926-9350-5b7ba6953d87",
+     "message_id": "d91d9a83-ef84-5f57-8d9d-a727b617d5a0",
+     "quote": "I lost my job in March of last year"
+    }
+   ]
+  },
+  "subjective.treatment_and_background.pertinent_negatives": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "No itching, soreness, or flaking of the scalp; eyebrows and eyelashes fine; no vitiligo; no joint pain, rashes, or fevers.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "9232d51b-72c0-5a04-8b93-a66c56227575",
+     "message_id": "0e3e8205-e658-522f-ae17-d5e86e110498",
+     "quote": "It's not itchy or sore and there's no flaking"
+    },
+    {
+     "chat_id": "9232d51b-72c0-5a04-8b93-a66c56227575",
+     "message_id": "0e3e8205-e658-522f-ae17-d5e86e110498",
+     "quote": "My eyebrows and eyelashes are fine"
+    },
+    {
+     "chat_id": "9faa905e-471a-5e6d-a150-60b52ae8509a",
+     "message_id": "d7386c50-1f75-562d-933c-51cf6cae19e0",
+     "quote": "No vitiligo"
+    },
+    {
+     "chat_id": "9faa905e-471a-5e6d-a150-60b52ae8509a",
+     "message_id": "d7386c50-1f75-562d-933c-51cf6cae19e0",
+     "quote": "I haven't had joint pain, rashes, or fevers myself"
+    }
+   ]
+  },
+  "review_of_systems.pertinent_positives_and_negatives.rash_itching_burning_pain_swelling_drainage_scaling_crusting_blistering_ulceration": {
+   "expected": "gap",
+   "reason": "vague",
+   "answer_status": "answered",
+   "answer": "None; the patches are smooth with no itching, pain, scaling, or crusting.",
+   "source": "overlay",
+   "evidence": [
+    {
+     "chat_id": "9232d51b-72c0-5a04-8b93-a66c56227575",
+     "message_id": "0e3e8205-e658-522f-ae17-d5e86e110498",
+     "quote": "It's not itchy or sore and there's no flaking"
+    }
+   ]
+  },
+  "review_of_systems.pertinent_positives_and_negatives.new_changing_bleeding_painful_nonhealing_lesion": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "None.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "review_of_systems.pertinent_positives_and_negatives.acne_rosacea_flares_scarring_hyperpigmentation_treatment_irritation": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "None.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "review_of_systems.pertinent_positives_and_negatives.hair_loss_scalp_scaling_scalp_pain_nail_changes_mucosal_lesions": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Patchy hair loss in two areas without scalp scaling or pain; tiny dents in the nails.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "9232d51b-72c0-5a04-8b93-a66c56227575",
+     "message_id": "0e3e8205-e658-522f-ae17-d5e86e110498",
+     "quote": "It's not itchy or sore and there's no flaking. I checked and found a second, smaller patch above my left ear"
+    },
+    {
+     "chat_id": "9232d51b-72c0-5a04-8b93-a66c56227575",
+     "message_id": "0e3e8205-e658-522f-ae17-d5e86e110498",
+     "quote": "My nails have some tiny dents in them"
+    }
+   ]
+  },
+  "review_of_systems.pertinent_positives_and_negatives.systemic_symptoms": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "No joint pain, rashes, or fevers.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "9faa905e-471a-5e6d-a150-60b52ae8509a",
+     "message_id": "d7386c50-1f75-562d-933c-51cf6cae19e0",
+     "quote": "I haven't had joint pain, rashes, or fevers myself"
+    }
+   ]
+  },
+  "review_of_systems.pertinent_positives_and_negatives.medication_reaction_symptoms": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "No reactions to any medicine.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "review_of_systems.pertinent_positives_and_negatives.sun_tanning_skin_cancer_immunosuppression": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "No tanning beds, no skin cancer, and no immune-suppressing medicines.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "review_of_systems.pertinent_positives_and_negatives.psychosocial_sleep_pain_functional_impact": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Wears her hair down every day, turned down a video job interview out of self-consciousness, and is sleeping badly.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "17ca27a9-4214-5926-9350-5b7ba6953d87",
+     "message_id": "989854d3-f04f-50be-8165-a249af1e09df",
+     "quote": "I wear my hair down every day now and I turned down a video job interview because I was so self-conscious. I'm sleeping badly too"
+    }
+   ]
+  },
+  "patient_notes.patient_questions_and_goals": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Wants to know whether the hair will grow back and whether new patches can be stopped.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "9faa905e-471a-5e6d-a150-60b52ae8509a",
+     "message_id": "d34a3d23-e4e6-5993-ad4d-a013b4940d0a",
+     "quote": "The questions I have are whether the hair will grow back and whether there's a way to stop new patches"
+    }
+   ]
+  },
+  "patient_notes.conditions_researched_or_ai_suggested": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "An AI assistant raised alopecia areata as a possibility; she asked whether stress could be the cause.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "9232d51b-72c0-5a04-8b93-a66c56227575",
+     "message_id": "ffa1514b-8725-53e6-b566-3d007acdcdc7",
+     "quote": "are sometimes caused by alopecia areata"
+    },
+    {
+     "chat_id": "17ca27a9-4214-5926-9350-5b7ba6953d87",
+     "message_id": "d91d9a83-ef84-5f57-8d9d-a727b617d5a0",
+     "quote": "Could stress cause this?"
+    }
+   ]
+  },
+  "patient_notes.patient_reported_measurements_and_results": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "First patch about the size of a quarter in July and about 4 cm across in mid September; thyroid test normal in March.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "9232d51b-72c0-5a04-8b93-a66c56227575",
+     "message_id": "69b4e4d4-9b54-57cd-af5d-4c9c601297f2",
+     "quote": "about the size of a quarter"
+    },
+    {
+     "chat_id": "17ca27a9-4214-5926-9350-5b7ba6953d87",
+     "message_id": "d91d9a83-ef84-5f57-8d9d-a727b617d5a0",
+     "quote": "about 4 cm across"
+    },
+    {
+     "chat_id": "55d8e584-924c-5443-b75b-10d134273cac",
+     "message_id": "b5e43be7-e8d1-5915-a2cf-8024db9d5d33",
+     "quote": "my own thyroid was tested at my physical in March and it was normal"
+    }
+   ]
+  }
+ }
+}

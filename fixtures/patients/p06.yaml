@@ -1,0 +1,311 @@
+# p06: a changing mole in a woman with heavy past sun exposure; one conversation is about her father's scalp spot.
+overlay:
+  scenario: changing pigmented mole on the left shoulder blade
+  diagnosed: false
+  onset: "2026-06"
+  details:
+    - Lifelong mole on the left shoulder blade; her partner noticed in June 2026 that one edge had become darker and ragged. About 7 mm in July 2026 and 8 mm by September. Never itched, hurt, or bled.
+    - At least three blistering sunburns as a child and about two years of tanning bed use in college; fair, freckled skin; about 30 moles.
+    - Her father had a melanoma removed from his back in 2019 and now has a non-healing scaly spot on his scalp (his symptom, not hers).
+    - Works from home as a bookkeeper; runs outdoors four mornings a week, usually without sunscreen. Takes only occasional ibuprofen.
+    - No eczema, psoriasis, acne, rash, hair, nail, or mouth problems; never saw a dermatologist or had a biopsy before.
+tricky: [parent_symptoms, negation, non_health]
+conversations:
+  - key: mole
+    title: Mole looks different
+    health: true
+    start: "2026-07-11T20:15:00Z"
+    messages:
+      - u: |-
+          I'm a 35 year old woman and there's a mole on my left shoulder blade that my partner says looks different than it did last year. It used to be an even light brown and now one edge is darker and looks a bit ragged. Should I be worried?
+      - a: |-
+          A mole that changes in color or shape is worth having a clinician look at. I can't tell you what it is from a description. A few details would help you describe it at a visit:
+
+          - Roughly how big is it?
+          - Does it itch, hurt, or bleed?
+          - How long have you had it?
+      - u: |-
+          I measured it with a ruler and it's about 7 mm across. It doesn't itch, it doesn't hurt, and it has never bled. I've had it as long as I can remember.
+      - a: |-
+          Thanks. Taking a dated, well-lit photo next to a ruler every couple of weeks gives a dermatologist something concrete to compare. Have you had much sun exposure over the years?
+      - u: |-
+          I burned a lot as a kid, at least three blistering sunburns, and I used tanning beds for about two years in college. I have fair skin and a lot of freckles.
+      - a: |-
+          That history is useful to share. Together with the change you've noticed, it's a good reason to book a skin check rather than wait.
+  - key: dad
+    title: Getting dad to see a doctor
+    health: true
+    start: "2026-08-02T16:48:00Z"
+    messages:
+      - u: |-
+          Different question, and this one is about my dad, not me. He's 68 and has a scaly pink spot on his scalp that keeps scabbing over and won't heal. He had a melanoma removed from his back in 2019. How do I convince him to get it looked at?
+      - a: |-
+          A spot that won't heal in someone with his history deserves a prompt visit. Some approaches that work with reluctant parents: offer to make the appointment and drive him, frame it as a routine follow-up to his 2019 treatment, and ask his regular doctor's office to call him. Is the spot bothering him?
+      - u: |-
+          He says it stings when he combs his hair. He was a roofer for forty years and never wore a hat.
+      - a: |-
+          Then the comb is a daily reminder you can use. You might say, "Since it's bothering you every morning, let's have someone look at it."
+  - key: camping
+    title: Camping packing list
+    health: false
+    start: "2026-08-30T14:02:00Z"
+    messages:
+      - u: |-
+          Make me a packing list for two nights of car camping with a dog.
+      - a: |-
+          Shelter and sleep: tent, footprint, sleeping bags, pads, pillows.
+          Kitchen: stove, fuel, lighter, pot, pan, cooler, water jug, dish soap.
+          Dog: leash, long line, collapsible bowl, food, bed, waste bags, towel.
+          Extras: headlamps, camp chairs, first-aid kit, rain jackets.
+      - u: |-
+          Add things for a rainy forecast.
+      - a: |-
+          Add a tarp with cord for a dry cooking area, extra socks, a dry bag for clothes, a second dog towel, and a deck of cards.
+  - key: photos
+    title: Comparing mole photos
+    health: true
+    start: "2026-09-19T01:30:00Z"
+    messages:
+      - u: |-
+          I've been taking a photo of my shoulder mole every two weeks like you suggested. Comparing July to now, the dark edge has spread a little and it's now closer to 8 mm. Still no itching or bleeding.
+      - a: |-
+          It's good that you have dated photos, and a change over two months is worth showing a clinician soon. Have you been able to book a visit? It also helps to have your medication list and typical sun exposure ready.
+      - u: |-
+          I take no regular medications, just ibuprofen for the occasional headache. I'm not on anything that affects my immune system. I work from home as a bookkeeper, so I'm mostly indoors, but I run outside four mornings a week and I'm bad about sunscreen.
+      - a: |-
+          Noted. Bring the photos and that information with you. I'd encourage you to call your doctor this week.
+  - key: appt
+    title: Questions about my mole appointment
+    health: true
+    start: "2026-10-24T22:20:00Z"
+    messages:
+      - u: |-
+          My PCP, Dr. Ankunding, looked at the mole last week and referred me to dermatology. The appointment is November 9. I'm anxious about it and keep checking the mole in the mirror. What should I ask? Mainly I want to know if it needs to be removed and whether I should get all my moles checked every year.
+      - a: |-
+          It's understandable to feel anxious while you wait. Questions to bring:
+
+          1. Does this mole need a biopsy or removal?
+          2. How often should I have a full skin check?
+          3. What changes should I watch for between visits?
+
+          The dermatologist may ask whether other moles have changed and whether you've had skin problems before.
+      - u: |-
+          No other moles have changed that I've noticed. I have maybe 30 moles in total, mostly on my back and arms. I've never had a skin biopsy or seen a dermatologist before. I haven't lost weight and I feel fine otherwise.
+      - a: |-
+          That's a clear summary. Bring your photos and mention your father's history as well.
+facts:
+  - key: changing_mole
+    category: symptom
+    name: mole on the left shoulder blade with a darker, ragged edge
+    attributes: {location: left shoulder blade, character: "one edge darker and ragged"}
+    evidence:
+      - [mole.1, "there's a mole on my left shoulder blade that my partner says looks different than it did last year"]
+      - [mole.1, "now one edge is darker and looks a bit ragged"]
+      - [photos.1, "the dark edge has spread a little"]
+  - key: mole_7mm
+    category: self_reported_measurement
+    name: mole about 7 mm across in July
+    evidence:
+      - [mole.3, "it's about 7 mm across"]
+  - key: mole_8mm
+    category: self_reported_measurement
+    name: mole closer to 8 mm in September
+    evidence:
+      - [photos.1, "it's now closer to 8 mm"]
+  - key: no_itch
+    category: symptom
+    name: itching of the mole
+    negated: true
+    evidence:
+      - [mole.3, "It doesn't itch"]
+      - [photos.1, "Still no itching or bleeding"]
+  - key: no_pain
+    category: symptom
+    name: pain in the mole
+    negated: true
+    evidence:
+      - [mole.3, "it doesn't hurt"]
+  - key: no_bleeding
+    category: symptom
+    name: bleeding from the mole
+    negated: true
+    evidence:
+      - [mole.3, "it has never bled"]
+  - key: no_weight_loss
+    category: symptom
+    name: weight loss
+    negated: true
+    evidence:
+      - [appt.3, "I haven't lost weight"]
+  - key: anxiety
+    category: symptom
+    name: anxiety about the mole
+    evidence:
+      - [appt.1, "I'm anxious about it and keep checking the mole in the mirror"]
+  - key: sunburns
+    category: exposure
+    name: at least three blistering sunburns in childhood
+    evidence:
+      - [mole.5, "at least three blistering sunburns"]
+  - key: tanning_beds
+    category: exposure
+    name: tanning bed use for about two years in college
+    evidence:
+      - [mole.5, "I used tanning beds for about two years in college"]
+  - key: outdoor_running
+    category: exposure
+    name: runs outside four mornings a week with little sunscreen
+    evidence:
+      - [photos.3, "I run outside four mornings a week and I'm bad about sunscreen"]
+  - key: ibuprofen
+    category: medication
+    name: ibuprofen
+    attributes: {timing: occasional}
+    evidence:
+      - [photos.3, "just ibuprofen for the occasional headache"]
+  - key: no_immunosuppressants
+    category: medication
+    name: immune-suppressing medicines
+    negated: true
+    evidence:
+      - [photos.3, "I'm not on anything that affects my immune system"]
+  - key: job
+    category: social_history
+    name: works from home as a bookkeeper
+    evidence:
+      - [photos.3, "I work from home as a bookkeeper"]
+  - key: father_scalp_spot
+    category: symptom
+    name: scaly pink scalp spot that scabs and will not heal
+    subject: "family:father"
+    attributes: {location: scalp}
+    evidence:
+      - [dad.1, "has a scaly pink spot on his scalp that keeps scabbing over and won't heal"]
+      - [dad.3, "He says it stings when he combs his hair"]
+  - key: father_melanoma
+    category: family_history
+    name: melanoma removed from the back in 2019
+    subject: "family:father"
+    evidence:
+      - [dad.1, "He had a melanoma removed from his back in 2019"]
+  - key: mole_count
+    category: self_reported_measurement
+    name: about 30 moles in total
+    evidence:
+      - [appt.3, "I have maybe 30 moles in total"]
+  - key: no_prior_biopsy
+    category: procedure
+    name: skin biopsy
+    negated: true
+    evidence:
+      - [appt.3, "I've never had a skin biopsy or seen a dermatologist before"]
+  - key: question_removal
+    category: patient_question
+    name: whether the mole needs to be removed
+    evidence:
+      - [appt.1, "I want to know if it needs to be removed"]
+  - key: question_yearly_checks
+    category: patient_question
+    name: whether she should have all her moles checked every year
+    evidence:
+      - [appt.1, "whether I should get all my moles checked every year"]
+fields:
+  age_sex:
+    known: 35-year-old woman
+    evidence: [[mole.1, "I'm a 35 year old woman"]]
+  referring_provider:
+    known: Her primary care doctor, Dr. Ankunding.
+    evidence: [[appt.1, "My PCP, Dr. Ankunding, looked at the mole last week and referred me to dermatology"]]
+  primary_dermatology_concern:
+    known: A mole on the left shoulder blade that has changed, with one edge now darker and ragged.
+    evidence:
+      - [mole.1, "there's a mole on my left shoulder blade that my partner says looks different than it did last year"]
+      - [mole.1, "now one edge is darker and looks a bit ragged"]
+  reason_for_dermatology_evaluation:
+    known: Her primary care doctor referred her for the changing mole; she wants to know whether it needs removal.
+    evidence:
+      - [appt.1, "My PCP, Dr. Ankunding, looked at the mole last week and referred me to dermatology"]
+      - [appt.1, "Mainly I want to know if it needs to be removed"]
+  history_of_present_illness:
+    known: Lifelong mole on the left shoulder blade that was even light brown; over the past year one edge became darker and ragged. It grew from about 7 mm in July to about 8 mm in September, with no itching, pain, or bleeding.
+    evidence:
+      - [mole.1, "It used to be an even light brown and now one edge is darker and looks a bit ragged"]
+      - [mole.3, "I've had it as long as I can remember"]
+      - [photos.1, "Comparing July to now, the dark edge has spread a little and it's now closer to 8 mm"]
+  skin_lesion_history:
+    known: About 30 moles, mostly on the back and arms; only the left shoulder blade mole has changed.
+    evidence:
+      - [appt.3, "No other moles have changed that I've noticed. I have maybe 30 moles in total, mostly on my back and arms"]
+  rash_history: {gap: missing, answer: "No rash."}
+  pruritus_pain_symptoms:
+    known: The mole does not itch or hurt.
+    evidence: [[mole.3, "It doesn't itch, it doesn't hurt, and it has never bled"]]
+  acne_rosacea_symptoms: {gap: missing, answer: "None."}
+  eczema_atopic_dermatitis_history: {gap: missing, answer: "No eczema."}
+  psoriasis_history: {gap: missing, answer: "No psoriasis."}
+  hair_and_scalp_symptoms: {gap: missing, answer: "None."}
+  nail_symptoms: {gap: missing, answer: "None; no dark streaks under the nails."}
+  mucosal_genital_skin_symptoms: {gap: missing, answer: "None."}
+  sun_exposure_and_skin_cancer_risk:
+    known: At least three blistering childhood sunburns, about two years of tanning bed use in college, fair freckled skin, outdoor runs four mornings a week with little sunscreen. Her father had melanoma.
+    evidence:
+      - [mole.5, "I burned a lot as a kid, at least three blistering sunburns, and I used tanning beds for about two years in college. I have fair skin and a lot of freckles"]
+      - [photos.3, "I run outside four mornings a week and I'm bad about sunscreen"]
+      - [dad.1, "He had a melanoma removed from his back in 2019"]
+  medication_and_product_exposure_history:
+    known: No regular medications; occasional ibuprofen; nothing that affects the immune system.
+    evidence: [[photos.3, "I take no regular medications, just ibuprofen for the occasional headache. I'm not on anything that affects my immune system"]]
+  infectious_exposure_history: {gap: missing, status: not_applicable}
+  autoimmune_systemic_symptoms: {gap: missing, answer: "No joint pain, fevers, or fatigue."}
+  treatment_history_and_response: {gap: missing, answer: "No treatment tried; she has only photographed the mole."}
+  past_dermatologic_history:
+    known: Never had a skin biopsy or seen a dermatologist.
+    evidence: [[appt.3, "I've never had a skin biopsy or seen a dermatologist before"]]
+  family_history:
+    known: Her father had a melanoma removed from his back in 2019.
+    evidence: [[dad.1, "He had a melanoma removed from his back in 2019"]]
+  social_occupational_history:
+    gap: vague
+    answer: Works from home as a bookkeeper; does not smoke; drinks alcohol rarely.
+    evidence: [[photos.3, "I work from home as a bookkeeper, so I'm mostly indoors"]]
+  pertinent_negatives:
+    known: No itching, pain, or bleeding of the mole; no other changing moles; no weight loss.
+    evidence:
+      - [mole.3, "It doesn't itch, it doesn't hurt, and it has never bled"]
+      - [appt.3, "No other moles have changed that I've noticed"]
+      - [appt.3, "I haven't lost weight and I feel fine otherwise"]
+  rash_itching_burning_pain_swelling_drainage_scaling_crusting_blistering_ulceration:
+    gap: vague
+    answer: No itching, pain, bleeding, crusting, or ulceration of the mole.
+    evidence: [[photos.1, "Still no itching or bleeding"]]
+  new_changing_bleeding_painful_nonhealing_lesion:
+    known: A changing mole on the left shoulder blade; darker ragged edge that has spread; not painful and never bled.
+    evidence:
+      - [mole.1, "now one edge is darker and looks a bit ragged"]
+      - [photos.1, "the dark edge has spread a little and it's now closer to 8 mm"]
+      - [mole.3, "it has never bled"]
+  acne_rosacea_flares_scarring_hyperpigmentation_treatment_irritation: {gap: missing, answer: "None."}
+  hair_loss_scalp_scaling_scalp_pain_nail_changes_mucosal_lesions: {gap: missing, answer: "None."}
+  systemic_symptoms:
+    known: No weight loss; feels fine otherwise.
+    evidence: [[appt.3, "I haven't lost weight and I feel fine otherwise"]]
+  medication_reaction_symptoms: {gap: missing, answer: "No reactions to any medicine."}
+  sun_tanning_skin_cancer_immunosuppression:
+    known: Blistering sunburns and tanning bed use in the past; no personal skin cancer or biopsy; not on immune-suppressing medicines.
+    evidence:
+      - [mole.5, "at least three blistering sunburns, and I used tanning beds for about two years in college"]
+      - [photos.3, "I'm not on anything that affects my immune system"]
+      - [appt.3, "I've never had a skin biopsy or seen a dermatologist before"]
+  psychosocial_sleep_pain_functional_impact:
+    known: Anxious about the mole and keeps checking it in the mirror.
+    evidence: [[appt.1, "I'm anxious about it and keep checking the mole in the mirror"]]
+  patient_questions_and_goals:
+    known: Wants to know whether the mole needs to be removed and whether she should have all her moles checked every year.
+    evidence: [[appt.1, "Mainly I want to know if it needs to be removed and whether I should get all my moles checked every year"]]
+  conditions_researched_or_ai_suggested: {gap: missing, answer: "She is worried about melanoma because of her father's history; no condition was named in her chats."}
+  patient_reported_measurements_and_results:
+    known: Mole about 7 mm across in July and closer to 8 mm in September; about 30 moles in total.
+    evidence:
+      - [mole.3, "I measured it with a ruler and it's about 7 mm across"]
+      - [photos.1, "it's now closer to 8 mm"]
+      - [appt.3, "I have maybe 30 moles in total"]

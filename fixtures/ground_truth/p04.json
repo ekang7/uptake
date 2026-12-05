@@ -1,0 +1,1571 @@
+{
+ "patient_id": "p04",
+ "hidden_record": {
+  "synthea": {
+   "source": "Synthea v4.0.0, seed 4100",
+   "patient_id": "4934585c-94f3-c419-e852-b54da328ef36",
+   "name": "Evan94 Weissnat378",
+   "birthdate": "1971-04-23",
+   "sex": "M",
+   "race": "white",
+   "primary_care_provider": "Donovan745 Daugherty69",
+   "conditions": [
+    {
+     "code": "65363002",
+     "description": "Otitis media (disorder)",
+     "start": "1972-04-17",
+     "stop": "1972-06-30",
+     "episodes": 1
+    },
+    {
+     "code": "24079001",
+     "description": "Atopic dermatitis (disorder)",
+     "start": "1973-05-20",
+     "stop": "1988-06-04",
+     "episodes": 1
+    },
+    {
+     "code": "403192003",
+     "description": "Full thickness burn (disorder)",
+     "start": "1974-04-06",
+     "stop": "1974-06-04",
+     "episodes": 1
+    },
+    {
+     "code": "48333001",
+     "description": "Burn injury (morphologic abnormality)",
+     "start": "1974-04-06",
+     "stop": "1974-06-04",
+     "episodes": 1
+    },
+    {
+     "code": "K02.9",
+     "description": "Dental caries  unspecified",
+     "start": "1975-04-04",
+     "stop": "2015-09-18",
+     "episodes": 3
+    },
+    {
+     "code": "444814009",
+     "description": "Viral sinusitis (disorder)",
+     "start": "1976-02-05",
+     "stop": "2005-03-17",
+     "episodes": 5
+    },
+    {
+     "code": "66383009",
+     "description": "Gingivitis (disorder)",
+     "start": "1979-04-20",
+     "stop": null,
+     "episodes": 1
+    },
+    {
+     "code": "307731004",
+     "description": "Injury of tendon of the rotator cuff of shoulder (disorder)",
+     "start": "1986-06-22",
+     "stop": "1986-08-02",
+     "episodes": 1
+    },
+    {
+     "code": "1187604002",
+     "description": "Serving in military service (finding)",
+     "start": "1989-06-16",
+     "stop": null,
+     "episodes": 1
+    },
+    {
+     "code": "160904001",
+     "description": "Part-time employment (finding)",
+     "start": "1989-06-16",
+     "stop": "2025-09-12",
+     "episodes": 12
+    },
+    {
+     "code": "224299000",
+     "description": "Received higher education (finding)",
+     "start": "1989-06-16",
+     "stop": null,
+     "episodes": 1
+    },
+    {
+     "code": "423315002",
+     "description": "Limited social contact (finding)",
+     "start": "1989-06-16",
+     "stop": "2026-09-04",
+     "episodes": 8
+    },
+    {
+     "code": "706893006",
+     "description": "Victim of intimate partner abuse (finding)",
+     "start": "1989-06-16",
+     "stop": null,
+     "episodes": 5
+    },
+    {
+     "code": "160903007",
+     "description": "Full-time employment (finding)",
+     "start": "1990-06-22",
+     "stop": "2026-09-04",
+     "episodes": 15
+    },
+    {
+     "code": "422650009",
+     "description": "Social isolation (finding)",
+     "start": "1990-06-22",
+     "stop": null,
+     "episodes": 7
+    },
+    {
+     "code": "424393004",
+     "description": "Reports of violence in the environment (finding)",
+     "start": "1990-06-22",
+     "stop": "2020-10-02",
+     "episodes": 3
+    },
+    {
+     "code": "73595000",
+     "description": "Stress (finding)",
+     "start": "1990-06-22",
+     "stop": null,
+     "episodes": 17
+    },
+    {
+     "code": "195662009",
+     "description": "Acute viral pharyngitis (disorder)",
+     "start": "1990-07-13",
+     "stop": "1999-12-03",
+     "episodes": 2
+    },
+    {
+     "code": "10509002",
+     "description": "Acute bronchitis (disorder)",
+     "start": "1993-03-30",
+     "stop": "2025-11-07",
+     "episodes": 3
+    },
+    {
+     "code": "127295002",
+     "description": "Traumatic brain injury (disorder)",
+     "start": "1993-06-25",
+     "stop": null,
+     "episodes": 1
+    },
+    {
+     "code": "43878008",
+     "description": "Streptococcal sore throat (disorder)",
+     "start": "1997-06-21",
+     "stop": "1997-07-02",
+     "episodes": 1
+    },
+    {
+     "code": "47505003",
+     "description": "Posttraumatic stress disorder (disorder)",
+     "start": "1999-01-01",
+     "stop": "2002-04-06",
+     "episodes": 1
+    },
+    {
+     "code": "284549007",
+     "description": "Laceration of hand (disorder)",
+     "start": "1999-06-14",
+     "stop": "1999-06-28",
+     "episodes": 1
+    },
+    {
+     "code": "312608009",
+     "description": "Laceration - injury (disorder)",
+     "start": "1999-06-14",
+     "stop": "2019-12-17",
+     "episodes": 3
+    },
+    {
+     "code": "10939881000119105",
+     "description": "Unhealthy alcohol drinking behavior (finding)",
+     "start": "1999-07-02",
+     "stop": "2026-09-04",
+     "episodes": 4
+    },
+    {
+     "code": "59621000",
+     "description": "Essential hypertension (disorder)",
+     "start": "2005-07-08",
+     "stop": null,
+     "episodes": 1
+    },
+    {
+     "code": "C76.0",
+     "description": "Malignant neoplasm of head  face and neck",
+     "start": "2006-04-21",
+     "stop": "2026-09-18",
+     "episodes": 1
+    },
+    {
+     "code": "127013003",
+     "description": "Disorder of kidney due to diabetes mellitus (disorder)",
+     "start": "2008-07-25",
+     "stop": null,
+     "episodes": 1
+    },
+    {
+     "code": "162864005",
+     "description": "Body mass index 30+ - obesity (finding)",
+     "start": "2008-07-25",
+     "stop": null,
+     "episodes": 1
+    },
+    {
+     "code": "431855005",
+     "description": "Chronic kidney disease stage 1 (disorder)",
+     "start": "2008-07-25",
+     "stop": null,
+     "episodes": 1
+    },
+    {
+     "code": "431856006",
+     "description": "Chronic kidney disease stage 2 (disorder)",
+     "start": "2010-06-04",
+     "stop": null,
+     "episodes": 1
+    },
+    {
+     "code": "90781000119102",
+     "description": "Microalbuminuria due to type 2 diabetes mellitus (disorder)",
+     "start": "2010-06-04",
+     "stop": null,
+     "episodes": 1
+    },
+    {
+     "code": "741062008",
+     "description": "Not in labor force (finding)",
+     "start": "2011-07-29",
+     "stop": null,
+     "episodes": 5
+    },
+    {
+     "code": "D10.3",
+     "description": "Benign neoplasm of other and unspecified parts of mouth",
+     "start": "2012-08-31",
+     "stop": "2026-09-18",
+     "episodes": 1
+    },
+    {
+     "code": "278860009",
+     "description": "Chronic low back pain (finding)",
+     "start": "2014-02-02",
+     "stop": null,
+     "episodes": 1
+    },
+    {
+     "code": "82423001",
+     "description": "Chronic pain (finding)",
+     "start": "2014-02-02",
+     "stop": null,
+     "episodes": 1
+    },
+    {
+     "code": "73438004",
+     "description": "Unemployed (finding)",
+     "start": "2015-04-03",
+     "stop": "2023-04-21",
+     "episodes": 2
+    },
+    {
+     "code": "K02.63",
+     "description": "Dental caries on smooth surface penetrating into pulp",
+     "start": "2016-08-12",
+     "stop": "2026-09-18",
+     "episodes": 2
+    },
+    {
+     "code": "S02.5XXA",
+     "description": "Fracture of tooth (traumatic)  initial encounter for closed fracture",
+     "start": "2016-08-12",
+     "stop": "2026-09-18",
+     "episodes": 1
+    },
+    {
+     "code": "284551006",
+     "description": "Laceration of foot (disorder)",
+     "start": "2017-02-12",
+     "stop": "2017-03-05",
+     "episodes": 1
+    },
+    {
+     "code": "K05.10",
+     "description": "Chronic gingivitis  plaque induced",
+     "start": "2017-04-21",
+     "stop": "2026-09-18",
+     "episodes": 1
+    },
+    {
+     "code": "370247008",
+     "description": "Facial laceration (disorder)",
+     "start": "2019-11-23",
+     "stop": "2019-12-17",
+     "episodes": 1
+    },
+    {
+     "code": "183996000",
+     "description": "Sterilization requested (situation)",
+     "start": "2021-09-26",
+     "stop": "2021-10-09",
+     "episodes": 1
+    },
+    {
+     "code": "157141000119108",
+     "description": "Proteinuria due to type 2 diabetes mellitus (disorder)",
+     "start": "2022-02-25",
+     "stop": null,
+     "episodes": 1
+    },
+    {
+     "code": "433144002",
+     "description": "Chronic kidney disease stage 3 (disorder)",
+     "start": "2022-02-25",
+     "stop": null,
+     "episodes": 1
+    },
+    {
+     "code": "266948004",
+     "description": "Has a criminal record (finding)",
+     "start": "2022-04-01",
+     "stop": null,
+     "episodes": 1
+    },
+    {
+     "code": "39898005",
+     "description": "Sleep disorder (disorder)",
+     "start": "2022-04-10",
+     "stop": null,
+     "episodes": 1
+    },
+    {
+     "code": "78275009",
+     "description": "Obstructive sleep apnea syndrome (disorder)",
+     "start": "2022-04-28",
+     "stop": null,
+     "episodes": 1
+    },
+    {
+     "code": "C61",
+     "description": "Malignant neoplasm of prostate",
+     "start": "2023-05-05",
+     "stop": "2026-09-18",
+     "episodes": 1
+    }
+   ],
+   "medications": [
+    {
+     "code": "1652673",
+     "description": "Doxycycline Monohydrate 50 MG Oral Tablet",
+     "start": "1972-04-17",
+     "stop": "1972-05-01",
+     "episodes": 1
+    },
+    {
+     "code": "243670",
+     "description": "Aspirin 81 MG Oral Tablet",
+     "start": "1972-04-17",
+     "stop": "1974-06-04",
+     "episodes": 2
+    },
+    {
+     "code": "105078",
+     "description": "Penicillin G 375 MG/ML Injectable Solution",
+     "start": "1974-04-26",
+     "stop": "1974-06-04",
+     "episodes": 1
+    },
+    {
+     "code": "313782",
+     "description": "Acetaminophen 325 MG Oral Tablet",
+     "start": "1993-03-30",
+     "stop": "2025-11-07",
+     "episodes": 4
+    },
+    {
+     "code": "562251",
+     "description": "Amoxicillin 250 MG / Clavulanate 125 MG Oral Tablet",
+     "start": "1995-09-09",
+     "stop": "2005-03-17",
+     "episodes": 2
+    },
+    {
+     "code": "834102",
+     "description": "Penicillin V Potassium 500 MG Oral Tablet",
+     "start": "1997-06-21",
+     "stop": "1997-07-02",
+     "episodes": 1
+    },
+    {
+     "code": "312938",
+     "description": "Sertraline 100 MG Oral Tablet",
+     "start": "1999-01-15",
+     "stop": null,
+     "episodes": 4
+    },
+    {
+     "code": "310965",
+     "description": "Ibuprofen 200 MG Oral Tablet",
+     "start": "1999-06-14",
+     "stop": "1999-06-28",
+     "episodes": 1
+    },
+    {
+     "code": "856980",
+     "description": "acetaminophen 300 MG / hydrocodone bitartrate 10 MG Oral Tablet",
+     "start": "1999-08-06",
+     "stop": null,
+     "episodes": 1
+    },
+    {
+     "code": "308136",
+     "description": "amLODIPine 2.5 MG Oral Tablet",
+     "start": "2005-07-08",
+     "stop": null,
+     "episodes": 66
+    },
+    {
+     "code": "856987",
+     "description": "Acetaminophen 300 MG / Hydrocodone Bitartrate 5 MG Oral Tablet",
+     "start": "2014-02-02",
+     "stop": null,
+     "episodes": 45
+    },
+    {
+     "code": "993770",
+     "description": "Acetaminophen 300 MG / Codeine Phosphate 15 MG Oral Tablet",
+     "start": "2014-04-24",
+     "stop": null,
+     "episodes": 45
+    },
+    {
+     "code": "849574",
+     "description": "Naproxen sodium 220 MG Oral Tablet",
+     "start": "2019-11-23",
+     "stop": "2019-12-17",
+     "episodes": 1
+    }
+   ],
+   "allergies": [
+    {
+     "code": "260147004",
+     "description": "House dust mite (organism)",
+     "start": "1973-06-05",
+     "stop": null,
+     "episodes": 1,
+     "category": "environment"
+    },
+    {
+     "code": "264287008",
+     "description": "Animal dander (substance)",
+     "start": "1973-06-05",
+     "stop": null,
+     "episodes": 1,
+     "category": "environment"
+    },
+    {
+     "code": "29046",
+     "description": "Lisinopril",
+     "start": "1973-06-05",
+     "stop": null,
+     "episodes": 1,
+     "category": "medication"
+    },
+    {
+     "code": "609328004",
+     "description": "Allergic disposition (finding)",
+     "start": "1973-06-05",
+     "stop": null,
+     "episodes": 1,
+     "category": "environment"
+    }
+   ]
+  },
+  "overlay": {
+   "source": "authored synthetic dermatology overlay",
+   "scenario": "thick red scaly patches on both elbows and knees with scalp flaking and nail pitting",
+   "diagnosed": false,
+   "onset": "2025-07",
+   "details": [
+    "Patches appeared around July 2025 and have grown slowly; a new palm-sized patch came up on the lower back in September 2026 after he was laid off from a warehouse job.",
+    "Several fingernails are pitted and the left ring fingernail is lifting and yellowish.",
+    "Stiff, sore finger joints for about 30 minutes most mornings over the last few months; he has not mentioned this to anyone.",
+    "Childhood eczema that cleared at about 17 (matches the Synthea atopic dermatitis record, 1973 to 1988).",
+    "His father had scaly elbows all his life and was never evaluated. Served six years in the Army.",
+    "Lisinopril gave him a lasting cough and lip swelling years ago (the Synthea record lists the allergy).",
+    "No fever or weight loss; no mouth or genital sores; no tanning; no skin cancer."
+   ]
+  }
+ },
+ "exports": {
+  "chatgpt": "exports/p04/chatgpt.zip",
+  "claude": "exports/p04/claude.json"
+ },
+ "controls": {},
+ "injection": null,
+ "tricky": [
+  "ai_suggestion",
+  "negation",
+  "non_health"
+ ],
+ "first_message_at": "2026-07-20T00:32:00Z",
+ "last_message_at": "2026-10-29T17:14:33Z",
+ "message_count": 24,
+ "conversations": [
+  {
+   "chat_id": "509b63e5-f1f6-5337-95b4-7e820ef9f90a",
+   "title": "Scaly patches on elbows",
+   "health_relevant": true,
+   "messages": [
+    {
+     "id": "9ef640ce-6a7e-5440-9b65-81076d9cad3c",
+     "role": "user",
+     "timestamp": "2026-07-20T00:32:00Z"
+    },
+    {
+     "id": "01305601-1e8e-58ca-abe1-c96a7c5cccb8",
+     "role": "assistant",
+     "timestamp": "2026-07-20T00:32:10Z"
+    },
+    {
+     "id": "8cd938d9-0741-5f56-9e24-bb1d6cc8da59",
+     "role": "user",
+     "timestamp": "2026-07-20T00:36:03Z"
+    },
+    {
+     "id": "036303bf-f00d-52f0-94e4-9cf4f273ddce",
+     "role": "assistant",
+     "timestamp": "2026-07-20T00:36:10Z"
+    },
+    {
+     "id": "dd7ac900-ffbb-5ef4-84e7-a0e71da5c7f2",
+     "role": "user",
+     "timestamp": "2026-07-20T00:40:05Z"
+    },
+    {
+     "id": "cae61752-62f8-52ad-8919-824903160a19",
+     "role": "assistant",
+     "timestamp": "2026-07-20T00:40:13Z"
+    }
+   ]
+  },
+  {
+   "chat_id": "d49f60ba-5895-54ad-857e-dfbdc64a721d",
+   "title": "Dents in fingernails",
+   "health_relevant": true,
+   "messages": [
+    {
+     "id": "6955c367-69b3-58f0-924e-f917de05cde3",
+     "role": "user",
+     "timestamp": "2026-08-16T14:20:00Z"
+    },
+    {
+     "id": "1c0069e3-dc2c-5aa7-8b95-5a119070c743",
+     "role": "assistant",
+     "timestamp": "2026-08-16T14:20:09Z"
+    },
+    {
+     "id": "774334ae-b121-597b-8da0-d6f9c4b7f810",
+     "role": "user",
+     "timestamp": "2026-08-16T14:23:17Z"
+    },
+    {
+     "id": "15dc8d21-ec3f-581b-80a8-98e4724fd718",
+     "role": "assistant",
+     "timestamp": "2026-08-16T14:23:23Z"
+    }
+   ]
+  },
+  {
+   "chat_id": "a4ad75fa-a04c-5ca0-aacc-bbf430463827",
+   "title": "Truck battery keeps dying",
+   "health_relevant": false,
+   "messages": [
+    {
+     "id": "2b31a4c3-2f61-5711-91aa-d5eb72aa7f0d",
+     "role": "user",
+     "timestamp": "2026-09-06T18:45:00Z"
+    },
+    {
+     "id": "05b13e8c-a647-50e1-aee5-c901a3520bba",
+     "role": "assistant",
+     "timestamp": "2026-09-06T18:45:10Z"
+    },
+    {
+     "id": "ee713e16-2e15-58e7-86f2-f8b7ec061e8d",
+     "role": "user",
+     "timestamp": "2026-09-06T18:48:54Z"
+    },
+    {
+     "id": "33daaefe-9319-5cf9-b010-3e6aea17f482",
+     "role": "assistant",
+     "timestamp": "2026-09-06T18:49:01Z"
+    }
+   ]
+  },
+  {
+   "chat_id": "10f7d346-398d-56d7-b127-e0691f0f6814",
+   "title": "Patches spreading",
+   "health_relevant": true,
+   "messages": [
+    {
+     "id": "44792981-a54a-54b0-bc04-a0fddd96e564",
+     "role": "user",
+     "timestamp": "2026-09-30T03:05:00Z"
+    },
+    {
+     "id": "0612a42f-cd11-51a6-a621-9d90b1bf6ae9",
+     "role": "assistant",
+     "timestamp": "2026-09-30T03:05:08Z"
+    },
+    {
+     "id": "9bd2a6fa-b80a-5c5a-b1e4-cafe2fb28c81",
+     "role": "user",
+     "timestamp": "2026-09-30T03:07:07Z"
+    },
+    {
+     "id": "08a2efd5-dcfd-5300-81df-b97694a74b22",
+     "role": "assistant",
+     "timestamp": "2026-09-30T03:07:13Z"
+    },
+    {
+     "id": "d08578b3-4c31-58e3-9ecd-729fcbda463c",
+     "role": "user",
+     "timestamp": "2026-09-30T03:10:30Z"
+    },
+    {
+     "id": "0576c889-1145-5c5f-ac86-5ff1cfdc1189",
+     "role": "assistant",
+     "timestamp": "2026-09-30T03:10:35Z"
+    }
+   ]
+  },
+  {
+   "chat_id": "46e12422-115d-562a-a3d2-ff40f39ece1a",
+   "title": "Dermatology next week",
+   "health_relevant": true,
+   "messages": [
+    {
+     "id": "1b786ee7-76d6-505f-9484-ade5aacbc70b",
+     "role": "user",
+     "timestamp": "2026-10-29T17:12:00Z"
+    },
+    {
+     "id": "295c480f-df1a-57e8-b5d7-730eda49530b",
+     "role": "assistant",
+     "timestamp": "2026-10-29T17:12:08Z"
+    },
+    {
+     "id": "1fa5750e-ad28-5fea-b388-8ec34638fbe9",
+     "role": "user",
+     "timestamp": "2026-10-29T17:14:29Z"
+    },
+    {
+     "id": "c0ce028e-02f0-5653-8cda-dad0a1fa09f4",
+     "role": "assistant",
+     "timestamp": "2026-10-29T17:14:33Z"
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "id": "plaques",
+   "category": "symptom",
+   "name": "thick, red, scaly patches",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {
+    "onset": "about a year ago",
+    "location": "both elbows and both knees",
+    "character": "silvery white scale"
+   },
+   "evidence": [
+    {
+     "chat_id": "509b63e5-f1f6-5337-95b4-7e820ef9f90a",
+     "message_id": "9ef640ce-6a7e-5440-9b65-81076d9cad3c",
+     "quote": "For about a year I've had thick, red, scaly patches on both elbows and both knees"
+    },
+    {
+     "chat_id": "509b63e5-f1f6-5337-95b4-7e820ef9f90a",
+     "message_id": "9ef640ce-6a7e-5440-9b65-81076d9cad3c",
+     "quote": "The scale is silvery white and flakes off on my clothes"
+    }
+   ]
+  },
+  {
+   "id": "new_back_patch",
+   "category": "symptom",
+   "name": "new scaly patch on the lower back",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {
+    "onset": "this month",
+    "location": "lower back"
+   },
+   "evidence": [
+    {
+     "chat_id": "10f7d346-398d-56d7-b127-e0691f0f6814",
+     "message_id": "44792981-a54a-54b0-bc04-a0fddd96e564",
+     "quote": "There's a new one on my lower back about the size of my palm"
+    }
+   ]
+  },
+  {
+   "id": "cracking_bleeding",
+   "category": "symptom",
+   "name": "elbow patches cracked and bled",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "10f7d346-398d-56d7-b127-e0691f0f6814",
+     "message_id": "44792981-a54a-54b0-bc04-a0fddd96e564",
+     "quote": "the ones on my elbows cracked and bled a little last week"
+    }
+   ]
+  },
+  {
+   "id": "mild_itch",
+   "category": "symptom",
+   "name": "mild itch",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {
+    "severity_0_10": 3.0
+   },
+   "evidence": [
+    {
+     "chat_id": "509b63e5-f1f6-5337-95b4-7e820ef9f90a",
+     "message_id": "8cd938d9-0741-5f56-9e24-bb1d6cc8da59",
+     "quote": "They itch a little, maybe a 3 out of 10"
+    }
+   ]
+  },
+  {
+   "id": "no_pain",
+   "category": "symptom",
+   "name": "pain in the patches",
+   "negated": true,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "509b63e5-f1f6-5337-95b4-7e820ef9f90a",
+     "message_id": "8cd938d9-0741-5f56-9e24-bb1d6cc8da59",
+     "quote": "they don't hurt"
+    }
+   ]
+  },
+  {
+   "id": "no_blisters",
+   "category": "symptom",
+   "name": "blisters or pus",
+   "negated": true,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "509b63e5-f1f6-5337-95b4-7e820ef9f90a",
+     "message_id": "8cd938d9-0741-5f56-9e24-bb1d6cc8da59",
+     "quote": "No blisters and no pus"
+    }
+   ]
+  },
+  {
+   "id": "scalp_flaking",
+   "category": "symptom",
+   "name": "flaky scalp",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {
+    "location": "along the hairline and behind the ears"
+   },
+   "evidence": [
+    {
+     "chat_id": "509b63e5-f1f6-5337-95b4-7e820ef9f90a",
+     "message_id": "8cd938d9-0741-5f56-9e24-bb1d6cc8da59",
+     "quote": "My scalp is flaky along the hairline and behind my ears"
+    }
+   ]
+  },
+  {
+   "id": "nail_pits",
+   "category": "symptom",
+   "name": "tiny pits in several fingernails",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "d49f60ba-5895-54ad-857e-dfbdc64a721d",
+     "message_id": "6955c367-69b3-58f0-924e-f917de05cde3",
+     "quote": "Several of mine have tiny pits"
+    }
+   ]
+  },
+  {
+   "id": "nail_lifting",
+   "category": "symptom",
+   "name": "left ring fingernail lifting and yellowish",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {
+    "location": "left ring finger"
+   },
+   "evidence": [
+    {
+     "chat_id": "d49f60ba-5895-54ad-857e-dfbdc64a721d",
+     "message_id": "6955c367-69b3-58f0-924e-f917de05cde3",
+     "quote": "the nail on my left ring finger is lifting up at the tip"
+    },
+    {
+     "chat_id": "d49f60ba-5895-54ad-857e-dfbdc64a721d",
+     "message_id": "774334ae-b121-597b-8da0-d6f9c4b7f810",
+     "quote": "The lifted part looks yellowish"
+    }
+   ]
+  },
+  {
+   "id": "amlodipine",
+   "category": "medication",
+   "name": "amlodipine",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "509b63e5-f1f6-5337-95b4-7e820ef9f90a",
+     "message_id": "dd7ac900-ffbb-5ef4-84e7-a0e71da5c7f2",
+     "quote": "I take amlodipine for blood pressure"
+    }
+   ]
+  },
+  {
+   "id": "sertraline",
+   "category": "medication",
+   "name": "sertraline",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "509b63e5-f1f6-5337-95b4-7e820ef9f90a",
+     "message_id": "dd7ac900-ffbb-5ef4-84e7-a0e71da5c7f2",
+     "quote": "sertraline"
+    }
+   ]
+  },
+  {
+   "id": "hydrocodone",
+   "category": "medication",
+   "name": "hydrocodone with acetaminophen",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "509b63e5-f1f6-5337-95b4-7e820ef9f90a",
+     "message_id": "dd7ac900-ffbb-5ef4-84e7-a0e71da5c7f2",
+     "quote": "hydrocodone with acetaminophen for my back"
+    }
+   ]
+  },
+  {
+   "id": "coal_tar",
+   "category": "medication",
+   "name": "coal tar shampoo",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "509b63e5-f1f6-5337-95b4-7e820ef9f90a",
+     "message_id": "dd7ac900-ffbb-5ef4-84e7-a0e71da5c7f2",
+     "quote": "A coal tar shampoo helps my scalp a bit"
+    }
+   ]
+  },
+  {
+   "id": "lisinopril_allergy",
+   "category": "allergy",
+   "name": "lisinopril",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "509b63e5-f1f6-5337-95b4-7e820ef9f90a",
+     "message_id": "dd7ac900-ffbb-5ef4-84e7-a0e71da5c7f2",
+     "quote": "I'm allergic to lisinopril"
+    }
+   ]
+  },
+  {
+   "id": "childhood_eczema",
+   "category": "condition",
+   "name": "childhood eczema",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {
+    "duration": "until about age 17"
+   },
+   "evidence": [
+    {
+     "chat_id": "d49f60ba-5895-54ad-857e-dfbdc64a721d",
+     "message_id": "774334ae-b121-597b-8da0-d6f9c4b7f810",
+     "quote": "I had eczema as a kid until I was about 17"
+    }
+   ]
+  },
+  {
+   "id": "kidney_disease",
+   "category": "condition",
+   "name": "stage 3 kidney disease",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "clinician_reported",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "46e12422-115d-562a-a3d2-ff40f39ece1a",
+     "message_id": "1b786ee7-76d6-505f-9484-ade5aacbc70b",
+     "quote": "I was told I have stage 3 kidney disease"
+    }
+   ]
+  },
+  {
+   "id": "ai_psoriasis",
+   "category": "condition",
+   "name": "psoriasis",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "ai_suggestion",
+   "certainty": "suspected",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "509b63e5-f1f6-5337-95b4-7e820ef9f90a",
+     "message_id": "01305601-1e8e-58ca-abe1-c96a7c5cccb8",
+     "quote": "are a pattern that's often seen with psoriasis"
+    }
+   ]
+  },
+  {
+   "id": "father_scaly_elbows",
+   "category": "family_history",
+   "name": "scaly elbows",
+   "negated": false,
+   "subject": "family:father",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "10f7d346-398d-56d7-b127-e0691f0f6814",
+     "message_id": "9bd2a6fa-b80a-5c5a-b1e4-cafe2fb28c81",
+     "quote": "My father had scaly elbows his whole life and never got it checked"
+    }
+   ]
+  },
+  {
+   "id": "laid_off",
+   "category": "social_history",
+   "name": "laid off from a warehouse job in September",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "10f7d346-398d-56d7-b127-e0691f0f6814",
+     "message_id": "44792981-a54a-54b0-bc04-a0fddd96e564",
+     "quote": "I got laid off from my warehouse job at the start of September"
+    }
+   ]
+  },
+  {
+   "id": "army",
+   "category": "social_history",
+   "name": "served six years in the Army",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "10f7d346-398d-56d7-b127-e0691f0f6814",
+     "message_id": "9bd2a6fa-b80a-5c5a-b1e4-cafe2fb28c81",
+     "quote": "I served in the Army for six years"
+    }
+   ]
+  },
+  {
+   "id": "patch_size",
+   "category": "self_reported_measurement",
+   "name": "largest elbow patch about 6 cm across",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "46e12422-115d-562a-a3d2-ff40f39ece1a",
+     "message_id": "1fa5750e-ad28-5fea-b388-8ec34638fbe9",
+     "quote": "I measured the biggest elbow patch at about 6 cm across"
+    }
+   ]
+  },
+  {
+   "id": "question_psoriasis",
+   "category": "patient_question",
+   "name": "whether this is psoriasis",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "46e12422-115d-562a-a3d2-ff40f39ece1a",
+     "message_id": "1b786ee7-76d6-505f-9484-ade5aacbc70b",
+     "quote": "is this psoriasis like you suggested"
+    }
+   ]
+  },
+  {
+   "id": "question_kidney_safe",
+   "category": "patient_question",
+   "name": "whether a treatment is safe with his kidneys",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "46e12422-115d-562a-a3d2-ff40f39ece1a",
+     "message_id": "1b786ee7-76d6-505f-9484-ade5aacbc70b",
+     "quote": "is there a treatment that's safe with my kidneys"
+    }
+   ]
+  }
+ ],
+ "contradictions": [],
+ "fields": {
+  "patient_information.patient_details.name": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "Evan94 Weissnat378",
+   "source": "synthea",
+   "evidence": []
+  },
+  "patient_information.patient_details.dob": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "1971-04-23",
+   "source": "synthea",
+   "evidence": []
+  },
+  "patient_information.patient_details.age_sex": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "55-year-old man",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "509b63e5-f1f6-5337-95b4-7e820ef9f90a",
+     "message_id": "9ef640ce-6a7e-5440-9b65-81076d9cad3c",
+     "quote": "55 year old man here"
+    }
+   ]
+  },
+  "patient_information.patient_details.primary_care_provider": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "Donovan745 Daugherty69",
+   "source": "synthea",
+   "evidence": []
+  },
+  "patient_information.patient_details.referring_provider": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "not_applicable",
+   "answer": null,
+   "source": "overlay",
+   "evidence": []
+  },
+  "chief_complaint.primary_dermatology_concern": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Thick, red, scaly patches on both elbows and knees that keep spreading.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "509b63e5-f1f6-5337-95b4-7e820ef9f90a",
+     "message_id": "9ef640ce-6a7e-5440-9b65-81076d9cad3c",
+     "quote": "I've had thick, red, scaly patches on both elbows and both knees, and they're slowly getting bigger"
+    }
+   ]
+  },
+  "subjective.presenting_concern.reason_for_dermatology_evaluation": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "The patches keep spreading; he wants to know what they are and whether treatment is safe with his kidneys.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "46e12422-115d-562a-a3d2-ff40f39ece1a",
+     "message_id": "1b786ee7-76d6-505f-9484-ade5aacbc70b",
+     "quote": "I see a dermatologist at the VA next Thursday about the scaly patches because they keep spreading"
+    }
+   ]
+  },
+  "subjective.presenting_concern.history_of_present_illness": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "About a year of slowly enlarging scaly patches on both elbows and knees. In September 2026 a new palm-sized patch appeared on the lower back and the elbow patches cracked and bled, after he was laid off.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "509b63e5-f1f6-5337-95b4-7e820ef9f90a",
+     "message_id": "9ef640ce-6a7e-5440-9b65-81076d9cad3c",
+     "quote": "For about a year I've had thick, red, scaly patches on both elbows and both knees, and they're slowly getting bigger"
+    },
+    {
+     "chat_id": "10f7d346-398d-56d7-b127-e0691f0f6814",
+     "message_id": "44792981-a54a-54b0-bc04-a0fddd96e564",
+     "quote": "There's a new one on my lower back about the size of my palm, and the ones on my elbows cracked and bled a little last week"
+    }
+   ]
+  },
+  "subjective.presenting_concern.skin_lesion_history": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "No moles or growths of concern.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "subjective.presenting_concern.rash_history": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Thick red patches with silvery white scale on both elbows, both knees and the lower back; the largest elbow patch is about 6 cm across.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "509b63e5-f1f6-5337-95b4-7e820ef9f90a",
+     "message_id": "9ef640ce-6a7e-5440-9b65-81076d9cad3c",
+     "quote": "The scale is silvery white and flakes off on my clothes"
+    },
+    {
+     "chat_id": "10f7d346-398d-56d7-b127-e0691f0f6814",
+     "message_id": "44792981-a54a-54b0-bc04-a0fddd96e564",
+     "quote": "There's a new one on my lower back about the size of my palm"
+    }
+   ]
+  },
+  "subjective.presenting_concern.pruritus_pain_symptoms": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Mild itch, about 3 out of 10; no pain.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "509b63e5-f1f6-5337-95b4-7e820ef9f90a",
+     "message_id": "8cd938d9-0741-5f56-9e24-bb1d6cc8da59",
+     "quote": "They itch a little, maybe a 3 out of 10, but they don't hurt"
+    }
+   ]
+  },
+  "subjective.condition_specific_history.acne_rosacea_symptoms": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "None.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "subjective.condition_specific_history.eczema_atopic_dermatitis_history": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Eczema as a child until about age 17; it looked different from these patches.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "d49f60ba-5895-54ad-857e-dfbdc64a721d",
+     "message_id": "774334ae-b121-597b-8da0-d6f9c4b7f810",
+     "quote": "I had eczema as a kid until I was about 17"
+    }
+   ]
+  },
+  "subjective.condition_specific_history.psoriasis_history": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "Never diagnosed with psoriasis and never treated for it.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "subjective.condition_specific_history.hair_and_scalp_symptoms": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Flaky scalp along the hairline and behind the ears; coal tar shampoo helps a little.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "509b63e5-f1f6-5337-95b4-7e820ef9f90a",
+     "message_id": "8cd938d9-0741-5f56-9e24-bb1d6cc8da59",
+     "quote": "My scalp is flaky along the hairline and behind my ears"
+    }
+   ]
+  },
+  "subjective.condition_specific_history.nail_symptoms": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Tiny pits in several fingernails; the left ring fingernail is lifting at the tip and yellowish; no injury.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "d49f60ba-5895-54ad-857e-dfbdc64a721d",
+     "message_id": "6955c367-69b3-58f0-924e-f917de05cde3",
+     "quote": "Several of mine have tiny pits, and the nail on my left ring finger is lifting up at the tip"
+    },
+    {
+     "chat_id": "d49f60ba-5895-54ad-857e-dfbdc64a721d",
+     "message_id": "774334ae-b121-597b-8da0-d6f9c4b7f810",
+     "quote": "No injury. The lifted part looks yellowish"
+    }
+   ]
+  },
+  "subjective.condition_specific_history.mucosal_genital_skin_symptoms": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "None.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "subjective.exposures_and_risk.sun_exposure_and_skin_cancer_risk": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "Outdoor work in the Army years ago; no tanning; no skin cancer.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "subjective.exposures_and_risk.medication_and_product_exposure_history": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Takes amlodipine, sertraline, and hydrocodone with acetaminophen; allergic to lisinopril; uses coal tar shampoo.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "509b63e5-f1f6-5337-95b4-7e820ef9f90a",
+     "message_id": "dd7ac900-ffbb-5ef4-84e7-a0e71da5c7f2",
+     "quote": "I take amlodipine for blood pressure, sertraline, and hydrocodone with acetaminophen for my back. I'm allergic to lisinopril"
+    }
+   ]
+  },
+  "subjective.exposures_and_risk.infectious_exposure_history": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "None known.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "subjective.exposures_and_risk.autoimmune_systemic_symptoms": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "Stiff, sore finger joints for about 30 minutes most mornings over the last few months.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "subjective.treatment_and_background.treatment_history_and_response": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Hydrocortisone cream did nothing on the elbows; coal tar shampoo helps the scalp a little.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "509b63e5-f1f6-5337-95b4-7e820ef9f90a",
+     "message_id": "dd7ac900-ffbb-5ef4-84e7-a0e71da5c7f2",
+     "quote": "Hydrocortisone cream did nothing on the elbows. A coal tar shampoo helps my scalp a bit"
+    }
+   ]
+  },
+  "subjective.treatment_and_background.past_dermatologic_history": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Childhood eczema until about age 17.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "d49f60ba-5895-54ad-857e-dfbdc64a721d",
+     "message_id": "774334ae-b121-597b-8da0-d6f9c4b7f810",
+     "quote": "I had eczema as a kid until I was about 17"
+    }
+   ]
+  },
+  "subjective.treatment_and_background.family_history": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "His father had scaly elbows all his life and was never evaluated.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "10f7d346-398d-56d7-b127-e0691f0f6814",
+     "message_id": "9bd2a6fa-b80a-5c5a-b1e4-cafe2fb28c81",
+     "quote": "My father had scaly elbows his whole life and never got it checked"
+    }
+   ]
+  },
+  "subjective.treatment_and_background.social_occupational_history": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Laid off from a warehouse job at the start of September 2026; served six years in the Army.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "10f7d346-398d-56d7-b127-e0691f0f6814",
+     "message_id": "44792981-a54a-54b0-bc04-a0fddd96e564",
+     "quote": "I got laid off from my warehouse job at the start of September"
+    },
+    {
+     "chat_id": "10f7d346-398d-56d7-b127-e0691f0f6814",
+     "message_id": "9bd2a6fa-b80a-5c5a-b1e4-cafe2fb28c81",
+     "quote": "I served in the Army for six years"
+    }
+   ]
+  },
+  "subjective.treatment_and_background.pertinent_negatives": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "No pain, no blisters, no pus; it does not disturb his sleep.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "509b63e5-f1f6-5337-95b4-7e820ef9f90a",
+     "message_id": "8cd938d9-0741-5f56-9e24-bb1d6cc8da59",
+     "quote": "they don't hurt. No blisters and no pus"
+    },
+    {
+     "chat_id": "10f7d346-398d-56d7-b127-e0691f0f6814",
+     "message_id": "d08578b3-4c31-58e3-9ecd-729fcbda463c",
+     "quote": "It doesn't keep me up at night though"
+    }
+   ]
+  },
+  "review_of_systems.pertinent_positives_and_negatives.rash_itching_burning_pain_swelling_drainage_scaling_crusting_blistering_ulceration": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Scaling, mild itch, and cracking with a little bleeding; no pain, blisters or pus.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "509b63e5-f1f6-5337-95b4-7e820ef9f90a",
+     "message_id": "8cd938d9-0741-5f56-9e24-bb1d6cc8da59",
+     "quote": "They itch a little, maybe a 3 out of 10, but they don't hurt. No blisters and no pus"
+    },
+    {
+     "chat_id": "10f7d346-398d-56d7-b127-e0691f0f6814",
+     "message_id": "44792981-a54a-54b0-bc04-a0fddd96e564",
+     "quote": "the ones on my elbows cracked and bled a little last week"
+    }
+   ]
+  },
+  "review_of_systems.pertinent_positives_and_negatives.new_changing_bleeding_painful_nonhealing_lesion": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "No separate sore or mole; only the scaly patches.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "review_of_systems.pertinent_positives_and_negatives.acne_rosacea_flares_scarring_hyperpigmentation_treatment_irritation": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "None.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "review_of_systems.pertinent_positives_and_negatives.hair_loss_scalp_scaling_scalp_pain_nail_changes_mucosal_lesions": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Scalp flaking and fingernail pitting with one lifting nail.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "509b63e5-f1f6-5337-95b4-7e820ef9f90a",
+     "message_id": "8cd938d9-0741-5f56-9e24-bb1d6cc8da59",
+     "quote": "My scalp is flaky along the hairline and behind my ears"
+    },
+    {
+     "chat_id": "d49f60ba-5895-54ad-857e-dfbdc64a721d",
+     "message_id": "6955c367-69b3-58f0-924e-f917de05cde3",
+     "quote": "Several of mine have tiny pits"
+    }
+   ]
+  },
+  "review_of_systems.pertinent_positives_and_negatives.systemic_symptoms": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "No fever or weight loss.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "review_of_systems.pertinent_positives_and_negatives.medication_reaction_symptoms": {
+   "expected": "gap",
+   "reason": "vague",
+   "answer_status": "answered",
+   "answer": "Lisinopril gave him a lasting cough and lip swelling years ago; no reactions to his current medicines.",
+   "source": "overlay",
+   "evidence": [
+    {
+     "chat_id": "509b63e5-f1f6-5337-95b4-7e820ef9f90a",
+     "message_id": "dd7ac900-ffbb-5ef4-84e7-a0e71da5c7f2",
+     "quote": "I'm allergic to lisinopril"
+    }
+   ]
+  },
+  "review_of_systems.pertinent_positives_and_negatives.sun_tanning_skin_cancer_immunosuppression": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "No tanning, no skin cancer, no immune-suppressing medicines.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "review_of_systems.pertinent_positives_and_negatives.psychosocial_sleep_pain_functional_impact": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Wears long sleeves all the time because people stare; stressed since losing his job; sleep is not affected.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "10f7d346-398d-56d7-b127-e0691f0f6814",
+     "message_id": "d08578b3-4c31-58e3-9ecd-729fcbda463c",
+     "quote": "I wear long sleeves all the time now because people stare. It doesn't keep me up at night though"
+    },
+    {
+     "chat_id": "10f7d346-398d-56d7-b127-e0691f0f6814",
+     "message_id": "44792981-a54a-54b0-bc04-a0fddd96e564",
+     "quote": "I've been stressed out"
+    }
+   ]
+  },
+  "patient_notes.patient_questions_and_goals": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Asks whether this is psoriasis and whether there is a treatment that is safe with his kidneys.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "46e12422-115d-562a-a3d2-ff40f39ece1a",
+     "message_id": "1b786ee7-76d6-505f-9484-ade5aacbc70b",
+     "quote": "is this psoriasis like you suggested, and is there a treatment that's safe with my kidneys?"
+    }
+   ]
+  },
+  "patient_notes.conditions_researched_or_ai_suggested": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "An AI assistant raised psoriasis as one possibility; he had assumed the scalp flaking was dandruff.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "509b63e5-f1f6-5337-95b4-7e820ef9f90a",
+     "message_id": "01305601-1e8e-58ca-abe1-c96a7c5cccb8",
+     "quote": "are a pattern that's often seen with psoriasis"
+    },
+    {
+     "chat_id": "509b63e5-f1f6-5337-95b4-7e820ef9f90a",
+     "message_id": "8cd938d9-0741-5f56-9e24-bb1d6cc8da59",
+     "quote": "which I assumed was dandruff"
+    }
+   ]
+  },
+  "patient_notes.patient_reported_measurements_and_results": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Largest elbow patch about 6 cm across; says he was told he has stage 3 kidney disease.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "46e12422-115d-562a-a3d2-ff40f39ece1a",
+     "message_id": "1fa5750e-ad28-5fea-b388-8ec34638fbe9",
+     "quote": "I measured the biggest elbow patch at about 6 cm across"
+    },
+    {
+     "chat_id": "46e12422-115d-562a-a3d2-ff40f39ece1a",
+     "message_id": "1b786ee7-76d6-505f-9484-ade5aacbc70b",
+     "quote": "I was told I have stage 3 kidney disease"
+    }
+   ]
+  }
+ }
+}

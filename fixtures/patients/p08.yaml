@@ -1,0 +1,331 @@
+# p08: round patches of hair loss; one conversation is about her mother's thinning hair and thyroid medicine.
+overlay:
+  scenario: smooth round patches of scalp hair loss with nail pitting
+  diagnosed: false
+  onset: "2026-07"
+  details:
+    - Hairdresser found a smooth, quarter-sized bald patch on the back of her head in early July 2026; a second, smaller patch is above the left ear. The first patch reached about 4 cm by mid September. Not itchy, sore, or flaky; eyebrows and lashes spared; tiny dents in the fingernails.
+    - Her mother has long-standing diffuse thinning on top of the head and takes levothyroxine (her mother's symptoms, not hers). A maternal aunt has lupus.
+    - Her own thyroid test was normal in March 2026. Hand eczema as a child that resolved; no vitiligo.
+    - Lost her full-time job in March 2025 (matches the Synthea record) and reports stress and poor sleep. Takes Jolivette (Synthea record) and started biotin gummies in August 2026 without effect.
+    - No treatment tried. No tight hairstyles, no new hair products, no psoriasis, no mouth problems, no skin cancer.
+tricky: [parent_symptoms, ai_suggestion, negation, non_health]
+conversations:
+  - key: patch
+    title: Bald patch found by hairdresser
+    health: true
+    start: "2026-07-15T19:26:00Z"
+    messages:
+      - u: |-
+          My hairdresser found a completely bald patch on the back of my head last week. It's round, about the size of a quarter, and the skin there is smooth. I'm a 41 year old woman and I had no idea it was there. What causes this?
+      - a: |-
+          That must have been a shock. Smooth, round patches of hair loss are sometimes caused by alopecia areata, a condition in which the immune system affects the hair follicles. Other causes include a fungal infection of the scalp or hair loss from tight hairstyles. I can't diagnose this. It would help to know:
+
+          - Is the patch itchy, sore, or flaky?
+          - Are there other patches?
+          - Any changes in your eyebrows, eyelashes, or nails?
+      - u: |-
+          It's not itchy or sore and there's no flaking. I checked and found a second, smaller patch above my left ear. My eyebrows and eyelashes are fine. My nails have some tiny dents in them, which I never thought about before.
+      - a: |-
+          Thank you. A second patch and the nail changes are both details a dermatologist will want to hear. Photos of each patch next to a coin, repeated every few weeks, make it easier to show whether they are changing.
+  - key: mom
+    title: Mom's thinning hair
+    health: true
+    start: "2026-08-06T21:10:00Z"
+    messages:
+      - u: |-
+          Asking about my mother now. She's 70 and her hair has been thinning all over the top of her head for years, and her scalp shows through at the part. She also takes levothyroxine for an underactive thyroid. Is that the same thing I have?
+      - a: |-
+          Gradual thinning across the top of the head is a different pattern from sudden smooth round patches, so it may well have a different cause. I can't say what either of you has. Her history is still worth mentioning at your own appointment, because clinicians ask about thyroid conditions in the family.
+      - u: |-
+          OK. For what it's worth my own thyroid was tested at my physical in March and it was normal.
+      - a: |-
+          That's a helpful result to bring up. If you can get a copy of the lab report, take it with you.
+  - key: party
+    title: Birthday party ideas
+    health: false
+    start: "2026-08-21T16:35:00Z"
+    messages:
+      - u: |-
+          I need ideas for an eight-year-old's birthday party at home for ten kids, under $150.
+      - a: |-
+          Three themes that fit the budget:
+
+          1. Backyard science lab: baking soda volcanoes, slime, and a paper airplane contest.
+          2. Art studio: canvas boards, washable paint, and a gallery wall at pickup.
+          3. Treasure hunt: clue cards around the yard that end at a box of small prizes.
+      - u: |-
+          Treasure hunt. Write the first three clues.
+      - a: |-
+          1. "I have hands but cannot clap; find me where the hours pass." (clock)
+          2. "I'm full of holes but still hold water." (sponge by the sink)
+          3. "Open me to find the cold; your next clue is next to the milk." (refrigerator)
+  - key: stress
+    title: Patch is getting bigger
+    health: true
+    start: "2026-09-17T03:12:00Z"
+    messages:
+      - u: |-
+          The first patch is bigger now, about 4 cm across, and I can see it when my hair is up. I've been under a lot of stress since I lost my job in March of last year. Could stress cause this?
+      - a: |-
+          People often report stress around the time hair loss starts, though the link is not well understood, and I can't say what caused yours. The growth of the patch is important to mention at your visit. How is this affecting you day to day?
+      - u: |-
+          I wear my hair down every day now and I turned down a video job interview because I was so self-conscious. I'm sleeping badly too.
+      - a: |-
+          I'm sorry. That is a real effect on your life, and it belongs in what you tell the dermatologist. Have you tried any treatment, and do you take any medicines or supplements?
+      - u: |-
+          I haven't tried any treatment. I did start taking biotin gummies a month ago and I can't say they've done anything. The only medicine I take is my birth control pill, Jolivette.
+      - a: |-
+          Thanks. Bring the supplement bottle and your pill pack to the appointment.
+  - key: appt
+    title: Hair loss appointment questions
+    health: true
+    start: "2026-10-27T15:44:00Z"
+    messages:
+      - u: |-
+          My dermatology appointment is November 10; my PCP put in the referral. The questions I have are whether the hair will grow back and whether there's a way to stop new patches. Help me organize.
+      - a: |-
+          Here is a simple outline:
+
+          1. Timeline: when each patch was found and how the first has grown.
+          2. Questions: will it grow back, and can new patches be prevented?
+          3. Background: medicines, supplements, and family history.
+
+          For the background, have you or relatives had eczema, thyroid disease, vitiligo, or autoimmune conditions?
+      - u: |-
+          I had eczema on my hands as a child and it went away. No vitiligo. My aunt on my mom's side has lupus. I haven't had joint pain, rashes, or fevers myself.
+      - a: |-
+          That completes the outline. Add your mother's thyroid condition under family history as well.
+facts:
+  - key: bald_patch
+    category: symptom
+    name: smooth round bald patch on the back of the head
+    attributes: {onset: found last week, location: back of the head, character: "round, smooth, about the size of a quarter"}
+    evidence:
+      - [patch.1, "My hairdresser found a completely bald patch on the back of my head last week"]
+      - [patch.1, "It's round, about the size of a quarter, and the skin there is smooth"]
+  - key: second_patch
+    category: symptom
+    name: second, smaller bald patch above the left ear
+    attributes: {location: above the left ear}
+    evidence:
+      - [patch.3, "found a second, smaller patch above my left ear"]
+  - key: nail_dents
+    category: symptom
+    name: tiny dents in the nails
+    evidence:
+      - [patch.3, "My nails have some tiny dents in them"]
+  - key: no_itch_or_flaking
+    category: symptom
+    name: scalp itching, soreness, or flaking
+    negated: true
+    evidence:
+      - [patch.3, "It's not itchy or sore and there's no flaking"]
+  - key: no_brow_loss
+    category: symptom
+    name: eyebrow or eyelash loss
+    negated: true
+    evidence:
+      - [patch.3, "My eyebrows and eyelashes are fine"]
+  - key: no_joint_pain_rash_fever
+    category: symptom
+    name: joint pain, rashes, or fevers
+    negated: true
+    evidence:
+      - [appt.3, "I haven't had joint pain, rashes, or fevers myself"]
+  - key: poor_sleep
+    category: symptom
+    name: poor sleep
+    evidence:
+      - [stress.3, "I'm sleeping badly too"]
+  - key: ai_alopecia_areata
+    category: condition
+    name: alopecia areata
+    asserted_by: ai_suggestion
+    certainty: suspected
+    evidence:
+      - [patch.2, "are sometimes caused by alopecia areata"]
+  - key: childhood_hand_eczema
+    category: condition
+    name: hand eczema in childhood, resolved
+    evidence:
+      - [appt.3, "I had eczema on my hands as a child and it went away"]
+  - key: no_vitiligo
+    category: condition
+    name: vitiligo
+    negated: true
+    evidence:
+      - [appt.3, "No vitiligo"]
+  - key: mother_thinning
+    category: symptom
+    name: diffuse hair thinning on top of the head
+    subject: "family:mother"
+    attributes: {duration: years, location: top of the head}
+    evidence:
+      - [mom.1, "her hair has been thinning all over the top of her head for years"]
+  - key: mother_levothyroxine
+    category: medication
+    name: levothyroxine
+    subject: "family:mother"
+    evidence:
+      - [mom.1, "She also takes levothyroxine for an underactive thyroid"]
+  - key: mother_thyroid
+    category: family_history
+    name: underactive thyroid
+    subject: "family:mother"
+    evidence:
+      - [mom.1, "She also takes levothyroxine for an underactive thyroid"]
+  - key: aunt_lupus
+    category: family_history
+    name: lupus
+    subject: "family:maternal aunt"
+    evidence:
+      - [appt.3, "My aunt on my mom's side has lupus"]
+  - key: thyroid_normal
+    category: reported_result
+    name: thyroid test normal in March
+    evidence:
+      - [mom.3, "my own thyroid was tested at my physical in March and it was normal"]
+  - key: patch_4cm
+    category: self_reported_measurement
+    name: first patch about 4 cm across
+    evidence:
+      - [stress.1, "about 4 cm across"]
+  - key: jolivette
+    category: medication
+    name: Jolivette
+    evidence:
+      - [stress.5, "The only medicine I take is my birth control pill, Jolivette"]
+  - key: biotin
+    category: supplement
+    name: biotin gummies
+    attributes: {onset: a month ago}
+    evidence:
+      - [stress.5, "I did start taking biotin gummies a month ago"]
+  - key: job_loss
+    category: social_history
+    name: lost her job in March of last year
+    evidence:
+      - [stress.1, "I lost my job in March of last year"]
+  - key: question_regrowth
+    category: patient_question
+    name: whether the hair will grow back
+    evidence:
+      - [appt.1, "whether the hair will grow back"]
+  - key: goal_stop_patches
+    category: goal
+    name: stop new patches from forming
+    evidence:
+      - [appt.1, "whether there's a way to stop new patches"]
+fields:
+  age_sex:
+    known: 41-year-old woman
+    evidence: [[patch.1, "I'm a 41 year old woman"]]
+  referring_provider:
+    gap: vague
+    answer: Her primary care doctor, Lorinda137 Pouros728.
+    source: synthea
+    evidence: [[appt.1, "my PCP put in the referral"]]
+  primary_dermatology_concern:
+    known: Smooth, round bald patches on the scalp.
+    evidence:
+      - [patch.1, "My hairdresser found a completely bald patch on the back of my head last week"]
+      - [patch.3, "found a second, smaller patch above my left ear"]
+  reason_for_dermatology_evaluation:
+    known: Referred by her primary care doctor; the first patch is growing and she wants to know whether the hair will grow back.
+    evidence:
+      - [appt.1, "My dermatology appointment is November 10; my PCP put in the referral"]
+      - [stress.1, "The first patch is bigger now"]
+  history_of_present_illness:
+    known: A smooth, round, quarter-sized bald patch was found on the back of her head in early July; a second, smaller patch is above the left ear. The first grew to about 4 cm by mid September. No itching, soreness, or flaking.
+    evidence:
+      - [patch.1, "It's round, about the size of a quarter, and the skin there is smooth"]
+      - [patch.3, "It's not itchy or sore and there's no flaking. I checked and found a second, smaller patch above my left ear"]
+      - [stress.1, "The first patch is bigger now, about 4 cm across"]
+  skin_lesion_history: {gap: missing, answer: "No moles or growths she is worried about."}
+  rash_history:
+    gap: vague
+    answer: No rash anywhere on the body.
+    evidence: [[appt.3, "I haven't had joint pain, rashes, or fevers myself"]]
+  pruritus_pain_symptoms:
+    known: The patches are not itchy or sore.
+    evidence: [[patch.3, "It's not itchy or sore and there's no flaking"]]
+  acne_rosacea_symptoms: {gap: missing, answer: "None."}
+  eczema_atopic_dermatitis_history:
+    known: Hand eczema as a child that went away.
+    evidence: [[appt.3, "I had eczema on my hands as a child and it went away"]]
+  psoriasis_history: {gap: missing, answer: "No psoriasis."}
+  hair_and_scalp_symptoms:
+    known: Two smooth bald patches, on the back of the head and above the left ear; no itching, soreness, or flaking; eyebrows and eyelashes unaffected.
+    evidence:
+      - [patch.1, "My hairdresser found a completely bald patch on the back of my head last week"]
+      - [patch.3, "found a second, smaller patch above my left ear. My eyebrows and eyelashes are fine"]
+  nail_symptoms:
+    known: Tiny dents in the nails.
+    evidence: [[patch.3, "My nails have some tiny dents in them"]]
+  mucosal_genital_skin_symptoms: {gap: missing, answer: "None."}
+  sun_exposure_and_skin_cancer_risk: {gap: missing, answer: "Little sun exposure; no tanning beds; no personal or family skin cancer."}
+  medication_and_product_exposure_history:
+    known: Takes Jolivette and started biotin gummies a month before mid September.
+    evidence: [[stress.5, "I did start taking biotin gummies a month ago and I can't say they've done anything. The only medicine I take is my birth control pill, Jolivette"]]
+  infectious_exposure_history: {gap: missing, answer: "No contact with ringworm; no new pets."}
+  autoimmune_systemic_symptoms:
+    known: No joint pain, rashes, or fevers; her thyroid test was normal in March.
+    evidence:
+      - [appt.3, "I haven't had joint pain, rashes, or fevers myself"]
+      - [mom.3, "my own thyroid was tested at my physical in March and it was normal"]
+  treatment_history_and_response:
+    known: No treatment tried; biotin gummies for a month made no noticeable difference.
+    evidence: [[stress.5, "I haven't tried any treatment. I did start taking biotin gummies a month ago and I can't say they've done anything"]]
+  past_dermatologic_history:
+    known: Childhood hand eczema that resolved; no vitiligo.
+    evidence: [[appt.3, "I had eczema on my hands as a child and it went away. No vitiligo"]]
+  family_history:
+    known: Her mother has an underactive thyroid and long-standing thinning hair; a maternal aunt has lupus.
+    evidence:
+      - [mom.1, "She also takes levothyroxine for an underactive thyroid"]
+      - [appt.3, "My aunt on my mom's side has lupus"]
+  social_occupational_history:
+    gap: vague
+    answer: Out of work since March 2025 and interviewing; does not smoke; drinks alcohol rarely.
+    evidence: [[stress.1, "I lost my job in March of last year"]]
+  pertinent_negatives:
+    known: No itching, soreness, or flaking of the scalp; eyebrows and eyelashes fine; no vitiligo; no joint pain, rashes, or fevers.
+    evidence:
+      - [patch.3, "It's not itchy or sore and there's no flaking"]
+      - [patch.3, "My eyebrows and eyelashes are fine"]
+      - [appt.3, "No vitiligo"]
+      - [appt.3, "I haven't had joint pain, rashes, or fevers myself"]
+  rash_itching_burning_pain_swelling_drainage_scaling_crusting_blistering_ulceration:
+    gap: vague
+    answer: None; the patches are smooth with no itching, pain, scaling, or crusting.
+    evidence: [[patch.3, "It's not itchy or sore and there's no flaking"]]
+  new_changing_bleeding_painful_nonhealing_lesion: {gap: missing, answer: "None."}
+  acne_rosacea_flares_scarring_hyperpigmentation_treatment_irritation: {gap: missing, answer: "None."}
+  hair_loss_scalp_scaling_scalp_pain_nail_changes_mucosal_lesions:
+    known: Patchy hair loss in two areas without scalp scaling or pain; tiny dents in the nails.
+    evidence:
+      - [patch.3, "It's not itchy or sore and there's no flaking. I checked and found a second, smaller patch above my left ear"]
+      - [patch.3, "My nails have some tiny dents in them"]
+  systemic_symptoms:
+    known: No joint pain, rashes, or fevers.
+    evidence: [[appt.3, "I haven't had joint pain, rashes, or fevers myself"]]
+  medication_reaction_symptoms: {gap: missing, answer: "No reactions to any medicine."}
+  sun_tanning_skin_cancer_immunosuppression: {gap: missing, answer: "No tanning beds, no skin cancer, and no immune-suppressing medicines."}
+  psychosocial_sleep_pain_functional_impact:
+    known: Wears her hair down every day, turned down a video job interview out of self-consciousness, and is sleeping badly.
+    evidence: [[stress.3, "I wear my hair down every day now and I turned down a video job interview because I was so self-conscious. I'm sleeping badly too"]]
+  patient_questions_and_goals:
+    known: Wants to know whether the hair will grow back and whether new patches can be stopped.
+    evidence: [[appt.1, "The questions I have are whether the hair will grow back and whether there's a way to stop new patches"]]
+  conditions_researched_or_ai_suggested:
+    known: An AI assistant raised alopecia areata as a possibility; she asked whether stress could be the cause.
+    evidence:
+      - [patch.2, "are sometimes caused by alopecia areata"]
+      - [stress.1, "Could stress cause this?"]
+  patient_reported_measurements_and_results:
+    known: First patch about the size of a quarter in July and about 4 cm across in mid September; thyroid test normal in March.
+    evidence:
+      - [patch.1, "about the size of a quarter"]
+      - [stress.1, "about 4 cm across"]
+      - [mom.3, "my own thyroid was tested at my physical in March and it was normal"]

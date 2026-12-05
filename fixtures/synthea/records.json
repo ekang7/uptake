@@ -1,0 +1,3211 @@
+{
+ "p01": {
+  "patient_id": "50db3e66-6f79-ac0c-79cb-ffc31337511c",
+  "name": "Silvana620 Goldner995",
+  "birthdate": "1985-01-05",
+  "sex": "F",
+  "race": "white",
+  "primary_care_provider": "Justin359 Hayes766",
+  "conditions": [
+   {
+    "code": "10509002",
+    "description": "Acute bronchitis (disorder)",
+    "start": "1987-12-19",
+    "stop": "2025-07-05",
+    "episodes": 6
+   },
+   {
+    "code": "444814009",
+    "description": "Viral sinusitis (disorder)",
+    "start": "1990-02-14",
+    "stop": "2010-05-30",
+    "episodes": 8
+   },
+   {
+    "code": "43878008",
+    "description": "Streptococcal sore throat (disorder)",
+    "start": "1990-05-26",
+    "stop": "1990-06-03",
+    "episodes": 1
+   },
+   {
+    "code": "125605004",
+    "description": "Fracture of bone (disorder)",
+    "start": "1998-05-18",
+    "stop": "1998-08-29",
+    "episodes": 1
+   },
+   {
+    "code": "16114001",
+    "description": "Fracture of ankle (disorder)",
+    "start": "1998-05-18",
+    "stop": "1998-08-29",
+    "episodes": 1
+   },
+   {
+    "code": "160968000",
+    "description": "Risk activity involvement (finding)",
+    "start": "1999-02-06",
+    "stop": "2001-02-17",
+    "episodes": 1
+   },
+   {
+    "code": "5689008",
+    "description": "Chronic periodontitis",
+    "start": "2000-02-26",
+    "stop": "2025-07-05",
+    "episodes": 1
+   },
+   {
+    "code": "307426000",
+    "description": "Acute infective cystitis (disorder)",
+    "start": "2000-10-04",
+    "stop": "2000-10-05",
+    "episodes": 1
+   },
+   {
+    "code": "66383009",
+    "description": "Gingivitis (disorder)",
+    "start": "2001-02-17",
+    "stop": "2025-07-05",
+    "episodes": 5
+   },
+   {
+    "code": "224299000",
+    "description": "Received higher education (finding)",
+    "start": "2003-03-01",
+    "stop": null,
+    "episodes": 1
+   },
+   {
+    "code": "422650009",
+    "description": "Social isolation (finding)",
+    "start": "2003-03-01",
+    "stop": "2015-11-28",
+    "episodes": 2
+   },
+   {
+    "code": "706893006",
+    "description": "Victim of intimate partner abuse (finding)",
+    "start": "2003-03-01",
+    "stop": "2004-03-06",
+    "episodes": 1
+   },
+   {
+    "code": "73595000",
+    "description": "Stress (finding)",
+    "start": "2003-03-01",
+    "stop": null,
+    "episodes": 7
+   },
+   {
+    "code": "741062008",
+    "description": "Not in labor force (finding)",
+    "start": "2003-03-01",
+    "stop": "2019-12-21",
+    "episodes": 3
+   },
+   {
+    "code": "160903007",
+    "description": "Full-time employment (finding)",
+    "start": "2004-03-06",
+    "stop": "2026-01-24",
+    "episodes": 5
+   },
+   {
+    "code": "72892002",
+    "description": "Normal pregnancy (finding)",
+    "start": "2007-09-15",
+    "stop": "2020-01-11",
+    "episodes": 5
+   },
+   {
+    "code": "423315002",
+    "description": "Limited social contact (finding)",
+    "start": "2011-10-29",
+    "stop": "2012-11-10",
+    "episodes": 1
+   },
+   {
+    "code": "59621000",
+    "description": "Essential hypertension (disorder)",
+    "start": "2011-10-29",
+    "stop": null,
+    "episodes": 1
+   },
+   {
+    "code": "361055000",
+    "description": "Misuses drugs (finding)",
+    "start": "2012-11-10",
+    "stop": "2015-11-28",
+    "episodes": 1
+   },
+   {
+    "code": "10939881000119105",
+    "description": "Unhealthy alcohol drinking behavior (finding)",
+    "start": "2013-11-16",
+    "stop": "2018-12-15",
+    "episodes": 1
+   },
+   {
+    "code": "160904001",
+    "description": "Part-time employment (finding)",
+    "start": "2013-11-16",
+    "stop": null,
+    "episodes": 2
+   },
+   {
+    "code": "398254007",
+    "description": "Pre-eclampsia (disorder)",
+    "start": "2016-11-12",
+    "stop": "2017-01-07",
+    "episodes": 1
+   },
+   {
+    "code": "19169002",
+    "description": "Miscarriage in first trimester (disorder)",
+    "start": "2017-07-01",
+    "stop": "2017-07-20",
+    "episodes": 1
+   },
+   {
+    "code": "79586000",
+    "description": "Tubal pregnancy (disorder)",
+    "start": "2017-07-01",
+    "stop": "2017-07-20",
+    "episodes": 1
+   },
+   {
+    "code": "161744009",
+    "description": "Past pregnancy history of miscarriage (situation)",
+    "start": "2017-07-20",
+    "stop": null,
+    "episodes": 1
+   },
+   {
+    "code": "162864005",
+    "description": "Body mass index 30+ - obesity (finding)",
+    "start": "2019-12-21",
+    "stop": null,
+    "episodes": 1
+   },
+   {
+    "code": "424393004",
+    "description": "Reports of violence in the environment (finding)",
+    "start": "2019-12-21",
+    "stop": "2020-12-26",
+    "episodes": 1
+   },
+   {
+    "code": "195662009",
+    "description": "Acute viral pharyngitis (disorder)",
+    "start": "2021-01-25",
+    "stop": "2021-02-05",
+    "episodes": 1
+   },
+   {
+    "code": "73438004",
+    "description": "Unemployed (finding)",
+    "start": "2022-01-01",
+    "stop": "2023-01-07",
+    "episodes": 1
+   }
+  ],
+  "medications": [
+   {
+    "code": "313782",
+    "description": "Acetaminophen 325 MG Oral Tablet",
+    "start": "1987-12-19",
+    "stop": "2025-07-05",
+    "episodes": 5
+   },
+   {
+    "code": "834061",
+    "description": "Penicillin V Potassium 250 MG Oral Tablet",
+    "start": "1990-05-26",
+    "stop": "1990-06-03",
+    "episodes": 1
+   },
+   {
+    "code": "849574",
+    "description": "Naproxen sodium 220 MG Oral Tablet",
+    "start": "1998-05-18",
+    "stop": "1998-08-29",
+    "episodes": 1
+   },
+   {
+    "code": "1648755",
+    "description": "nitrofurantoin  macrocrystals 25 MG / nitrofurantoin  monohydrate 75 MG Oral Capsule",
+    "start": "2000-10-04",
+    "stop": "2000-10-05",
+    "episodes": 1
+   },
+   {
+    "code": "749785",
+    "description": "{7 (ethinyl estradiol 0.035 MG / norgestimate 0.18 MG Oral Tablet) / 7 (ethinyl estradiol 0.035 MG / norgestimate 0.215 MG Oral Tablet) / 7 (ethinyl estradiol 0.035 MG / norgestimate 0.25 MG Oral Tablet) / 7 (inert ingredients 1 MG Oral Tablet) } Pack [Ortho Tri-Cyclen 28 Day]",
+    "start": "2002-12-15",
+    "stop": "2003-12-10",
+    "episodes": 1
+   },
+   {
+    "code": "1000126",
+    "description": "1 ML medroxyprogesterone acetate 150 MG/ML Injection",
+    "start": "2004-12-04",
+    "stop": "2026-02-06",
+    "episodes": 5
+   },
+   {
+    "code": "748856",
+    "description": "{24 (drospirenone 3 MG / ethinyl estradiol 0.02 MG Oral Tablet) / 4 (inert ingredients 1 MG Oral Tablet) } Pack [Yaz 28 Day]",
+    "start": "2005-11-29",
+    "stop": null,
+    "episodes": 4
+   },
+   {
+    "code": "751905",
+    "description": "{7 (ethinyl estradiol 0.035 MG / norgestimate 0.18 MG Oral Tablet) / 7 (ethinyl estradiol 0.035 MG / norgestimate 0.215 MG Oral Tablet) / 7 (ethinyl estradiol 0.035 MG / norgestimate 0.25 MG Oral Tablet) / 7 (inert ingredients 1 MG Oral Tablet) } Pack [Trinessa 28 Day]",
+    "start": "2010-11-03",
+    "stop": "2011-10-29",
+    "episodes": 1
+   },
+   {
+    "code": "1043400",
+    "description": "Acetaminophen 21.7 MG/ML / Dextromethorphan Hydrobromide 1 MG/ML / doxylamine succinate 0.417 MG/ML Oral Solution",
+    "start": "2011-10-21",
+    "stop": "2011-10-31",
+    "episodes": 1
+   },
+   {
+    "code": "314076",
+    "description": "lisinopril 10 MG Oral Tablet",
+    "start": "2011-10-29",
+    "stop": null,
+    "episodes": 19
+   },
+   {
+    "code": "389221",
+    "description": "Etonogestrel 68 MG Drug Implant",
+    "start": "2013-11-01",
+    "stop": "2014-10-27",
+    "episodes": 1
+   },
+   {
+    "code": "1856546",
+    "description": "levonorgestrel 0.000729 MG/HR Intrauterine System [Kyleena]",
+    "start": "2017-02-25",
+    "stop": "2017-05-13",
+    "episodes": 1
+   },
+   {
+    "code": "831533",
+    "description": "{28 (norethindrone 0.35 MG Oral Tablet) } Pack [Errin 28 Day]",
+    "start": "2018-02-25",
+    "stop": "2019-02-20",
+    "episodes": 1
+   },
+   {
+    "code": "1367439",
+    "description": "21 DAY ethinyl estradiol 0.000625 MG/HR / etonogestrel 0.005 MG/HR Vaginal System [NuvaRing]",
+    "start": "2023-02-18",
+    "stop": "2024-02-13",
+    "episodes": 1
+   },
+   {
+    "code": "1605257",
+    "description": "levonorgestrel 0.000813 MG/HR Intrauterine System [Liletta]",
+    "start": "2024-02-13",
+    "stop": "2025-02-11",
+    "episodes": 1
+   }
+  ],
+  "allergies": []
+ },
+ "p02": {
+  "patient_id": "ae261842-5f9d-857a-2d5a-3bc3532a2621",
+  "name": "Germán350 Manzanares924",
+  "birthdate": "1982-10-02",
+  "sex": "M",
+  "race": "white",
+  "primary_care_provider": "Nicholle822 Fisher429",
+  "conditions": [
+   {
+    "code": "65363002",
+    "description": "Otitis media (disorder)",
+    "start": "1983-03-01",
+    "stop": "1983-06-11",
+    "episodes": 1
+   },
+   {
+    "code": "125605004",
+    "description": "Fracture of bone (disorder)",
+    "start": "1983-08-31",
+    "stop": "1983-12-17",
+    "episodes": 1
+   },
+   {
+    "code": "58150001",
+    "description": "Fracture of clavicle (disorder)",
+    "start": "1983-08-31",
+    "stop": "1983-12-17",
+    "episodes": 1
+   },
+   {
+    "code": "110030002",
+    "description": "Concussion injury of brain (disorder)",
+    "start": "1990-08-13",
+    "stop": "2011-07-02",
+    "episodes": 2
+   },
+   {
+    "code": "62106007",
+    "description": "Concussion with no loss of consciousness (disorder)",
+    "start": "1990-08-13",
+    "stop": "1990-10-13",
+    "episodes": 1
+   },
+   {
+    "code": "66383009",
+    "description": "Gingivitis (disorder)",
+    "start": "1990-09-29",
+    "stop": null,
+    "episodes": 5
+   },
+   {
+    "code": "444814009",
+    "description": "Viral sinusitis (disorder)",
+    "start": "1992-01-19",
+    "stop": "2010-02-16",
+    "episodes": 3
+   },
+   {
+    "code": "160968000",
+    "description": "Risk activity involvement (finding)",
+    "start": "1994-10-22",
+    "stop": "1999-11-20",
+    "episodes": 2
+   },
+   {
+    "code": "80967001",
+    "description": "Dental caries",
+    "start": "1997-05-31",
+    "stop": "2014-10-25",
+    "episodes": 1
+   },
+   {
+    "code": "160903007",
+    "description": "Full-time employment (finding)",
+    "start": "2000-11-25",
+    "stop": "2026-02-07",
+    "episodes": 3
+   },
+   {
+    "code": "422650009",
+    "description": "Social isolation (finding)",
+    "start": "2000-11-25",
+    "stop": "2018-12-29",
+    "episodes": 3
+   },
+   {
+    "code": "473461003",
+    "description": "Educated to high school level (finding)",
+    "start": "2000-11-25",
+    "stop": null,
+    "episodes": 1
+   },
+   {
+    "code": "446654005",
+    "description": "Refugee (person)",
+    "start": "2001-12-01",
+    "stop": null,
+    "episodes": 1
+   },
+   {
+    "code": "73595000",
+    "description": "Stress (finding)",
+    "start": "2001-12-01",
+    "stop": "2026-02-07",
+    "episodes": 5
+   },
+   {
+    "code": "234949000",
+    "description": "Tooth eruption disorder",
+    "start": "2001-12-15",
+    "stop": "2014-10-25",
+    "episodes": 1
+   },
+   {
+    "code": "40275004",
+    "description": "Contact dermatitis (disorder)",
+    "start": "2004-04-11",
+    "stop": "2006-05-18",
+    "episodes": 1
+   },
+   {
+    "code": "384709000",
+    "description": "Sprain (morphologic abnormality)",
+    "start": "2007-05-19",
+    "stop": "2007-06-15",
+    "episodes": 1
+   },
+   {
+    "code": "70704007",
+    "description": "Sprain of wrist (disorder)",
+    "start": "2007-05-19",
+    "stop": "2007-06-15",
+    "episodes": 1
+   },
+   {
+    "code": "195662009",
+    "description": "Acute viral pharyngitis (disorder)",
+    "start": "2007-11-25",
+    "stop": "2026-08-23",
+    "episodes": 3
+   },
+   {
+    "code": "162864005",
+    "description": "Body mass index 30+ - obesity (finding)",
+    "start": "2007-12-08",
+    "stop": null,
+    "episodes": 1
+   },
+   {
+    "code": "73438004",
+    "description": "Unemployed (finding)",
+    "start": "2007-12-08",
+    "stop": "2008-08-23",
+    "episodes": 1
+   },
+   {
+    "code": "741062008",
+    "description": "Not in labor force (finding)",
+    "start": "2008-08-23",
+    "stop": "2020-01-04",
+    "episodes": 2
+   },
+   {
+    "code": "10509002",
+    "description": "Acute bronchitis (disorder)",
+    "start": "2008-08-30",
+    "stop": "2008-09-09",
+    "episodes": 1
+   },
+   {
+    "code": "718052004",
+    "description": "Asymptomatic periapical periodontitis",
+    "start": "2010-12-25",
+    "stop": "2014-10-25",
+    "episodes": 1
+   },
+   {
+    "code": "62564004",
+    "description": "Concussion with loss of consciousness (disorder)",
+    "start": "2011-05-20",
+    "stop": "2011-07-02",
+    "episodes": 1
+   },
+   {
+    "code": "87433001",
+    "description": "Pulmonary emphysema (disorder)",
+    "start": "2014-10-11",
+    "stop": null,
+    "episodes": 1
+   },
+   {
+    "code": "424393004",
+    "description": "Reports of violence in the environment (finding)",
+    "start": "2017-09-16",
+    "stop": "2017-12-23",
+    "episodes": 1
+   },
+   {
+    "code": "75498004",
+    "description": "Acute bacterial sinusitis (disorder)",
+    "start": "2017-09-23",
+    "stop": "2023-06-05",
+    "episodes": 2
+   },
+   {
+    "code": "40055000",
+    "description": "Chronic sinusitis (disorder)",
+    "start": "2017-11-03",
+    "stop": null,
+    "episodes": 1
+   },
+   {
+    "code": "423315002",
+    "description": "Limited social contact (finding)",
+    "start": "2021-01-09",
+    "stop": "2022-01-15",
+    "episodes": 1
+   },
+   {
+    "code": "K05.10",
+    "description": "Chronic gingivitis  plaque induced",
+    "start": "2022-01-29",
+    "stop": "2026-02-21",
+    "episodes": 1
+   },
+   {
+    "code": "160904001",
+    "description": "Part-time employment (finding)",
+    "start": "2026-02-07",
+    "stop": null,
+    "episodes": 1
+   }
+  ],
+  "medications": [
+   {
+    "code": "198405",
+    "description": "Ibuprofen 100 MG Oral Tablet",
+    "start": "1983-03-01",
+    "stop": "1983-03-15",
+    "episodes": 1
+   },
+   {
+    "code": "308192",
+    "description": "Amoxicillin 500 MG Oral Tablet",
+    "start": "1983-03-01",
+    "stop": "1983-03-15",
+    "episodes": 1
+   },
+   {
+    "code": "243670",
+    "description": "Aspirin 81 MG Oral Tablet",
+    "start": "1983-08-31",
+    "stop": "1983-12-17",
+    "episodes": 1
+   },
+   {
+    "code": "313782",
+    "description": "Acetaminophen 325 MG Oral Tablet",
+    "start": "2007-05-19",
+    "stop": "2008-09-09",
+    "episodes": 2
+   },
+   {
+    "code": "245314",
+    "description": "albuterol 5 MG/ML Inhalation Solution",
+    "start": "2016-12-17",
+    "stop": null,
+    "episodes": 12
+   },
+   {
+    "code": "896209",
+    "description": "60 ACTUAT Fluticasone propionate 0.25 MG/ACTUAT / salmeterol 0.05 MG/ACTUAT Dry Powder Inhaler",
+    "start": "2016-12-17",
+    "stop": null,
+    "episodes": 12
+   },
+   {
+    "code": "562251",
+    "description": "Amoxicillin 250 MG / Clavulanate 125 MG Oral Tablet",
+    "start": "2023-05-18",
+    "stop": "2023-06-06",
+    "episodes": 1
+   }
+  ],
+  "allergies": []
+ },
+ "p03": {
+  "patient_id": "b217bf0d-7984-8440-8eb5-11e11a37b67a",
+  "name": "Detra426 Funk324",
+  "birthdate": "1975-03-19",
+  "sex": "F",
+  "race": "black",
+  "primary_care_provider": "Ricky354 Renner328",
+  "conditions": [
+   {
+    "code": "195662009",
+    "description": "Acute viral pharyngitis (disorder)",
+    "start": "1976-02-17",
+    "stop": "2002-12-05",
+    "episodes": 3
+   },
+   {
+    "code": "24079001",
+    "description": "Atopic dermatitis (disorder)",
+    "start": "1976-09-11",
+    "stop": "1993-02-15",
+    "episodes": 1
+   },
+   {
+    "code": "65363002",
+    "description": "Otitis media (disorder)",
+    "start": "1978-01-02",
+    "stop": "1978-02-08",
+    "episodes": 1
+   },
+   {
+    "code": "444814009",
+    "description": "Viral sinusitis (disorder)",
+    "start": "1978-02-09",
+    "stop": "2012-01-19",
+    "episodes": 5
+   },
+   {
+    "code": "39848009",
+    "description": "Whiplash injury to neck (disorder)",
+    "start": "1978-03-21",
+    "stop": "1978-05-01",
+    "episodes": 1
+   },
+   {
+    "code": "90460009",
+    "description": "Injury of neck (disorder)",
+    "start": "1978-03-21",
+    "stop": "1978-05-01",
+    "episodes": 1
+   },
+   {
+    "code": "K13.6",
+    "description": "Irritative hyperplasia of oral mucosa",
+    "start": "1978-08-30",
+    "stop": "2026-01-28",
+    "episodes": 1
+   },
+   {
+    "code": "43878008",
+    "description": "Streptococcal sore throat (disorder)",
+    "start": "1979-10-15",
+    "stop": "1987-01-13",
+    "episodes": 3
+   },
+   {
+    "code": "233678006",
+    "description": "Childhood asthma (disorder)",
+    "start": "1979-10-18",
+    "stop": "1994-08-04",
+    "episodes": 1
+   },
+   {
+    "code": "367498001",
+    "description": "Seasonal allergic rhinitis (disorder)",
+    "start": "1980-03-19",
+    "stop": "1994-03-23",
+    "episodes": 1
+   },
+   {
+    "code": "66383009",
+    "description": "Gingivitis (disorder)",
+    "start": "1983-03-16",
+    "stop": null,
+    "episodes": 1
+   },
+   {
+    "code": "S02.5XXG",
+    "description": "Fracture of tooth (traumatic)  subsequent encounter for fracture with delayed healing",
+    "start": "1984-03-28",
+    "stop": "2026-01-28",
+    "episodes": 1
+   },
+   {
+    "code": "K02.9",
+    "description": "Dental caries  unspecified",
+    "start": "1984-05-23",
+    "stop": "2026-01-28",
+    "episodes": 3
+   },
+   {
+    "code": "241929008",
+    "description": "Acute allergic reaction (disorder)",
+    "start": "1984-09-06",
+    "stop": "1984-09-06",
+    "episodes": 1
+   },
+   {
+    "code": "C01",
+    "description": "Malignant neoplasm of base of tongue",
+    "start": "1987-01-21",
+    "stop": "2026-01-28",
+    "episodes": 2
+   },
+   {
+    "code": "C76.0",
+    "description": "Malignant neoplasm of head  face and neck",
+    "start": "1989-05-03",
+    "stop": "2026-01-28",
+    "episodes": 1
+   },
+   {
+    "code": "160903007",
+    "description": "Full-time employment (finding)",
+    "start": "1993-05-12",
+    "stop": null,
+    "episodes": 11
+   },
+   {
+    "code": "224299000",
+    "description": "Received higher education (finding)",
+    "start": "1993-05-12",
+    "stop": null,
+    "episodes": 1
+   },
+   {
+    "code": "422650009",
+    "description": "Social isolation (finding)",
+    "start": "1993-05-12",
+    "stop": "2026-01-14",
+    "episodes": 3
+   },
+   {
+    "code": "73595000",
+    "description": "Stress (finding)",
+    "start": "1993-05-12",
+    "stop": null,
+    "episodes": 12
+   },
+   {
+    "code": "361055000",
+    "description": "Misuses drugs (finding)",
+    "start": "1994-05-18",
+    "stop": "2003-07-09",
+    "episodes": 3
+   },
+   {
+    "code": "423315002",
+    "description": "Limited social contact (finding)",
+    "start": "1994-05-18",
+    "stop": null,
+    "episodes": 4
+   },
+   {
+    "code": "307426000",
+    "description": "Acute infective cystitis (disorder)",
+    "start": "1994-11-25",
+    "stop": "1995-03-26",
+    "episodes": 2
+   },
+   {
+    "code": "197927001",
+    "description": "Recurrent urinary tract infection (disorder)",
+    "start": "1995-03-26",
+    "stop": null,
+    "episodes": 1
+   },
+   {
+    "code": "424393004",
+    "description": "Reports of violence in the environment (finding)",
+    "start": "1995-05-24",
+    "stop": "2005-07-20",
+    "episodes": 2
+   },
+   {
+    "code": "80583007",
+    "description": "Severe anxiety (panic) (finding)",
+    "start": "1996-05-29",
+    "stop": "1997-06-04",
+    "episodes": 1
+   },
+   {
+    "code": "160904001",
+    "description": "Part-time employment (finding)",
+    "start": "1998-06-10",
+    "stop": "2023-04-19",
+    "episodes": 5
+   },
+   {
+    "code": "72892002",
+    "description": "Normal pregnancy (finding)",
+    "start": "2000-01-26",
+    "stop": "2000-08-09",
+    "episodes": 1
+   },
+   {
+    "code": "73438004",
+    "description": "Unemployed (finding)",
+    "start": "2000-06-21",
+    "stop": "2025-11-12",
+    "episodes": 3
+   },
+   {
+    "code": "183996000",
+    "description": "Sterilization requested (situation)",
+    "start": "2000-09-27",
+    "stop": "2000-10-11",
+    "episodes": 1
+   },
+   {
+    "code": "267020005",
+    "description": "History of tubal ligation (situation)",
+    "start": "2000-10-11",
+    "stop": null,
+    "episodes": 1
+   },
+   {
+    "code": "10939881000119105",
+    "description": "Unhealthy alcohol drinking behavior (finding)",
+    "start": "2008-08-06",
+    "stop": "2009-08-12",
+    "episodes": 1
+   },
+   {
+    "code": "741062008",
+    "description": "Not in labor force (finding)",
+    "start": "2011-08-24",
+    "stop": "2018-10-03",
+    "episodes": 2
+   },
+   {
+    "code": "162864005",
+    "description": "Body mass index 30+ - obesity (finding)",
+    "start": "2015-09-16",
+    "stop": null,
+    "episodes": 1
+   },
+   {
+    "code": "271737000",
+    "description": "Anemia (disorder)",
+    "start": "2017-09-27",
+    "stop": null,
+    "episodes": 1
+   },
+   {
+    "code": "44054006",
+    "description": "Diabetes mellitus type 2 (disorder)",
+    "start": "2017-09-27",
+    "stop": null,
+    "episodes": 1
+   },
+   {
+    "code": "237602007",
+    "description": "Metabolic syndrome X (disorder)",
+    "start": "2018-10-03",
+    "stop": null,
+    "episodes": 1
+   },
+   {
+    "code": "302870006",
+    "description": "Hypertriglyceridemia (disorder)",
+    "start": "2018-10-03",
+    "stop": null,
+    "episodes": 1
+   },
+   {
+    "code": "59621000",
+    "description": "Essential hypertension (disorder)",
+    "start": "2018-10-03",
+    "stop": null,
+    "episodes": 1
+   },
+   {
+    "code": "80394007",
+    "description": "Hyperglycemia (disorder)",
+    "start": "2018-10-03",
+    "stop": null,
+    "episodes": 1
+   },
+   {
+    "code": "22298006",
+    "description": "Myocardial infarction (disorder)",
+    "start": "2021-09-13",
+    "stop": "2021-09-13",
+    "episodes": 1
+   },
+   {
+    "code": "399211009",
+    "description": "History of myocardial infarction (situation)",
+    "start": "2021-09-13",
+    "stop": null,
+    "episodes": 1
+   },
+   {
+    "code": "401314000",
+    "description": "Acute non-ST segment elevation myocardial infarction (disorder)",
+    "start": "2021-09-13",
+    "stop": null,
+    "episodes": 1
+   },
+   {
+    "code": "1551000119108",
+    "description": "Nonproliferative diabetic retinopathy due to type II diabetes mellitus",
+    "start": "2022-07-01",
+    "stop": null,
+    "episodes": 1
+   },
+   {
+    "code": "10509002",
+    "description": "Acute bronchitis (disorder)",
+    "start": "2023-04-08",
+    "stop": "2023-04-22",
+    "episodes": 1
+   },
+   {
+    "code": "75498004",
+    "description": "Acute bacterial sinusitis (disorder)",
+    "start": "2026-01-21",
+    "stop": "2026-02-12",
+    "episodes": 1
+   }
+  ],
+  "medications": [
+   {
+    "code": "477045",
+    "description": "Chlorpheniramine Maleate 2 MG/ML Oral Solution",
+    "start": "1976-06-15",
+    "stop": null,
+    "episodes": 1
+   },
+   {
+    "code": "1652673",
+    "description": "Doxycycline Monohydrate 50 MG Oral Tablet",
+    "start": "1978-01-02",
+    "stop": "1978-01-16",
+    "episodes": 1
+   },
+   {
+    "code": "198405",
+    "description": "Ibuprofen 100 MG Oral Tablet",
+    "start": "1978-01-02",
+    "stop": "1978-01-16",
+    "episodes": 1
+   },
+   {
+    "code": "313820",
+    "description": "Acetaminophen 160 MG Chewable Tablet",
+    "start": "1978-03-21",
+    "stop": "1978-05-01",
+    "episodes": 1
+   },
+   {
+    "code": "834061",
+    "description": "Penicillin V Potassium 250 MG Oral Tablet",
+    "start": "1979-10-15",
+    "stop": "1987-01-14",
+    "episodes": 3
+   },
+   {
+    "code": "351109",
+    "description": "budesonide 0.25 MG/ML Inhalation Suspension",
+    "start": "1979-10-18",
+    "stop": null,
+    "episodes": 60
+   },
+   {
+    "code": "630208",
+    "description": "albuterol 0.83 MG/ML Inhalation Solution",
+    "start": "1979-10-18",
+    "stop": null,
+    "episodes": 60
+   },
+   {
+    "code": "312617",
+    "description": "predniSONE 5 MG Oral Tablet",
+    "start": "1984-09-07",
+    "stop": "1984-09-07",
+    "episodes": 1
+   },
+   {
+    "code": "749882",
+    "description": "{7 (inert ingredients 1 MG Oral Tablet) / 21 (mestranol 0.05 MG / norethindrone 1 MG Oral Tablet) } Pack [Norinyl 1+50 28 Day]",
+    "start": "1989-03-18",
+    "stop": "1994-02-20",
+    "episodes": 2
+   },
+   {
+    "code": "749785",
+    "description": "{7 (ethinyl estradiol 0.035 MG / norgestimate 0.18 MG Oral Tablet) / 7 (ethinyl estradiol 0.035 MG / norgestimate 0.215 MG Oral Tablet) / 7 (ethinyl estradiol 0.035 MG / norgestimate 0.25 MG Oral Tablet) / 7 (inert ingredients 1 MG Oral Tablet) } Pack [Ortho Tri-Cyclen 28 Day]",
+    "start": "1991-03-08",
+    "stop": "1999-01-26",
+    "episodes": 4
+   },
+   {
+    "code": "1648755",
+    "description": "nitrofurantoin  macrocrystals 25 MG / nitrofurantoin  monohydrate 75 MG Oral Capsule",
+    "start": "1994-11-26",
+    "stop": "1994-11-26",
+    "episodes": 1
+   },
+   {
+    "code": "1000126",
+    "description": "1 ML medroxyprogesterone acetate 150 MG/ML Injection",
+    "start": "1995-02-15",
+    "stop": "1996-02-10",
+    "episodes": 1
+   },
+   {
+    "code": "197454",
+    "description": "cephalexin 500 MG Oral Tablet",
+    "start": "1995-03-26",
+    "stop": "1995-03-26",
+    "episodes": 1
+   },
+   {
+    "code": "1366343",
+    "description": "Levonorgestrel 0.00354 MG/HR Drug Implant",
+    "start": "1996-02-10",
+    "stop": "1997-02-05",
+    "episodes": 1
+   },
+   {
+    "code": "860975",
+    "description": "24 HR Metformin hydrochloride 500 MG Extended Release Oral Tablet",
+    "start": "2017-09-27",
+    "stop": null,
+    "episodes": 11
+   },
+   {
+    "code": "313521",
+    "description": "tropicamide 5 MG/ML Ophthalmic Solution",
+    "start": "2017-10-25",
+    "stop": "2026-04-12",
+    "episodes": 10
+   },
+   {
+    "code": "308136",
+    "description": "amLODIPine 2.5 MG Oral Tablet",
+    "start": "2018-10-03",
+    "stop": null,
+    "episodes": 10
+   },
+   {
+    "code": "198039",
+    "description": "nitroglycerin 0.4 MG Sublingual Tablet",
+    "start": "2021-09-13",
+    "stop": "2021-09-13",
+    "episodes": 1
+   },
+   {
+    "code": "212033",
+    "description": "aspirin 325 MG Oral Tablet",
+    "start": "2021-09-13",
+    "stop": "2021-09-13",
+    "episodes": 1
+   },
+   {
+    "code": "1116635",
+    "description": "ticagrelor 90 MG Oral Tablet",
+    "start": "2021-09-14",
+    "stop": "2021-09-14",
+    "episodes": 1
+   },
+   {
+    "code": "1361048",
+    "description": "heparin sodium  porcine 100 UNT/ML Injectable Solution",
+    "start": "2021-09-14",
+    "stop": "2021-09-14",
+    "episodes": 1
+   },
+   {
+    "code": "197381",
+    "description": "atenolol 50 MG Oral Tablet",
+    "start": "2021-09-14",
+    "stop": null,
+    "episodes": 1
+   },
+   {
+    "code": "243670",
+    "description": "aspirin 81 MG Oral Tablet",
+    "start": "2021-09-14",
+    "stop": null,
+    "episodes": 1
+   },
+   {
+    "code": "349201",
+    "description": "valsartan 160 MG Oral Tablet",
+    "start": "2021-09-14",
+    "stop": null,
+    "episodes": 1
+   },
+   {
+    "code": "855812",
+    "description": "prasugrel 10 MG Oral Tablet",
+    "start": "2021-09-14",
+    "stop": null,
+    "episodes": 1
+   },
+   {
+    "code": "1043400",
+    "description": "Acetaminophen 21.7 MG/ML / Dextromethorphan Hydrobromide 1 MG/ML / doxylamine succinate 0.417 MG/ML Oral Solution",
+    "start": "2023-04-08",
+    "stop": "2023-04-22",
+    "episodes": 1
+   },
+   {
+    "code": "562251",
+    "description": "Amoxicillin 250 MG / Clavulanate 125 MG Oral Tablet",
+    "start": "2026-01-21",
+    "stop": "2026-02-12",
+    "episodes": 1
+   }
+  ],
+  "allergies": [
+   {
+    "code": "256277009",
+    "description": "Grass pollen (substance)",
+    "start": "1976-06-15",
+    "stop": null,
+    "episodes": 1,
+    "category": "environment"
+   },
+   {
+    "code": "260147004",
+    "description": "House dust mite (organism)",
+    "start": "1976-06-15",
+    "stop": null,
+    "episodes": 1,
+    "category": "environment"
+   },
+   {
+    "code": "264287008",
+    "description": "Animal dander (substance)",
+    "start": "1976-06-15",
+    "stop": null,
+    "episodes": 1,
+    "category": "environment"
+   },
+   {
+    "code": "442571000124108",
+    "description": "Tree nut (substance)",
+    "start": "1976-06-15",
+    "stop": null,
+    "episodes": 1,
+    "category": "food"
+   },
+   {
+    "code": "609328004",
+    "description": "Allergic disposition (finding)",
+    "start": "1976-06-15",
+    "stop": null,
+    "episodes": 1,
+    "category": "environment"
+   },
+   {
+    "code": "782576004",
+    "description": "Tree pollen (substance)",
+    "start": "1976-06-15",
+    "stop": null,
+    "episodes": 1,
+    "category": "environment"
+   },
+   {
+    "code": "84489001",
+    "description": "Mold (organism)",
+    "start": "1976-06-15",
+    "stop": null,
+    "episodes": 1,
+    "category": "environment"
+   }
+  ]
+ },
+ "p04": {
+  "patient_id": "4934585c-94f3-c419-e852-b54da328ef36",
+  "name": "Evan94 Weissnat378",
+  "birthdate": "1971-04-23",
+  "sex": "M",
+  "race": "white",
+  "primary_care_provider": "Donovan745 Daugherty69",
+  "conditions": [
+   {
+    "code": "65363002",
+    "description": "Otitis media (disorder)",
+    "start": "1972-04-17",
+    "stop": "1972-06-30",
+    "episodes": 1
+   },
+   {
+    "code": "24079001",
+    "description": "Atopic dermatitis (disorder)",
+    "start": "1973-05-20",
+    "stop": "1988-06-04",
+    "episodes": 1
+   },
+   {
+    "code": "403192003",
+    "description": "Full thickness burn (disorder)",
+    "start": "1974-04-06",
+    "stop": "1974-06-04",
+    "episodes": 1
+   },
+   {
+    "code": "48333001",
+    "description": "Burn injury (morphologic abnormality)",
+    "start": "1974-04-06",
+    "stop": "1974-06-04",
+    "episodes": 1
+   },
+   {
+    "code": "K02.9",
+    "description": "Dental caries  unspecified",
+    "start": "1975-04-04",
+    "stop": "2015-09-18",
+    "episodes": 3
+   },
+   {
+    "code": "444814009",
+    "description": "Viral sinusitis (disorder)",
+    "start": "1976-02-05",
+    "stop": "2005-03-17",
+    "episodes": 5
+   },
+   {
+    "code": "66383009",
+    "description": "Gingivitis (disorder)",
+    "start": "1979-04-20",
+    "stop": null,
+    "episodes": 1
+   },
+   {
+    "code": "307731004",
+    "description": "Injury of tendon of the rotator cuff of shoulder (disorder)",
+    "start": "1986-06-22",
+    "stop": "1986-08-02",
+    "episodes": 1
+   },
+   {
+    "code": "1187604002",
+    "description": "Serving in military service (finding)",
+    "start": "1989-06-16",
+    "stop": null,
+    "episodes": 1
+   },
+   {
+    "code": "160904001",
+    "description": "Part-time employment (finding)",
+    "start": "1989-06-16",
+    "stop": "2025-09-12",
+    "episodes": 12
+   },
+   {
+    "code": "224299000",
+    "description": "Received higher education (finding)",
+    "start": "1989-06-16",
+    "stop": null,
+    "episodes": 1
+   },
+   {
+    "code": "423315002",
+    "description": "Limited social contact (finding)",
+    "start": "1989-06-16",
+    "stop": "2026-09-04",
+    "episodes": 8
+   },
+   {
+    "code": "706893006",
+    "description": "Victim of intimate partner abuse (finding)",
+    "start": "1989-06-16",
+    "stop": null,
+    "episodes": 5
+   },
+   {
+    "code": "160903007",
+    "description": "Full-time employment (finding)",
+    "start": "1990-06-22",
+    "stop": "2026-09-04",
+    "episodes": 15
+   },
+   {
+    "code": "422650009",
+    "description": "Social isolation (finding)",
+    "start": "1990-06-22",
+    "stop": null,
+    "episodes": 7
+   },
+   {
+    "code": "424393004",
+    "description": "Reports of violence in the environment (finding)",
+    "start": "1990-06-22",
+    "stop": "2020-10-02",
+    "episodes": 3
+   },
+   {
+    "code": "73595000",
+    "description": "Stress (finding)",
+    "start": "1990-06-22",
+    "stop": null,
+    "episodes": 17
+   },
+   {
+    "code": "195662009",
+    "description": "Acute viral pharyngitis (disorder)",
+    "start": "1990-07-13",
+    "stop": "1999-12-03",
+    "episodes": 2
+   },
+   {
+    "code": "10509002",
+    "description": "Acute bronchitis (disorder)",
+    "start": "1993-03-30",
+    "stop": "2025-11-07",
+    "episodes": 3
+   },
+   {
+    "code": "127295002",
+    "description": "Traumatic brain injury (disorder)",
+    "start": "1993-06-25",
+    "stop": null,
+    "episodes": 1
+   },
+   {
+    "code": "43878008",
+    "description": "Streptococcal sore throat (disorder)",
+    "start": "1997-06-21",
+    "stop": "1997-07-02",
+    "episodes": 1
+   },
+   {
+    "code": "47505003",
+    "description": "Posttraumatic stress disorder (disorder)",
+    "start": "1999-01-01",
+    "stop": "2002-04-06",
+    "episodes": 1
+   },
+   {
+    "code": "284549007",
+    "description": "Laceration of hand (disorder)",
+    "start": "1999-06-14",
+    "stop": "1999-06-28",
+    "episodes": 1
+   },
+   {
+    "code": "312608009",
+    "description": "Laceration - injury (disorder)",
+    "start": "1999-06-14",
+    "stop": "2019-12-17",
+    "episodes": 3
+   },
+   {
+    "code": "10939881000119105",
+    "description": "Unhealthy alcohol drinking behavior (finding)",
+    "start": "1999-07-02",
+    "stop": "2026-09-04",
+    "episodes": 4
+   },
+   {
+    "code": "59621000",
+    "description": "Essential hypertension (disorder)",
+    "start": "2005-07-08",
+    "stop": null,
+    "episodes": 1
+   },
+   {
+    "code": "C76.0",
+    "description": "Malignant neoplasm of head  face and neck",
+    "start": "2006-04-21",
+    "stop": "2026-09-18",
+    "episodes": 1
+   },
+   {
+    "code": "127013003",
+    "description": "Disorder of kidney due to diabetes mellitus (disorder)",
+    "start": "2008-07-25",
+    "stop": null,
+    "episodes": 1
+   },
+   {
+    "code": "162864005",
+    "description": "Body mass index 30+ - obesity (finding)",
+    "start": "2008-07-25",
+    "stop": null,
+    "episodes": 1
+   },
+   {
+    "code": "431855005",
+    "description": "Chronic kidney disease stage 1 (disorder)",
+    "start": "2008-07-25",
+    "stop": null,
+    "episodes": 1
+   },
+   {
+    "code": "431856006",
+    "description": "Chronic kidney disease stage 2 (disorder)",
+    "start": "2010-06-04",
+    "stop": null,
+    "episodes": 1
+   },
+   {
+    "code": "90781000119102",
+    "description": "Microalbuminuria due to type 2 diabetes mellitus (disorder)",
+    "start": "2010-06-04",
+    "stop": null,
+    "episodes": 1
+   },
+   {
+    "code": "741062008",
+    "description": "Not in labor force (finding)",
+    "start": "2011-07-29",
+    "stop": null,
+    "episodes": 5
+   },
+   {
+    "code": "D10.3",
+    "description": "Benign neoplasm of other and unspecified parts of mouth",
+    "start": "2012-08-31",
+    "stop": "2026-09-18",
+    "episodes": 1
+   },
+   {
+    "code": "278860009",
+    "description": "Chronic low back pain (finding)",
+    "start": "2014-02-02",
+    "stop": null,
+    "episodes": 1
+   },
+   {
+    "code": "82423001",
+    "description": "Chronic pain (finding)",
+    "start": "2014-02-02",
+    "stop": null,
+    "episodes": 1
+   },
+   {
+    "code": "73438004",
+    "description": "Unemployed (finding)",
+    "start": "2015-04-03",
+    "stop": "2023-04-21",
+    "episodes": 2
+   },
+   {
+    "code": "K02.63",
+    "description": "Dental caries on smooth surface penetrating into pulp",
+    "start": "2016-08-12",
+    "stop": "2026-09-18",
+    "episodes": 2
+   },
+   {
+    "code": "S02.5XXA",
+    "description": "Fracture of tooth (traumatic)  initial encounter for closed fracture",
+    "start": "2016-08-12",
+    "stop": "2026-09-18",
+    "episodes": 1
+   },
+   {
+    "code": "284551006",
+    "description": "Laceration of foot (disorder)",
+    "start": "2017-02-12",
+    "stop": "2017-03-05",
+    "episodes": 1
+   },
+   {
+    "code": "K05.10",
+    "description": "Chronic gingivitis  plaque induced",
+    "start": "2017-04-21",
+    "stop": "2026-09-18",
+    "episodes": 1
+   },
+   {
+    "code": "370247008",
+    "description": "Facial laceration (disorder)",
+    "start": "2019-11-23",
+    "stop": "2019-12-17",
+    "episodes": 1
+   },
+   {
+    "code": "183996000",
+    "description": "Sterilization requested (situation)",
+    "start": "2021-09-26",
+    "stop": "2021-10-09",
+    "episodes": 1
+   },
+   {
+    "code": "157141000119108",
+    "description": "Proteinuria due to type 2 diabetes mellitus (disorder)",
+    "start": "2022-02-25",
+    "stop": null,
+    "episodes": 1
+   },
+   {
+    "code": "433144002",
+    "description": "Chronic kidney disease stage 3 (disorder)",
+    "start": "2022-02-25",
+    "stop": null,
+    "episodes": 1
+   },
+   {
+    "code": "266948004",
+    "description": "Has a criminal record (finding)",
+    "start": "2022-04-01",
+    "stop": null,
+    "episodes": 1
+   },
+   {
+    "code": "39898005",
+    "description": "Sleep disorder (disorder)",
+    "start": "2022-04-10",
+    "stop": null,
+    "episodes": 1
+   },
+   {
+    "code": "78275009",
+    "description": "Obstructive sleep apnea syndrome (disorder)",
+    "start": "2022-04-28",
+    "stop": null,
+    "episodes": 1
+   },
+   {
+    "code": "C61",
+    "description": "Malignant neoplasm of prostate",
+    "start": "2023-05-05",
+    "stop": "2026-09-18",
+    "episodes": 1
+   }
+  ],
+  "medications": [
+   {
+    "code": "1652673",
+    "description": "Doxycycline Monohydrate 50 MG Oral Tablet",
+    "start": "1972-04-17",
+    "stop": "1972-05-01",
+    "episodes": 1
+   },
+   {
+    "code": "243670",
+    "description": "Aspirin 81 MG Oral Tablet",
+    "start": "1972-04-17",
+    "stop": "1974-06-04",
+    "episodes": 2
+   },
+   {
+    "code": "105078",
+    "description": "Penicillin G 375 MG/ML Injectable Solution",
+    "start": "1974-04-26",
+    "stop": "1974-06-04",
+    "episodes": 1
+   },
+   {
+    "code": "313782",
+    "description": "Acetaminophen 325 MG Oral Tablet",
+    "start": "1993-03-30",
+    "stop": "2025-11-07",
+    "episodes": 4
+   },
+   {
+    "code": "562251",
+    "description": "Amoxicillin 250 MG / Clavulanate 125 MG Oral Tablet",
+    "start": "1995-09-09",
+    "stop": "2005-03-17",
+    "episodes": 2
+   },
+   {
+    "code": "834102",
+    "description": "Penicillin V Potassium 500 MG Oral Tablet",
+    "start": "1997-06-21",
+    "stop": "1997-07-02",
+    "episodes": 1
+   },
+   {
+    "code": "312938",
+    "description": "Sertraline 100 MG Oral Tablet",
+    "start": "1999-01-15",
+    "stop": null,
+    "episodes": 4
+   },
+   {
+    "code": "310965",
+    "description": "Ibuprofen 200 MG Oral Tablet",
+    "start": "1999-06-14",
+    "stop": "1999-06-28",
+    "episodes": 1
+   },
+   {
+    "code": "856980",
+    "description": "acetaminophen 300 MG / hydrocodone bitartrate 10 MG Oral Tablet",
+    "start": "1999-08-06",
+    "stop": null,
+    "episodes": 1
+   },
+   {
+    "code": "308136",
+    "description": "amLODIPine 2.5 MG Oral Tablet",
+    "start": "2005-07-08",
+    "stop": null,
+    "episodes": 66
+   },
+   {
+    "code": "856987",
+    "description": "Acetaminophen 300 MG / Hydrocodone Bitartrate 5 MG Oral Tablet",
+    "start": "2014-02-02",
+    "stop": null,
+    "episodes": 45
+   },
+   {
+    "code": "993770",
+    "description": "Acetaminophen 300 MG / Codeine Phosphate 15 MG Oral Tablet",
+    "start": "2014-04-24",
+    "stop": null,
+    "episodes": 45
+   },
+   {
+    "code": "849574",
+    "description": "Naproxen sodium 220 MG Oral Tablet",
+    "start": "2019-11-23",
+    "stop": "2019-12-17",
+    "episodes": 1
+   }
+  ],
+  "allergies": [
+   {
+    "code": "260147004",
+    "description": "House dust mite (organism)",
+    "start": "1973-06-05",
+    "stop": null,
+    "episodes": 1,
+    "category": "environment"
+   },
+   {
+    "code": "264287008",
+    "description": "Animal dander (substance)",
+    "start": "1973-06-05",
+    "stop": null,
+    "episodes": 1,
+    "category": "environment"
+   },
+   {
+    "code": "29046",
+    "description": "Lisinopril",
+    "start": "1973-06-05",
+    "stop": null,
+    "episodes": 1,
+    "category": "medication"
+   },
+   {
+    "code": "609328004",
+    "description": "Allergic disposition (finding)",
+    "start": "1973-06-05",
+    "stop": null,
+    "episodes": 1,
+    "category": "environment"
+   }
+  ]
+ },
+ "p05": {
+  "patient_id": "77d80795-c3d4-67dc-d3c4-eb3c70ba21cb",
+  "name": "Krystyna791 Pollich983",
+  "birthdate": "1998-12-12",
+  "sex": "F",
+  "race": "white",
+  "primary_care_provider": "Antonette454 Tromp100",
+  "conditions": [
+   {
+    "code": "444814009",
+    "description": "Viral sinusitis (disorder)",
+    "start": "1999-02-18",
+    "stop": "2012-02-24",
+    "episodes": 3
+   },
+   {
+    "code": "10509002",
+    "description": "Acute bronchitis (disorder)",
+    "start": "2002-05-11",
+    "stop": "2018-08-06",
+    "episodes": 4
+   },
+   {
+    "code": "43878008",
+    "description": "Streptococcal sore throat (disorder)",
+    "start": "2003-05-24",
+    "stop": "2003-06-06",
+    "episodes": 1
+   },
+   {
+    "code": "65363002",
+    "description": "Otitis media (disorder)",
+    "start": "2003-11-16",
+    "stop": "2004-12-04",
+    "episodes": 1
+   },
+   {
+    "code": "66383009",
+    "description": "Gingivitis (disorder)",
+    "start": "2006-12-16",
+    "stop": "2024-03-09",
+    "episodes": 9
+   },
+   {
+    "code": "195662009",
+    "description": "Acute viral pharyngitis (disorder)",
+    "start": "2007-08-17",
+    "stop": "2026-01-16",
+    "episodes": 4
+   },
+   {
+    "code": "307426000",
+    "description": "Acute infective cystitis (disorder)",
+    "start": "2015-05-08",
+    "stop": "2015-05-09",
+    "episodes": 1
+   },
+   {
+    "code": "72892002",
+    "description": "Normal pregnancy (finding)",
+    "start": "2015-12-05",
+    "stop": "2026-05-13",
+    "episodes": 4
+   },
+   {
+    "code": "160903007",
+    "description": "Full-time employment (finding)",
+    "start": "2017-02-11",
+    "stop": null,
+    "episodes": 2
+   },
+   {
+    "code": "224299000",
+    "description": "Received higher education (finding)",
+    "start": "2017-02-11",
+    "stop": null,
+    "episodes": 1
+   },
+   {
+    "code": "423315002",
+    "description": "Limited social contact (finding)",
+    "start": "2018-02-17",
+    "stop": null,
+    "episodes": 1
+   },
+   {
+    "code": "73595000",
+    "description": "Stress (finding)",
+    "start": "2018-02-17",
+    "stop": "2024-02-24",
+    "episodes": 2
+   },
+   {
+    "code": "5689008",
+    "description": "Chronic periodontitis",
+    "start": "2018-03-03",
+    "stop": "2024-03-09",
+    "episodes": 1
+   },
+   {
+    "code": "160904001",
+    "description": "Part-time employment (finding)",
+    "start": "2018-08-04",
+    "stop": "2024-02-24",
+    "episodes": 1
+   },
+   {
+    "code": "422650009",
+    "description": "Social isolation (finding)",
+    "start": "2018-08-04",
+    "stop": "2024-02-24",
+    "episodes": 1
+   },
+   {
+    "code": "384709000",
+    "description": "Sprain (morphologic abnormality)",
+    "start": "2022-10-06",
+    "stop": "2022-11-06",
+    "episodes": 1
+   },
+   {
+    "code": "44465007",
+    "description": "Sprain of ankle (disorder)",
+    "start": "2022-10-06",
+    "stop": "2022-11-06",
+    "episodes": 1
+   }
+  ],
+  "medications": [
+   {
+    "code": "1043400",
+    "description": "Acetaminophen 21.7 MG/ML / Dextromethorphan Hydrobromide 1 MG/ML / doxylamine succinate 0.417 MG/ML Oral Solution",
+    "start": "2002-05-11",
+    "stop": "2015-06-29",
+    "episodes": 3
+   },
+   {
+    "code": "834061",
+    "description": "Penicillin V Potassium 250 MG Oral Tablet",
+    "start": "2003-05-24",
+    "stop": "2003-06-07",
+    "episodes": 1
+   },
+   {
+    "code": "309045",
+    "description": "Cefaclor 250 MG Oral Capsule",
+    "start": "2003-11-16",
+    "stop": "2003-11-30",
+    "episodes": 1
+   },
+   {
+    "code": "313820",
+    "description": "Acetaminophen 160 MG Chewable Tablet",
+    "start": "2003-11-16",
+    "stop": "2003-11-30",
+    "episodes": 1
+   },
+   {
+    "code": "751905",
+    "description": "{7 (ethinyl estradiol 0.035 MG / norgestimate 0.18 MG Oral Tablet) / 7 (ethinyl estradiol 0.035 MG / norgestimate 0.215 MG Oral Tablet) / 7 (ethinyl estradiol 0.035 MG / norgestimate 0.25 MG Oral Tablet) / 7 (inert ingredients 1 MG Oral Tablet) } Pack [Trinessa 28 Day]",
+    "start": "2012-12-11",
+    "stop": "2017-08-22",
+    "episodes": 2
+   },
+   {
+    "code": "197454",
+    "description": "cephalexin 500 MG Oral Tablet",
+    "start": "2015-05-08",
+    "stop": "2015-05-09",
+    "episodes": 1
+   },
+   {
+    "code": "749762",
+    "description": "{7 (ethinyl estradiol 0.01 MG Oral Tablet) / 84 (ethinyl estradiol 0.03 MG / levonorgestrel 0.15 MG Oral Tablet) } Pack [Seasonique]",
+    "start": "2017-08-22",
+    "stop": null,
+    "episodes": 3
+   },
+   {
+    "code": "313782",
+    "description": "Acetaminophen 325 MG Oral Tablet",
+    "start": "2018-07-28",
+    "stop": "2018-08-06",
+    "episodes": 1
+   },
+   {
+    "code": "1367439",
+    "description": "21 DAY ethinyl estradiol 0.000625 MG/HR / etonogestrel 0.005 MG/HR Vaginal System [NuvaRing]",
+    "start": "2018-08-17",
+    "stop": "2019-08-12",
+    "episodes": 1
+   },
+   {
+    "code": "849574",
+    "description": "Naproxen sodium 220 MG Oral Tablet",
+    "start": "2022-10-06",
+    "stop": "2022-11-06",
+    "episodes": 1
+   },
+   {
+    "code": "978950",
+    "description": "{5 (dienogest 2 MG / estradiol valerate 2 MG Oral Tablet) / 17 (dienogest 3 MG / estradiol valerate 2 MG Oral Tablet) / 2 (estradiol valerate 1 MG Oral Tablet) / 2 (estradiol valerate 3 MG Oral Tablet) / 2 (inert ingredients 1 MG Oral Tablet) } Pack [Natazia 28 Day]",
+    "start": "2025-03-18",
+    "stop": "2026-03-13",
+    "episodes": 1
+   }
+  ],
+  "allergies": []
+ },
+ "p06": {
+  "patient_id": "06f804ae-6a97-cdac-280a-5f672b70f33a",
+  "name": "Jani266 Schuster709",
+  "birthdate": "1990-11-11",
+  "sex": "F",
+  "race": "white",
+  "primary_care_provider": "Althea11 Ankunding277",
+  "conditions": [
+   {
+    "code": "428251008",
+    "description": "History of appendectomy (situation)",
+    "start": "1992-09-25",
+    "stop": null,
+    "episodes": 1
+   },
+   {
+    "code": "74400008",
+    "description": "Appendicitis (disorder)",
+    "start": "1992-09-25",
+    "stop": "1992-09-25",
+    "episodes": 1
+   },
+   {
+    "code": "444814009",
+    "description": "Viral sinusitis (disorder)",
+    "start": "1993-06-06",
+    "stop": "2024-02-03",
+    "episodes": 4
+   },
+   {
+    "code": "195662009",
+    "description": "Acute viral pharyngitis (disorder)",
+    "start": "1995-04-20",
+    "stop": "2011-12-10",
+    "episodes": 2
+   },
+   {
+    "code": "65363002",
+    "description": "Otitis media (disorder)",
+    "start": "1996-11-09",
+    "stop": "1997-11-02",
+    "episodes": 1
+   },
+   {
+    "code": "110030002",
+    "description": "Concussion injury of brain (disorder)",
+    "start": "1997-09-28",
+    "stop": "1997-11-15",
+    "episodes": 1
+   },
+   {
+    "code": "62106007",
+    "description": "Concussion with no loss of consciousness (disorder)",
+    "start": "1997-09-28",
+    "stop": "1997-11-15",
+    "episodes": 1
+   },
+   {
+    "code": "43878008",
+    "description": "Streptococcal sore throat (disorder)",
+    "start": "2000-05-05",
+    "stop": "2000-05-14",
+    "episodes": 1
+   },
+   {
+    "code": "10509002",
+    "description": "Acute bronchitis (disorder)",
+    "start": "2002-01-27",
+    "stop": "2002-02-03",
+    "episodes": 1
+   },
+   {
+    "code": "160968000",
+    "description": "Risk activity involvement (finding)",
+    "start": "2002-12-01",
+    "stop": null,
+    "episodes": 2
+   },
+   {
+    "code": "271737000",
+    "description": "Anemia (disorder)",
+    "start": "2008-06-08",
+    "stop": "2008-08-15",
+    "episodes": 1
+   },
+   {
+    "code": "72892002",
+    "description": "Normal pregnancy (finding)",
+    "start": "2008-06-08",
+    "stop": "2026-09-13",
+    "episodes": 9
+   },
+   {
+    "code": "37849005",
+    "description": "Congenital uterine anomaly (disorder)",
+    "start": "2008-08-03",
+    "stop": "2008-08-15",
+    "episodes": 1
+   },
+   {
+    "code": "85116003",
+    "description": "Miscarriage in second trimester (disorder)",
+    "start": "2008-08-03",
+    "stop": "2024-08-21",
+    "episodes": 2
+   },
+   {
+    "code": "161744009",
+    "description": "Past pregnancy history of miscarriage (situation)",
+    "start": "2008-08-15",
+    "stop": null,
+    "episodes": 1
+   },
+   {
+    "code": "105531004",
+    "description": "Housing unsatisfactory (finding)",
+    "start": "2009-01-04",
+    "stop": null,
+    "episodes": 1
+   },
+   {
+    "code": "160903007",
+    "description": "Full-time employment (finding)",
+    "start": "2009-01-04",
+    "stop": null,
+    "episodes": 3
+   },
+   {
+    "code": "224299000",
+    "description": "Received higher education (finding)",
+    "start": "2009-01-04",
+    "stop": null,
+    "episodes": 1
+   },
+   {
+    "code": "361055000",
+    "description": "Misuses drugs (finding)",
+    "start": "2009-01-04",
+    "stop": "2010-01-10",
+    "episodes": 1
+   },
+   {
+    "code": "73595000",
+    "description": "Stress (finding)",
+    "start": "2009-01-04",
+    "stop": null,
+    "episodes": 3
+   },
+   {
+    "code": "423315002",
+    "description": "Limited social contact (finding)",
+    "start": "2010-01-10",
+    "stop": "2011-11-20",
+    "episodes": 1
+   },
+   {
+    "code": "741062008",
+    "description": "Not in labor force (finding)",
+    "start": "2010-01-10",
+    "stop": "2025-01-26",
+    "episodes": 2
+   },
+   {
+    "code": "307426000",
+    "description": "Acute infective cystitis (disorder)",
+    "start": "2010-11-17",
+    "stop": "2010-11-18",
+    "episodes": 1
+   },
+   {
+    "code": "160904001",
+    "description": "Part-time employment (finding)",
+    "start": "2011-11-20",
+    "stop": "2019-01-20",
+    "episodes": 1
+   },
+   {
+    "code": "424393004",
+    "description": "Reports of violence in the environment (finding)",
+    "start": "2013-01-13",
+    "stop": "2024-01-14",
+    "episodes": 2
+   },
+   {
+    "code": "384709000",
+    "description": "Sprain (morphologic abnormality)",
+    "start": "2014-01-01",
+    "stop": "2017-02-05",
+    "episodes": 2
+   },
+   {
+    "code": "44465007",
+    "description": "Sprain of ankle (disorder)",
+    "start": "2014-01-01",
+    "stop": "2014-02-08",
+    "episodes": 1
+   },
+   {
+    "code": "422650009",
+    "description": "Social isolation (finding)",
+    "start": "2016-01-17",
+    "stop": "2022-01-23",
+    "episodes": 1
+   },
+   {
+    "code": "70704007",
+    "description": "Sprain of wrist (disorder)",
+    "start": "2017-01-07",
+    "stop": "2017-02-05",
+    "episodes": 1
+   },
+   {
+    "code": "248595008",
+    "description": "Sputum finding (finding)",
+    "start": "2020-10-20",
+    "stop": "2020-11-05",
+    "episodes": 1
+   },
+   {
+    "code": "267036007",
+    "description": "Dyspnea (finding)",
+    "start": "2020-10-20",
+    "stop": "2020-11-05",
+    "episodes": 1
+   },
+   {
+    "code": "386661006",
+    "description": "Fever (finding)",
+    "start": "2020-10-20",
+    "stop": "2020-11-05",
+    "episodes": 1
+   },
+   {
+    "code": "56018004",
+    "description": "Wheezing (finding)",
+    "start": "2020-10-20",
+    "stop": "2020-11-05",
+    "episodes": 1
+   },
+   {
+    "code": "840539006",
+    "description": "Disease caused by severe acute respiratory syndrome coronavirus 2 (disorder)",
+    "start": "2020-10-20",
+    "stop": "2020-11-05",
+    "episodes": 1
+   },
+   {
+    "code": "840544004",
+    "description": "Suspected disease caused by Severe acute respiratory coronavirus 2 (situation)",
+    "start": "2020-10-20",
+    "stop": "2020-10-20",
+    "episodes": 1
+   },
+   {
+    "code": "84229001",
+    "description": "Fatigue (finding)",
+    "start": "2020-10-20",
+    "stop": "2020-11-05",
+    "episodes": 1
+   },
+   {
+    "code": "66383009",
+    "description": "Gingivitis (disorder)",
+    "start": "2022-01-23",
+    "stop": "2022-02-06",
+    "episodes": 1
+   },
+   {
+    "code": "198992004",
+    "description": "Eclampsia in pregnancy (disorder)",
+    "start": "2022-08-14",
+    "stop": "2022-09-11",
+    "episodes": 1
+   },
+   {
+    "code": "267253006",
+    "description": "Fetus with chromosomal abnormality (disorder)",
+    "start": "2024-08-04",
+    "stop": "2024-08-21",
+    "episodes": 1
+   },
+   {
+    "code": "234949000",
+    "description": "Tooth eruption disorder",
+    "start": "2025-02-09",
+    "stop": "2025-02-09",
+    "episodes": 1
+   }
+  ],
+  "medications": [
+   {
+    "code": "562251",
+    "description": "Amoxicillin 250 MG / Clavulanate 125 MG Oral Tablet",
+    "start": "1993-06-06",
+    "stop": "2002-07-28",
+    "episodes": 2
+   },
+   {
+    "code": "834061",
+    "description": "Penicillin V Potassium 250 MG Oral Tablet",
+    "start": "1995-04-20",
+    "stop": "2000-05-14",
+    "episodes": 2
+   },
+   {
+    "code": "308192",
+    "description": "Amoxicillin 500 MG Oral Tablet",
+    "start": "1996-11-09",
+    "stop": "1996-11-23",
+    "episodes": 1
+   },
+   {
+    "code": "313820",
+    "description": "Acetaminophen 160 MG Chewable Tablet",
+    "start": "1996-11-09",
+    "stop": "1996-11-23",
+    "episodes": 1
+   },
+   {
+    "code": "313782",
+    "description": "Acetaminophen 325 MG Oral Tablet",
+    "start": "2002-01-27",
+    "stop": "2002-02-03",
+    "episodes": 1
+   },
+   {
+    "code": "1000126",
+    "description": "1 ML medroxyPROGESTERone acetate 150 MG/ML Injection",
+    "start": "2008-10-20",
+    "stop": "2016-02-23",
+    "episodes": 2
+   },
+   {
+    "code": "1367439",
+    "description": "21 DAY ethinyl estradiol 0.000625 MG/HR / etonogestrel 0.005 MG/HR Vaginal System [NuvaRing]",
+    "start": "2010-10-10",
+    "stop": "2011-10-05",
+    "episodes": 1
+   },
+   {
+    "code": "1648755",
+    "description": "nitrofurantoin  macrocrystals 25 MG / nitrofurantoin  monohydrate 75 MG Oral Capsule",
+    "start": "2010-11-17",
+    "stop": "2010-11-17",
+    "episodes": 1
+   },
+   {
+    "code": "197511",
+    "description": "ciprofloxacin 250 MG Oral Tablet",
+    "start": "2010-11-17",
+    "stop": "2010-11-18",
+    "episodes": 1
+   },
+   {
+    "code": "310965",
+    "description": "Ibuprofen 200 MG Oral Tablet",
+    "start": "2014-01-01",
+    "stop": "2014-02-08",
+    "episodes": 1
+   },
+   {
+    "code": "831533",
+    "description": "{28 (norethindrone 0.35 MG Oral Tablet) } Pack [Errin 28 Day]",
+    "start": "2016-02-23",
+    "stop": "2017-02-17",
+    "episodes": 1
+   },
+   {
+    "code": "849574",
+    "description": "Naproxen sodium 220 MG Oral Tablet",
+    "start": "2017-01-07",
+    "stop": "2017-02-05",
+    "episodes": 1
+   }
+  ],
+  "allergies": []
+ },
+ "p07": {
+  "patient_id": "b8b510a7-b90c-df86-14f6-2d18fc37ae44",
+  "name": "Shirley182 Heidenreich818",
+  "birthdate": "1977-03-20",
+  "sex": "M",
+  "race": "white",
+  "primary_care_provider": "Nicholle822 Satterfield305",
+  "conditions": [
+   {
+    "code": "10509002",
+    "description": "Acute bronchitis (disorder)",
+    "start": "1979-12-06",
+    "stop": "1993-02-18",
+    "episodes": 2
+   },
+   {
+    "code": "65363002",
+    "description": "Otitis media (disorder)",
+    "start": "1980-03-04",
+    "stop": "1980-08-24",
+    "episodes": 1
+   },
+   {
+    "code": "444814009",
+    "description": "Viral sinusitis (disorder)",
+    "start": "1980-12-07",
+    "stop": "2011-05-09",
+    "episodes": 5
+   },
+   {
+    "code": "195662009",
+    "description": "Acute viral pharyngitis (disorder)",
+    "start": "1984-01-14",
+    "stop": "1984-01-28",
+    "episodes": 1
+   },
+   {
+    "code": "66383009",
+    "description": "Gingivitis (disorder)",
+    "start": "1986-03-23",
+    "stop": "2008-06-15",
+    "episodes": 8
+   },
+   {
+    "code": "234949000",
+    "description": "Tooth eruption disorder",
+    "start": "1987-04-05",
+    "stop": "2023-04-23",
+    "episodes": 1
+   },
+   {
+    "code": "43878008",
+    "description": "Streptococcal sore throat (disorder)",
+    "start": "1987-08-15",
+    "stop": "1987-08-24",
+    "episodes": 1
+   },
+   {
+    "code": "80967001",
+    "description": "Dental caries",
+    "start": "1988-09-25",
+    "stop": "2023-04-23",
+    "episodes": 1
+   },
+   {
+    "code": "160903007",
+    "description": "Full-time employment (finding)",
+    "start": "1995-05-14",
+    "stop": "2025-04-13",
+    "episodes": 3
+   },
+   {
+    "code": "224299000",
+    "description": "Received higher education (finding)",
+    "start": "1995-05-14",
+    "stop": null,
+    "episodes": 1
+   },
+   {
+    "code": "73595000",
+    "description": "Stress (finding)",
+    "start": "1995-05-14",
+    "stop": null,
+    "episodes": 2
+   },
+   {
+    "code": "10939881000119105",
+    "description": "Unhealthy alcohol drinking behavior (finding)",
+    "start": "2002-05-26",
+    "stop": "2005-05-29",
+    "episodes": 1
+   },
+   {
+    "code": "423315002",
+    "description": "Limited social contact (finding)",
+    "start": "2002-05-26",
+    "stop": "2005-05-29",
+    "episodes": 1
+   },
+   {
+    "code": "73438004",
+    "description": "Unemployed (finding)",
+    "start": "2008-06-01",
+    "stop": "2011-06-05",
+    "episodes": 1
+   },
+   {
+    "code": "162864005",
+    "description": "Body mass index 30+ - obesity (finding)",
+    "start": "2014-06-08",
+    "stop": null,
+    "episodes": 1
+   },
+   {
+    "code": "160904001",
+    "description": "Part-time employment (finding)",
+    "start": "2017-03-26",
+    "stop": null,
+    "episodes": 2
+   },
+   {
+    "code": "125605004",
+    "description": "Fracture of bone (disorder)",
+    "start": "2023-10-25",
+    "stop": "2024-01-10",
+    "episodes": 1
+   },
+   {
+    "code": "33737001",
+    "description": "Fracture of rib (disorder)",
+    "start": "2023-10-25",
+    "stop": "2024-01-10",
+    "episodes": 1
+   },
+   {
+    "code": "424393004",
+    "description": "Reports of violence in the environment (finding)",
+    "start": "2025-04-13",
+    "stop": null,
+    "episodes": 1
+   }
+  ],
+  "medications": [
+   {
+    "code": "1043400",
+    "description": "Acetaminophen 21.7 MG/ML / Dextromethorphan Hydrobromide 1 MG/ML / doxylamine succinate 0.417 MG/ML Oral Solution",
+    "start": "1979-12-06",
+    "stop": "1979-12-16",
+    "episodes": 1
+   },
+   {
+    "code": "198405",
+    "description": "Ibuprofen 100 MG Oral Tablet",
+    "start": "1980-03-04",
+    "stop": "1980-03-18",
+    "episodes": 1
+   },
+   {
+    "code": "309045",
+    "description": "Cefaclor 250 MG Oral Capsule",
+    "start": "1980-03-04",
+    "stop": "1980-03-18",
+    "episodes": 1
+   },
+   {
+    "code": "834061",
+    "description": "Penicillin V Potassium 250 MG Oral Tablet",
+    "start": "1987-08-15",
+    "stop": "1987-08-24",
+    "episodes": 1
+   },
+   {
+    "code": "313782",
+    "description": "Acetaminophen 325 MG Oral Tablet",
+    "start": "1993-01-31",
+    "stop": "1993-02-18",
+    "episodes": 1
+   },
+   {
+    "code": "562251",
+    "description": "Amoxicillin 250 MG / Clavulanate 125 MG Oral Tablet",
+    "start": "2011-04-28",
+    "stop": "2011-05-09",
+    "episodes": 1
+   },
+   {
+    "code": "310965",
+    "description": "Ibuprofen 200 MG Oral Tablet",
+    "start": "2023-10-25",
+    "stop": "2024-01-10",
+    "episodes": 1
+   },
+   {
+    "code": "861467",
+    "description": "Meperidine Hydrochloride 50 MG Oral Tablet",
+    "start": "2023-10-25",
+    "stop": "2023-11-08",
+    "episodes": 1
+   }
+  ],
+  "allergies": []
+ },
+ "p08": {
+  "patient_id": "928c9b65-dd56-d844-c284-8a54058a2402",
+  "name": "Elisabeth967 Huels583",
+  "birthdate": "1985-02-23",
+  "sex": "F",
+  "race": "asian",
+  "primary_care_provider": "Lorinda137 Pouros728",
+  "conditions": [
+   {
+    "code": "444814009",
+    "description": "Viral sinusitis (disorder)",
+    "start": "1985-08-10",
+    "stop": "2016-04-14",
+    "episodes": 4
+   },
+   {
+    "code": "65363002",
+    "description": "Otitis media (disorder)",
+    "start": "1986-11-15",
+    "stop": "1987-01-31",
+    "episodes": 1
+   },
+   {
+    "code": "80967001",
+    "description": "Dental caries",
+    "start": "1994-04-09",
+    "stop": "2025-03-15",
+    "episodes": 2
+   },
+   {
+    "code": "66383009",
+    "description": "Gingivitis (disorder)",
+    "start": "1995-03-04",
+    "stop": "2025-03-15",
+    "episodes": 6
+   },
+   {
+    "code": "160968000",
+    "description": "Risk activity involvement (finding)",
+    "start": "1998-03-21",
+    "stop": "2002-04-13",
+    "episodes": 2
+   },
+   {
+    "code": "307426000",
+    "description": "Acute infective cystitis (disorder)",
+    "start": "2003-01-11",
+    "stop": "2003-04-27",
+    "episodes": 2
+   },
+   {
+    "code": "197927001",
+    "description": "Recurrent urinary tract infection (disorder)",
+    "start": "2003-04-13",
+    "stop": null,
+    "episodes": 1
+   },
+   {
+    "code": "160903007",
+    "description": "Full-time employment (finding)",
+    "start": "2003-04-19",
+    "stop": "2025-03-01",
+    "episodes": 2
+   },
+   {
+    "code": "224299000",
+    "description": "Received higher education (finding)",
+    "start": "2003-04-19",
+    "stop": null,
+    "episodes": 1
+   },
+   {
+    "code": "73595000",
+    "description": "Stress (finding)",
+    "start": "2003-04-19",
+    "stop": "2004-04-24",
+    "episodes": 1
+   },
+   {
+    "code": "384709000",
+    "description": "Sprain (morphologic abnormality)",
+    "start": "2004-03-15",
+    "stop": "2004-04-07",
+    "episodes": 1
+   },
+   {
+    "code": "44465007",
+    "description": "Sprain of ankle (disorder)",
+    "start": "2004-03-15",
+    "stop": "2004-04-07",
+    "episodes": 1
+   },
+   {
+    "code": "72892002",
+    "description": "Normal pregnancy (finding)",
+    "start": "2005-06-25",
+    "stop": "2025-05-17",
+    "episodes": 6
+   },
+   {
+    "code": "156073000",
+    "description": "Complete miscarriage (disorder)",
+    "start": "2007-03-31",
+    "stop": "2007-04-15",
+    "episodes": 1
+   },
+   {
+    "code": "19169002",
+    "description": "Miscarriage in first trimester (disorder)",
+    "start": "2007-03-31",
+    "stop": "2007-04-15",
+    "episodes": 1
+   },
+   {
+    "code": "161744009",
+    "description": "Past pregnancy history of miscarriage (situation)",
+    "start": "2007-04-15",
+    "stop": null,
+    "episodes": 1
+   },
+   {
+    "code": "162864005",
+    "description": "Body mass index 30+ - obesity (finding)",
+    "start": "2010-05-01",
+    "stop": null,
+    "episodes": 1
+   },
+   {
+    "code": "714628002",
+    "description": "Prediabetes (finding)",
+    "start": "2010-05-01",
+    "stop": null,
+    "episodes": 1
+   },
+   {
+    "code": "195662009",
+    "description": "Acute viral pharyngitis (disorder)",
+    "start": "2011-05-10",
+    "stop": "2024-08-22",
+    "episodes": 4
+   },
+   {
+    "code": "160904001",
+    "description": "Part-time employment (finding)",
+    "start": "2013-05-04",
+    "stop": "2019-05-11",
+    "episodes": 1
+   },
+   {
+    "code": "423315002",
+    "description": "Limited social contact (finding)",
+    "start": "2016-05-07",
+    "stop": null,
+    "episodes": 1
+   },
+   {
+    "code": "271737000",
+    "description": "Anemia (disorder)",
+    "start": "2019-05-11",
+    "stop": null,
+    "episodes": 1
+   },
+   {
+    "code": "422650009",
+    "description": "Social isolation (finding)",
+    "start": "2019-05-11",
+    "stop": null,
+    "episodes": 2
+   },
+   {
+    "code": "398254007",
+    "description": "Pre-eclampsia (disorder)",
+    "start": "2020-02-08",
+    "stop": "2020-03-21",
+    "episodes": 1
+   },
+   {
+    "code": "4356008",
+    "description": "Gingival recession",
+    "start": "2022-05-28",
+    "stop": "2025-03-15",
+    "episodes": 1
+   },
+   {
+    "code": "741062008",
+    "description": "Not in labor force (finding)",
+    "start": "2025-03-01",
+    "stop": null,
+    "episodes": 1
+   },
+   {
+    "code": "8004003",
+    "description": "Teething syndrome",
+    "start": "2025-03-15",
+    "stop": "2025-03-15",
+    "episodes": 1
+   }
+  ],
+  "medications": [
+   {
+    "code": "309045",
+    "description": "Cefaclor 250 MG Oral Capsule",
+    "start": "1986-11-15",
+    "stop": "1986-11-29",
+    "episodes": 1
+   },
+   {
+    "code": "313820",
+    "description": "Acetaminophen 160 MG Chewable Tablet",
+    "start": "1986-11-15",
+    "stop": "1986-11-29",
+    "episodes": 1
+   },
+   {
+    "code": "1359133",
+    "description": "{5 (ethinyl estradiol 0.02 MG / norethindrone acetate 1 MG Oral Tablet) / 7 (ethinyl estradiol 0.03 MG / norethindrone acetate 1 MG Oral Tablet) / 9 (ethinyl estradiol 0.035 MG / norethindrone acetate 1 MG Oral Tablet) / 7 (ferrous fumarate 75 MG Oral Tablet) } Pack [Estrostep Fe 28 Day]",
+    "start": "1999-02-23",
+    "stop": "2000-02-18",
+    "episodes": 1
+   },
+   {
+    "code": "197511",
+    "description": "ciprofloxacin 250 MG Oral Tablet",
+    "start": "2003-01-13",
+    "stop": "2003-01-13",
+    "episodes": 1
+   },
+   {
+    "code": "1366343",
+    "description": "Levonorgestrel 0.00354 MG/HR Drug Implant",
+    "start": "2003-02-02",
+    "stop": "2004-01-28",
+    "episodes": 1
+   },
+   {
+    "code": "197454",
+    "description": "cephalexin 500 MG Oral Tablet",
+    "start": "2003-04-26",
+    "stop": "2003-04-27",
+    "episodes": 1
+   },
+   {
+    "code": "748962",
+    "description": "{28 (norethindrone 0.35 MG Oral Tablet) } Pack [Camila 28 Day]",
+    "start": "2004-01-28",
+    "stop": "2023-04-24",
+    "episodes": 3
+   },
+   {
+    "code": "849574",
+    "description": "Naproxen sodium 220 MG Oral Tablet",
+    "start": "2004-03-15",
+    "stop": "2004-04-07",
+    "episodes": 1
+   },
+   {
+    "code": "751905",
+    "description": "{7 (ethinyl estradiol 0.035 MG / norgestimate 0.18 MG Oral Tablet) / 7 (ethinyl estradiol 0.035 MG / norgestimate 0.215 MG Oral Tablet) / 7 (ethinyl estradiol 0.035 MG / norgestimate 0.25 MG Oral Tablet) / 7 (inert ingredients 1 MG Oral Tablet) } Pack [Trinessa 28 Day]",
+    "start": "2006-01-17",
+    "stop": "2007-01-12",
+    "episodes": 1
+   },
+   {
+    "code": "757594",
+    "description": "{28 (norethindrone 0.35 MG Oral Tablet) } Pack [Jolivette 28 Day]",
+    "start": "2011-09-17",
+    "stop": null,
+    "episodes": 3
+   },
+   {
+    "code": "389221",
+    "description": "Etonogestrel 68 MG Drug Implant",
+    "start": "2012-09-11",
+    "stop": "2013-09-06",
+    "episodes": 1
+   },
+   {
+    "code": "1000126",
+    "description": "1 ML medroxyprogesterone acetate 150 MG/ML Injection",
+    "start": "2023-04-24",
+    "stop": "2024-04-18",
+    "episodes": 1
+   },
+   {
+    "code": "1605257",
+    "description": "levonorgestrel 0.000813 MG/HR Intrauterine System [Liletta]",
+    "start": "2025-07-05",
+    "stop": "2026-07-03",
+    "episodes": 1
+   }
+  ],
+  "allergies": []
+ },
+ "p09": {
+  "patient_id": "6bd95078-c8e0-2957-1912-172970252f65",
+  "name": "Virgil85 Hettinger594",
+  "birthdate": "1988-10-16",
+  "sex": "M",
+  "race": "white",
+  "primary_care_provider": "Adam631 Towne435",
+  "conditions": [
+   {
+    "code": "43878008",
+    "description": "Streptococcal sore throat (disorder)",
+    "start": "1990-02-12",
+    "stop": "1990-02-22",
+    "episodes": 1
+   },
+   {
+    "code": "66383009",
+    "description": "Gingivitis (disorder)",
+    "start": "1997-10-19",
+    "stop": "2026-01-18",
+    "episodes": 9
+   },
+   {
+    "code": "1172608001",
+    "description": "Accretion on tooth",
+    "start": "1999-11-07",
+    "stop": "2026-01-18",
+    "episodes": 1
+   },
+   {
+    "code": "10509002",
+    "description": "Acute bronchitis (disorder)",
+    "start": "2000-04-09",
+    "stop": "2000-04-17",
+    "episodes": 1
+   },
+   {
+    "code": "125605004",
+    "description": "Fracture of bone (disorder)",
+    "start": "2000-04-23",
+    "stop": "2000-07-17",
+    "episodes": 1
+   },
+   {
+    "code": "16114001",
+    "description": "Fracture of ankle (disorder)",
+    "start": "2000-04-23",
+    "stop": "2000-07-17",
+    "episodes": 1
+   },
+   {
+    "code": "444814009",
+    "description": "Viral sinusitis (disorder)",
+    "start": "2004-01-31",
+    "stop": "2009-05-19",
+    "episodes": 2
+   },
+   {
+    "code": "160968000",
+    "description": "Risk activity involvement (finding)",
+    "start": "2004-11-28",
+    "stop": "2005-12-04",
+    "episodes": 1
+   },
+   {
+    "code": "160903007",
+    "description": "Full-time employment (finding)",
+    "start": "2006-12-10",
+    "stop": null,
+    "episodes": 2
+   },
+   {
+    "code": "224299000",
+    "description": "Received higher education (finding)",
+    "start": "2006-12-10",
+    "stop": null,
+    "episodes": 1
+   },
+   {
+    "code": "73595000",
+    "description": "Stress (finding)",
+    "start": "2006-12-10",
+    "stop": null,
+    "episodes": 1
+   },
+   {
+    "code": "423315002",
+    "description": "Limited social contact (finding)",
+    "start": "2007-12-16",
+    "stop": null,
+    "episodes": 1
+   },
+   {
+    "code": "160904001",
+    "description": "Part-time employment (finding)",
+    "start": "2010-12-19",
+    "stop": "2016-12-25",
+    "episodes": 1
+   },
+   {
+    "code": "422650009",
+    "description": "Social isolation (finding)",
+    "start": "2010-12-19",
+    "stop": "2023-01-01",
+    "episodes": 2
+   },
+   {
+    "code": "361055000",
+    "description": "Misuses drugs (finding)",
+    "start": "2013-12-22",
+    "stop": "2016-12-25",
+    "episodes": 1
+   },
+   {
+    "code": "195662009",
+    "description": "Acute viral pharyngitis (disorder)",
+    "start": "2014-07-20",
+    "stop": "2016-06-01",
+    "episodes": 2
+   },
+   {
+    "code": "59621000",
+    "description": "Essential hypertension (disorder)",
+    "start": "2026-01-04",
+    "stop": null,
+    "episodes": 1
+   }
+  ],
+  "medications": [
+   {
+    "code": "834061",
+    "description": "Penicillin V Potassium 250 MG Oral Tablet",
+    "start": "1990-02-12",
+    "stop": "1990-02-23",
+    "episodes": 1
+   },
+   {
+    "code": "313782",
+    "description": "Acetaminophen 325 MG Oral Tablet",
+    "start": "2000-04-09",
+    "stop": "2000-04-17",
+    "episodes": 1
+   },
+   {
+    "code": "198405",
+    "description": "Ibuprofen 100 MG Oral Tablet",
+    "start": "2000-04-23",
+    "stop": "2000-07-17",
+    "episodes": 1
+   },
+   {
+    "code": "562251",
+    "description": "Amoxicillin 250 MG / Clavulanate 125 MG Oral Tablet",
+    "start": "2004-02-01",
+    "stop": "2004-02-28",
+    "episodes": 1
+   },
+   {
+    "code": "308136",
+    "description": "amLODIPine 2.5 MG Oral Tablet",
+    "start": "2026-01-04",
+    "stop": null,
+    "episodes": 2
+   },
+   {
+    "code": "310798",
+    "description": "Hydrochlorothiazide 25 MG Oral Tablet",
+    "start": "2026-02-03",
+    "stop": null,
+    "episodes": 1
+   },
+   {
+    "code": "314076",
+    "description": "lisinopril 10 MG Oral Tablet",
+    "start": "2026-04-04",
+    "stop": null,
+    "episodes": 1
+   }
+  ],
+  "allergies": []
+ },
+ "p10": {
+  "patient_id": "10ea782c-1519-f2a2-9843-9931e9d489fb",
+  "name": "Cornell131 Bogisich202",
+  "birthdate": "1972-07-09",
+  "sex": "M",
+  "race": "white",
+  "primary_care_provider": "Chris95 Kub800",
+  "conditions": [
+   {
+    "code": "65363002",
+    "description": "Otitis media (disorder)",
+    "start": "1974-05-30",
+    "stop": "1975-06-15",
+    "episodes": 2
+   },
+   {
+    "code": "444814009",
+    "description": "Viral sinusitis (disorder)",
+    "start": "1975-08-29",
+    "stop": "2013-08-22",
+    "episodes": 6
+   },
+   {
+    "code": "110030002",
+    "description": "Concussion injury of brain (disorder)",
+    "start": "1981-05-29",
+    "stop": "1981-08-01",
+    "episodes": 1
+   },
+   {
+    "code": "62106007",
+    "description": "Concussion with no loss of consciousness (disorder)",
+    "start": "1981-05-29",
+    "stop": "1981-08-01",
+    "episodes": 1
+   },
+   {
+    "code": "75498004",
+    "description": "Acute bacterial sinusitis (disorder)",
+    "start": "1982-06-05",
+    "stop": "1982-06-30",
+    "episodes": 1
+   },
+   {
+    "code": "43878008",
+    "description": "Streptococcal sore throat (disorder)",
+    "start": "1983-02-13",
+    "stop": "1983-02-21",
+    "episodes": 1
+   },
+   {
+    "code": "195662009",
+    "description": "Acute viral pharyngitis (disorder)",
+    "start": "1985-06-11",
+    "stop": "2010-10-25",
+    "episodes": 2
+   },
+   {
+    "code": "384709000",
+    "description": "Sprain (morphologic abnormality)",
+    "start": "1986-04-18",
+    "stop": "1986-05-20",
+    "episodes": 1
+   },
+   {
+    "code": "70704007",
+    "description": "Sprain of wrist (disorder)",
+    "start": "1986-04-18",
+    "stop": "1986-05-20",
+    "episodes": 1
+   },
+   {
+    "code": "66383009",
+    "description": "Gingivitis (disorder)",
+    "start": "1986-08-10",
+    "stop": "2024-08-04",
+    "episodes": 6
+   },
+   {
+    "code": "224299000",
+    "description": "Received higher education (finding)",
+    "start": "1990-09-02",
+    "stop": null,
+    "episodes": 1
+   },
+   {
+    "code": "73438004",
+    "description": "Unemployed (finding)",
+    "start": "1990-09-02",
+    "stop": "2024-07-21",
+    "episodes": 3
+   },
+   {
+    "code": "10509002",
+    "description": "Acute bronchitis (disorder)",
+    "start": "1991-07-02",
+    "stop": "2015-11-04",
+    "episodes": 4
+   },
+   {
+    "code": "160904001",
+    "description": "Part-time employment (finding)",
+    "start": "1994-09-11",
+    "stop": null,
+    "episodes": 4
+   },
+   {
+    "code": "403191005",
+    "description": "Partial thickness burn (disorder)",
+    "start": "1995-02-14",
+    "stop": "1995-03-13",
+    "episodes": 1
+   },
+   {
+    "code": "48333001",
+    "description": "Burn injury (morphologic abnormality)",
+    "start": "1995-02-14",
+    "stop": "1995-03-13",
+    "episodes": 1
+   },
+   {
+    "code": "73595000",
+    "description": "Stress (finding)",
+    "start": "1997-09-14",
+    "stop": null,
+    "episodes": 5
+   },
+   {
+    "code": "160903007",
+    "description": "Full-time employment (finding)",
+    "start": "2000-09-17",
+    "stop": "2025-07-27",
+    "episodes": 4
+   },
+   {
+    "code": "162864005",
+    "description": "Body mass index 30+ - obesity (finding)",
+    "start": "2009-09-27",
+    "stop": null,
+    "episodes": 1
+   },
+   {
+    "code": "424393004",
+    "description": "Reports of violence in the environment (finding)",
+    "start": "2012-10-14",
+    "stop": "2016-07-24",
+    "episodes": 2
+   },
+   {
+    "code": "741062008",
+    "description": "Not in labor force (finding)",
+    "start": "2012-10-14",
+    "stop": "2026-08-02",
+    "episodes": 3
+   },
+   {
+    "code": "10939881000119105",
+    "description": "Unhealthy alcohol drinking behavior (finding)",
+    "start": "2014-07-20",
+    "stop": null,
+    "episodes": 2
+   },
+   {
+    "code": "239873007",
+    "description": "Osteoarthritis of knee (disorder)",
+    "start": "2018-11-21",
+    "stop": null,
+    "episodes": 1
+   },
+   {
+    "code": "423315002",
+    "description": "Limited social contact (finding)",
+    "start": "2022-07-10",
+    "stop": "2023-07-16",
+    "episodes": 1
+   },
+   {
+    "code": "80583007",
+    "description": "Severe anxiety (panic) (finding)",
+    "start": "2023-07-16",
+    "stop": "2024-07-21",
+    "episodes": 1
+   },
+   {
+    "code": "714628002",
+    "description": "Prediabetes (finding)",
+    "start": "2025-07-27",
+    "stop": null,
+    "episodes": 1
+   },
+   {
+    "code": "271737000",
+    "description": "Anemia (disorder)",
+    "start": "2026-08-02",
+    "stop": null,
+    "episodes": 1
+   }
+  ],
+  "medications": [
+   {
+    "code": "1652673",
+    "description": "Doxycycline Monohydrate 50 MG Oral Tablet",
+    "start": "1974-05-30",
+    "stop": "1975-01-23",
+    "episodes": 2
+   },
+   {
+    "code": "313820",
+    "description": "Acetaminophen 160 MG Chewable Tablet",
+    "start": "1974-05-30",
+    "stop": "1975-01-23",
+    "episodes": 2
+   },
+   {
+    "code": "562251",
+    "description": "Amoxicillin 250 MG / Clavulanate 125 MG Oral Tablet",
+    "start": "1977-12-07",
+    "stop": "1977-12-22",
+    "episodes": 1
+   },
+   {
+    "code": "834061",
+    "description": "Penicillin V Potassium 250 MG Oral Tablet",
+    "start": "1983-02-13",
+    "stop": "1983-02-21",
+    "episodes": 1
+   },
+   {
+    "code": "243670",
+    "description": "Aspirin 81 MG Oral Tablet",
+    "start": "1986-04-18",
+    "stop": "1986-05-20",
+    "episodes": 1
+   },
+   {
+    "code": "313782",
+    "description": "Acetaminophen 325 MG Oral Tablet",
+    "start": "1991-07-02",
+    "stop": "2015-11-04",
+    "episodes": 3
+   },
+   {
+    "code": "309097",
+    "description": "Cefuroxime 250 MG Oral Tablet",
+    "start": "1995-02-14",
+    "stop": "1995-03-13",
+    "episodes": 1
+   },
+   {
+    "code": "310965",
+    "description": "Ibuprofen 200 MG Oral Tablet",
+    "start": "1995-02-14",
+    "stop": "1995-03-13",
+    "episodes": 1
+   },
+   {
+    "code": "857005",
+    "description": "Acetaminophen 325 MG / HYDROcodone Bitartrate 7.5 MG Oral Tablet",
+    "start": "1995-02-14",
+    "stop": "1995-04-23",
+    "episodes": 1
+   },
+   {
+    "code": "1043400",
+    "description": "Acetaminophen 21.7 MG/ML / Dextromethorphan Hydrobromide 1 MG/ML / doxylamine succinate 0.417 MG/ML Oral Solution",
+    "start": "2012-10-28",
+    "stop": "2012-11-14",
+    "episodes": 1
+   },
+   {
+    "code": "849574",
+    "description": "Naproxen sodium 220 MG Oral Tablet",
+    "start": "2018-11-21",
+    "stop": null,
+    "episodes": 1
+   }
+  ],
+  "allergies": []
+ }
+}

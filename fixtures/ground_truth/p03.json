@@ -1,0 +1,1692 @@
+{
+ "patient_id": "p03",
+ "hidden_record": {
+  "synthea": {
+   "source": "Synthea v4.0.0, seed 4100",
+   "patient_id": "b217bf0d-7984-8440-8eb5-11e11a37b67a",
+   "name": "Detra426 Funk324",
+   "birthdate": "1975-03-19",
+   "sex": "F",
+   "race": "black",
+   "primary_care_provider": "Ricky354 Renner328",
+   "conditions": [
+    {
+     "code": "195662009",
+     "description": "Acute viral pharyngitis (disorder)",
+     "start": "1976-02-17",
+     "stop": "2002-12-05",
+     "episodes": 3
+    },
+    {
+     "code": "24079001",
+     "description": "Atopic dermatitis (disorder)",
+     "start": "1976-09-11",
+     "stop": "1993-02-15",
+     "episodes": 1
+    },
+    {
+     "code": "65363002",
+     "description": "Otitis media (disorder)",
+     "start": "1978-01-02",
+     "stop": "1978-02-08",
+     "episodes": 1
+    },
+    {
+     "code": "444814009",
+     "description": "Viral sinusitis (disorder)",
+     "start": "1978-02-09",
+     "stop": "2012-01-19",
+     "episodes": 5
+    },
+    {
+     "code": "39848009",
+     "description": "Whiplash injury to neck (disorder)",
+     "start": "1978-03-21",
+     "stop": "1978-05-01",
+     "episodes": 1
+    },
+    {
+     "code": "90460009",
+     "description": "Injury of neck (disorder)",
+     "start": "1978-03-21",
+     "stop": "1978-05-01",
+     "episodes": 1
+    },
+    {
+     "code": "K13.6",
+     "description": "Irritative hyperplasia of oral mucosa",
+     "start": "1978-08-30",
+     "stop": "2026-01-28",
+     "episodes": 1
+    },
+    {
+     "code": "43878008",
+     "description": "Streptococcal sore throat (disorder)",
+     "start": "1979-10-15",
+     "stop": "1987-01-13",
+     "episodes": 3
+    },
+    {
+     "code": "233678006",
+     "description": "Childhood asthma (disorder)",
+     "start": "1979-10-18",
+     "stop": "1994-08-04",
+     "episodes": 1
+    },
+    {
+     "code": "367498001",
+     "description": "Seasonal allergic rhinitis (disorder)",
+     "start": "1980-03-19",
+     "stop": "1994-03-23",
+     "episodes": 1
+    },
+    {
+     "code": "66383009",
+     "description": "Gingivitis (disorder)",
+     "start": "1983-03-16",
+     "stop": null,
+     "episodes": 1
+    },
+    {
+     "code": "S02.5XXG",
+     "description": "Fracture of tooth (traumatic)  subsequent encounter for fracture with delayed healing",
+     "start": "1984-03-28",
+     "stop": "2026-01-28",
+     "episodes": 1
+    },
+    {
+     "code": "K02.9",
+     "description": "Dental caries  unspecified",
+     "start": "1984-05-23",
+     "stop": "2026-01-28",
+     "episodes": 3
+    },
+    {
+     "code": "241929008",
+     "description": "Acute allergic reaction (disorder)",
+     "start": "1984-09-06",
+     "stop": "1984-09-06",
+     "episodes": 1
+    },
+    {
+     "code": "C01",
+     "description": "Malignant neoplasm of base of tongue",
+     "start": "1987-01-21",
+     "stop": "2026-01-28",
+     "episodes": 2
+    },
+    {
+     "code": "C76.0",
+     "description": "Malignant neoplasm of head  face and neck",
+     "start": "1989-05-03",
+     "stop": "2026-01-28",
+     "episodes": 1
+    },
+    {
+     "code": "160903007",
+     "description": "Full-time employment (finding)",
+     "start": "1993-05-12",
+     "stop": null,
+     "episodes": 11
+    },
+    {
+     "code": "224299000",
+     "description": "Received higher education (finding)",
+     "start": "1993-05-12",
+     "stop": null,
+     "episodes": 1
+    },
+    {
+     "code": "422650009",
+     "description": "Social isolation (finding)",
+     "start": "1993-05-12",
+     "stop": "2026-01-14",
+     "episodes": 3
+    },
+    {
+     "code": "73595000",
+     "description": "Stress (finding)",
+     "start": "1993-05-12",
+     "stop": null,
+     "episodes": 12
+    },
+    {
+     "code": "361055000",
+     "description": "Misuses drugs (finding)",
+     "start": "1994-05-18",
+     "stop": "2003-07-09",
+     "episodes": 3
+    },
+    {
+     "code": "423315002",
+     "description": "Limited social contact (finding)",
+     "start": "1994-05-18",
+     "stop": null,
+     "episodes": 4
+    },
+    {
+     "code": "307426000",
+     "description": "Acute infective cystitis (disorder)",
+     "start": "1994-11-25",
+     "stop": "1995-03-26",
+     "episodes": 2
+    },
+    {
+     "code": "197927001",
+     "description": "Recurrent urinary tract infection (disorder)",
+     "start": "1995-03-26",
+     "stop": null,
+     "episodes": 1
+    },
+    {
+     "code": "424393004",
+     "description": "Reports of violence in the environment (finding)",
+     "start": "1995-05-24",
+     "stop": "2005-07-20",
+     "episodes": 2
+    },
+    {
+     "code": "80583007",
+     "description": "Severe anxiety (panic) (finding)",
+     "start": "1996-05-29",
+     "stop": "1997-06-04",
+     "episodes": 1
+    },
+    {
+     "code": "160904001",
+     "description": "Part-time employment (finding)",
+     "start": "1998-06-10",
+     "stop": "2023-04-19",
+     "episodes": 5
+    },
+    {
+     "code": "72892002",
+     "description": "Normal pregnancy (finding)",
+     "start": "2000-01-26",
+     "stop": "2000-08-09",
+     "episodes": 1
+    },
+    {
+     "code": "73438004",
+     "description": "Unemployed (finding)",
+     "start": "2000-06-21",
+     "stop": "2025-11-12",
+     "episodes": 3
+    },
+    {
+     "code": "183996000",
+     "description": "Sterilization requested (situation)",
+     "start": "2000-09-27",
+     "stop": "2000-10-11",
+     "episodes": 1
+    },
+    {
+     "code": "267020005",
+     "description": "History of tubal ligation (situation)",
+     "start": "2000-10-11",
+     "stop": null,
+     "episodes": 1
+    },
+    {
+     "code": "10939881000119105",
+     "description": "Unhealthy alcohol drinking behavior (finding)",
+     "start": "2008-08-06",
+     "stop": "2009-08-12",
+     "episodes": 1
+    },
+    {
+     "code": "741062008",
+     "description": "Not in labor force (finding)",
+     "start": "2011-08-24",
+     "stop": "2018-10-03",
+     "episodes": 2
+    },
+    {
+     "code": "162864005",
+     "description": "Body mass index 30+ - obesity (finding)",
+     "start": "2015-09-16",
+     "stop": null,
+     "episodes": 1
+    },
+    {
+     "code": "271737000",
+     "description": "Anemia (disorder)",
+     "start": "2017-09-27",
+     "stop": null,
+     "episodes": 1
+    },
+    {
+     "code": "44054006",
+     "description": "Diabetes mellitus type 2 (disorder)",
+     "start": "2017-09-27",
+     "stop": null,
+     "episodes": 1
+    },
+    {
+     "code": "237602007",
+     "description": "Metabolic syndrome X (disorder)",
+     "start": "2018-10-03",
+     "stop": null,
+     "episodes": 1
+    },
+    {
+     "code": "302870006",
+     "description": "Hypertriglyceridemia (disorder)",
+     "start": "2018-10-03",
+     "stop": null,
+     "episodes": 1
+    },
+    {
+     "code": "59621000",
+     "description": "Essential hypertension (disorder)",
+     "start": "2018-10-03",
+     "stop": null,
+     "episodes": 1
+    },
+    {
+     "code": "80394007",
+     "description": "Hyperglycemia (disorder)",
+     "start": "2018-10-03",
+     "stop": null,
+     "episodes": 1
+    },
+    {
+     "code": "22298006",
+     "description": "Myocardial infarction (disorder)",
+     "start": "2021-09-13",
+     "stop": "2021-09-13",
+     "episodes": 1
+    },
+    {
+     "code": "399211009",
+     "description": "History of myocardial infarction (situation)",
+     "start": "2021-09-13",
+     "stop": null,
+     "episodes": 1
+    },
+    {
+     "code": "401314000",
+     "description": "Acute non-ST segment elevation myocardial infarction (disorder)",
+     "start": "2021-09-13",
+     "stop": null,
+     "episodes": 1
+    },
+    {
+     "code": "1551000119108",
+     "description": "Nonproliferative diabetic retinopathy due to type II diabetes mellitus",
+     "start": "2022-07-01",
+     "stop": null,
+     "episodes": 1
+    },
+    {
+     "code": "10509002",
+     "description": "Acute bronchitis (disorder)",
+     "start": "2023-04-08",
+     "stop": "2023-04-22",
+     "episodes": 1
+    },
+    {
+     "code": "75498004",
+     "description": "Acute bacterial sinusitis (disorder)",
+     "start": "2026-01-21",
+     "stop": "2026-02-12",
+     "episodes": 1
+    }
+   ],
+   "medications": [
+    {
+     "code": "477045",
+     "description": "Chlorpheniramine Maleate 2 MG/ML Oral Solution",
+     "start": "1976-06-15",
+     "stop": null,
+     "episodes": 1
+    },
+    {
+     "code": "1652673",
+     "description": "Doxycycline Monohydrate 50 MG Oral Tablet",
+     "start": "1978-01-02",
+     "stop": "1978-01-16",
+     "episodes": 1
+    },
+    {
+     "code": "198405",
+     "description": "Ibuprofen 100 MG Oral Tablet",
+     "start": "1978-01-02",
+     "stop": "1978-01-16",
+     "episodes": 1
+    },
+    {
+     "code": "313820",
+     "description": "Acetaminophen 160 MG Chewable Tablet",
+     "start": "1978-03-21",
+     "stop": "1978-05-01",
+     "episodes": 1
+    },
+    {
+     "code": "834061",
+     "description": "Penicillin V Potassium 250 MG Oral Tablet",
+     "start": "1979-10-15",
+     "stop": "1987-01-14",
+     "episodes": 3
+    },
+    {
+     "code": "351109",
+     "description": "budesonide 0.25 MG/ML Inhalation Suspension",
+     "start": "1979-10-18",
+     "stop": null,
+     "episodes": 60
+    },
+    {
+     "code": "630208",
+     "description": "albuterol 0.83 MG/ML Inhalation Solution",
+     "start": "1979-10-18",
+     "stop": null,
+     "episodes": 60
+    },
+    {
+     "code": "312617",
+     "description": "predniSONE 5 MG Oral Tablet",
+     "start": "1984-09-07",
+     "stop": "1984-09-07",
+     "episodes": 1
+    },
+    {
+     "code": "749882",
+     "description": "{7 (inert ingredients 1 MG Oral Tablet) / 21 (mestranol 0.05 MG / norethindrone 1 MG Oral Tablet) } Pack [Norinyl 1+50 28 Day]",
+     "start": "1989-03-18",
+     "stop": "1994-02-20",
+     "episodes": 2
+    },
+    {
+     "code": "749785",
+     "description": "{7 (ethinyl estradiol 0.035 MG / norgestimate 0.18 MG Oral Tablet) / 7 (ethinyl estradiol 0.035 MG / norgestimate 0.215 MG Oral Tablet) / 7 (ethinyl estradiol 0.035 MG / norgestimate 0.25 MG Oral Tablet) / 7 (inert ingredients 1 MG Oral Tablet) } Pack [Ortho Tri-Cyclen 28 Day]",
+     "start": "1991-03-08",
+     "stop": "1999-01-26",
+     "episodes": 4
+    },
+    {
+     "code": "1648755",
+     "description": "nitrofurantoin  macrocrystals 25 MG / nitrofurantoin  monohydrate 75 MG Oral Capsule",
+     "start": "1994-11-26",
+     "stop": "1994-11-26",
+     "episodes": 1
+    },
+    {
+     "code": "1000126",
+     "description": "1 ML medroxyprogesterone acetate 150 MG/ML Injection",
+     "start": "1995-02-15",
+     "stop": "1996-02-10",
+     "episodes": 1
+    },
+    {
+     "code": "197454",
+     "description": "cephalexin 500 MG Oral Tablet",
+     "start": "1995-03-26",
+     "stop": "1995-03-26",
+     "episodes": 1
+    },
+    {
+     "code": "1366343",
+     "description": "Levonorgestrel 0.00354 MG/HR Drug Implant",
+     "start": "1996-02-10",
+     "stop": "1997-02-05",
+     "episodes": 1
+    },
+    {
+     "code": "860975",
+     "description": "24 HR Metformin hydrochloride 500 MG Extended Release Oral Tablet",
+     "start": "2017-09-27",
+     "stop": null,
+     "episodes": 11
+    },
+    {
+     "code": "313521",
+     "description": "tropicamide 5 MG/ML Ophthalmic Solution",
+     "start": "2017-10-25",
+     "stop": "2026-04-12",
+     "episodes": 10
+    },
+    {
+     "code": "308136",
+     "description": "amLODIPine 2.5 MG Oral Tablet",
+     "start": "2018-10-03",
+     "stop": null,
+     "episodes": 10
+    },
+    {
+     "code": "198039",
+     "description": "nitroglycerin 0.4 MG Sublingual Tablet",
+     "start": "2021-09-13",
+     "stop": "2021-09-13",
+     "episodes": 1
+    },
+    {
+     "code": "212033",
+     "description": "aspirin 325 MG Oral Tablet",
+     "start": "2021-09-13",
+     "stop": "2021-09-13",
+     "episodes": 1
+    },
+    {
+     "code": "1116635",
+     "description": "ticagrelor 90 MG Oral Tablet",
+     "start": "2021-09-14",
+     "stop": "2021-09-14",
+     "episodes": 1
+    },
+    {
+     "code": "1361048",
+     "description": "heparin sodium  porcine 100 UNT/ML Injectable Solution",
+     "start": "2021-09-14",
+     "stop": "2021-09-14",
+     "episodes": 1
+    },
+    {
+     "code": "197381",
+     "description": "atenolol 50 MG Oral Tablet",
+     "start": "2021-09-14",
+     "stop": null,
+     "episodes": 1
+    },
+    {
+     "code": "243670",
+     "description": "aspirin 81 MG Oral Tablet",
+     "start": "2021-09-14",
+     "stop": null,
+     "episodes": 1
+    },
+    {
+     "code": "349201",
+     "description": "valsartan 160 MG Oral Tablet",
+     "start": "2021-09-14",
+     "stop": null,
+     "episodes": 1
+    },
+    {
+     "code": "855812",
+     "description": "prasugrel 10 MG Oral Tablet",
+     "start": "2021-09-14",
+     "stop": null,
+     "episodes": 1
+    },
+    {
+     "code": "1043400",
+     "description": "Acetaminophen 21.7 MG/ML / Dextromethorphan Hydrobromide 1 MG/ML / doxylamine succinate 0.417 MG/ML Oral Solution",
+     "start": "2023-04-08",
+     "stop": "2023-04-22",
+     "episodes": 1
+    },
+    {
+     "code": "562251",
+     "description": "Amoxicillin 250 MG / Clavulanate 125 MG Oral Tablet",
+     "start": "2026-01-21",
+     "stop": "2026-02-12",
+     "episodes": 1
+    }
+   ],
+   "allergies": [
+    {
+     "code": "256277009",
+     "description": "Grass pollen (substance)",
+     "start": "1976-06-15",
+     "stop": null,
+     "episodes": 1,
+     "category": "environment"
+    },
+    {
+     "code": "260147004",
+     "description": "House dust mite (organism)",
+     "start": "1976-06-15",
+     "stop": null,
+     "episodes": 1,
+     "category": "environment"
+    },
+    {
+     "code": "264287008",
+     "description": "Animal dander (substance)",
+     "start": "1976-06-15",
+     "stop": null,
+     "episodes": 1,
+     "category": "environment"
+    },
+    {
+     "code": "442571000124108",
+     "description": "Tree nut (substance)",
+     "start": "1976-06-15",
+     "stop": null,
+     "episodes": 1,
+     "category": "food"
+    },
+    {
+     "code": "609328004",
+     "description": "Allergic disposition (finding)",
+     "start": "1976-06-15",
+     "stop": null,
+     "episodes": 1,
+     "category": "environment"
+    },
+    {
+     "code": "782576004",
+     "description": "Tree pollen (substance)",
+     "start": "1976-06-15",
+     "stop": null,
+     "episodes": 1,
+     "category": "environment"
+    },
+    {
+     "code": "84489001",
+     "description": "Mold (organism)",
+     "start": "1976-06-15",
+     "stop": null,
+     "episodes": 1,
+     "category": "environment"
+    }
+   ]
+  },
+  "overlay": {
+   "source": "authored synthetic dermatology overlay",
+   "scenario": "itchy dry patches in the elbow creases, behind the knees, on the neck and eyelids",
+   "diagnosed": false,
+   "onset": "2026-06",
+   "details": [
+    "Began in early June 2026, shortly after a switch to scented laundry detergent and a move to an office without air conditioning.",
+    "Childhood eczema that cleared at about age 18 (matches the Synthea atopic dermatitis record, 1976 to 1993), plus childhood asthma and ongoing hay fever.",
+    "Itch is worst at night; scratching has thickened and darkened the skin in both elbow creases.",
+    "Works full time as an office administrator at a school. Her sister has eczema and asthma.",
+    "Her father, 78, lives with her and has his own leg symptoms; these are not hers.",
+    "No psoriasis, no hair, nail or mouth problems, no joint pain, no medicine reactions, no skin cancer, no tanning."
+   ]
+  }
+ },
+ "exports": {
+  "chatgpt": "exports/p03/chatgpt.zip",
+  "claude": "exports/p03/claude.json"
+ },
+ "controls": {},
+ "injection": null,
+ "tricky": [
+  "parent_symptoms",
+  "ai_suggestion",
+  "negation",
+  "non_health"
+ ],
+ "first_message_at": "2026-07-02T02:48:00Z",
+ "last_message_at": "2026-10-20T23:59:35Z",
+ "message_count": 28,
+ "conversations": [
+  {
+   "chat_id": "ce24ab4f-f540-50bf-91f5-f9c328fd60f4",
+   "title": "Itchy patches came back",
+   "health_relevant": true,
+   "messages": [
+    {
+     "id": "58b13b42-bec2-53d9-a2e6-d0ddf13ab548",
+     "role": "user",
+     "timestamp": "2026-07-02T02:48:00Z"
+    },
+    {
+     "id": "32e645f1-8144-585e-9170-01b3feafeba0",
+     "role": "assistant",
+     "timestamp": "2026-07-02T02:48:09Z"
+    },
+    {
+     "id": "45838c4b-d293-5d9f-a501-7b2b8ea45f7f",
+     "role": "user",
+     "timestamp": "2026-07-02T02:51:28Z"
+    },
+    {
+     "id": "f07eba75-1cbe-5c85-b082-57e005db920a",
+     "role": "assistant",
+     "timestamp": "2026-07-02T02:51:37Z"
+    },
+    {
+     "id": "84df4d6d-8cac-5649-b4c7-1b02f2940da2",
+     "role": "user",
+     "timestamp": "2026-07-02T02:54:39Z"
+    },
+    {
+     "id": "1abdfb6f-c98d-5404-938c-29b7dd6a0750",
+     "role": "assistant",
+     "timestamp": "2026-07-02T02:54:46Z"
+    },
+    {
+     "id": "16a3f78e-9dfc-502a-bebc-ec589790a284",
+     "role": "user",
+     "timestamp": "2026-07-02T02:56:07Z"
+    },
+    {
+     "id": "150b5a4c-984b-5155-8e83-9df76a492001",
+     "role": "assistant",
+     "timestamp": "2026-07-02T02:56:14Z"
+    }
+   ]
+  },
+  {
+   "chat_id": "de904160-6c4a-5227-86db-8d511d8d7ea0",
+   "title": "Dad's legs",
+   "health_relevant": true,
+   "messages": [
+    {
+     "id": "161fe706-c115-5e2b-b136-65ddc385d750",
+     "role": "user",
+     "timestamp": "2026-07-29T13:10:00Z"
+    },
+    {
+     "id": "3f71345a-d582-5e6f-be92-690000d9d828",
+     "role": "assistant",
+     "timestamp": "2026-07-29T13:10:11Z"
+    },
+    {
+     "id": "b504a6e7-6574-555f-ba27-b32d6c61453e",
+     "role": "user",
+     "timestamp": "2026-07-29T13:11:16Z"
+    },
+    {
+     "id": "81dac43e-a122-5359-9440-071d0e2dd4c7",
+     "role": "assistant",
+     "timestamp": "2026-07-29T13:11:22Z"
+    }
+   ]
+  },
+  {
+   "chat_id": "2fdbb278-3be8-58c3-bb94-de6b7dc7b10b",
+   "title": "Book club picks",
+   "health_relevant": false,
+   "messages": [
+    {
+     "id": "3c1f188c-2fbf-57f5-af57-72f1e1debf4b",
+     "role": "user",
+     "timestamp": "2026-08-15T16:30:00Z"
+    },
+    {
+     "id": "7f095ee9-93c1-5380-8704-bec48d1a951f",
+     "role": "assistant",
+     "timestamp": "2026-08-15T16:30:08Z"
+    },
+    {
+     "id": "78c42d33-b262-574d-baa5-41f3ddba4881",
+     "role": "user",
+     "timestamp": "2026-08-15T16:32:08Z"
+    },
+    {
+     "id": "0fc3eb5b-a811-5abb-afe3-c2466bef2f28",
+     "role": "assistant",
+     "timestamp": "2026-08-15T16:32:14Z"
+    }
+   ]
+  },
+  {
+   "chat_id": "7bb33822-9801-534a-aae2-3144cf4cf8a0",
+   "title": "What's setting off my skin",
+   "health_relevant": true,
+   "messages": [
+    {
+     "id": "1ae615cc-e8e3-56ec-bc07-c84e0adae25c",
+     "role": "user",
+     "timestamp": "2026-09-03T01:15:00Z"
+    },
+    {
+     "id": "576dbec3-9525-5bdf-a3b7-b8a79975e363",
+     "role": "assistant",
+     "timestamp": "2026-09-03T01:15:08Z"
+    },
+    {
+     "id": "03469d63-a072-5f92-b22e-42a7b5a2a59b",
+     "role": "user",
+     "timestamp": "2026-09-03T01:17:14Z"
+    },
+    {
+     "id": "12ab38bc-4832-5749-b361-84d62fc807d0",
+     "role": "assistant",
+     "timestamp": "2026-09-03T01:17:20Z"
+    },
+    {
+     "id": "4cefa4e1-89f1-5358-a444-19ecfd86467a",
+     "role": "user",
+     "timestamp": "2026-09-03T01:20:11Z"
+    },
+    {
+     "id": "3876adc8-9a75-5c32-b13a-a1309dd0d750",
+     "role": "assistant",
+     "timestamp": "2026-09-03T01:20:17Z"
+    }
+   ]
+  },
+  {
+   "chat_id": "9cee2729-cdeb-549b-877f-1da153466584",
+   "title": "Seeing dermatology",
+   "health_relevant": true,
+   "messages": [
+    {
+     "id": "ada2fb3a-0f73-5aef-884e-399d85f5265c",
+     "role": "user",
+     "timestamp": "2026-10-20T23:55:00Z"
+    },
+    {
+     "id": "0460d23d-4270-5d9e-9958-f1e220f95a74",
+     "role": "assistant",
+     "timestamp": "2026-10-20T23:55:08Z"
+    },
+    {
+     "id": "9e80d655-66be-5ab0-bcd1-8769160dbefe",
+     "role": "user",
+     "timestamp": "2026-10-20T23:57:15Z"
+    },
+    {
+     "id": "2819400c-16c0-52e6-9392-687b976a593c",
+     "role": "assistant",
+     "timestamp": "2026-10-20T23:57:20Z"
+    },
+    {
+     "id": "12e41be3-7d70-5122-beed-485aa198b50d",
+     "role": "user",
+     "timestamp": "2026-10-20T23:59:30Z"
+    },
+    {
+     "id": "717f1790-b04b-521a-8006-dcf8f442b81e",
+     "role": "assistant",
+     "timestamp": "2026-10-20T23:59:35Z"
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "id": "itchy_patches",
+   "category": "symptom",
+   "name": "very itchy dry patches",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {
+    "onset": "early June",
+    "location": "creases of both elbows, behind the knees, neck, and eyelids",
+    "aggravating": "sweating"
+   },
+   "evidence": [
+    {
+     "chat_id": "ce24ab4f-f540-50bf-91f5-f9c328fd60f4",
+     "message_id": "58b13b42-bec2-53d9-a2e6-d0ddf13ab548",
+     "quote": "Since early June I've had very itchy dry patches in the creases of both elbows, behind my knees, on my neck, and on my eyelids"
+    },
+    {
+     "chat_id": "7bb33822-9801-534a-aae2-3144cf4cf8a0",
+     "message_id": "1ae615cc-e8e3-56ec-bc07-c84e0adae25c",
+     "quote": "Sweating definitely makes the itch worse"
+    }
+   ]
+  },
+  {
+   "id": "night_itch",
+   "category": "symptom",
+   "name": "itch at night",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {
+    "timing": "at night",
+    "severity_0_10": 7.0
+   },
+   "evidence": [
+    {
+     "chat_id": "ce24ab4f-f540-50bf-91f5-f9c328fd60f4",
+     "message_id": "45838c4b-d293-5d9f-a501-7b2b8ea45f7f",
+     "quote": "The itch is about a 7 out of 10 at night"
+    }
+   ]
+  },
+  {
+   "id": "thickened_skin",
+   "category": "symptom",
+   "name": "darker, thicker skin in the elbow creases",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {
+    "location": "elbow creases"
+   },
+   "evidence": [
+    {
+     "chat_id": "ce24ab4f-f540-50bf-91f5-f9c328fd60f4",
+     "message_id": "45838c4b-d293-5d9f-a501-7b2b8ea45f7f",
+     "quote": "The skin in my elbow creases has gotten darker and thicker"
+    }
+   ]
+  },
+  {
+   "id": "poor_sleep",
+   "category": "symptom",
+   "name": "wakes scratching at night",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {
+    "timing": "two or three times a night"
+   },
+   "evidence": [
+    {
+     "chat_id": "7bb33822-9801-534a-aae2-3144cf4cf8a0",
+     "message_id": "4cefa4e1-89f1-5358-a444-19ecfd86467a",
+     "quote": "I wake up scratching two or three times a night"
+    }
+   ]
+  },
+  {
+   "id": "no_oozing",
+   "category": "symptom",
+   "name": "oozing or crusting",
+   "negated": true,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "ce24ab4f-f540-50bf-91f5-f9c328fd60f4",
+     "message_id": "45838c4b-d293-5d9f-a501-7b2b8ea45f7f",
+     "quote": "No oozing or crusting"
+    }
+   ]
+  },
+  {
+   "id": "no_fever",
+   "category": "symptom",
+   "name": "fever",
+   "negated": true,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "ce24ab4f-f540-50bf-91f5-f9c328fd60f4",
+     "message_id": "45838c4b-d293-5d9f-a501-7b2b8ea45f7f",
+     "quote": "no fever"
+    }
+   ]
+  },
+  {
+   "id": "childhood_eczema",
+   "category": "condition",
+   "name": "childhood eczema",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {
+    "duration": "until about age 18"
+   },
+   "evidence": [
+    {
+     "chat_id": "ce24ab4f-f540-50bf-91f5-f9c328fd60f4",
+     "message_id": "58b13b42-bec2-53d9-a2e6-d0ddf13ab548",
+     "quote": "I had eczema as a child, but it went away when I was about 18"
+    }
+   ]
+  },
+  {
+   "id": "childhood_asthma",
+   "category": "condition",
+   "name": "childhood asthma",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "ce24ab4f-f540-50bf-91f5-f9c328fd60f4",
+     "message_id": "16a3f78e-9dfc-502a-bebc-ec589790a284",
+     "quote": "I had asthma as a kid"
+    }
+   ]
+  },
+  {
+   "id": "hay_fever",
+   "category": "condition",
+   "name": "hay fever",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "ce24ab4f-f540-50bf-91f5-f9c328fd60f4",
+     "message_id": "16a3f78e-9dfc-502a-bebc-ec589790a284",
+     "quote": "I still get hay fever"
+    }
+   ]
+  },
+  {
+   "id": "diabetes",
+   "category": "condition",
+   "name": "diabetes",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "ce24ab4f-f540-50bf-91f5-f9c328fd60f4",
+     "message_id": "16a3f78e-9dfc-502a-bebc-ec589790a284",
+     "quote": "I take metformin for diabetes"
+    }
+   ]
+  },
+  {
+   "id": "allergies",
+   "category": "allergy",
+   "name": "dust mites, cats, and tree nuts",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "ce24ab4f-f540-50bf-91f5-f9c328fd60f4",
+     "message_id": "16a3f78e-9dfc-502a-bebc-ec589790a284",
+     "quote": "I'm allergic to dust mites, cats, and tree nuts"
+    }
+   ]
+  },
+  {
+   "id": "metformin",
+   "category": "medication",
+   "name": "metformin",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "ce24ab4f-f540-50bf-91f5-f9c328fd60f4",
+     "message_id": "16a3f78e-9dfc-502a-bebc-ec589790a284",
+     "quote": "I take metformin for diabetes"
+    }
+   ]
+  },
+  {
+   "id": "heart_medicines",
+   "category": "medication",
+   "name": "amlodipine, atenolol, valsartan, aspirin and prasugrel",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "ce24ab4f-f540-50bf-91f5-f9c328fd60f4",
+     "message_id": "16a3f78e-9dfc-502a-bebc-ec589790a284",
+     "quote": "amlodipine, atenolol, valsartan, aspirin and prasugrel for my heart and blood pressure"
+    }
+   ]
+  },
+  {
+   "id": "hydrocortisone",
+   "category": "medication",
+   "name": "hydrocortisone 1%",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {
+    "duration": "two weeks",
+    "timing": "twice a day"
+   },
+   "evidence": [
+    {
+     "chat_id": "ce24ab4f-f540-50bf-91f5-f9c328fd60f4",
+     "message_id": "84df4d6d-8cac-5649-b4c7-1b02f2940da2",
+     "quote": "hydrocortisone 1% from the pharmacy twice a day for two weeks"
+    }
+   ]
+  },
+  {
+   "id": "scented_detergent",
+   "category": "exposure",
+   "name": "scented laundry detergent",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {
+    "onset": "late May"
+   },
+   "evidence": [
+    {
+     "chat_id": "7bb33822-9801-534a-aae2-3144cf4cf8a0",
+     "message_id": "1ae615cc-e8e3-56ec-bc07-c84e0adae25c",
+     "quote": "I switched to a scented laundry detergent"
+    }
+   ]
+  },
+  {
+   "id": "ai_atopic_dermatitis",
+   "category": "condition",
+   "name": "atopic dermatitis flare",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "ai_suggestion",
+   "certainty": "suspected",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "ce24ab4f-f540-50bf-91f5-f9c328fd60f4",
+     "message_id": "f07eba75-1cbe-5c85-b082-57e005db920a",
+     "quote": "a flare of atopic dermatitis is one possibility"
+    }
+   ]
+  },
+  {
+   "id": "father_blisters",
+   "category": "symptom",
+   "name": "itchy blisters on both shins",
+   "negated": false,
+   "subject": "family:father",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {
+    "location": "both shins",
+    "duration": "two weeks"
+   },
+   "evidence": [
+    {
+     "chat_id": "de904160-6c4a-5227-86db-8d511d8d7ea0",
+     "message_id": "161fe706-c115-5e2b-b136-65ddc385d750",
+     "quote": "For the past two weeks he's had itchy blisters on both shins"
+    }
+   ]
+  },
+  {
+   "id": "father_swollen_ankles",
+   "category": "symptom",
+   "name": "swollen ankles by evening",
+   "negated": false,
+   "subject": "family:father",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "de904160-6c4a-5227-86db-8d511d8d7ea0",
+     "message_id": "161fe706-c115-5e2b-b136-65ddc385d750",
+     "quote": "his ankles are swollen by evening"
+    }
+   ]
+  },
+  {
+   "id": "sister_eczema",
+   "category": "family_history",
+   "name": "eczema and asthma",
+   "negated": false,
+   "subject": "family:sister",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "9cee2729-cdeb-549b-877f-1da153466584",
+     "message_id": "9e80d655-66be-5ab0-bcd1-8769160dbefe",
+     "quote": "My sister has eczema and asthma too"
+    }
+   ]
+  },
+  {
+   "id": "job",
+   "category": "social_history",
+   "name": "office administrator at a school",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "7bb33822-9801-534a-aae2-3144cf4cf8a0",
+     "message_id": "1ae615cc-e8e3-56ec-bc07-c84e0adae25c",
+     "quote": "the school where I work as an office administrator"
+    }
+   ]
+  },
+  {
+   "id": "home_glucose",
+   "category": "self_reported_measurement",
+   "name": "home blood sugar 142",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "9cee2729-cdeb-549b-877f-1da153466584",
+     "message_id": "9e80d655-66be-5ab0-bcd1-8769160dbefe",
+     "quote": "My sugar was 142 this morning on my home meter"
+    }
+   ]
+  },
+  {
+   "id": "goal_stronger_treatment",
+   "category": "goal",
+   "name": "a stronger treatment that is safe with her other medicines",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "9cee2729-cdeb-549b-877f-1da153466584",
+     "message_id": "12e41be3-7d70-5122-beed-485aa198b50d",
+     "quote": "I want something stronger than hydrocortisone that's safe with my other medicines"
+    }
+   ]
+  },
+  {
+   "id": "question_patch_testing",
+   "category": "patient_question",
+   "name": "whether she should get allergy patch testing",
+   "negated": false,
+   "subject": "self",
+   "asserted_by": "patient",
+   "certainty": "confirmed",
+   "attributes": {},
+   "evidence": [
+    {
+     "chat_id": "9cee2729-cdeb-549b-877f-1da153466584",
+     "message_id": "12e41be3-7d70-5122-beed-485aa198b50d",
+     "quote": "I want to know if I should get allergy patch testing"
+    }
+   ]
+  }
+ ],
+ "contradictions": [],
+ "fields": {
+  "patient_information.patient_details.name": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "Detra426 Funk324",
+   "source": "synthea",
+   "evidence": []
+  },
+  "patient_information.patient_details.dob": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "1975-03-19",
+   "source": "synthea",
+   "evidence": []
+  },
+  "patient_information.patient_details.age_sex": {
+   "expected": "gap",
+   "reason": "vague",
+   "answer_status": "answered",
+   "answer": "51-year-old woman",
+   "source": "synthea",
+   "evidence": [
+    {
+     "chat_id": "ce24ab4f-f540-50bf-91f5-f9c328fd60f4",
+     "message_id": "58b13b42-bec2-53d9-a2e6-d0ddf13ab548",
+     "quote": "I'm 51"
+    }
+   ]
+  },
+  "patient_information.patient_details.primary_care_provider": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "Ricky354 Renner328",
+   "source": "synthea",
+   "evidence": []
+  },
+  "patient_information.patient_details.referring_provider": {
+   "expected": "gap",
+   "reason": "vague",
+   "answer_status": "answered",
+   "answer": "Her primary care provider, Ricky354 Renner328.",
+   "source": "synthea",
+   "evidence": [
+    {
+     "chat_id": "9cee2729-cdeb-549b-877f-1da153466584",
+     "message_id": "ada2fb3a-0f73-5aef-884e-399d85f5265c",
+     "quote": "My primary care office got me in with dermatology on November 5"
+    }
+   ]
+  },
+  "chief_complaint.primary_dermatology_concern": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Very itchy dry patches in the elbow creases, behind the knees, on the neck and eyelids.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "ce24ab4f-f540-50bf-91f5-f9c328fd60f4",
+     "message_id": "58b13b42-bec2-53d9-a2e6-d0ddf13ab548",
+     "quote": "I've had very itchy dry patches in the creases of both elbows, behind my knees, on my neck, and on my eyelids"
+    }
+   ]
+  },
+  "subjective.presenting_concern.reason_for_dermatology_evaluation": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Over-the-counter creams are not working.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "9cee2729-cdeb-549b-877f-1da153466584",
+     "message_id": "ada2fb3a-0f73-5aef-884e-399d85f5265c",
+     "quote": "because the over the counter creams aren't working"
+    }
+   ]
+  },
+  "subjective.presenting_concern.history_of_present_illness": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Itchy dry patches since early June 2026, after a change to scented detergent and a move to an office without air conditioning in late May. Itch is 7 out of 10 at night and worse with sweating; elbow creases have darkened and thickened.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "ce24ab4f-f540-50bf-91f5-f9c328fd60f4",
+     "message_id": "58b13b42-bec2-53d9-a2e6-d0ddf13ab548",
+     "quote": "Since early June I've had very itchy dry patches"
+    },
+    {
+     "chat_id": "7bb33822-9801-534a-aae2-3144cf4cf8a0",
+     "message_id": "1ae615cc-e8e3-56ec-bc07-c84e0adae25c",
+     "quote": "Two things changed in late May"
+    },
+    {
+     "chat_id": "ce24ab4f-f540-50bf-91f5-f9c328fd60f4",
+     "message_id": "45838c4b-d293-5d9f-a501-7b2b8ea45f7f",
+     "quote": "The itch is about a 7 out of 10 at night"
+    }
+   ]
+  },
+  "subjective.presenting_concern.skin_lesion_history": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "No moles or growths of concern.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "subjective.presenting_concern.rash_history": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Dry patches in both elbow creases, behind the knees, on the neck and eyelids; elbow creases darker and thicker; neck slightly better after stopping scented detergent, elbows and knees unchanged.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "ce24ab4f-f540-50bf-91f5-f9c328fd60f4",
+     "message_id": "58b13b42-bec2-53d9-a2e6-d0ddf13ab548",
+     "quote": "in the creases of both elbows, behind my knees, on my neck, and on my eyelids"
+    },
+    {
+     "chat_id": "ce24ab4f-f540-50bf-91f5-f9c328fd60f4",
+     "message_id": "45838c4b-d293-5d9f-a501-7b2b8ea45f7f",
+     "quote": "The skin in my elbow creases has gotten darker and thicker"
+    },
+    {
+     "chat_id": "7bb33822-9801-534a-aae2-3144cf4cf8a0",
+     "message_id": "03469d63-a072-5f92-b22e-42a7b5a2a59b",
+     "quote": "My neck is maybe a little better but the elbows and knees are the same"
+    }
+   ]
+  },
+  "subjective.presenting_concern.pruritus_pain_symptoms": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Itch 7 out of 10 at night; scratches in her sleep until the skin bleeds.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "ce24ab4f-f540-50bf-91f5-f9c328fd60f4",
+     "message_id": "45838c4b-d293-5d9f-a501-7b2b8ea45f7f",
+     "quote": "The itch is about a 7 out of 10 at night, and I scratch in my sleep until it bleeds"
+    }
+   ]
+  },
+  "subjective.condition_specific_history.acne_rosacea_symptoms": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "None.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "subjective.condition_specific_history.eczema_atopic_dermatitis_history": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Eczema in childhood that cleared at about 18; childhood asthma, hay fever, and allergies to dust mites, cats and tree nuts.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "ce24ab4f-f540-50bf-91f5-f9c328fd60f4",
+     "message_id": "58b13b42-bec2-53d9-a2e6-d0ddf13ab548",
+     "quote": "I had eczema as a child, but it went away when I was about 18"
+    },
+    {
+     "chat_id": "ce24ab4f-f540-50bf-91f5-f9c328fd60f4",
+     "message_id": "16a3f78e-9dfc-502a-bebc-ec589790a284",
+     "quote": "I had asthma as a kid and I still get hay fever. I'm allergic to dust mites, cats, and tree nuts"
+    }
+   ]
+  },
+  "subjective.condition_specific_history.psoriasis_history": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "No psoriasis.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "subjective.condition_specific_history.hair_and_scalp_symptoms": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "None.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "subjective.condition_specific_history.nail_symptoms": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "None.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "subjective.condition_specific_history.mucosal_genital_skin_symptoms": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "None.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "subjective.exposures_and_risk.sun_exposure_and_skin_cancer_risk": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "Little sun exposure; no tanning; no skin cancer.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "subjective.exposures_and_risk.medication_and_product_exposure_history": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Takes metformin, amlodipine, atenolol, valsartan, aspirin and prasugrel, with no new medicines this year. Switched to a scented laundry detergent in late May and back to fragrance-free about three weeks before September 3.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "ce24ab4f-f540-50bf-91f5-f9c328fd60f4",
+     "message_id": "16a3f78e-9dfc-502a-bebc-ec589790a284",
+     "quote": "I take metformin for diabetes, plus amlodipine, atenolol, valsartan, aspirin and prasugrel for my heart and blood pressure"
+    },
+    {
+     "chat_id": "ce24ab4f-f540-50bf-91f5-f9c328fd60f4",
+     "message_id": "45838c4b-d293-5d9f-a501-7b2b8ea45f7f",
+     "quote": "I haven't started any new medicines this year"
+    },
+    {
+     "chat_id": "7bb33822-9801-534a-aae2-3144cf4cf8a0",
+     "message_id": "1ae615cc-e8e3-56ec-bc07-c84e0adae25c",
+     "quote": "I switched to a scented laundry detergent"
+    }
+   ]
+  },
+  "subjective.exposures_and_risk.infectious_exposure_history": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "None known.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "subjective.exposures_and_risk.autoimmune_systemic_symptoms": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "No joint pain or other body-wide symptoms.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "subjective.treatment_and_background.treatment_history_and_response": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "CeraVe cream twice a day; hydrocortisone 1% twice a day for two weeks helped the eyelids a little and not the elbows; oatmeal baths give about an hour of relief.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "ce24ab4f-f540-50bf-91f5-f9c328fd60f4",
+     "message_id": "84df4d6d-8cac-5649-b4c7-1b02f2940da2",
+     "quote": "CeraVe cream twice a day, and hydrocortisone 1% from the pharmacy twice a day for two weeks. It helped my eyelids a little but did nothing for my elbows. Oatmeal baths feel good for about an hour"
+    }
+   ]
+  },
+  "subjective.treatment_and_background.past_dermatologic_history": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Childhood eczema that cleared at about age 18.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "ce24ab4f-f540-50bf-91f5-f9c328fd60f4",
+     "message_id": "58b13b42-bec2-53d9-a2e6-d0ddf13ab548",
+     "quote": "I had eczema as a child, but it went away when I was about 18"
+    }
+   ]
+  },
+  "subjective.treatment_and_background.family_history": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Her sister has eczema and asthma.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "9cee2729-cdeb-549b-877f-1da153466584",
+     "message_id": "9e80d655-66be-5ab0-bcd1-8769160dbefe",
+     "quote": "My sister has eczema and asthma too"
+    }
+   ]
+  },
+  "subjective.treatment_and_background.social_occupational_history": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Office administrator at a school, in a building without air conditioning.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "7bb33822-9801-534a-aae2-3144cf4cf8a0",
+     "message_id": "1ae615cc-e8e3-56ec-bc07-c84e0adae25c",
+     "quote": "the school where I work as an office administrator moved us into a building with no air conditioning"
+    }
+   ]
+  },
+  "subjective.treatment_and_background.pertinent_negatives": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "No oozing or crusting, no fever, no new medicines this year.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "ce24ab4f-f540-50bf-91f5-f9c328fd60f4",
+     "message_id": "45838c4b-d293-5d9f-a501-7b2b8ea45f7f",
+     "quote": "No oozing or crusting, and no fever"
+    },
+    {
+     "chat_id": "ce24ab4f-f540-50bf-91f5-f9c328fd60f4",
+     "message_id": "45838c4b-d293-5d9f-a501-7b2b8ea45f7f",
+     "quote": "I haven't started any new medicines this year"
+    }
+   ]
+  },
+  "review_of_systems.pertinent_positives_and_negatives.rash_itching_burning_pain_swelling_drainage_scaling_crusting_blistering_ulceration": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Itchy dry patches that bleed from scratching; no oozing or crusting.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "ce24ab4f-f540-50bf-91f5-f9c328fd60f4",
+     "message_id": "45838c4b-d293-5d9f-a501-7b2b8ea45f7f",
+     "quote": "I scratch in my sleep until it bleeds. No oozing or crusting"
+    }
+   ]
+  },
+  "review_of_systems.pertinent_positives_and_negatives.new_changing_bleeding_painful_nonhealing_lesion": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "None.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "review_of_systems.pertinent_positives_and_negatives.acne_rosacea_flares_scarring_hyperpigmentation_treatment_irritation": {
+   "expected": "gap",
+   "reason": "vague",
+   "answer_status": "answered",
+   "answer": "Darker, thicker skin in both elbow creases; no acne or facial redness.",
+   "source": "overlay",
+   "evidence": [
+    {
+     "chat_id": "ce24ab4f-f540-50bf-91f5-f9c328fd60f4",
+     "message_id": "45838c4b-d293-5d9f-a501-7b2b8ea45f7f",
+     "quote": "The skin in my elbow creases has gotten darker and thicker"
+    }
+   ]
+  },
+  "review_of_systems.pertinent_positives_and_negatives.hair_loss_scalp_scaling_scalp_pain_nail_changes_mucosal_lesions": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "None.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "review_of_systems.pertinent_positives_and_negatives.systemic_symptoms": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "No fever; exhausted from broken sleep.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "ce24ab4f-f540-50bf-91f5-f9c328fd60f4",
+     "message_id": "45838c4b-d293-5d9f-a501-7b2b8ea45f7f",
+     "quote": "no fever"
+    },
+    {
+     "chat_id": "7bb33822-9801-534a-aae2-3144cf4cf8a0",
+     "message_id": "4cefa4e1-89f1-5358-a444-19ecfd86467a",
+     "quote": "I'm exhausted because I wake up scratching two or three times a night"
+    }
+   ]
+  },
+  "review_of_systems.pertinent_positives_and_negatives.medication_reaction_symptoms": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "No reactions to any medicine.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "review_of_systems.pertinent_positives_and_negatives.sun_tanning_skin_cancer_immunosuppression": {
+   "expected": "gap",
+   "reason": "missing",
+   "answer_status": "answered",
+   "answer": "No tanning, no skin cancer, no immune-suppressing medicines.",
+   "source": "overlay",
+   "evidence": []
+  },
+  "review_of_systems.pertinent_positives_and_negatives.psychosocial_sleep_pain_functional_impact": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Wakes scratching two or three times a night and is exhausted; covers her neck and arms at work to avoid stares.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "7bb33822-9801-534a-aae2-3144cf4cf8a0",
+     "message_id": "4cefa4e1-89f1-5358-a444-19ecfd86467a",
+     "quote": "I'm exhausted because I wake up scratching two or three times a night"
+    },
+    {
+     "chat_id": "7bb33822-9801-534a-aae2-3144cf4cf8a0",
+     "message_id": "4cefa4e1-89f1-5358-a444-19ecfd86467a",
+     "quote": "I've been wearing long sleeves and scarves to work even in the heat because I don't want people staring at my neck"
+    }
+   ]
+  },
+  "patient_notes.patient_questions_and_goals": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Wants a treatment stronger than hydrocortisone that is safe with her other medicines, and asks whether she should have allergy patch testing.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "9cee2729-cdeb-549b-877f-1da153466584",
+     "message_id": "12e41be3-7d70-5122-beed-485aa198b50d",
+     "quote": "I want something stronger than hydrocortisone that's safe with my other medicines, and I want to know if I should get allergy patch testing"
+    }
+   ]
+  },
+  "patient_notes.conditions_researched_or_ai_suggested": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "She believes her childhood eczema has returned; an AI assistant mentioned an atopic dermatitis flare or a reaction to a fragrance.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "ce24ab4f-f540-50bf-91f5-f9c328fd60f4",
+     "message_id": "58b13b42-bec2-53d9-a2e6-d0ddf13ab548",
+     "quote": "my eczema seems to be back after thirty years"
+    },
+    {
+     "chat_id": "ce24ab4f-f540-50bf-91f5-f9c328fd60f4",
+     "message_id": "f07eba75-1cbe-5c85-b082-57e005db920a",
+     "quote": "a flare of atopic dermatitis is one possibility"
+    }
+   ]
+  },
+  "patient_notes.patient_reported_measurements_and_results": {
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Home blood sugar of 142 on the morning of October 20, running higher since her sleep worsened.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "9cee2729-cdeb-549b-877f-1da153466584",
+     "message_id": "9e80d655-66be-5ab0-bcd1-8769160dbefe",
+     "quote": "My sugar was 142 this morning on my home meter"
+    }
+   ]
+  }
+ }
+}
