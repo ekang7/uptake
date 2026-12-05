@@ -1,4 +1,5 @@
 """Loader for schemas/intake_form.yaml (format: SPEC §3[D])."""
+from functools import cache
 from pathlib import Path
 from typing import Literal
 
@@ -52,3 +53,16 @@ def load_intake_form(path: Path = FORM_PATH) -> IntakeForm:
     clinician_only = data.pop("clinician_only")
     ((name, sections),) = data.items()  # exactly one form per file
     return IntakeForm(name=name, sections=sections, clinician_only=clinician_only)
+
+
+@cache
+def _default_form() -> IntakeForm:
+    return load_intake_form()
+
+
+def target_field_ids() -> list[str]:
+    return _default_form().target_field_ids()
+
+
+def is_target(field_id: str) -> bool:
+    return _default_form().is_target(field_id)

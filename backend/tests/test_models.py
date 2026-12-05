@@ -87,6 +87,17 @@ def test_answer_needs_exactly_one(kw):
         m.AnswerSubmission(question_id="q", **kw)
 
 
+def test_eval_shapes():
+    truth = m.GroundTruth.model_validate_json(
+        '{"facts":[{"source":"claude","chat_id":"c","message_id":"m","quote":"q","category":"symptom",'
+        '"name":"rash","subject":"self","asserted_by":"patient","negated":false,"field_ids":["a.b"]}],'
+        '"expected_gaps":[{"field_id":"a.b","reason":"missing"}],'
+        '"non_health_chat_ids":[],"injection_message_ids":[]}'
+    )
+    roundtrip(truth)
+    roundtrip(m.Scorecard(timestamp=NOW, git_sha="abc", metrics={"recall": 1}, per_patient={"p01": {"missed": ["x"]}}))
+
+
 def test_golden_chatgpt_has_one_abandoned_branch():
     conv = json.loads((GOLDEN / "chatgpt_conversations.json").read_text())[0]
     branch, node = [], conv["current_node"]

@@ -89,6 +89,8 @@ class NormalizedCode(Model):
 
 
 class Attributes(Model):
+    model_config = ConfigDict(extra="allow")  # SPEC's list is open-ended
+
     onset: str | None = None
     location: str | None = None
     duration: str | None = None
@@ -297,6 +299,7 @@ class QuestionGenIn(Model):
 
 class QuestionGenOut(Model):
     questions: list[FollowUpQuestion]
+    pages: list[FetchedPage] = []  # set by code, not the model: this run's fetches, for quote checks
 
 
 class SummarizerIn(Model):
@@ -431,4 +434,4 @@ class Scorecard(Model):
     timestamp: datetime
     git_sha: str
     metrics: dict[str, float]
-    per_patient: dict[str, dict[str, float]]
+    per_patient: dict
