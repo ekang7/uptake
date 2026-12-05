@@ -57,11 +57,15 @@ call "$OUT/chats.json" "/sessions/$SID/conversations"
 json "$OUT/chats.json" 'json.dumps({"chat_ids": [c["chat_id"] for c in d["conversations"] if c["selected"]]})' > "$OUT/selection.json"
 call "$OUT/status.json" "/sessions/$SID/selection" -H 'Content-Type: application/json' -d @"$OUT/selection.json"
 
-# One batch per round; the orchestrator stops after at most 4.
-for _ in 1 2 3 4; do
-  [[ $(json "$OUT/status.json" 'd["state"]') == QUESTIONING ]] || break
-  echo "Answering a batch"
+# Batches are built in the background: poll until one is ready, answer it, repeat until rendered.
+for _ in $(seq 300); do
   call "$OUT/questions.json" "/sessions/$SID/questions"
+  STATE=$(json "$OUT/questions.json" 'd["state"]')
+  [[ $STATE == QUESTIONING || $(json "$OUT/questions.json" 'd["working"]') == True ]] || break
+  if [[ $STATE != QUESTIONING || $(json "$OUT/questions.json" 'len(d["questions"])') == 0 ]]; then
+    sleep 2; continue
+  fi
+  echo "Answering $(json "$OUT/questions.json" 'len(d["questions"])') questions"
   python3 - "$OUT/questions.json" > "$OUT/answers.json" <<'PY'
 import json, sys
 
@@ -78,7 +82,6 @@ PY
   call "$OUT/status.json" "/sessions/$SID/answers" -H 'Content-Type: application/json' -d @"$OUT/answers.json"
 done
 
-STATE=$(json "$OUT/status.json" 'd["state"]')
 [[ $STATE == RENDERED ]] || { echo "Intake ended in $STATE, no summary." >&2; exit 1; }
 
 echo "Fetching the provider summary and PDF"
