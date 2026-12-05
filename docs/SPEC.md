@@ -48,7 +48,12 @@ Pre-filter (health relevance):
 - The patient reviews the result and deselects conversations before processing.
 
 ### [B] Red-flag safety screen
-Runs on ingestion and on every new patient message, before anything else. It is an OR check so it should trigger if either of these conditions are true:
+Order and scope:
+- Runs after the health-relevance pre-filter and the patient's conversation selection, and before every agent.
+- Screens every message in the selected conversations at ingestion, and every new patient message.
+- Deselected conversations are not screened.
+
+Triggers if either check hits (OR):
 1. A deterministic keyword/rule list (chest pain with exertion, stroke signs, suicidal ideation, severe allergic reaction, etc.), kept in `schemas/red_flags.yaml`.
 2. An LLM classifier with high recall.
 
@@ -99,7 +104,8 @@ Input: gaps, facts so far, chief complaint. Tools (wrap each as a typed tool):
 Output: `FollowUpQuestion[]`:
 ```
 FollowUpQuestion {
-  id, text, answer_type: scale|yes_no|choice|date|free_text, choices?,
+  id, kind: form_filling | context_enriching,
+  text, answer_type: scale|yes_no|choice|date|free_text, choices?,
   target_field_ids, clinical_rationale (provider-only reasoning),
   evidence_snippets: list[tuple[PatientTranscriptSnippet, ExternalSourceSnippet]],
   sources[], priority 1-5
@@ -109,11 +115,23 @@ PatientTranscriptSnippet {quote: str, message_id: str}
 ExternalSourceSnippet {quote: str, source_url: str}
 ```
 
-`evidence_snippets` must contain at least one tuple per question. Tuple order is (patient transcript, external source); both snippets and their references are required and non-null.
-
 Two kinds of questions:
-1. **Form-filling** questions that close gaps from [D].
-2. **Context-enriching** questions a good clinician would ask given the complaint (e.g. for recurring headaches: visual aura? worse in the morning? new medication started around onset?). These are grounded in tool results and cited.
+1. **`form_filling`:** closes gaps from [D].
+2. **`context_enriching`:** what a good clinician would ask given the complaint (e.g. for recurring headaches: visual aura? worse in the morning? new medication started around onset?). Grounded in tool results and cited.
+
+#### Grounding rules
+- Tuple order in `evidence_snippets` is (patient transcript, external source). Both snippets and their references are non-null.
+- `context_enriching`: `evidence_snippets` has ≥ 1 tuple.
+- `form_filling`: `target_field_ids` is non-empty, and every id is an open `Gap.field_id` from the current [D] output. `evidence_snippets` may be empty; the gap's `current_evidence` carries any patient quotes.
+- Both kinds: `clinical_rationale` is required.
+- A gap id is targeted by at most one question per round.
+
+#### Grounding validator
+Deterministic code, not an LLM. A question that fails any check is dropped and logged.
+- Every `PatientTranscriptSnippet.quote` appears verbatim in the message `message_id`.
+- Every `ExternalSourceSnippet.quote` appears verbatim in a page fetched by a tool wrapper during this run.
+- Every `source_url` is on the allowlist.
+- `kind`, `target_field_ids`, and `evidence_snippets` satisfy the grounding rules above.
 
 #### Principles for a good question
 | Principle | Good | Avoid |
@@ -127,7 +145,7 @@ Two kinds of questions:
 | Anchored in time, not vague | "In the past month…" / "Since it started…" | "Do you get these often?" |
 | Non-judgmental, especially for sensitive topics | "Do you smoke or vape?" | "Do you still smoke?" |
 | Always lets the patient opt out | Include "Not sure" and "Prefer not to say" | Forcing an answer on sensitive topics |
-| Grounded | Has `target_field_ids` or a cited source, and a `clinical_rationale` | No rationale |
+| Grounded (see grounding rules) | Form-filling: targets an open gap. Context-enriching: cites ≥ 1 (patient quote, external source) pair. Both: has a `clinical_rationale` | No open gap and no citation pair; no rationale |
 
 #### Ordering within a batch
 Easy, factual questions first; sensitive ones (sexual health, substances, mood) later, with a one-line note that skipping is fine.
