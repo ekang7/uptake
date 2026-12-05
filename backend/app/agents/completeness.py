@@ -1,6 +1,7 @@
 """Find open intake fields while retaining the evidence that informs each gap."""
 
 import logging
+import re
 from collections import defaultdict
 from collections.abc import Iterator
 from pathlib import Path
@@ -32,6 +33,16 @@ from ..validators.evidence import source_spans
 
 logger = logging.getLogger(__name__)
 _AI_CONTEXT_FIELD = "patient_notes.conditions_researched_or_ai_suggested"
+_MEASUREMENTS = "patient_notes.patient_reported_measurements_and_results"
+_NUMBER = re.compile(
+    r"\d|\b(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|"
+    r"(?:thir|four|fif|six|seven|eigh|nine)teen|twenty|thirty|forty|fifty|sixty|seventy|"
+    r"eighty|ninety|hundred|thousand|half|quarter|dozen|pair|couple|twice)\b", re.I,
+)
+_REGULARITY = re.compile(r"(?:irregular(?:ly)?|regular(?:ly)?|usually|often|sometimes|always|"
+                         r"daily|weekly|monthly|yearly|annually)", re.I)
+_HABIT = re.compile(r"\b(?:habits?|routines?|schedules?)\b", re.I)
+_RESULT_CONTEXT = re.compile(r"\b(?:tests?|results?|readings?|measured|showed|shows|tracing|recorded)\b", re.I)
 
 
 class CompletenessInput(Contract):
@@ -113,11 +124,48 @@ class MappedSpecificityResult(Contract):
     fields: dict[str, MappedVerdict]
 
 
-def _field_map_schema(keys: list[str]) -> dict:
-    schema = MappedSpecificityResult.model_json_schema()
+class MeasurementVerdict(MappedVerdict):
+    basis: Literal["none", "quantity", "named_test_result"]
+    item: str
+    value: str
+
+
+class GroundedSpecificityResult(Contract):
+    fields: dict[str, MappedVerdict | MeasurementVerdict]
+
+
+def _measurement_citations(
+    verdict: MeasurementVerdict, evidence: list[FactEvidence], field: FieldCandidates, questions: dict[str, str],
+) -> list[FactEvidence]:
+    item, value = verdict.item.strip(), verdict.value.strip()
+    if not item or not value or item.casefold() == value.casefold() or verdict.basis == "none":
+        return []
+    if verdict.basis == "quantity" and not _NUMBER.search(value):
+        return []
+    item_anchor = re.compile(r"(?<!\w)" + re.escape(item) + r"(?!\w)")
+    value_anchor = re.compile(r"(?<!\w)" + re.escape(value) + r"(?!\w)")
+    matched = []
+    for cite in evidence:
+        if not value_anchor.search(cite.quote):
+            continue
+        context = cite.quote
+        if not item_anchor.search(context):
+            asked = [questions.get(answer.answer.question_id, "") for answer in field.answers if answer.evidence == cite]
+            context = next((f"{question} {cite.quote}" for question in asked if item_anchor.search(question)), "")
+            if not context:
+                continue
+        # Routine histories can be regular or numbered without reporting a measured result.
+        if (_REGULARITY.fullmatch(value) or _HABIT.search(item)) and not _RESULT_CONTEXT.search(context):
+            continue
+        matched.append(cite)
+    return matched
+
+
+def _field_map_schema(keys: list[str], measurement: str | None = None) -> dict:
+    schema = (GroundedSpecificityResult if measurement is not None else MappedSpecificityResult).model_json_schema()
     schema["properties"]["fields"] = {
         "type": "object",
-        "properties": {key: {"$ref": "#/$defs/MappedVerdict"} for key in keys},
+        "properties": {key: {"$ref": "#/$defs/MeasurementVerdict" if key == measurement else "#/$defs/MappedVerdict"} for key in keys},
         "required": keys,
         "additionalProperties": False,
     }
@@ -167,6 +215,8 @@ def _specificity_result(
         evidence=evidence,
     )
     indexes = range(len(request.fields))
+    measurement_key = None
+    measurement_verdict = None
     if replay is not None and llm.has_replay_fixture(
         "completeness", wire, IndexedSpecificityResult, replay, prompt_name="completeness_indexed",
     ):
@@ -188,13 +238,24 @@ def _specificity_result(
         )):
             wire = AnsweredSpecificityInput(fields=wire.fields, evidence=wire.evidence,
                                          question_wording_for_answer_context_only=question_wording)
+        measurement_key = next((str(field.index) for field in wire.fields if field.field_id == _MEASUREMENTS), None)
+        if measurement_key is not None and (replay is None or not llm.has_replay_fixture(
+            "completeness", wire, MappedSpecificityResult, replay, prompt_name=prompt,
+        )):
+            output = GroundedSpecificityResult
+            prompt = "completeness_measurements"
+        else:
+            output = MappedSpecificityResult
+            measurement_key = None
         mapped = llm.complete(
-            "completeness", wire, MappedSpecificityResult, replay=replay, prompt_name=prompt,
-            strict_tool=True, tool_schema=_field_map_schema(keys), **options,
+            "completeness", wire, output, replay=replay, prompt_name=prompt,
+            strict_tool=True, tool_schema=_field_map_schema(keys, measurement_key), **options,
         )
         if mapped.fields.keys() != set(keys):
             raise llm.CompletionError("Specificity result must cover each submitted field exactly once")
-        indexed = [IndexedVerdict(i=index, **mapped.fields[str(index)].model_dump()) for index in indexes]
+        if measurement_key is not None:
+            measurement_verdict = mapped.fields[measurement_key]
+        indexed = [IndexedVerdict(i=index, s=mapped.fields[str(index)].s, e=mapped.fields[str(index)].e) for index in indexes]
     statuses = ("missing", "sufficient", "vague", "contradictory")
     verdicts = []
     for verdict in indexed:
@@ -210,12 +271,21 @@ def _specificity_result(
         ]
         # Incomplete or invalid support cannot establish a non-missing verdict.
         status_name = statuses[verdict.s] if valid_ids and len(set(valid_ids)) == len(verdict.e) else "missing"
-        verdicts.append(FieldVerdict(
-            field_id=field_id, status=status_name, evidence=[
-                FactEvidence(chat_id=chat_id, message_id=message_id, quote=quote)
-                for chat_id, message_id, quote in (refs[evidence_id] for evidence_id in valid_ids)
-            ],
-        ))
+        cited = [FactEvidence(chat_id=chat_id, message_id=message_id, quote=quote)
+                 for chat_id, message_id, quote in (refs[evidence_id] for evidence_id in valid_ids)]
+        if str(verdict.i) == measurement_key and status_name == "sufficient":
+            if isinstance(measurement_verdict, MeasurementVerdict):
+                field = request.fields[verdict.i]
+                matched = _measurement_citations(measurement_verdict, cited, field, question_wording)
+                if not matched and len(cited) > 1:
+                    adjacent = _adjacent_patient_quotes(cited, {key: [msg] for key, msg in sources.items()}, {})
+                    matched = _measurement_citations(measurement_verdict, list(adjacent), field, question_wording)
+                cited = matched
+            else:
+                cited = []
+            if not cited:
+                status_name = "missing"
+        verdicts.append(FieldVerdict(field_id=field_id, status=status_name, evidence=cited))
     return SpecificityResult(fields=verdicts)
 
 

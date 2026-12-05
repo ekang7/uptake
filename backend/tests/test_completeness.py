@@ -319,11 +319,14 @@ def test_indexed_contradiction_requires_valid_references(monkeypatch, ids, reaso
     ("completeness_map", MappedSpecificityResult, {"0": {"s": 1, "e": [0]}}),
     ("completeness_scope", MappedSpecificityResult, {"0": {"s": 1, "e": [0]}}),
 ])
-def test_completeness_replays_exact_indexed_key(tmp_path, monkeypatch, prompt_name, output_type, fields):
-    detail = fact("early", onset="May")
+@pytest.mark.parametrize(("field_id", "mapping_key"), [
+    (HPI, "symptom.onset"), ("patient_notes.patient_reported_measurements_and_results", "reported_result"),
+])
+def test_completeness_replays_exact_indexed_key(tmp_path, monkeypatch, prompt_name, output_type, fields, field_id, mapping_key):
+    detail = fact("early", onset="May") if field_id == HPI else fact("early", category="reported_result")
     request = IndexedSpecificityInput(
         fields=[IndexedField(
-            index=0, field_id=HPI, facts=[MappedFact(mapping_key="symptom.onset", fact=detail)], answers=[],
+            index=0, field_id=field_id, facts=[MappedFact(mapping_key=mapping_key, fact=detail)], answers=[],
         )],
         evidence=[IndexedEvidence(index=0, quote="Report early", role="user", timestamp=None)],
     )
@@ -340,8 +343,8 @@ def test_completeness_replays_exact_indexed_key(tmp_path, monkeypatch, prompt_na
 
     gaps = run_completeness(CompletenessInput(facts=[detail]), replay=tmp_path, sufficient_evidence=evidence)
 
-    assert HPI not in {gap.field_id for gap in gaps}
-    assert evidence == {HPI: detail.evidence}
+    assert field_id not in {gap.field_id for gap in gaps}
+    assert evidence == {field_id: detail.evidence}
 
 
 @pytest.mark.parametrize("asked", ["Did your wrist itch today?", "Was your wrist free of itching today?"])
@@ -405,3 +408,75 @@ def test_replay_uses_original_scoped_interactive_payload(tmp_path, monkeypatch):
     evidence = {}
     run_completeness(request, replay=tmp_path, sufficient_evidence=evidence)
     assert [cite.quote for cite in evidence[HPI]] == ["No"]
+
+
+@pytest.mark.parametrize(("text", "basis", "item", "value", "supported"), [
+    ("I counted eight raised spots this morning.", "quantity", "raised spots", "eight", True),
+    ("My thermometer read 38.1 C.", "quantity", "thermometer", "38.1 C", True),
+    ("The throat culture grew normal flora.", "named_test_result", "throat culture", "normal flora", True),
+    ("The ECG test showed regular rhythm.", "named_test_result", "ECG", "regular", True),
+    ("My exercise habits are regular.", "named_test_result", "exercise habits", "regular", False),
+    ("My exercise routine is three times a week.", "quantity", "exercise routine", "three", False),
+    ("The temperature reading was 138 degrees.", "quantity", "temperature", "38", False),
+    ("I usually walk after lunch.", "quantity", "walk", "usually", False),
+    ("The clinic ordered a throat culture.", "named_test_result", "throat culture", "normal flora", False),
+])
+def test_measurements_require_a_cited_item_and_observed_value(monkeypatch, text, basis, item, value, supported):
+    field_id = "patient_notes.patient_reported_measurements_and_results"
+
+    def complete(agent, request, output, **kwargs):
+        assert kwargs["prompt_name"] == "completeness_measurements"
+        shape = llm.transform_schema(kwargs["tool_schema"])["properties"]["fields"]["properties"]
+        fields = {}
+        for field in request.fields:
+            key = str(field.index)
+            if field.field_id == field_id:
+                assert shape[key]["$ref"].endswith("/MeasurementVerdict")
+                fields[key] = {"s": 1, "e": [0, 1], "basis": basis, "item": item, "value": value}
+            elif field.field_id == HPI:
+                assert shape[key]["$ref"].endswith("/MappedVerdict")
+                fields[key] = {"s": 1, "e": [0]}
+            else:
+                fields[key] = {"s": 0, "e": []}
+        return output(fields=fields)
+    monkeypatch.setattr(llm, "complete", complete)
+    evidence = {}
+    gaps = run_completeness(CompletenessInput(facts=[], transcript=[
+        message("observation", text), message("other", "My visits have been regular."),
+    ]), sufficient_evidence=evidence)
+    assert (field_id not in {gap.field_id for gap in gaps}) is supported
+    assert [cite.quote for cite in evidence.get(field_id, [])] == ([text] if supported else [])
+    assert [cite.quote for cite in evidence[HPI]] == [text]
+
+
+def test_direct_measurement_value_uses_linked_question_for_item_only(monkeypatch):
+    field_id = "patient_notes.patient_reported_measurements_and_results"
+    q = question("reading", field_id).model_copy(update={"text": "What was the thermometer reading?"})
+
+    def complete(agent, request, output, **kwargs):
+        return output(fields={"0": {"s": 1, "e": [0], "basis": "quantity", "item": "thermometer", "value": "37.4"}})
+    monkeypatch.setattr(llm, "complete", complete)
+    evidence = {}
+    run_completeness(CompletenessInput(facts=[], questions=[q],
+                     answers=[Answer(question_id=q.id, message_id="reply", value="37.4")],
+                     messages=[message("reply", "37.4")]), sufficient_evidence=evidence)
+    assert [cite.quote for cite in evidence[field_id]] == ["37.4"]
+
+
+@pytest.mark.parametrize("separate", [False, True])
+def test_measurement_anchors_in_adjacent_patient_sentences(monkeypatch, separate):
+    field_id = "patient_notes.patient_reported_measurements_and_results"
+    first, second = "I checked my glucose.", "The reading was 91."
+    transcript = [message("a", first), message("b", second)] if separate else [message("a", first + " " + second)]
+
+    def complete(agent, request, output, **options):
+        return output(fields={
+            str(field.index): ({"s": 1, "e": [0, 1], "basis": "quantity", "item": "glucose", "value": "91"}
+                               if field.field_id == field_id else {"s": 0, "e": []})
+            for field in request.fields
+        })
+
+    monkeypatch.setattr(llm, "complete", complete)
+    evidence = {}
+    run_completeness(CompletenessInput(facts=[], transcript=transcript), sufficient_evidence=evidence)
+    assert [item.quote for item in evidence.get(field_id, [])] == ([] if separate else [transcript[0].text])
