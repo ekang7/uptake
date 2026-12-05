@@ -95,6 +95,17 @@ def test_recorded_intake_selection_and_exports():
             (session_id, PATIENT.id, "export_pdf"),
         ]
         assert all(at.tzinfo is UTC for *_, at in repo.access_audit)
+        assert client.post(f"{session}/outputs", json=selection).json() == output
+        assert client.post(f"{session}/outputs", json={"chat_ids": ["urgent"]}).status_code == 409
+        assert client.get(f"{session}/approval").json() == approval
+
+        def replace_timeline(saved):
+            saved["result"]["timeline"] = []
+            return SessionState.RENDERED, saved
+
+        repo.update_intake(PATIENT.id, session_id, replace_timeline)
+        assert client.get(f"{session}/approval").json() == {"approved_at": None}
+        assert provider.post(f"{session}/approval").json()["approved_at"]
         repo.provider_access.remove((session_id, PROVIDER.id))
         assert provider.get(f"{session}/outputs").status_code == 404
         assert provider.post(f"{session}/approval").status_code == 404

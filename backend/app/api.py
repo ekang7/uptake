@@ -72,6 +72,7 @@ class Escalated(Contract):
 class FinishedIntake(Contract):
     approved_at: datetime | None = None
     approved_by: str | None = None
+    approved_digest: str | None = None
     selection: list[ChatId]
     result: IntakeOutput | Escalated
 
@@ -110,9 +111,15 @@ class Approval(Contract):
     approved_at: datetime | None
 
 
-def require_summary(saved: dict) -> None:
-    if isinstance(provider_result(saved), Escalated):
+def summary_digest(saved: dict) -> str:
+    result = provider_result(saved)
+    if isinstance(result, Escalated):
         raise HTTPException(409, "No summary is available for approval.")
+    return sha256(render_json(result)).hexdigest()
+
+
+def approval_matches(saved: dict, digest: str) -> bool:
+    return bool(saved.get("approved_at") and saved.get("approved_by") and saved.get("approved_digest") == digest)
 
 
 def provider_result(saved: dict) -> IntakeOutput | Escalated:
@@ -417,10 +424,10 @@ def create_app(
     ) -> Approval:
         repo = repository()
         saved = load_intake(repo, actor.id, session_id, provider=actor.provider)
-        require_summary(saved)
+        approved = approval_matches(saved, summary_digest(saved))
         repo.audit_access(session_id, actor.id, "read_approval")
         response.headers.update(PRIVATE)
-        return Approval(approved_at=saved.get("approved_at") if saved.get("approved_by") else None)
+        return Approval(approved_at=saved["approved_at"] if approved else None)
 
     @app.post(f"{INTAKE_PATH}/{{session_id}}/approval", response_model=Approval)
     def approve(
@@ -429,11 +436,12 @@ def create_app(
         def transition(saved: dict | None) -> tuple[SessionState, dict] | None:
             if saved is None:
                 raise HTTPException(409, "No summary is available for approval.")
-            require_summary(saved)
-            if saved.get("approved_at") and saved.get("approved_by"):
+            digest = summary_digest(saved)
+            if approval_matches(saved, digest):
                 return None
             return SessionState.RENDERED, {
                 **saved, "approved_at": datetime.now(UTC).isoformat(), "approved_by": actor.id,
+                "approved_digest": digest,
             }
 
         saved = repository().update_intake(actor.id, session_id, transition, provider_only=True)

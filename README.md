@@ -22,8 +22,9 @@ ON CONFLICT DO NOTHING;
 
 The provider signs in and enters the session ID under **Open saved summary**.
 Deleting the grant removes shared access. Approval records the verified provider
-and timestamp against the stored summary. Historical approval timestamps without
-a verified provider remain in storage and the UI shows those summaries as drafts.
+and timestamp with a SHA-256 digest of the stored JSON export. The UI shows
+a draft whenever the export changes or a historical approval lacks attribution
+or a matching digest.
 
 API clients can send `Authorization: Bearer <Supabase access token>` to every
 intake route. Browser sign-in uses `POST /api/auth/sign-in` with email and
