@@ -19,5 +19,8 @@ One line per decision: what, and why.
 | 2026-12-05 | Force one Claude tool result and validate it locally before use. | Keeps replay deterministic and persistent run metadata free of prompt and response content. |
 | 2026-12-05 | Compose injects root settings in development and CI installs from the checked-in uv/npm locks. | Match the local and container entry points while keeping credentials out of the images. |
 | 2026-12-05 | Mark mixed conversations relevant when they contain a meaningful health discussion. | Preserve intake context for patient review even when the conversation changes topics. |
-
-- Safety rules match standalone current statements. The typed classifier handles context and timing, and any classifier or evidence error blocks intake.
+| 2026-12-05 | Safety rules match standalone current statements. | The typed classifier handles context and timing. Classifier or evidence errors block intake. |
+| 2026-12-05 | Export ZIPs are capped at 20 MiB and the exact `conversations.json` payload at 50 MiB, including raw Claude JSON. | Bound upload and decompression costs while allowing companion files in provider archives. |
+| 2026-12-05 | Ingestion treats naive ISO timestamps as UTC and preserves missing timestamps as null. | Assign a consistent timezone without inventing dates for undated messages. |
+| 2026-12-05 | Question grounding message maps use unique message IDs for the validation batch. | Patient transcript citations carry a message ID but no provider or chat ID, so ambiguous IDs cannot be safely resolved. |
+| 2026-12-05 | Use the existing `httpx2` dependency at runtime for research page fetches. | The fetcher needs bounded streaming, explicit redirect handling, and a transport that can be mocked in offline tests. |
