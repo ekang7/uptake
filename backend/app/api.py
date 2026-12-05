@@ -27,7 +27,8 @@ from .pipeline import ReviewedConversation, process_selection, review_conversati
 
 INTAKE_PATH = "/api/intake"
 MAX_UPLOAD = 8 * 1024 * 1024  # Also fits through Next's default proxy body limit.
-MAX_PASTE = 256 * 1024
+MAX_PASTE = 256 * 1024  # Encoded JSON request body.
+MAX_PARSED_TEXT = 256 * 1024  # Extracted transcript text sent for relevance review, including uploads.
 MAX_CONVERSATIONS = 100
 MAX_MESSAGES = 1000
 PRIVATE = {"Cache-Control": "no-store"}
@@ -130,7 +131,7 @@ def create_app(
         if not messages:
             raise HTTPException(400, "No conversations were found.")
         if (len(messages) > MAX_MESSAGES or len({message.chat_id for message in messages}) > MAX_CONVERSATIONS
-                or sum(len(message.text.encode("utf-8", errors="replace")) for message in messages) > MAX_PASTE):
+                or sum(len(message.text.encode("utf-8", errors="replace")) for message in messages) > MAX_PARSED_TEXT):
             raise HTTPException(413, "Input exceeds the size limit.")
 
         chats = await run_in_threadpool(review_conversations, messages, settings=settings, replay=replay)
