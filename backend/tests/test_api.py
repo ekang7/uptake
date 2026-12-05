@@ -109,3 +109,12 @@ def test_flow_errors_and_audit(client, repo, monkeypatch):
     actions = [e.action for e in repo.query("audit_log", auth.AuditEntry, session_id=sid)]
     assert actions == ["read_summary", "read_timeline", "read_provider_view", "export_pdf", "export_json"]
     assert [m["chat_id"] for m in client.get(f"{at}/provider").json()["messages"]][0] == "skin"
+
+
+def test_real_get_repo_serves_every_request_and_keeps_the_memory_repo(monkeypatch):
+    monkeypatch.setattr(auth, "_settings", lambda: type("S", (), {"api_token": "secret"}))
+    # No dependency override: the real get_repo runs, without a database.
+    monkeypatch.setattr(api, "Settings", lambda: type("S", (), {"supabase_db_url": ""}))
+    client = TestClient(api.app, headers=AUTH)
+    assert [client.get("/sessions/x/questions").status_code for _ in range(3)] == [404] * 3
+    assert next(api.get_repo()) is next(api.get_repo())

@@ -42,10 +42,16 @@ def _conflict(request: Request, e: Exception):
 
 
 @cache
+def _memory_repo() -> InMemoryRepo:
+    """Without a database, one repo for the process, so sessions outlive a request."""
+    return InMemoryRepo()
+
+
+# Not cached: a cached generator is used up by the first request, and every later one fails.
 def get_repo() -> Iterator[Repo]:
     settings = Settings()
     if not settings.supabase_db_url:
-        yield InMemoryRepo()
+        yield _memory_repo()
         return
     repo = SupabaseRepo(settings)
     try:
