@@ -1,0 +1,63 @@
+{
+  "model": "synthetic-reconciliation-replay",
+  "output": {
+    "duplicates": [
+      [
+        "repeat",
+        "first"
+      ],
+      [
+        "first",
+        "later"
+      ],
+      [
+        "first",
+        "family"
+      ],
+      [
+        "first",
+        "suggestion"
+      ],
+      [
+        "first",
+        "denial"
+      ],
+      [
+        "first",
+        "unknown-date"
+      ],
+      [
+        "first",
+        "unmatched",
+        "invented"
+      ],
+      [
+        "first",
+        "unmatched",
+        "unmatched"
+      ]
+    ],
+    "contradictions": [
+      [
+        "first",
+        "denial"
+      ],
+      [
+        "denial",
+        "repeat"
+      ],
+      [
+        "first",
+        "invented"
+      ],
+      [
+        "first",
+        "family"
+      ],
+      [
+        "first",
+        "first"
+      ]
+    ]
+  }
+}
