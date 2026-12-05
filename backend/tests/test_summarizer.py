@@ -60,21 +60,18 @@ def test_cited_output_and_exports(monkeypatch):
 
     def synthetic_completion(agent, prompt, output_type, **kwargs):
         assert agent == "summarization"
-        assert [fact.id for fact in prompt.facts] == ["early", "late", "negative"]
-        valid = [(chief_field, "early"), (HPI, "early"), (HPI, "late"), (ros_field, "negative")]
-        attacks = [(HPI, id) for id in ("relative", "hypothetical", "ai", "assistant", "reading",
-                                        "invalid", "ambiguous")]
-        attacks.append((FAMILY_HISTORY, "early"))
-        attacks.extend((field_id, "early") for field_id in form.leaf_fields if field_id not in form.target_fields)
-        selections = [
-            {"field_id": field_id, "fact_id": id, "evidence": by_id[id].evidence[0]}
-            for field_id, id in valid + attacks
-        ]
-        selections += [
-            {"field_id": HPI, "fact_id": "early", "evidence": by_id["late"].evidence[0]},
-            {"field_id": HPI, "fact_id": "missing", "evidence": by_id["early"].evidence[0]},
-        ]
-        return output_type.model_validate({"selections": selections})
+        assert kwargs["strict_tool"] and kwargs["prompt_name"] == "summarizer_refs"
+        field_keys = {field: key for key, field in prompt.fields.items()}
+        quotes = {item.quote: item.index for fact in prompt.facts for item in fact.evidence}
+        expected = {item.quote for id in ("early", "late", "negative") for item in by_id[id].evidence}
+        assert set(quotes) == expected
+        assert FAMILY_HISTORY not in field_keys and not set(form.clinician_only).intersection(field_keys)
+        early, late, negated = [quotes[by_id[id].evidence[0].quote] for id in ("early", "late", "negative")]
+        return output_type(fields={
+            field_keys[chief_field]: {"0": early, "1": negated}, field_keys[ros_field]: {"0": negated},
+            field_keys[HPI]: {"0": early, "1": late, "2": -2, "3": 999, "4": early},
+            "999": {"0": late},
+        })
 
     monkeypatch.setattr(llm, "complete", synthetic_completion)
     output = run_summarization(SummarizationInput(
@@ -183,3 +180,41 @@ def test_replay_uses_typed_selections_and_real_prompt(tmp_path, monkeypatch):
     )
     assert output.patient_view.concerns[0].fact_ids == [fact.id]
     assert message.text in output.patient_view.concerns[0].text
+
+def test_large_summary_uses_bounded_numeric_selections_with_original_provenance(monkeypatch):
+    facts, messages = map(list, zip(*(observation(f"rich-{i}", f"My skin felt rough on day {i}."
+                                                   + " Repeated source details." * 15)
+                                     for i in range(80))))
+    fact, msg = observation("reported", "My clinician mentioned a reaction.", asserted_by="clinician_reported")
+    facts.append(fact)
+    messages.append(msg)
+    chief = "chief_complaint.primary_dermatology_concern"
+    form = load_intake_form()
+
+    def select(agent, request, output, **options):
+        shape = llm.transform_schema(options["tool_schema"])
+        wire_fields = shape["properties"]["fields"]
+        assert set(wire_fields["required"]) == set(request.fields)
+        assert wire_fields["additionalProperties"] is False
+        assert all(isinstance(slot, str) for slot in request.fields)
+        # The generated output contains bounded numeric positions for each form field.
+        slots = wire_fields["properties"]
+        assert max(len(group["required"]) for group in slots.values()) == 8
+        assert all(group["additionalProperties"] is False for group in slots.values())
+        result = {key: dict.fromkeys(group["required"], -1) for key, group in slots.items()}
+        fields = {name: key for key, name in request.fields.items()}
+        reference = request.facts[-1].evidence[0].index
+        assert shape["$defs"]["chief_complaint"]["enum"] == [-1, *range(80)]
+        result[fields[chief]]["0"] = reference  # Local role check rejects a malformed provider selection.
+        result[fields[HPI]].update({"0": reference, "1": 79})
+        result[fields[HPI]]["unsupported"] = 15
+        return output(fields=result)
+
+    monkeypatch.setattr(llm, "complete", select)
+    rendered = run_summarization(SummarizationInput(facts=facts, messages=messages), form=form)
+    fields = {field.field_id: field.content for field in rendered.summary.fields}
+    assert not fields[chief]
+    assert [item.fact_ids for item in fields[HPI]] == [["reported"], ["rich-79"]]
+    assert fields[HPI][0].text == f'Patient recalls a clinician saying: “{msg.text}”'
+    assert messages[79].text in fields[HPI][1].text
+    assert all(fields[key] is None for key in form.leaf_fields if key not in form.target_fields)

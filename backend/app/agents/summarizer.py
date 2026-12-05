@@ -3,7 +3,7 @@
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from pydantic import Field
+from pydantic import Field, StrictInt
 
 from app import llm
 from app.config import Settings
@@ -68,6 +68,78 @@ class SummarySelections(Contract):
 class SummaryPromptInput(Contract):
     fields: list[FieldId]
     facts: list[ClinicalFact]
+
+
+class IndexedQuote(Contract):
+    index: int
+    quote: str
+
+
+class IndexedSummaryFact(ClinicalFact):
+    evidence: list[IndexedQuote]
+
+
+class IndexedSummaryInput(Contract):
+    fields: dict[str, FieldId]
+    facts: list[IndexedSummaryFact]
+
+
+class IndexedSelections(Contract):
+    fields: dict[str, dict[str, StrictInt]]
+
+
+def _eligible_for_section(fact: ClinicalFact, section: str) -> bool:
+    if section == CHIEF:
+        return (not fact.negated and fact.asserted_by == AssertedBy.PATIENT
+                and fact.category in {FactCategory.SYMPTOM, FactCategory.CONDITION})
+    return section != ROS or fact.category == FactCategory.SYMPTOM
+
+
+def _select_quotes(request: SummaryPromptInput, *, replay: Path | None, **options) -> list[SummarySelection]:
+    if replay is not None and llm.has_replay_fixture("summarization", request, SummarySelections, replay):
+        return llm.complete("summarization", request, SummarySelections, replay=replay, **options).selections
+
+    sources = []
+    indexed_facts = []
+    for fact in request.facts:
+        quotes = []
+        for evidence in fact.evidence:
+            quotes.append(IndexedQuote(index=len(sources), quote=evidence.quote))
+            sources.append((fact, evidence))
+        indexed_facts.append(IndexedSummaryFact(
+            **fact.model_dump(exclude={"id", "evidence"}), id=str(len(indexed_facts)), evidence=quotes,
+        ))
+
+    sections = {field.split(".")[0] for field in request.fields}
+    allowed = {section: [index for index, (fact, _) in enumerate(sources) if _eligible_for_section(fact, section)]
+               for section in sections}
+    fields = {str(index): field for index, field in enumerate(request.fields) if allowed[field.split(".")[0]]}
+    if not fields:
+        return []
+    schema = IndexedSelections.model_json_schema()
+    schema["$defs"] = {section: {"type": "integer", "enum": [-1, *refs]} for section, refs in allowed.items() if refs}
+    slots = {key: [str(i) for i in range(8 if field == HPI else 1 if field.split(".")[0] == CHIEF else 3)]
+             for key, field in fields.items()}
+    schema["properties"]["fields"] = {
+        "type": "object", "required": list(fields), "additionalProperties": False,
+        "properties": {
+            key: {"type": "object", "additionalProperties": False, "required": slots[key],
+                  "properties": dict.fromkeys(slots[key], {"$ref": f"#/$defs/{field.split('.')[0]}"})}
+            for key, field in fields.items()
+        },
+    }
+    result = llm.complete("summarization", IndexedSummaryInput(fields=fields, facts=indexed_facts), IndexedSelections,
+                          replay=replay, prompt_name="summarizer_refs", strict_tool=True, tool_schema=schema, **options)
+    selections = []
+    for key, indexes in result.fields.items():
+        if key not in fields:
+            continue
+        for slot in slots[key]:
+            index = indexes.get(slot, -1)
+            if 0 <= index < len(sources):
+                fact, evidence = sources[index]
+                selections.append(SummarySelection(field_id=fields[key], fact_id=fact.id, evidence=evidence))
+    return selections
 
 
 def _note(fact: ClinicalFact) -> str | None:
@@ -171,23 +243,18 @@ def run_summarization(
     content = defaultdict(list)
     seen = set()
     if clinical and model_fields:
-        result = llm.complete(
-            "summarization", SummaryPromptInput(fields=model_fields, facts=list(clinical.values())),
-            SummarySelections, settings=settings, replay=replay, record=record,
-            synthetic=synthetic, budget=budget, max_input_tokens=max_input_tokens,
-            max_output_tokens=max_output_tokens,
+        selections = _select_quotes(
+            SummaryPromptInput(fields=model_fields, facts=list(clinical.values())),
+            settings=settings, replay=replay, record=record, synthetic=synthetic, budget=budget,
+            max_input_tokens=max_input_tokens, max_output_tokens=max_output_tokens,
         )
-        for selection in result.selections:
+        for selection in selections:
             field_id = selection.field_id
             fact = clinical.get(selection.fact_id)
             section = field_id.split(".")[0]
             if (
                 field_id not in model_fields or fact is None or selection.evidence not in fact.evidence
-                or (section == CHIEF and (
-                    fact.negated or fact.asserted_by != AssertedBy.PATIENT
-                    or fact.category not in {FactCategory.SYMPTOM, FactCategory.CONDITION}
-                ))
-                or (section == ROS and fact.category != FactCategory.SYMPTOM)
+                or not _eligible_for_section(fact, section)
             ):
                 continue
             key = (field_id, fact.id, selection.evidence.quote)
