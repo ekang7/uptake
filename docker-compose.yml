@@ -46,6 +46,8 @@ services:
         COPY --chown=node:node package.json package-lock.json ./
         RUN npm ci
         COPY --chown=node:node app ./app
+        COPY --chown=node:node components ./components
+        COPY --chown=node:node lib ./lib
         COPY --chown=node:node next.config.ts tsconfig.json ./
     command: npm run dev
     ports:
