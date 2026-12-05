@@ -5,7 +5,7 @@ from unittest.mock import MagicMock
 import pytest
 
 from app import llm
-from app.agents.question_gen import QuestionCandidates, QuestionInput, ResearchReplay, run_question_generation
+from app.agents.question_gen import QuestionCandidates, QuestionContext, QuestionInput, ResearchReplay, run_question_generation
 from app.config import Settings
 from app.eval_questions import score_questions
 from app.models import ClinicalFact, Gap, SourceMessage
@@ -93,28 +93,21 @@ def test_question_round_uses_offline_wrappers_and_scores_raw_records(
             form_question(id="binary-options", answer_type="yes_no", choices=["Yes", "No"]),
             None,
         ])
-    complete = llm.complete
+    context = QuestionContext(gaps=[question_input.gaps[0]], facts=question_input.facts,
+                              chief_complaint=question_input.chief_complaint, patient_excerpts={"m1": [QUOTE]},
+                              fetched_pages={URL: PAGE}, clinical_terms=["Contact dermatitis"])
+    prompt = (llm.ROOT / "prompts/question_gen.md").read_text()
+    input_hash = llm._hash(llm._json(context.model_dump(mode="json")))
+    key = llm._replay_key("question_generation", llm._hash(prompt), input_hash, QuestionCandidates.model_json_schema())
+    (tmp_path / f"{key}.json").write_text(json.dumps({"model": "synthetic", "output": {"questions": records}}))
+
     clinical_search = clinical_tables.search
 
     def check_clinical_query(table, term, **kwargs):
         assert (table, term) == ("conditions", "rash")
         return clinical_search(table, term, **kwargs)
 
-    def replay_completion(agent, context, output, **options):
-        assert [gap.field_id for gap in context.gaps] == [ONSET]
-        assert context.patient_excerpts == {"m1": [QUOTE]}
-        assert context.fetched_pages == {URL: PAGE}
-        assert context.clinical_terms == ["Contact dermatitis"]
-        prompt = (llm.ROOT / "prompts/question_gen.md").read_text()
-        input_hash = llm._hash(llm._json(context.model_dump(mode="json")))
-        key = llm._hash(llm._json([agent, llm._hash(prompt), input_hash, QuestionCandidates.model_json_schema()]))
-        (tmp_path / f"{key}.json").write_text(json.dumps({
-            "model": "synthetic", "output": {"questions": records},
-        }))
-        return complete(agent, context, output, **options)
-
     monkeypatch.setattr(clinical_tables, "search", check_clinical_query)
-    monkeypatch.setattr(llm, "complete", replay_completion)
     result = run_question_generation(question_input, replay=tmp_path, research_replay=research_replay)
 
     assert question_input.gaps[1].terminal_answer_status == "dont_know"
@@ -225,9 +218,10 @@ def test_open_gap_can_be_answered_without_research(question_input, monkeypatch):
 
 
 def test_question_tool_schema_guides_provider_and_preserves_raw_replay(question_input, monkeypatch, tmp_path):
-    prompt = (llm.ROOT / "prompts" / "question_gen.md").read_text()
     (tmp_path / "prompts").mkdir()
-    (tmp_path / "prompts" / "question_gen.md").write_text(prompt)
+    for name in ("question_gen", "question_round"):
+        (tmp_path / "prompts" / f"{name}.md").write_bytes((llm.ROOT / "prompts" / f"{name}.md").read_bytes())
+    prompt = (tmp_path / "prompts/question_round.md").read_text()
     monkeypatch.setattr(llm, "ROOT", tmp_path)
     question_input.research_topic = None
     settings = Settings(_env_file=None, anthropic_api_key="fake-key", question_generation_model="test-model")
@@ -249,6 +243,7 @@ def test_question_tool_schema_guides_provider_and_preserves_raw_replay(question_
     tool, = request["tools"]
     assert "strict" not in tool
     schema = tool["input_schema"]
+    assert schema["properties"]["questions"]["maxItems"] == 5
     assert schema["properties"]["questions"]["items"] == {"$ref": "#/$defs/FollowUpQuestion"}
     definitions = schema["$defs"]
     question = definitions["FollowUpQuestion"]
@@ -271,3 +266,35 @@ def test_question_tool_schema_guides_provider_and_preserves_raw_replay(question_
     assert json.loads((recording / f"{key}.json").read_text())["output"] == raw
     assert run_question_generation(question_input, replay=recording) == result
     constructor.assert_called_once()
+
+
+def test_new_round_offers_bounded_literals_and_validates_the_pair(question_input, research_replay, monkeypatch):
+    headline = "Mild rash can blister at sites of contact."
+    research_replay.pages[URL] = (
+        "<nav><li>Navigation words must stay outside excerpts.</li></nav>"
+        "<script>Internal script words must stay outside excerpts.</script>"
+        + "<p>Other animal health material from an unrelated section.</p>" * 100
+        + f"<p>{headline}</p>"
+    )
+
+    def complete(agent, context, output, **options):
+        assert options["prompt_name"] == "question_round"
+        excerpts = context.fetched_pages[URL].splitlines()
+        assert excerpts[0] == headline
+        assert len(excerpts) <= 12 and all(excerpt in research_replay.pages[URL] for excerpt in excerpts)
+        assert all("outside excerpts" not in excerpt for excerpt in excerpts)
+        return output(questions=[form_question(), context_question()])
+
+    monkeypatch.setattr(llm, "complete", complete)
+    result = run_question_generation(question_input, research_replay=research_replay)
+    assert len(result.questions) == result.raw_count == 2
+
+
+def test_oversized_round_counts_every_raw_record(question_input, monkeypatch):
+    question_input.research_topic = None
+    monkeypatch.setattr(llm, "complete", lambda agent, ctx, output, **kw: output(
+        questions=[form_question(id=str(i)) for i in range(6)]
+    ))
+    result = run_question_generation(question_input)
+    assert result.raw_count == result.rejected_count == 6
+    assert not score_questions({"sample": result})["question_acceptance_passed"]

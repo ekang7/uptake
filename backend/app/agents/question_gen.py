@@ -4,10 +4,12 @@ import logging
 import re
 from collections import Counter
 from contextlib import nullcontext
+from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any, Literal
 
 import httpx2 as httpx
+from pydantic import Field
 
 from .. import llm
 from ..config import Settings
@@ -18,6 +20,7 @@ from ..tools import clinical_tables, web_search
 from ..validators.grounding import validate_questions
 
 logger = logging.getLogger(__name__)
+ROUND_SIZE = 5
 
 # shortcut: use fixed public terms until a reviewed clinical topic vocabulary is available.
 ResearchTopic = Literal[
@@ -77,7 +80,7 @@ class QuestionCandidates(Contract):
 
 
 class QuestionToolResult(Contract):
-    questions: list[FollowUpQuestion]
+    questions: list[FollowUpQuestion] = Field(max_length=ROUND_SIZE)
 
 
 class QuestionRound(Contract):
@@ -91,6 +94,49 @@ class QuestionRound(Contract):
     @property
     def rejected_count(self) -> int:
         return self.raw_count - len(self.questions)
+
+
+class _PagePassages(HTMLParser):
+    """Collect verbatim text nodes from article paragraphs and lists."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=False)
+        self.in_passage = False
+        self.skipped = 0
+        self.passages: list[str] = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag in ("script", "style", "nav", "header", "footer", "template"):
+            self.skipped += 1
+        elif tag in ("p", "li"):
+            self.in_passage = True
+
+    def handle_endtag(self, tag):
+        if tag in ("script", "style", "nav", "header", "footer", "template"):
+            self.skipped = max(0, self.skipped - 1)
+        elif tag in ("p", "li"):
+            self.in_passage = False
+
+    def handle_data(self, data):
+        text = data.strip()
+        if self.in_passage and not self.skipped and len(text) >= 15:
+            self.passages.append(text[:500])
+
+
+def _page_excerpts(pages: dict[str, str], topic: str) -> dict[str, str]:
+    result = {}
+    for url, html in pages.items():
+        parser = _PagePassages()
+        try:
+            parser.feed(html)
+            parser.close()
+        except (AssertionError, ValueError):
+            continue
+        passages = list(dict.fromkeys(parser.passages))
+        passages.sort(key=lambda passage: topic.casefold() not in passage.casefold())
+        if passages:
+            result[url] = "\n".join(passages[:12])
+    return result
 
 
 def _research(
@@ -172,11 +218,20 @@ def run_question_generation(
         gaps=gaps, facts=input.facts, chief_complaint=input.chief_complaint,
         patient_excerpts=excerpts, fetched_pages=pages, clinical_terms=terms,
     )
+    legacy = replay is not None and llm.has_replay_fixture("question_generation", context, QuestionCandidates, replay)
+    if not legacy:
+        context.fetched_pages = _page_excerpts(pages, input.research_topic or "")
+        if not gaps and not context.fetched_pages:
+            return QuestionRound(questions=[], raw_count=0)
     candidates = llm.complete(
         "question_generation", context, QuestionCandidates, tool_schema=QuestionToolResult.model_json_schema(),
+        prompt_name=None if legacy else "question_round",
         settings=settings, replay=replay, record=record, synthetic=synthetic, budget=budget,
         max_input_tokens=max_input_tokens, max_output_tokens=max_output_tokens,
     )
+    if not legacy and len(candidates.questions) > ROUND_SIZE:
+        logger.warning("Rejected oversized question round with %d candidates", len(candidates.questions))
+        return QuestionRound(questions=[], raw_count=len(candidates.questions))
     conditions = {
         _words(term) for term in [
             *terms, *(fact.name for fact in input.facts if fact.category == FactCategory.CONDITION),

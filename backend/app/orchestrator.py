@@ -10,7 +10,7 @@ from pydantic import Field
 
 from .agents.completeness import CompletenessInput, run_completeness
 from .agents.extractor import ExtractionInput, run_extraction
-from .agents.question_gen import QuestionInput, ResearchReplay, ResearchTopic, run_question_generation
+from .agents.question_gen import ROUND_SIZE, QuestionInput, ResearchReplay, ResearchTopic, run_question_generation
 from .agents.reconciler import ReconciliationInput, ReconciliationMatches, ReconciliationResult, run_reconciliation
 from .agents.safety import escalation_messages, run_safety
 from .agents.summarizer import SummarizationInput, run_summarization
@@ -24,7 +24,6 @@ from .models import (
 from .outputs import IntakeOutput
 from .pipeline import ProcessedSelection
 
-ROUND_SIZE = 5
 MAX_ROUNDS = 4
 MAX_QUESTIONS = 20
 # Allow for the search wrapper's worst-case reservation before question generation.
