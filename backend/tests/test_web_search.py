@@ -1,6 +1,7 @@
 """Offline: search URLs and a page excerpt recorded from a live run; HTTP is mocked."""
 
 import json
+from datetime import date
 from pathlib import Path
 from types import SimpleNamespace as NS
 
@@ -12,7 +13,7 @@ from app.models import quote_in
 from app.tools import web_search as ws
 
 CASSETTE = json.loads((Path(__file__).parent / "cassettes/web_search/headache.json").read_text())
-QUERY, URLS = CASSETTE["query"], CASSETTE["urls"]
+QUERY, URLS = CASSETTE["query"], [*CASSETTE["urls"], "https://example.com/x"]
 PAGE_URL = next(iter(CASSETTE["pages"]))
 DETAILS = ["Zed Testperson", "1990-03-04", ""]
 
@@ -57,6 +58,7 @@ def test_search_returns_verifiable_cached_recorded_pages(env):
     assert quote_in(pages[0].text, "Most headaches aren't a symptom of a life-threatening")
     assert "tracking" not in pages[0].text and "Skip to Content" not in pages[0].text
     fetched = len(env.requests)
+    assert "https://example.com/x" not in env.requests
     assert web.search(f"  {QUERY.upper()} ") == pages
     assert (len(env.searches), len(env.requests), web.pages) == (1, fetched, pages)
     assert env.searches[0]["messages"] == [{"role": "user", "content": QUERY}]
@@ -80,6 +82,14 @@ def test_phi_query_rejected_before_any_request(env, query):
         web.search(query)
     assert "estperson" not in str(error.value)
     assert env.searches == env.requests == web.pages == []
+
+
+def test_phi_from_a_mapping_with_a_date(env):
+    web = ws.WebSearch({"name": "Zed Testperson", "dob": date(1990, 3, 4)}, env.client)
+    for query in ("headache testperson", "headache 03/04/1990"):
+        with pytest.raises(ws.PHIQueryError):
+            web.search(query)
+    assert env.searches == []
 
 
 @pytest.mark.parametrize(

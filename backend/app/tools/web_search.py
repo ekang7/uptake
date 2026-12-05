@@ -7,7 +7,7 @@ here, and the extracted text is both what the model reads and what quotes are ve
 import json
 import re
 import unicodedata
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from datetime import UTC, date, datetime
 from html.parser import HTMLParser
 
@@ -167,12 +167,14 @@ class SearchIn(BaseModel):
 class WebSearch:
     """One per run. `pages` holds every page returned, for the grounding validator."""
 
-    def __init__(self, patient_details: Iterable[str], client: httpx.Client | None = None):
+    def __init__(self, patient_details: Mapping[str, object] | Iterable[object], client: httpx.Client | None = None):
+        if isinstance(patient_details, Mapping):
+            patient_details = patient_details.values()  # iterating a mapping would ban its keys
         self._banned = {
-            w for v in patient_details if v for x in _variants(v) if (w := _words(x)).strip()
+            w for v in patient_details if v for x in _variants(str(v)) if (w := _words(x)).strip()
         }
         self._client = client or httpx.Client(
-            timeout=15, headers={"User-Agent": "Mozilla/5.0 (compatible; Uptake/0.1)"}
+            timeout=15, headers={"User-Agent": "Mozilla/5.0 (compatible; research-fetcher/1.0)"}
         )
         self._cache: dict[str, list[FetchedPage]] = {}
         self.pages: list[FetchedPage] = []
@@ -192,8 +194,10 @@ class WebSearch:
                     found[page.url] = page
                 if len(found) == MAX_PAGES:
                     break
-            self._cache[words] = list(found.values())
             self.pages += found.values()
+            if not found:
+                return []  # not cached: a retry may succeed
+            self._cache[words] = list(found.values())
         return self._cache[words]
 
     @property
