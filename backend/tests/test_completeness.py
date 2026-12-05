@@ -64,6 +64,7 @@ def test_specificity_retains_mapped_fact_and_answer_quotes(monkeypatch):
     def complete(agent, request, output, **kwargs):
         assert agent == "completeness"
         assert output is MappedSpecificityResult
+        assert kwargs["prompt_name"] == "completeness_scope"
         assert kwargs["strict_tool"] is True
         shape = llm.transform_schema(kwargs["tool_schema"])["properties"]["fields"]
         assert shape["required"] == ["0", "1", "2"]
@@ -313,7 +314,12 @@ def test_indexed_contradiction_requires_valid_references(monkeypatch, ids, reaso
 
 
 
-def test_completeness_replays_exact_indexed_array_key(tmp_path, monkeypatch):
+@pytest.mark.parametrize(("prompt_name", "output_type", "fields"), [
+    ("completeness_indexed", IndexedSpecificityResult, [{"i": 0, "s": 1, "e": [0]}]),
+    ("completeness_map", MappedSpecificityResult, {"0": {"s": 1, "e": [0]}}),
+    ("completeness_scope", MappedSpecificityResult, {"0": {"s": 1, "e": [0]}}),
+])
+def test_completeness_replays_exact_indexed_key(tmp_path, monkeypatch, prompt_name, output_type, fields):
     detail = fact("early", onset="May")
     request = IndexedSpecificityInput(
         fields=[IndexedField(
@@ -321,13 +327,13 @@ def test_completeness_replays_exact_indexed_array_key(tmp_path, monkeypatch):
         )],
         evidence=[IndexedEvidence(index=0, quote="Report early", role="user", timestamp=None)],
     )
-    prompt = (llm.ROOT / "prompts" / "completeness_indexed.md").read_text(encoding="utf-8")
+    prompt = (llm.ROOT / "prompts" / f"{prompt_name}.md").read_text(encoding="utf-8")
     key = llm._replay_key(
         "completeness", llm._hash(prompt), llm._hash(llm._json(request.model_dump(mode="json"))),
-        IndexedSpecificityResult.model_json_schema(),
+        output_type.model_json_schema(),
     )
     (tmp_path / f"{key}.json").write_text(json.dumps({
-        "model": "synthetic", "output": {"fields": [{"i": 0, "s": 1, "e": [0]}]},
+        "model": "synthetic", "output": {"fields": fields},
     }), encoding="utf-8")
     monkeypatch.setattr(llm, "Anthropic", lambda **kwargs: pytest.fail("Indexed replay must stay offline"))
     evidence = {}

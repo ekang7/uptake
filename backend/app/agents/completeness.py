@@ -173,8 +173,13 @@ def _specificity_result(
         indexed = result.fields
     else:
         keys = [str(index) for index in indexes]
+        prompt = "completeness_scope"
+        if replay is not None and llm.has_replay_fixture(
+            "completeness", wire, MappedSpecificityResult, replay, prompt_name="completeness_map",
+        ):
+            prompt = "completeness_map"
         mapped = llm.complete(
-            "completeness", wire, MappedSpecificityResult, replay=replay, prompt_name="completeness_map",
+            "completeness", wire, MappedSpecificityResult, replay=replay, prompt_name=prompt,
             strict_tool=True, tool_schema=_field_map_schema(keys), **options,
         )
         if mapped.fields.keys() != set(keys):
