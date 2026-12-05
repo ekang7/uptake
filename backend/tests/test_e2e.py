@@ -36,8 +36,9 @@ def test_p01(client, repo, monkeypatch):  # noqa: F811
     state = client.post(f"{at}/selection", json={"chat_ids": chosen}).json()["state"]
 
     expected = {m["uuid"] for c in json.loads(data) if c["uuid"] in chosen for m in c["chat_messages"]}
-    assert {i for s, i in stubs.calls if s == "screen"} == expected
-    assert [s for s, _ in stubs.calls] == ["screen"] * len(expected) + ["extract"] * len(expected)
+    # Red-flag screening is disabled (2026-12-05): only extraction runs.
+    assert {i for s, i in stubs.calls if s == "extract"} == expected
+    assert [s for s, _ in stubs.calls] == ["extract"] * len(expected)
 
     rounds = 0
     while state == "QUESTIONING":

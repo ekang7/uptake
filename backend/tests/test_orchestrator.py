@@ -108,6 +108,7 @@ def reply(repo, sid, value="fine", terminal=None):
 TEXT = "skin|itchy rash\nskin|on my elbow\nrecipes|I have chest pain right now"
 
 
+@pytest.mark.skip(reason="red-flag screening is disabled (2026-12-05)")
 def test_screen_precedes_extraction_and_skips_deselected(stubs):
     repo = InMemoryRepo()
     sid, out = start(repo, TEXT)
@@ -130,6 +131,7 @@ def test_same_upload_twice(stubs):
     assert len(orch.facts(repo, first)) == len(orch.facts(repo, second)) == 2
 
 
+@pytest.mark.skip(reason="red-flag screening is disabled (2026-12-05)")
 def test_emergency_at_ingest_ends_intake(stubs):
     repo = InMemoryRepo()
     sid, out = start(repo, "skin|I have chest pain right now\nskin|rash")
@@ -140,6 +142,7 @@ def test_emergency_at_ingest_ends_intake(stubs):
     assert orch.batch(repo, sid).questions == [] and orch.summary(repo, sid) is None
 
 
+@pytest.mark.skip(reason="red-flag screening is disabled (2026-12-05)")
 def test_emergency_in_answer_ends_intake(stubs):
     repo = InMemoryRepo()
     sid, _ = start(repo, "skin|rash")
@@ -150,6 +153,7 @@ def test_emergency_in_answer_ends_intake(stubs):
     assert orch.batch(repo, sid).questions == [] and len(orch.answers(repo, sid)) == 5
 
 
+@pytest.mark.skip(reason="red-flag screening is disabled (2026-12-05)")
 def test_screen_failure_after_an_emergency_keeps_it(stubs, monkeypatch):
     def safety(i):
         if i.message.id == "m1":
@@ -162,6 +166,7 @@ def test_screen_failure_after_an_emergency_keeps_it(stubs, monkeypatch):
     assert sorted(stubs.calls) == [("screen", "m0"), ("screen", "m2")]
 
 
+@pytest.mark.skip(reason="red-flag screening is disabled (2026-12-05)")
 def test_screen_failure_without_an_emergency_raises(stubs, monkeypatch):
     def safety(i):
         if i.message.id == "m1":
@@ -202,6 +207,7 @@ def test_mixed_timestamps_are_normalized(stubs, monkeypatch):
     assert all(m.timestamp.tzinfo for m in orch.messages(repo, orch.load(repo, sid)))
 
 
+@pytest.mark.skip(reason="red-flag screening is disabled (2026-12-05)")
 def test_historical_is_flagged_only(stubs):
     _, out = start(InMemoryRepo(), "skin|I had chest pain in March")
     assert out.state == State.QUESTIONING and not out.escalation.escalated
@@ -264,6 +270,7 @@ def test_answer_values_match_the_question(kind, good, text, bad):
         portal.answer_message("s", q, AnswerSubmission(question_id="q", value=bad))
 
 
+@pytest.mark.skip(reason="red-flag screening is disabled (2026-12-05)")
 def test_screen_failure_saves_nothing_and_failed_extraction_resumes(stubs, monkeypatch):
     def boom(_):
         raise RuntimeError("down")

@@ -179,8 +179,8 @@ def select(repo: Repo, sid: str, chat_ids: list[str]) -> SessionStatus:
                 raise pipeline.InvalidInput(f"unknown chat ids: {sorted(unknown)}")
             for c in s.chats:
                 c.selected = c.chat_id in chosen
-            # A screening error propagates with nothing saved: unscreened text is never processed.
-            s.red_flags = pipeline.screen(messages(repo, s))
+            # Red-flag screening disabled (user decision, 2026-12-05): no flags, no escalation.
+            # s.red_flags = pipeline.screen(messages(repo, s))
             _screened(repo, s, State.SCREENED)
         elif s.state != State.ESCALATED:
             if s.state not in RESUMABLE or chosen != {c.chat_id for c in s.chats if c.selected}:
@@ -220,8 +220,9 @@ def _record(repo: Repo, s: Session, submitted: list[AnswerSubmission]) -> None:
         new = [(a, portal.answer_message(s.id, asked[a.question_id], a)) for a in submitted]
     except ValueError as e:
         raise pipeline.InvalidInput(str(e)) from e
-    # Screen every new message before any of them reaches an agent.
-    flags = pipeline.screen([m for _, m in new])
+    # Red-flag screening disabled (user decision, 2026-12-05): no flags, no escalation.
+    # flags = pipeline.screen([m for _, m in new])
+    flags = []
     for a, m in new:
         _add(repo, "source_messages", s.id, m.id, m)
         record = Answer(
