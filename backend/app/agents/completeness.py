@@ -2,6 +2,7 @@
 
 import logging
 from collections import defaultdict
+from collections.abc import Iterator
 from pathlib import Path
 from typing import Any, Literal
 
@@ -89,6 +90,10 @@ class IndexedSpecificityInput(Contract):
     evidence: list[IndexedEvidence]
 
 
+class AnsweredSpecificityInput(IndexedSpecificityInput):
+    question_wording_for_answer_context_only: dict[str, str]
+
+
 class IndexedVerdict(Contract):
     i: StrictInt
     s: Literal[0, 1, 2, 3]
@@ -120,7 +125,7 @@ def _field_map_schema(keys: list[str]) -> dict:
 
 
 def _specificity_result(
-    request: SpecificityInput, *, replay: Path | None, **options: Any,
+    request: SpecificityInput, *, question_wording: dict[str, str], replay: Path | None, **options: Any,
 ) -> SpecificityResult:
     if replay is not None and llm.has_replay_fixture("completeness", request, SpecificityResult, replay):
         return llm.complete("completeness", request, SpecificityResult, replay=replay, **options)
@@ -178,6 +183,11 @@ def _specificity_result(
             "completeness", wire, MappedSpecificityResult, replay, prompt_name="completeness_map",
         ):
             prompt = "completeness_map"
+        elif question_wording and (replay is None or not llm.has_replay_fixture(
+            "completeness", wire, MappedSpecificityResult, replay, prompt_name=prompt,
+        )):
+            wire = AnsweredSpecificityInput(fields=wire.fields, evidence=wire.evidence,
+                                         question_wording_for_answer_context_only=question_wording)
         mapped = llm.complete(
             "completeness", wire, MappedSpecificityResult, replay=replay, prompt_name=prompt,
             strict_tool=True, tool_schema=_field_map_schema(keys), **options,
@@ -207,6 +217,35 @@ def _specificity_result(
             ],
         ))
     return SpecificityResult(fields=verdicts)
+
+
+def _adjacent_patient_quotes(
+    citations: list[FactEvidence], messages: dict[tuple[str, str], list[SourceMessage]],
+    portal: dict[str, list[SourceMessage]],
+) -> Iterator[FactEvidence]:
+    """Keep the literal span of neighboring selections as well as their individual citations."""
+    positions: dict[tuple[str, str], list[tuple[int, int]]] = defaultdict(list)
+    sources = {}
+    for cite in citations:
+        key = (cite.chat_id, cite.message_id)
+        matches = [*messages.get(key, []), *(msg for msg in portal.get(cite.message_id, []) if msg.chat_id == cite.chat_id)]
+        if len(matches) != 1 or matches[0].role != Role.USER:
+            continue
+        text = matches[0].text
+        start = text.find(cite.quote)
+        if start >= 0 and start == text.rfind(cite.quote):
+            positions[key].append((start, start + len(cite.quote)))
+            sources[key] = text
+    for (chat_id, message_id), spans in positions.items():
+        text = sources[(chat_id, message_id)]
+        ordered = sorted(set(spans))
+        first = 0
+        for i, (_, end) in enumerate(ordered):
+            if i + 1 < len(ordered) and text[end:ordered[i + 1][0]].isspace():
+                continue
+            if first < i:
+                yield FactEvidence(chat_id=chat_id, message_id=message_id, quote=text[ordered[first][0]:end])
+            first = i + 1
 
 
 def run_completeness(
@@ -309,8 +348,12 @@ def run_completeness(
             reasons[field_id] = GapReason.MISSING
 
     if pending:
+        question_wording = {
+            item.answer.question_id: questions[item.answer.question_id].text
+            for field in pending for item in field.answers
+        }
         result = _specificity_result(
-            SpecificityInput(fields=pending, transcript=transcript),
+            SpecificityInput(fields=pending, transcript=transcript), question_wording=question_wording,
             settings=settings, replay=replay, record=record, synthetic=synthetic,
             budget=budget, max_input_tokens=max_input_tokens, max_output_tokens=max_output_tokens,
         )
@@ -343,6 +386,8 @@ def run_completeness(
                 or (not verified and (transcript or not supplied))
             ):
                 status = "missing"
+            if len(verified) > 1 and (question_wording or (status == "sufficient" and sufficient_evidence is not None)):
+                verified = [*verified, *_adjacent_patient_quotes(verified, by_ref, messages)]
             if status == "sufficient":
                 if sufficient_evidence is not None:
                     sufficient_evidence[field.field_id] = verified

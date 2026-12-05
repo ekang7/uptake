@@ -342,3 +342,66 @@ def test_completeness_replays_exact_indexed_key(tmp_path, monkeypatch, prompt_na
 
     assert HPI not in {gap.field_id for gap in gaps}
     assert evidence == {HPI: detail.evidence}
+
+
+@pytest.mark.parametrize("asked", ["Did your wrist itch today?", "Was your wrist free of itching today?"])
+def test_polar_question_is_context_but_only_patient_reply_is_citable(monkeypatch, asked):
+    def complete(agent, request, output, **options):
+        assert request.question_wording_for_answer_context_only == {"wrist": asked}
+        assert [(item.quote, item.role) for item in request.evidence] == [("No", "user")]
+        field, = request.fields
+        assert field.answers[0].answer.value is False
+        return output(fields=dict([verdict(field.index, 1, [0])]))
+
+    monkeypatch.setattr(llm, "complete", complete)
+    q = question("wrist", HPI).model_copy(update={"answer_type": "yes_no", "text": asked})
+    evidence = {}
+    run_completeness(CompletenessInput(
+        facts=[], questions=[q], answers=[Answer(question_id=q.id, message_id="reply", value=False)],
+        messages=[message("reply", "No")],
+    ), sufficient_evidence=evidence)
+    assert [cite.quote for cite in evidence[HPI]] == ["No"]
+
+
+@pytest.mark.parametrize(("sources", "selected", "joined"), [
+    ([("a", "It itches. \n  It hurts. It stopped.")], ["It hurts.", "It itches.", "It stopped."],
+     ["It itches. \n  It hurts. It stopped."]),
+    ([("a", "It itches. No pain. It stopped.")], ["It itches.", "It stopped."], []),
+    ([("a", "It itches. It hurts. It itches.")], ["It itches.", "It hurts."], []),
+    ([("a", "It itches."), ("b", "It hurts.")], ["It itches.", "It hurts."], []),
+])
+def test_extend_only_unambiguous_neighboring_patient_citations(monkeypatch, sources, selected, joined):
+    def complete(agent, request, output, **options):
+        assert not hasattr(request, "question_wording_for_answer_context_only")
+        ids = {item.quote: item.index for item in request.evidence}
+        return output(fields=dict([
+            verdict(field.index, 1, [ids[quote] for quote in selected]) if field.field_id == HPI
+            else verdict(field.index, 0, []) for field in request.fields
+        ]))
+    monkeypatch.setattr(llm, "complete", complete)
+    evidence = {}
+    run_completeness(CompletenessInput(facts=[], transcript=[message(key, text) for key, text in sources]),
+                     sufficient_evidence=evidence)
+    assert [cite.quote for cite in evidence[HPI]] == selected + joined
+
+
+def test_replay_uses_original_scoped_interactive_payload(tmp_path, monkeypatch):
+    q = question("wrist", HPI)
+    answer = Answer(question_id=q.id, message_id="reply", value="No")
+    request = CompletenessInput(facts=[], questions=[q], answers=[answer], messages=[message("reply", "No")])
+    field = IndexedField(index=0, field_id=HPI, facts=[], answers=[
+        {"answer": answer, "evidence": {"chat_id": "follow-up", "message_id": "reply", "quote": "No"}},
+    ])
+    original = IndexedSpecificityInput(fields=[field], evidence=[
+        IndexedEvidence(index=0, quote="No", role="user", timestamp=None),
+    ])
+    prompt = (llm.ROOT / "prompts/completeness_scope.md").read_text()
+    key = llm._replay_key("completeness", llm._hash(prompt), llm._hash(llm._json(original.model_dump(mode="json"))),
+                          MappedSpecificityResult.model_json_schema())
+    (tmp_path / f"{key}.json").write_text(json.dumps({"model": "synthetic", "output": {"fields": {
+        "0": {"s": 1, "e": [0]},
+    }}}))
+    monkeypatch.setattr(llm, "Anthropic", lambda **_: pytest.fail("Replay called a provider"))
+    evidence = {}
+    run_completeness(request, replay=tmp_path, sufficient_evidence=evidence)
+    assert [cite.quote for cite in evidence[HPI]] == ["No"]
