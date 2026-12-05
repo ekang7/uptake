@@ -15,3 +15,5 @@ One line per decision: what, and why.
 | 2026-12-05 | Question grounding: context-enriching questions cite ≥ 1 (patient quote, external source) pair; form-filling questions target open gaps; a deterministic validator enforces both. | Form-filling questions often have nothing to cite; tying them to open gaps keeps the rule from being gamed. |
 | 2026-12-05 | 10 synthetic fixture patients, one with undiagnosed hidradenitis suppurativa, ChatGPT + Claude exports, tricky cases spread across the set. | Covers both export formats and every acceptance check that needs a tricky case. |
 | 2026-12-05 | RxNav dropped; normalization and research use NLM Clinical Tables and allowlisted web search. | Clinical Tables already covers RxTerms. |
+| 2026-12-05 | Store Codex intake tables in the private `uptake_codex` schema over TLS with psycopg. | Keeps this implementation isolated on the shared Supabase project and out of client roles. |
+| 2026-12-05 | Force one Claude tool result and validate it locally before use. | Keeps replay deterministic and persistent run metadata free of prompt and response content. |

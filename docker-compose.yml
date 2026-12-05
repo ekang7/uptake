@@ -8,6 +8,8 @@ services:
       - "127.0.0.1:8000:8000"
     volumes:
       - ./backend/app:/uptake/backend/app
+      - ./prompts:/uptake/prompts:ro
+      - ./schemas:/uptake/schemas:ro
 
   frontend:
     build: ./frontend
