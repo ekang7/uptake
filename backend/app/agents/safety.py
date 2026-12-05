@@ -83,12 +83,18 @@ def _source_quote(text: str, quote: str) -> str | None:
     return text[start:start + len(quote)]
 
 
-def _literal_findings(message: SourceMessage, classification: SafetyClassification) -> list[SafetyFinding]:
-    return [
-        finding.model_copy(update={"quote": quote})
-        for finding in classification.findings
-        if (quote := _source_quote(message.text, finding.quote)) is not None
-    ]
+def _split_findings(
+    message: SourceMessage, classification: SafetyClassification
+) -> tuple[list[SafetyFinding], list[SafetyFinding]]:
+    grounded = []
+    ungrounded = []
+    for finding in classification.findings:
+        quote = _source_quote(message.text, finding.quote)
+        if quote is None:
+            ungrounded.append(finding)
+        else:
+            grounded.append(finding.model_copy(update={"quote": quote}))
+    return grounded, ungrounded
 
 
 def run_safety(
@@ -101,38 +107,52 @@ def run_safety(
 ) -> SafetyResult:
     """Pass only selected messages, or the new message batch. Any failure blocks intake."""
     screened_at = screened_at if screened_at is not None else datetime.now(UTC)
-    previous: dict[tuple[Source, str], SourceMessage] = {}
+    previous: dict[tuple[Source, str], tuple[SourceMessage, list[SafetyFlag]]] = {}
     flags: list[SafetyFlag] = []
     for message in messages:
         chat = (message.source, message.chat_id)
-        case = SafetyInput(message=message, previous_message=previous.get(chat), screened_at=screened_at)
-        previous[chat] = message
+        previous_message, previous_flags = previous.get(chat, (None, []))
+        case = SafetyInput(message=message, previous_message=previous_message, screened_at=screened_at)
         options = dict(settings=settings, replay=replay, budget=budget)
         classification = llm.complete("safety", case, SafetyClassification, **options)
         if classification.findings and message.role != Role.USER:
             raise llm.CompletionError("Safety finding cited an assistant message")
-        matches = _literal_findings(message, classification)
-        if len(matches) != len(classification.findings):
+        matches, mismatches = _split_findings(message, classification)
+        if mismatches:
             evidence_error = "Safety evidence quote did not match the screened message"
-            if case.previous_message is None:
+            if previous_message is None:
                 raise llm.CompletionError(evidence_error)
             target_only = case.model_copy(update={"previous_message": None})
             retry = llm.complete("safety", target_only, SafetyClassification, **options)
-            recovered = _literal_findings(message, retry)
-            if not recovered or len(recovered) != len(retry.findings):
+            recovered, retry_mismatches = _split_findings(message, retry)
+            if not recovered or retry_mismatches:
                 raise llm.CompletionError(evidence_error)
+            retry_statuses = {(finding.category, finding.status) for finding in recovered}
+            previous_statuses = {(flag.category, flag.status) for flag in previous_flags}
+            for finding in mismatches:
+                category_status = (finding.category, finding.status)
+                if category_status in retry_statuses:
+                    continue
+                if (
+                    category_status not in previous_statuses
+                    or _source_quote(previous_message.text, finding.quote) is None
+                ):
+                    raise llm.CompletionError(evidence_error)
             matches.extend(recovered)
         seen = set()
+        message_flags = []
         for finding in [*_rule_matches(case), *matches]:
             key = (finding.category, finding.status, finding.quote)
             if key in seen:
                 continue
             seen.add(key)
-            flags.append(SafetyFlag(
+            message_flags.append(SafetyFlag(
                 category=finding.category,
                 status=finding.status,
                 evidence=FactEvidence(chat_id=message.chat_id, message_id=message.id, quote=finding.quote),
             ))
+        flags.extend(message_flags)
+        previous[chat] = (message, message_flags)
     return SafetyResult(flags=flags)
 
 

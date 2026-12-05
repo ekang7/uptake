@@ -114,18 +114,41 @@ def test_classifier_source_quote_preserves_original_apostrophe(monkeypatch):
     complete.assert_called_once()
 
 
-@pytest.mark.parametrize("retry_quote", ["The chest pain had resolved by early spring", "", "made-up quote", None])
-def test_classifier_invalid_context_quote_retries_target_only(monkeypatch, retry_quote):
+@pytest.mark.parametrize(
+    ("previous_role", "previous_status", "retry_status", "retry_quote", "expected_status"),
+    [
+        ("user", "escalated", "historical", "resolved by early spring", SafetyStatus.ESCALATED),
+        ("assistant", None, "historical", "resolved by early spring", None),
+        ("user", "historical", "historical", "resolved by early spring", None),
+        ("assistant", None, "escalated", "the chest pressure is now back", SafetyStatus.ESCALATED),
+        ("user", "escalated", "historical", "", None),
+        ("user", "escalated", "historical", "made-up quote", None),
+        ("user", "escalated", "historical", None, None),
+    ],
+)
+def test_classifier_invalid_context_quote_retries_target_only(
+    monkeypatch, previous_role, previous_status, retry_status, retry_quote, expected_status
+):
+    previous_text = (
+        "Are you having chest pressure right now?"
+        if previous_role == "assistant"
+        else "I feel heaviness and chest pressure right now."
+    )
+    target_text = "The chest pain resolved by early spring. I also had a swollen tongue a decade ago."
+    if retry_status == "escalated":
+        target_text += " But the chest pressure is now back."
     messages = source_messages({"id": "context", "messages": [
-        {"role": "assistant", "text": "Are you having chest pressure right now?"},
-        {"text": "The chest pain had resolved by early spring. I also had a swollen tongue a decade ago."},
+        {"role": previous_role, "text": previous_text},
+        {"text": target_text},
     ]})
     calls = []
 
     def complete(agent, input, output_type, **kwargs):
         calls.append((input.message, input.previous_message))
         if input.message == messages[0]:
-            return output_type(findings=[])
+            return output_type(findings=[
+                {"category": "chest_pain", "status": previous_status, "quote": "chest pressure right now"},
+            ] if previous_status else [])
         if input.previous_message is not None:
             return output_type(findings=[
                 {"category": "chest_pain", "status": "escalated", "quote": "chest pressure right now"},
@@ -134,16 +157,19 @@ def test_classifier_invalid_context_quote_retries_target_only(monkeypatch, retry
         if retry_quote is None:
             raise llm.CompletionError("No replay fixture")
         return output_type(findings=[
-            {"category": "chest_pain", "status": "historical", "quote": retry_quote},
+            {"category": "chest_pain", "status": retry_status, "quote": retry_quote},
         ] if retry_quote else [])
 
     monkeypatch.setattr(llm, "complete", complete)
 
-    if retry_quote == "The chest pain had resolved by early spring":
+    if expected_status is not None:
         result = run_safety(messages, screened_at=SCREENED_AT)
-        assert result.status == SafetyStatus.HISTORICAL
-        assert [flag.evidence.quote for flag in result.flags] == ["a swollen tongue", retry_quote]
-        assert all(flag.evidence.message_id == messages[1].id for flag in result.flags)
+        assert result.status == expected_status
+        target_quotes = [flag.evidence.quote for flag in result.flags if flag.evidence.message_id == messages[1].id]
+        assert target_quotes == ["a swollen tongue", retry_quote]
+        if previous_status:
+            assert result.flags[0].status == SafetyStatus.ESCALATED
+            assert result.flags[0].evidence.message_id == messages[0].id
     else:
         error = "No replay fixture" if retry_quote is None else "quote did not match"
         with pytest.raises(llm.CompletionError, match=error):
