@@ -7,7 +7,6 @@ cd "$(dirname "$0")/.."
 API_TOKEN=${API_TOKEN:-$(sed -n 's/^API_TOKEN=//p' .env 2>/dev/null | tail -1 | tr -d "\"'\r" || true)}
 [[ -n $API_TOKEN ]] || { echo "Set API_TOKEN in .env (any long random string)." >&2; exit 1; }
 export API_TOKEN
-API=http://localhost:${BACKEND_PORT:-8100}
 OUT=runs/demo
 mkdir -p "$OUT" ~/.local/state/uptake-claude
 
@@ -44,6 +43,10 @@ json() { python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); print(eval
 
 echo "Starting the stack"
 dc up -d --build --wait
+# Ask compose: it also reads port overrides from .env, which this shell does not.
+port() { local addr; addr=$(dc port "$1" "$2"); echo "${addr##*:}"; }
+API=http://localhost:$(port backend 8000)
+WEB=http://localhost:$(port frontend 3000)
 
 echo "Uploading the p01 ChatGPT export"
 call "$OUT/upload.json" /sessions -F source=chatgpt -F file=@fixtures/patients/p01/chatgpt/conversations.json
@@ -82,5 +85,5 @@ echo "Fetching the provider summary and PDF"
 call "$OUT/provider.json" "/sessions/$SID/provider"
 call "$OUT/summary.pdf" "/sessions/$SID/export/pdf"
 json "$OUT/provider.json" '"  %d facts, %d subjective fields, %d open gaps" % (len(d["facts"]), len(d["summary"]["subjective"]), len(d["summary"]["open_gaps"]))'
-echo "Provider view: http://localhost:${FRONTEND_PORT:-3100}/provider/$SID"
+echo "Provider view: $WEB/provider/$SID"
 echo "PDF: $PWD/$OUT/summary.pdf"
