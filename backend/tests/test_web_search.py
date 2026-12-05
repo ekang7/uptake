@@ -22,7 +22,7 @@ DETAILS = ["Zed Testperson", "1990-03-04", ""]
 @pytest.fixture
 def env(tmp_path, monkeypatch):
     settings = NS(
-        relevance_classifier_model="claude-haiku-5-5",
+        web_search_model="claude-haiku-5-5",
         budget_usd=100,
         spend_ledger_path=tmp_path / "spend.json",
     )

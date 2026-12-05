@@ -126,8 +126,7 @@ def fetch(url: str, client: httpx.Client) -> FetchedPage:
 def _search_urls(query: str) -> list[str]:
     """One forced server search; the query is the whole message, so there is no prompt."""
     settings = llm._settings()
-    # shortcut: borrows the cheapest model field; add Settings.web_search_model to split them.
-    model = settings.relevance_classifier_model
+    model = settings.web_search_model
     if llm._ledger(settings.spend_ledger_path) >= settings.budget_usd:
         raise llm.BudgetExceeded(f"spend cap of ${settings.budget_usd} reached")
     response = llm._client(settings).messages.create(

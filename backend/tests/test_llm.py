@@ -1,4 +1,5 @@
 import json
+import threading
 from types import SimpleNamespace as NS
 
 import pytest
@@ -29,7 +30,10 @@ class FakeClient:
         return NS(
             content=self.turns.pop(0),
             stop_reason="tool_use",
-            usage=NS(input_tokens=1000, output_tokens=100),
+            usage=NS(
+                input_tokens=1000, output_tokens=100,
+                cache_creation_input_tokens=None, cache_read_input_tokens=0,
+            ),
         )
 
 
@@ -48,9 +52,11 @@ def env(tmp_path, monkeypatch):
         client = FakeClient(*turns)
         monkeypatch.setenv("UPTAKE_LLM_MODE", mode)
         monkeypatch.setattr(llm, "_client", lambda s: client)
+        env.client = client
         return client
 
-    return NS(start=start, settings=settings, path=tmp_path)
+    env = NS(start=start, settings=settings, path=tmp_path)
+    return env
 
 
 def test_record_then_replay(env):
@@ -58,6 +64,9 @@ def test_record_then_replay(env):
     assert llm.complete("demo", In(text="x"), Out) == Out(answer=4)
     spent = json.loads(env.settings.spend_ledger_path.read_text())["total_usd"]
     assert spent == pytest.approx(0.003)
+
+    assert "cache_control" not in env.client.calls[0]  # no tools: one turn, nothing to reread
+    assert env.client.calls[0]["system"][0]["cache_control"] == {"type": "ephemeral"}
 
     client = env.start("replay")
     assert llm.complete("demo", In(text="x"), Out) == Out(answer=4)
@@ -107,6 +116,27 @@ def test_tool_loop(env):
     assert "final_answer" not in client.calls[0].get("tool_choice", {})
     assert client.calls[2]["messages"][-1]["role"] == "user"  # nudge after a text-only turn
     assert client.calls[3]["messages"][-1]["content"][0]["is_error"]
+    assert client.calls[0]["cache_control"] == {"type": "ephemeral"}  # tools: the tail is cached
+
+
+def test_tool_calls_in_one_turn_run_in_parallel(env):
+    client = env.start(
+        "live",
+        [use("wait", {"text": "a"}, "a"), use("wait", {"text": "b"}, "b")],
+        [use("final_answer", {"answer": 1})],
+    )
+    both = threading.Barrier(2, timeout=5)  # sequential calls would time out here
+    tool = llm.Tool("wait", "Wait.", In, lambda i: (both.wait(), i.text)[1])
+    assert llm.complete("demo", In(text="x"), Out, [tool]) == Out(answer=1)
+    results = client.calls[1]["messages"][-1]["content"]
+    assert [(r["tool_use_id"], r["content"], r["is_error"]) for r in results] == [
+        ("a", "a", False), ("b", "b", False)
+    ]
+
+
+def test_cost_prices_cache_tokens():
+    # 1000 uncached + 2000 written at 1.25x input, 10000 read at $0.10/M, 100 out.
+    assert llm._cost("claude-sonnet-5-5", 1000, 100, 2000, 10000) == pytest.approx(0.009)
 
 
 def test_turn_cap(env):

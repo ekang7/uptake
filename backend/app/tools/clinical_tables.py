@@ -1,6 +1,8 @@
 """NLM Clinical Table Search client (SPEC §3[C], §3[E]). Queries carry clinical terms only."""
 import hashlib
 import json
+import os
+import uuid
 from pathlib import Path
 from typing import Literal
 
@@ -43,5 +45,8 @@ def search(table: Table, term: str, client: httpx.Client = _HTTP) -> list[tuple[
     resp.raise_for_status()  # failures are not cached
     result = _parse(table, resp.json())
     cache.parent.mkdir(parents=True, exist_ok=True)
-    cache.write_text(json.dumps(result))
+    # Atomic, so a parallel lookup of the same term never reads a half-written file.
+    tmp = cache.with_name(f"{cache.name}.{uuid.uuid4().hex}.tmp")
+    tmp.write_text(json.dumps(result))
+    os.replace(tmp, cache)
     return result

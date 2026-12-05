@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 import time
+from concurrent.futures import ThreadPoolExecutor
 from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import UTC, datetime
@@ -24,16 +25,17 @@ CASSETTES = ROOT / "backend" / "tests" / "cassettes"
 MAX_TURNS = 8
 MAX_TOKENS = 16000
 FINAL_TOOL = "final_answer"
-# $ per million tokens (input, output). A model missing here is refused, never costed at zero.
+# $ per million tokens (input, output, cache read). A model missing here is refused, never costed at zero.
 PRICES = {
-    "claude-fable-5-2": (8.0, 40.0),
-    "claude-opus-5-5": (4.0, 20.0),
-    "claude-sonnet-5-5": (2.0, 10.0),
-    "claude-haiku-5-5": (0.1, 0.5),
-    "claude-haiku-4-5": (1.0, 5.0),
+    "claude-fable-5-2": (8.0, 40.0, 0.20),
+    "claude-opus-5-5": (4.0, 20.0, 0.20),
+    "claude-sonnet-5-5": (2.0, 10.0, 0.10),
+    "claude-haiku-5-5": (0.1, 0.5, 0.01),
+    "claude-haiku-4-5": (1.0, 5.0, 0.10),
 }
+CACHE_WRITE = 1.25  # x input price, 5-minute TTL
 # Prompts over this many input tokens are billed at the second price.
-LONG_PRICES = {"claude-haiku-5-5": (100_000, (0.5, 2.5))}
+LONG_PRICES = {"claude-haiku-5-5": (100_000, (0.5, 2.5, 0.05))}
 
 T = TypeVar("T", bound=BaseModel)
 
@@ -81,11 +83,15 @@ def _ledger(path: Path, add: float = 0.0) -> float:
     return total
 
 
-def _cost(model: str, input_tokens: int, output_tokens: int) -> float:
+def _cost(
+    model: str, input_tokens: int, output_tokens: int, cache_write: int = 0, cache_read: int = 0
+) -> float:
+    """`input_tokens` is the uncached part, as the API reports it."""
     price = PRICES[model]
-    if model in LONG_PRICES and input_tokens > LONG_PRICES[model][0]:
+    if model in LONG_PRICES and input_tokens + cache_write + cache_read > LONG_PRICES[model][0]:
         price = LONG_PRICES[model][1]
-    return (input_tokens * price[0] + output_tokens * price[1]) / 1_000_000
+    dollars = (input_tokens + cache_write * CACHE_WRITE) * price[0] + output_tokens * price[1]
+    return (dollars + cache_read * price[2]) / 1_000_000
 
 
 def _tool_def(name: str, description: str, model: type[BaseModel]) -> dict:
@@ -106,38 +112,56 @@ def _call(settings, model, system, user, output_type, tools, usage):
             output_type,
         )
     )
+    # The system breakpoint is shared by every call of this agent; with tools, the automatic one
+    # also caches the growing conversation between turns. Single-turn calls skip it: a write never read.
+    cached_system = [{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}]
+    tail = {"cache_control": {"type": "ephemeral"}} if tools else {}
     messages = [{"role": "user", "content": user}]
+
+    def run(block):
+        try:
+            if block.name == FINAL_TOOL:
+                return output_type.model_validate(block.input)
+            tool = by_name[block.name]
+            out = tool.run(tool.input_model.model_validate(block.input))
+            return (out if isinstance(out, str) else to_json(out).decode()), False
+        except Exception as e:  # reported to the model so it can correct itself
+            return f"{type(e).__name__}: {e}", True
+
     for _ in range(MAX_TURNS):
         # shortcut: concurrent callers can overshoot the cap by their in-flight requests;
         # reserve an estimate up front if that ever matters.
         if _ledger(settings.spend_ledger_path) >= settings.budget_usd:
             raise BudgetExceeded(f"spend cap of ${settings.budget_usd} reached")
         response = client.messages.create(
-            model=model, max_tokens=MAX_TOKENS, system=system, tools=defs, messages=messages
+            model=model, max_tokens=MAX_TOKENS, system=cached_system, tools=defs, messages=messages,
+            **tail,
         )
-        used_in, used_out = response.usage.input_tokens, response.usage.output_tokens
-        _ledger(settings.spend_ledger_path, _cost(model, used_in, used_out))
-        usage["input_tokens"] += used_in
-        usage["output_tokens"] += used_out
+        u = response.usage
+        counts = {
+            "input_tokens": u.input_tokens,
+            "output_tokens": u.output_tokens,
+            "cache_creation_input_tokens": u.cache_creation_input_tokens or 0,
+            "cache_read_input_tokens": u.cache_read_input_tokens or 0,
+        }
+        _ledger(settings.spend_ledger_path, _cost(model, *counts.values()))
+        for k, v in counts.items():
+            usage[k] += v
         if response.stop_reason in ("refusal", "max_tokens"):
             raise LLMError(f"model stopped: {response.stop_reason}")
 
         messages.append({"role": "assistant", "content": response.content})
-        results = []
-        for block in response.content:
-            if block.type != "tool_use":
-                continue
-            try:
-                if block.name == FINAL_TOOL:
-                    return output_type.model_validate(block.input)
-                tool = by_name[block.name]
-                out = tool.run(tool.input_model.model_validate(block.input))
-                content, error = out if isinstance(out, str) else to_json(out).decode(), False
-            except Exception as e:  # reported to the model so it can correct itself
-                content, error = f"{type(e).__name__}: {e}", True
-            results.append(
-                {"type": "tool_result", "tool_use_id": block.id, "content": content, "is_error": error}
-            )
+        calls = [b for b in response.content if b.type == "tool_use"]
+        # Calls in one turn are independent, so they run in parallel; results keep call order.
+        with ThreadPoolExecutor(max_workers=max(1, len(calls))) as pool:
+            outs = list(pool.map(run, calls))
+        for out in outs:
+            if isinstance(out, output_type):
+                return out
+        results = [
+            {"type": "tool_result", "tool_use_id": b.id, "content": content, "is_error": error}
+            for b, (content, error) in zip(calls, outs)
+        ]
         # A turn with no tool call: resend the final tool's instruction as the nudge.
         messages.append({"role": "user", "content": results or defs[-1]["description"]})
     raise LLMError(f"no valid {FINAL_TOOL} within {MAX_TURNS} turns")
@@ -158,7 +182,9 @@ def complete(
     key = hashlib.sha256((model + version + user).encode()).hexdigest()
     cassette = CASSETTES / agent / f"{key}.json"
 
-    usage = {"input_tokens": 0, "output_tokens": 0}
+    usage = dict.fromkeys(
+        ("input_tokens", "output_tokens", "cache_creation_input_tokens", "cache_read_input_tokens"), 0
+    )
     output = error = None
     start = time.monotonic()
     try:

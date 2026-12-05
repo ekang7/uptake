@@ -60,12 +60,20 @@ def by_chat(messages: list[SourceMessage]) -> list[list[SourceMessage]]:
 def classify(messages: list[SourceMessage]) -> list[ConversationInfo]:
     """The health-relevance pre-filter; relevant chats start selected."""
     classifier = module("classifiers.relevance").LLMRelevanceClassifier()
-    out = []
-    for chat in by_chat(messages):
+    chats = by_chat(messages)
+
+    def one(chat: list[SourceMessage]) -> bool:
         first = chat[0]
-        relevant = classifier.classify(
+        return classifier.classify(
             RelevanceIn(chat_id=first.chat_id, chat_title=first.chat_title, messages=chat)
         ).health_relevant
+
+    # Independent calls, so they run in parallel; results keep chat order.
+    with ThreadPoolExecutor(max_workers=SCREEN_WORKERS) as pool:
+        verdicts = list(pool.map(one, chats))
+    out = []
+    for chat, relevant in zip(chats, verdicts):
+        first = chat[0]
         times = [m.timestamp for m in chat if m.timestamp]
         out.append(ConversationInfo(
             chat_id=first.chat_id, chat_title=first.chat_title, source=first.source,
