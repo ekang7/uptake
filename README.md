@@ -1,1 +1,60 @@
-# uptake
+# Uptake
+
+Uptake turns a patient's health conversations with consumer LLMs (ChatGPT, Claude) into a structured pre-visit intake for their clinician. It extracts clinical facts with citations to the source messages, asks the patient follow-up questions to fill gaps in an intake form, and renders a SOAP-style summary and symptom timeline.
+
+It collects and organizes. It never diagnoses or recommends treatment.
+
+- What we're building: [docs/SPEC.md](docs/SPEC.md)
+- What's next: [docs/PLAN.md](docs/PLAN.md)
+- Why things are the way they are: [docs/DECISIONS.md](docs/DECISIONS.md)
+- Rules for agents working on the repo: [CLAUDE.md](CLAUDE.md)
+
+## How it works
+
+```
+Ingest → Safety screen → Extract → Completeness check ─┬─ gaps → Generate questions → Patient answers → (re-screen) …
+                                                       └─ done → Render summary + timeline
+           red flag on a current emergency → ESCALATED (intake stops)
+```
+
+A deterministic state machine ([backend/app/orchestrator.py](backend/app/orchestrator.py)) owns the loop, budgets and termination. Each LLM step is a plain typed function, `run_<agent>(In) -> Out`, with Pydantic models on both sides.
+
+| Area | Location |
+|---|---|
+| Data models | [backend/app/models.py](backend/app/models.py) |
+| Ingestion (ChatGPT, Claude, pasted text, portal chat) | [backend/app/ingest/](backend/app/ingest/) |
+| Health-relevance classifier | [backend/app/classifiers/](backend/app/classifiers/) |
+| Agents (safety, extractor, reconciler, completeness, question_gen, summarizer) | [backend/app/agents/](backend/app/agents/) |
+| Prompts, one per agent | [prompts/](prompts/) |
+| Intake form, red-flag rules, escalation text | [schemas/](schemas/) |
+| Quote and grounding validators | [backend/app/validators.py](backend/app/validators.py) |
+| Clinical Tables and web search tools | [backend/app/tools/](backend/app/tools/) |
+| API (FastAPI) | [backend/app/api.py](backend/app/api.py) |
+| Frontend (Next.js, patient flow + provider view) | [frontend/](frontend/) |
+| Synthetic patients | [fixtures/](fixtures/) |
+| Evals | [evals/](evals/) |
+
+## Setup
+
+Requirements: Docker, [uv](https://docs.astral.sh/uv/), Node 24, a hosted Supabase project and an Anthropic API key.
+
+```sh
+cp .env.example .env   # fill in Supabase, Anthropic and API_TOKEN (any long random string)
+make db-apply          # create the tables in Supabase
+make dev               # backend on http://localhost:8100, frontend on http://localhost:3100
+```
+
+Ports can be changed with `BACKEND_PORT` and `FRONTEND_PORT`. Model names per agent are set in [backend/app/config.py](backend/app/config.py) and can be overridden from `.env`.
+
+## Testing
+
+```sh
+make test          # backend tests on recorded LLM responses + frontend typecheck and lint
+make eval          # scored evals against live models (costs money)
+make eval SMOKE=1  # smaller eval run
+scripts/demo.sh    # end-to-end demo against the compose stack (live LLM calls)
+```
+
+## Data
+
+Use only the synthetic fixtures in `fixtures/` or data you generate. Never commit real patient data.
