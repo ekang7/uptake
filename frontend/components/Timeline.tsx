@@ -7,10 +7,10 @@ const COLORS = ["#2563eb", "#dc2626", "#059669", "#d97706", "#7c3aed"];
 export function Timeline({ rows }: { rows: TimelineRow[] }) {
   const plotted = rows.filter((r) => r.date && r.severity != null);
   const symptoms = [...new Set(plotted.map((r) => r.symptom))];
-  const data = [...new Set(plotted.map((r) => r.date))].sort().map((date) => ({
-    date,
-    ...Object.fromEntries(plotted.filter((r) => r.date === date).map((r) => [r.symptom, r.severity])),
-  }));
+  // One point per reading, so same-day scores are all drawn.
+  const data = [...plotted]
+    .sort((a, b) => a.date!.localeCompare(b.date!))
+    .map((r) => ({ date: r.date, [r.symptom]: r.severity }));
   if (!rows.length) return <p>No timeline entries.</p>;
 
   return (

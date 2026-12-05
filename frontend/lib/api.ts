@@ -2,7 +2,7 @@
 import * as mock from "./mock";
 import type {
   ConversationList, PostAnswersRequest, ProviderSessionView, QuestionBatch, SessionStatus,
-  SetSelectionRequest, SummaryResponse, TimelineResponse, UploadRequest,
+  SetSelectionRequest, SummaryResponse, UploadRequest,
 } from "./types";
 
 export const MOCK = true;
@@ -79,11 +79,6 @@ export async function postAnswers(id: string, req: PostAnswersRequest): Promise<
 export async function getSummary(id: string): Promise<SummaryResponse> {
   if (MOCK) return { session_id: id, summary: mock.summary, facts: mock.facts };
   return http(`${at(id)}/summary`);
-}
-
-export async function getTimeline(id: string): Promise<TimelineResponse> {
-  if (MOCK) return { session_id: id, rows: mock.timeline };
-  return http(`${at(id)}/timeline`);
 }
 
 export async function getProviderView(id: string): Promise<ProviderSessionView> {

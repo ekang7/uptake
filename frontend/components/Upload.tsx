@@ -25,7 +25,7 @@ export function Upload({ busy, onUpload }: { busy: boolean; onUpload: (req: Uplo
         {(Object.keys(SOURCES) as UploadRequest["source"][]).map((s) => (
           <button
             type="button" key={s} className={chip(source === s)} aria-pressed={source === s}
-            onClick={() => { setSource(s); setFile(undefined); }}
+            onClick={() => { if (s !== source) { setSource(s); setFile(undefined); } }}
           >
             {SOURCES[s]}
           </button>

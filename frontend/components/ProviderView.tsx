@@ -14,7 +14,6 @@ function Section({ title, children }: { title: string; children: React.ReactNode
   );
 }
 
-// Each sentence is followed by links to the exact quotes behind it.
 function Fields({ fields, facts }: { fields: SummaryField[]; facts: Map<string, ClinicalFact> }) {
   return fields.map((field) => (
     <div key={field.field_id}>
@@ -23,7 +22,7 @@ function Fields({ fields, facts }: { fields: SummaryField[]; facts: Map<string, 
         <p key={i}>
           {s.text}
           {s.fact_ids.flatMap((id) => facts.get(id)?.evidence.map((e, j) => (
-            <a key={id + j} className="ml-1 text-sm underline" href={`#m-${e.message_id}`} title={e.quote}>[{id}]</a>
+            <a key={id + j} className="ml-1 text-sm underline" href={`#q-${id}-${j}`} title={e.quote}>[{id}]</a>
           )) ?? [<span key={id} className="ml-1 text-sm text-red-700">[missing source {id}]</span>])}
         </p>
       ))}
@@ -31,25 +30,16 @@ function Fields({ fields, facts }: { fields: SummaryField[]; facts: Map<string, 
   ));
 }
 
-function Marked({ text, quotes }: { text: string; quotes: string[] }) {
-  // shortcut: exact match only; a whitespace-normalized quote is listed under the fact but not highlighted.
-  const spans = quotes.map((q) => [text.indexOf(q), q.length]).filter(([start]) => start >= 0).sort((a, b) => a[0] - b[0]);
-  const out: React.ReactNode[] = [];
-  let end = 0;
-  for (const [start, length] of spans) {
-    if (start + length <= end) continue;
-    const from = Math.max(start, end);
-    out.push(text.slice(end, from), <mark key={from}>{text.slice(from, start + length)}</mark>);
-    end = start + length;
-  }
-  return <p className="whitespace-pre-wrap">{out}{text.slice(end)}</p>;
-}
-
 export function ProviderView({ view }: { view: ProviderSessionView }) {
   const { summary, escalation } = view;
   const facts = new Map(view.facts.map((f) => [f.id, f]));
-  const redFlags = [...(summary?.red_flags ?? []), ...escalation.red_flags]
-    .filter((f, i, all) => f.flag_class !== "none" && all.findIndex((g) => g.message_id === f.message_id) === i);
+  // One flag per message; emergencies are written last so they win over historical.
+  const redFlags = [...new Map(
+    [...(summary?.red_flags ?? []), ...escalation.red_flags]
+      .filter((f) => f.flag_class !== "none")
+      .sort((a, b) => Number(a.flag_class === "emergency") - Number(b.flag_class === "emergency"))
+      .map((f) => [f.message_id, f]),
+  ).values()];
 
   return (
     <div className="space-y-8">
@@ -116,14 +106,17 @@ export function ProviderView({ view }: { view: ProviderSessionView }) {
 
       <Section title="Source messages">
         {view.messages.map((m) => {
-          const cited = view.facts.flatMap((f) => f.evidence.filter((e) => e.message_id === m.id).map((e) => ({ f, e })));
+          const cited = view.facts.flatMap((f) =>
+            f.evidence.map((e, j) => ({ f, e, anchor: `q-${f.id}-${j}` })).filter(({ e }) => e.message_id === m.id),
+          );
           return (
             <article key={m.id} id={`m-${m.id}`} className="rounded-md border border-gray-300 p-3 target:border-blue-700 target:border-2">
               <p className="text-sm opacity-70">{m.chat_title} · {m.source} · {m.role} · {day(m.timestamp)}</p>
-              <Marked text={m.text} quotes={cited.map(({ e }) => e.quote)} />
-              {cited.map(({ f, e }, i) => (
-                <p key={i} className="text-sm">
-                  [{f.id}] {f.negated && "denies "}{f.name} · {ASSERTED[f.asserted_by]} · subject: {f.subject} · “{e.quote}”
+              <p className="whitespace-pre-wrap">{m.text}</p>
+              {cited.map(({ f, e, anchor }) => (
+                <p key={anchor} id={anchor} className="text-sm target:border-2 target:border-blue-700">
+                  [{f.id}] {f.negated && "denies "}{f.name} · {ASSERTED[f.asserted_by]} · subject: {f.subject} ·{" "}
+                  <mark>“{e.quote}”</mark>
                 </p>
               ))}
             </article>
