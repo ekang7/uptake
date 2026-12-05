@@ -4,10 +4,11 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint .",
-    "typecheck": "next typegen && tsc --noEmit"
+    "typecheck": "next typegen && tsc --noEmit",
+    "test:smoke": "node tests/intake-smoke.mjs"
   },
   "dependencies": {
     "next": "16.5.0",
@@ -21,6 +22,7 @@
     "@types/react-dom": "^19.0.0",
     "eslint": "^9.0.0",
     "eslint-config-next": "16.5.0",
+    "playwright-core": "1.65.1",
     "postcss": "^8.0.0",
     "tailwindcss": "^4.3.5",
     "typescript": "~5.9.3"

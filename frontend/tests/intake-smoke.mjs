@@ -1,11 +1,7 @@
-// Run after the production build with Playwright and its Chromium installed:
-// node tests/intake-smoke.mjs
 import assert from "node:assert/strict";
-import { createRequire } from "node:module";
 import { readFile } from "node:fs/promises";
+import { chromium } from "playwright-core";
 
-const require = createRequire(import.meta.url);
-const { chromium } = require(process.env.PLAYWRIGHT_MODULE || "playwright");
 const origin = "http://uptake.test";
 
 const quote = "The simulated itch reached 4 out of 10.";
