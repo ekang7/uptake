@@ -116,6 +116,42 @@ class ExtractionResult(Contract):
     raw_records: list[dict[str, Any]]
 
 
+def _family_subject(subject: str) -> str:
+    if not subject.startswith("family:"):
+        return subject
+    relation = subject.removeprefix("family:").casefold()
+    sibling = re.fullmatch(r"(?:older|younger) (sister|brother)|(sister|brother) (?:older|younger)", relation)
+    if sibling:
+        return f"family:{sibling[1] or sibling[2]}"
+    branch = re.fullmatch(r"(aunt|uncle) (maternal|paternal)", relation)
+    if branch:
+        return f"family:{branch[2]} {branch[1]}"
+    return subject
+
+
+def _duplicates_clinician_condition(fact: ClinicalFact, diagnoses: list[ClinicalFact]) -> bool:
+    if fact.category != FactCategory.CONDITION or fact.asserted_by != AssertedBy.PATIENT:
+        return False
+    name = fact.name.partition("(")[0].strip().casefold()
+    for diagnosis in diagnoses:
+        if (fact.subject, fact.negated, fact.observed_at) != (
+            diagnosis.subject, diagnosis.negated, diagnosis.observed_at,
+        ):
+            continue
+        diagnosis_name = diagnosis.name.partition("(")[0].strip().casefold()
+        if not diagnosis_name or not (
+            name == diagnosis_name or name.startswith((f"{diagnosis_name} on ", f"{diagnosis_name} in "))
+        ):
+            continue
+        named = re.compile(rf"(?<!\w){re.escape(diagnosis_name)}(?!\w)", re.IGNORECASE)
+        shared = [evidence for evidence in fact.evidence if evidence in diagnosis.evidence]
+        if any(named.search(evidence.quote) for evidence in shared) and not any(
+            named.search(evidence.quote) for evidence in fact.evidence if evidence not in shared
+        ):
+            return True
+    return False
+
+
 def _normalized_code(fact: ClinicalFact) -> NormalizedCode | None:
     term = fact.name.strip()
     if len(term) > 120 or not any(term.casefold() in item.quote.casefold() for item in fact.evidence):
@@ -166,7 +202,10 @@ def run_extraction(
             budget=budget, max_input_tokens=max_input_tokens, max_output_tokens=max_output_tokens,
         )
         legacy_input = ExtractionInput(messages=messages)
-        if replay is not None and llm.has_replay_fixture("extraction", legacy_input, ExtractionCandidates, replay):
+        legacy_replay = replay is not None and llm.has_replay_fixture(
+            "extraction", legacy_input, ExtractionCandidates, replay,
+        )
+        if legacy_replay:
             legacy = llm.complete("extraction", legacy_input, ExtractionCandidates, **options)
             records = [fact.model_dump(mode="json") for fact in legacy.facts]
         else:
@@ -179,6 +218,18 @@ def run_extraction(
         # Citations omit the provider, so identity must also be unique across conversations.
         unambiguous = [message for message in messages if identities[message.chat_id, message.id] == 1]
         grounded, _ = validate_facts(records, unambiguous)
+        if not legacy_replay:
+            diagnoses = [
+                fact for fact in grounded
+                if fact.asserted_by == AssertedBy.CLINICIAN_REPORTED and fact.category == FactCategory.CONDITION
+            ]
+            grounded = [fact for fact in grounded if not _duplicates_clinician_condition(fact, diagnoses)]
+            for index, fact in enumerate(grounded):
+                subject = _family_subject(fact.subject)
+                category = fact.category
+                if category == FactCategory.CONDITION and subject.startswith("family:"):
+                    category = FactCategory.FAMILY_HISTORY
+                grounded[index] = fact.model_copy(update={"subject": subject, "category": category})
         order = {message.id: index for index, message in enumerate(messages)}
         accepted = []
         for fact in grounded:

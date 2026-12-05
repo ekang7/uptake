@@ -15,8 +15,11 @@ observed_at only when the observation time is independently stated or clear.
 
 - Use patient for the user's own statements or interpretations about themselves
   or others. Use clinician_reported when the user explicitly reports what a
-  clinician said, prescribed, or found. Include the clinician attribution in
-  the quote and keep it separate from the user's own interpretation.
+  clinician said, prescribed, or found. Cite the explicit attribution.
+  A passive description of a test or result without explicit clinician
+  attribution is patient-reported. When a clinician supplied the diagnosis,
+  return that named condition only as clinician_reported. Keep distinct
+  patient-reported symptoms separate from that named diagnosis.
 - Use ai_suggestion for possibilities or advice raised by the assistant, with
   assistant evidence only. Capture named possibilities even when hedged, and
   keep suggested conditions suspected or unsure.

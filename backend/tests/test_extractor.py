@@ -208,3 +208,56 @@ def test_legacy_exact_key_replays_raw_quotes_without_correction(monkeypatch, tmp
     assert result.facts == []
     assert result.raw_records == [candidate.model_dump(mode="json")]
     assert score_raw(result.raw_records, [source])["raw_facts_with_invalid_evidence"] == 1
+
+
+def test_span_facts_normalize_kinship_and_keep_distinct_branches(monkeypatch):
+    source = message("a", "My older sister, maternal aunt, and paternal aunt all have eczema.")
+
+    def complete(agent, input, output_type, **kwargs):
+        candidates = []
+        for subject in ("family:older sister", "family:aunt maternal", "family:paternal aunt"):
+            candidate = fact("eczema", source, category="condition", subject=subject).model_dump()
+            candidate["evidence"] = [{"chat_id": source.chat_id, "message_id": source.id, "span_id": "s1"}]
+            candidates.append(candidate)
+        return output_type(facts=candidates)
+
+    monkeypatch.setattr(extractor.llm, "complete", complete)
+    result = extractor.run_extraction(extractor.ExtractionInput(messages=[source]))
+
+    assert [(item.category, item.subject) for item in result.facts] == [
+        ("family_history", "family:sister"), ("family_history", "family:maternal aunt"),
+        ("family_history", "family:paternal aunt"),
+    ]
+    assert [candidate["subject"] for candidate in result.raw_records] == [
+        "family:older sister", "family:aunt maternal", "family:paternal aunt",
+    ]
+    assert score_raw(result.raw_records, [source])["raw_facts_with_invalid_evidence"] == 0
+    assert all(item.evidence[0].quote == source.text for item in result.facts)
+
+
+def test_span_facts_keep_explicit_diagnosis_and_distinct_patient_statements(monkeypatch):
+    source = message("a", "My hands had a rash. My doctor called it eczema. I think I have eczema again.")
+
+    def complete(agent, input, output_type, **kwargs):
+        candidates = []
+        for name, category, attribution, spans in [
+            ("eczema on hands", "condition", "patient", ["s1", "s2"]),
+            ("eczema (clinician diagnosis)", "condition", "clinician_reported", ["s2"]),
+            ("rash", "symptom", "patient", ["s1"]),
+            ("eczema", "condition", "patient", ["s2", "s3"]),
+        ]:
+            candidate = fact(name, source, category=category, asserted_by=attribution).model_dump()
+            candidate["evidence"] = [
+                {"chat_id": source.chat_id, "message_id": source.id, "span_id": span} for span in spans
+            ]
+            candidates.append(candidate)
+        return output_type(facts=candidates)
+
+    monkeypatch.setattr(extractor.llm, "complete", complete)
+    result = extractor.run_extraction(extractor.ExtractionInput(messages=[source]))
+
+    assert [(item.name, item.asserted_by) for item in result.facts] == [
+        ("eczema (clinician diagnosis)", "clinician_reported"), ("rash", "patient"), ("eczema", "patient"),
+    ]
+    assert len(result.raw_records) == 4
+    assert score_raw(result.raw_records, [source])["raw_facts_with_invalid_evidence"] == 0
