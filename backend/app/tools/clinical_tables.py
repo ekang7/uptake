@@ -56,7 +56,7 @@ def _parse_response(payload: object, table: str) -> tuple[ClinicalTableResult, .
         raise ClinicalTableError("Malformed Clinical Tables response")
 
     def extra(name: str, index: int) -> object:
-        values = extras.get(name, [])
+        values = extras.get(name, [None] * len(keys))
         if not isinstance(values, list) or len(values) != len(keys):
             raise ClinicalTableError("Malformed Clinical Tables response")
         return values[index]
@@ -69,6 +69,8 @@ def _parse_response(payload: object, table: str) -> tuple[ClinicalTableResult, .
             if not row or not isinstance(row[0], str):
                 raise ClinicalTableError("Malformed Clinical Tables response")
             codes = extra("icd10cm", index)
+            if codes is None:
+                codes = []
             if not isinstance(codes, list) or not all(
                 isinstance(item, dict) and isinstance(item.get("code"), str) and isinstance(item.get("name"), str)
                 for item in codes
@@ -89,13 +91,15 @@ def _parse_response(payload: object, table: str) -> tuple[ClinicalTableResult, .
             strengths, rxcuis, rxnorm_id = (
                 extra("STRENGTHS_AND_FORMS", index), extra("RXCUIS", index), extra("SXDG_RXCUI", index)
             )
+            strengths = [] if strengths is None else strengths
+            rxcuis = [] if rxcuis is None else rxcuis
             if not isinstance(strengths, list) or not all(isinstance(item, str) for item in strengths):
                 raise ClinicalTableError("Malformed Clinical Tables response")
             if not isinstance(rxcuis, list) or not all(
                 isinstance(item, list) and all(isinstance(code, str) for code in item) for item in rxcuis
             ):
                 raise ClinicalTableError("Malformed Clinical Tables response")
-            if not isinstance(rxnorm_id, str):
+            if rxnorm_id is not None and not isinstance(rxnorm_id, str):
                 raise ClinicalTableError("Malformed Clinical Tables response")
             result.append(ClinicalTableResult(
                 key=key, display=row[0], strengths_and_forms=tuple(strengths),
@@ -105,7 +109,10 @@ def _parse_response(payload: object, table: str) -> tuple[ClinicalTableResult, .
 
 
 def search(table: str, term: str, *, limit: int = 7, fetch: Fetch = _fetch) -> tuple[ClinicalTableResult, ...]:
-    """Search using a sanitized lookup term; candidates are not diagnostic conclusions."""
+    """Search using a caller-sanitized clinical lookup term; never pass identifiers or transcript text.
+
+    Returned candidates are not diagnostic conclusions.
+    """
     if table not in {"conditions", "icd10cm", "rxterms"}:
         raise ValueError("table must be conditions, icd10cm, or rxterms")
     if not isinstance(term, str) or not term.strip() or len(term) > 120:
@@ -138,7 +145,7 @@ def _lookup(table: str, term: str, limit: int, fetch: Fetch) -> tuple[ClinicalTa
         return _parse_response(payload, table)
     except ClinicalTableError:
         raise
-    except (URLError, TimeoutError, OSError, ValueError, TypeError) as exc:
+    except (URLError, TimeoutError, OSError, ValueError) as exc:
         raise ClinicalTableError("Clinical Tables lookup failed") from exc
 
 def clear_cache() -> None:

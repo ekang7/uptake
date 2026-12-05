@@ -35,6 +35,14 @@ def test_conditions_keep_nlm_key_separate_from_suggested_code():
     assert "terms=eczema" in calls[0][0]
 
 
+def test_optional_condition_codes_may_be_missing_or_null():
+    missing, _ = recorded([1, ["C123"], None, [["Eczema"]]])
+    null, _ = recorded([1, ["C123"], {"icd10cm": [None]}, [["Eczema"]]])
+
+    assert search("conditions", "eczema", fetch=missing)[0].suggested_icd10cm_codes == ()
+    assert search("conditions", "eczema", fetch=null)[0].suggested_icd10cm_codes == ()
+
+
 def test_icd10_returns_code_and_display_separately():
     fetch, _ = recorded([1, ["A15.0"], None, [["A15.0", "Tuberculosis of lung"]]])
 
@@ -61,6 +69,17 @@ def test_rxterms_rxnorm_identifiers_and_strengths_are_distinct():
     assert result.rxnorm_id == "222"
 
 
+def test_optional_rxterms_fields_may_be_missing_or_null():
+    for extras in (
+        None,
+        {"STRENGTHS_AND_FORMS": [None], "RXCUIS": [None], "SXDG_RXCUI": [None]},
+    ):
+        fetch, _ = recorded([1, ["Drug A"], extras, [["Drug A"]]])
+        result = search("rxterms", "drug a", fetch=fetch)[0]
+        assert result.strengths_and_forms == result.rxcuis == ()
+        assert result.rxnorm_id is None
+
+
 def test_empty_result_is_valid():
     fetch, _ = recorded([0, [], None, []])
     assert search("icd10cm", "no-match", fetch=fetch) == ()
@@ -73,6 +92,20 @@ def test_malformed_result_raises_and_is_not_cached(payload):
         with pytest.raises(ClinicalTableError):
             search("icd10cm", "bad", fetch=fetch)
     assert len(calls) == 2
+
+
+@pytest.mark.parametrize(("table", "payload"), [
+    ("conditions", [1, ["C123"], {"icd10cm": [[{"code": 1, "name": "bad"}]]}, [["Eczema"]]]),
+    ("conditions", [1, ["C123"], {"icd10cm": []}, [["Eczema"]]]),
+    ("rxterms", [1, ["Drug A"], {"SXDG_RXCUI": [1]}, [["Drug A"]]]),
+    ("rxterms", [1, ["Drug A"], {"RXCUIS": [[[1]]]}, [["Drug A"]]]),
+    ("rxterms", [1, ["Drug A"], {"RXCUIS": [False]}, [["Drug A"]]]),
+])
+def test_malformed_optional_fields_still_raise(table, payload):
+    fetch, calls = recorded(payload)
+    with pytest.raises(ClinicalTableError):
+        search(table, "bad", fetch=fetch)
+    assert len(calls) == 1
 
 
 def test_network_failure_is_not_cached():
