@@ -49,7 +49,9 @@ def test_acceptance(pid):
     for f in out.subjective:
         for s in f.sentences:
             for i in s.fact_ids:
-                assert by_id[i].subject == "self" and by_id[i].asserted_by != "ai_suggestion"
+                relative = f.field_id == summarizer.FAMILY_HISTORY and by_id[i].subject.startswith("family:")
+                assert by_id[i].subject == "self" or relative
+                assert by_id[i].asserted_by != "ai_suggestion"
 
 
 def fact(id, **kw):
@@ -93,6 +95,22 @@ def test_code_side_checks(monkeypatch):
     assert notes[AI_SUGGESTED] == ['AI-suggested, not diagnosed: ai: "quote ai"']
     assert notes[summarizer.MEASUREMENTS] == ['Patient-reported: bp: "quote bp"']
     assert notes[summarizer.QUESTIONS] == ['Patient question: "quote ask"']
+
+
+def test_relatives_only_in_family_history(monkeypatch):
+    monkeypatch.setattr(summarizer, "complete", lambda *a: pytest.fail("called"))
+    both = [summarizer.FAMILY_HISTORY, "chief_complaint.primary_dermatology_concern"]
+    out = run_summarizer(SummarizerIn(facts=[
+        fact("psoriasis", subject="family:mother", field_ids=both),
+        fact("eczema", subject="family:father", negated=True, field_ids=both),
+        fact("ai", subject="family:mother", asserted_by="ai_suggestion", field_ids=both),
+        fact("other", subject="other", field_ids=both),
+        fact("unmapped", subject="family:mother"),
+    ]))
+    assert [(f.field_id, [s.text for s in f.sentences]) for f in out.subjective] == [(
+        summarizer.FAMILY_HISTORY,
+        ['Mother, psoriasis: "quote psoriasis"', 'Father, no eczema: "quote eczema"'],
+    )]
 
 
 def test_no_own_facts_skips_the_model(monkeypatch):

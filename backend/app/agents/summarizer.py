@@ -11,6 +11,8 @@ S_SECTIONS = ("chief_complaint.", "subjective.", "review_of_systems.")
 QUESTIONS = "patient_notes.patient_questions_and_goals"
 AI_SUGGESTED = "patient_notes.conditions_researched_or_ai_suggested"
 MEASUREMENTS = "patient_notes.patient_reported_measurements_and_results"
+# The one S field that may hold relatives' facts.
+FAMILY_HISTORY = "subjective.treatment_and_background.family_history"
 NOTE_ONLY = ("patient_question", "goal", "provider_preference")
 
 
@@ -54,6 +56,12 @@ def run_summarizer(input: SummarizerIn) -> SummarizerOut:
         out = complete("summarizer", SummarizerIn(facts=own), HPIOut)
         hpi = [s for s in out.sentences if s.text.strip() and set(s.fact_ids) <= allowed]
 
+    relatives = [
+        _cite(f, f"{f.subject.removeprefix('family:').capitalize()}, {'no ' if f.negated else ''}{f.name}: ")
+        for f in current
+        if f.subject.startswith("family:") and f.asserted_by != "ai_suggestion"
+        and f.category not in NOTE_ONLY and FAMILY_HISTORY in f.field_ids
+    ]
     notes = [n for f in current if (n := _note(f))]
     subjective, patient_notes = [], []
     for field_id in load_intake_form().target_field_ids():
@@ -65,6 +73,8 @@ def run_summarizer(input: SummarizerIn) -> SummarizerOut:
                 _cite(f, f"{'Negative' if f.negated else 'Positive'}: {f.name}: " if ros else "")
                 for f in own if field_id in f.field_ids
             ]
+            if field_id == FAMILY_HISTORY:
+                sentences += relatives
         else:
             sentences = [s for target, s in notes if target == field_id]
         if sentences:
