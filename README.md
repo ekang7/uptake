@@ -60,7 +60,30 @@ make db-apply          # create the tables in Supabase
 make dev               # backend on http://localhost:8100, frontend on http://localhost:3100
 ```
 
-Ports can be changed with `BACKEND_PORT` and `FRONTEND_PORT`. Model names per agent are set in [backend/app/config.py](backend/app/config.py) and can be overridden from `.env`.
+Without `make`, run `docker compose up --build --watch` from Git Bash.
+
+Compose passes `API_TOKEN` to the frontend as `NEXT_PUBLIC_API_TOKEN`. The frontend calls the backend at `http://localhost:8100` ([frontend/lib/api.ts](frontend/lib/api.ts)); if you change `BACKEND_PORT`, also set `NEXT_PUBLIC_API_URL`. `FRONTEND_PORT` changes the frontend port. Model names per agent are set in [backend/app/config.py](backend/app/config.py) and can be overridden from `.env`.
+
+### Using the app
+
+Open http://localhost:3100. These steps make live LLM calls and cost money.
+
+1. Upload an export. Synthetic ones: `fixtures/patients/p01/chatgpt/conversations.json` or `fixtures/patients/p01/claude/conversations.json` (patients `p01` to `p10`).
+2. Deselect any conversations you don't want processed.
+3. Answer the follow-up questions.
+4. The provider view opens at `/provider/<session id>`, with PDF and JSON export.
+
+### UI only (mock mode)
+
+To click through the screens with no backend and no API cost, serve canned data from [frontend/lib/mock.ts](frontend/lib/mock.ts):
+
+```sh
+cd frontend
+npm install
+NEXT_PUBLIC_MOCK=1 npm run dev   # http://localhost:3000
+```
+
+In PowerShell, run `$env:NEXT_PUBLIC_MOCK="1"` first, then `npm run dev`.
 
 ## Testing
 
