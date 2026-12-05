@@ -18,3 +18,4 @@ One line per decision: what, and why.
 | 2026-12-05 | Store Codex intake tables in the private `uptake_codex` schema over TLS with psycopg. | Keeps this implementation isolated on the shared Supabase project and out of client roles. |
 | 2026-12-05 | Force one Claude tool result and validate it locally before use. | Keeps replay deterministic and persistent run metadata free of prompt and response content. |
 | 2026-12-05 | Compose injects root settings in development and CI installs from the checked-in uv/npm locks. | Match the local and container entry points while keeping credentials out of the images. |
+| 2026-12-05 | Mark mixed conversations relevant when they contain a meaningful health discussion. | Preserve intake context for patient review even when the conversation changes topics. |
