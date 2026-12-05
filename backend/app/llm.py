@@ -75,6 +75,17 @@ def _hash(value: str) -> str:
     return sha256(value.encode()).hexdigest()
 
 
+def write_run_metadata(metadata: dict[str, object], started: float) -> None:
+    """Persist only safe identifiers, usage, and outcome supplied by the caller."""
+    record = {**metadata, "duration_ms": round((monotonic() - started) * 1_000)}
+    runs = ROOT / "runs"
+    try:
+        runs.mkdir(parents=True, exist_ok=True)
+        (runs / f"{uuid4().hex}.json").write_text(_json(record) + "\n", encoding="utf-8")
+    except OSError:
+        logging.getLogger(__name__).warning("Unable to save LLM run metadata")
+
+
 def complete[Output: BaseModel](
     agent: str,
     input: BaseModel,
@@ -195,10 +206,4 @@ def complete[Output: BaseModel](
         metadata["outcome"] = "ok"
         return result
     finally:
-        metadata["duration_ms"] = round((monotonic() - started) * 1_000)
-        runs = ROOT / "runs"
-        try:
-            runs.mkdir(parents=True, exist_ok=True)
-            (runs / f"{uuid4().hex}.json").write_text(_json(metadata) + "\n", encoding="utf-8")
-        except OSError:
-            logging.getLogger(__name__).warning("Unable to save LLM run metadata")
+        write_run_metadata(metadata, started)

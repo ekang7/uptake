@@ -1,11 +1,13 @@
 import json
 from decimal import Decimal
+from hashlib import sha256
 from types import SimpleNamespace
 
 import httpx2
 import pytest
 from anthropic import Anthropic
 
+from app import llm
 from app.config import Settings
 from app.llm import Budget, CompletionError
 from app.tools import web_search as web
@@ -15,7 +17,12 @@ SOURCE = "https://www.aad.org/guidelines"
 
 
 @pytest.fixture
-def search_provider(monkeypatch):
+def search_provider(monkeypatch, tmp_path):
+    prompt = (llm.ROOT / "prompts" / "web_search.md").read_text(encoding="utf-8")
+    (tmp_path / "prompts").mkdir()
+    (tmp_path / "prompts" / "web_search.md").write_text(prompt, encoding="utf-8")
+    monkeypatch.setattr(llm, "ROOT", tmp_path)
+
     def install(*blocks, usage=None, status=200):
         calls = []
         budget = Budget(Decimal(2), Decimal(1), Decimal(2))
@@ -29,6 +36,8 @@ def search_provider(monkeypatch):
             calls.append(request)
             assert budget.spent_usd == Decimal("1.030512")
             payload = json.loads(request.content)
+            assert payload["system"] == prompt.replace("{max_results}", "5")
+            assert payload["messages"] == [{"role": "user", "content": QUERY}]
             assert payload["max_tokens"] == 256
             assert payload["tools"][0]["max_uses"] == 3
             if status != 200:
@@ -45,7 +54,10 @@ def search_provider(monkeypatch):
         monkeypatch.setattr(web, "Anthropic", lambda **kwargs: Anthropic(
             **kwargs, http_client=httpx2.Client(transport=httpx2.MockTransport(respond)),
         ))
-        return SimpleNamespace(settings=settings, budget=budget, cache=web.SearchCache(), calls=calls)
+        return SimpleNamespace(
+            settings=settings, budget=budget, cache=web.SearchCache(), calls=calls,
+            logs=tmp_path / "runs", prompt_hash=sha256(prompt.encode()).hexdigest(),
+        )
 
     return install
 
@@ -76,6 +88,19 @@ def test_provider_search_caps_valid_results_and_settles(search_provider):
     assert run_search(provider) == results
     assert len(provider.calls) == 1
     assert provider.budget.spent_usd == Decimal("0.020140")
+    (run,) = provider.logs.glob("*.json")
+    log_text = run.read_text(encoding="utf-8")
+    assert all(secret not in log_text for secret in (QUERY, SOURCE, "Untrusted summary", "synthetic-offline-key"))
+    log = json.loads(log_text)
+    assert log == {
+        "agent": "web_search", "mode": "live", "model": "synthetic-model",
+        "prompt_hash": provider.prompt_hash, "input_hash": log["input_hash"],
+        "outcome": "ok", "duration_ms": log["duration_ms"],
+        "input_tokens": 100, "output_tokens": 20, "web_search_requests": 2,
+        "cache_read_input_tokens": 0, "cache_creation_input_tokens": 0,
+    }
+    assert len(log["input_hash"]) == 64
+    assert log["duration_ms"] >= 0
 
 
 @pytest.mark.parametrize("content, error", [
@@ -91,6 +116,27 @@ def test_provider_search_empty_error_and_malformed(search_provider, content, err
     else:
         assert run_search(provider) == ()
     assert provider.budget.spent_usd == Decimal("0.020140")
+
+
+def test_provider_search_settles_without_tool_use(search_provider):
+    provider = search_provider(
+        {"type": "text", "text": "No search"},
+        usage={
+            "input_tokens": 100, "output_tokens": 20,
+            "cache_read_input_tokens": 10, "cache_creation_input_tokens": 5,
+        },
+    )
+    assert run_search(provider) == ()
+    assert provider.budget.spent_usd == Decimal("0.000160")
+
+
+def test_provider_search_accounts_for_usage_before_rejecting_overage(search_provider):
+    provider = search_provider(usage={"input_tokens": 100, "output_tokens": 257})
+    with pytest.raises(web.ResearchError, match="above the search caps"):
+        run_search(provider)
+    assert provider.budget.spent_usd == Decimal("0.000614")
+    (run,) = provider.logs.glob("*.json")
+    assert json.loads(run.read_text(encoding="utf-8"))["outcome"] == "error"
 
 
 def test_provider_search_retains_reservation_when_usage_is_ambiguous(search_provider):
