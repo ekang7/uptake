@@ -94,13 +94,16 @@ def test_flow_errors_and_audit(client, repo, monkeypatch):
     assert client.post(f"{at}/selection", json={"chat_ids": ["skin"]}).json()["state"] == "QUESTIONING"
     assert client.post(f"{at}/selection", json={"chat_ids": ["recipes"]}).status_code == 409
 
-    while batch := client.get(f"{at}/questions").json()["questions"]:
-        assert len(batch) <= 5 and "clinical_rationale" not in batch[0]
-        bad = [{"question_id": q["id"], "value": True} for q in batch]
-        assert client.post(f"{at}/answers", json={"answers": bad}).status_code == 422
-        assert client.post(f"{at}/answers", json={"answers": bad[:1]}).status_code == 422
-        good = [{"question_id": q["id"], "value": "ok"} for q in batch]
-        assert client.post(f"{at}/answers", json={"answers": good}).status_code == 200
+    while (batch := client.get(f"{at}/questions").json())["questions"]:
+        q = batch["questions"][0]
+        assert 1 <= batch["remaining_in_batch"] == len(batch["questions"]) <= 3
+        assert batch["working"] is False and "clinical_rationale" not in q
+        assert client.post(f"{at}/answers", json={"answers": [{"question_id": q["id"], "value": True}]}).status_code == 422
+        good = {"question_id": q["id"], "value": "ok"}
+        assert client.post(f"{at}/answers", json={"answers": [good, good]}).status_code == 422
+        assert client.post(f"{at}/answers", json={"answers": [good]}).status_code == 200
+    assert batch["state"] == "RENDERED" and len(batch["history"]) == 20
+    assert set(batch["history"][0]["answer"]) == {"question_id", "value", "terminal"}
 
     repo._tables["audit_log"].clear()
     for path in ("summary", "timeline", "provider", "export/pdf", "export/json"):

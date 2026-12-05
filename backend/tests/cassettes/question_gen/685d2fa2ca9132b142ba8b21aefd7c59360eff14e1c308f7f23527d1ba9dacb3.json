@@ -1,0 +1,57 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "kind": "form_filling",
+      "text": "Your messages say the rash started about two weeks ago, and also that it has been there since early spring and came back. Has it been there the whole time, or has it cleared up and returned? Please tell us roughly when it first started.",
+      "answer_type": "free_text",
+      "choices": null,
+      "target_field_ids": [
+        "subjective.presenting_concern.history_of_present_illness"
+      ],
+      "clinical_rationale": "Patient timeline is inconsistent (two weeks vs since early spring vs 'back'); clarifying onset and course of continuous versus recurrent rash is essential for the history of present illness.",
+      "evidence_snippets": [],
+      "sources": [],
+      "priority": 1
+    },
+    {
+      "id": "q2",
+      "kind": "form_filling",
+      "text": "In the past few months, have you noticed any of these: hair loss, a flaky or sore scalp, changes to your fingernails or toenails, or sores inside your mouth?",
+      "answer_type": "free_text",
+      "choices": null,
+      "target_field_ids": [
+        "subjective.condition_specific_history.hair_and_scalp_symptoms",
+        "subjective.condition_specific_history.nail_symptoms",
+        "review_of_systems.pertinent_positives_and_negatives.hair_loss_scalp_scaling_scalp_pain_nail_changes_mucosal_lesions"
+      ],
+      "clinical_rationale": "Screens for scalp, hair, nail and mucosal involvement that could point to other skin conditions or wider involvement beyond the elbows.",
+      "evidence_snippets": [],
+      "sources": [],
+      "priority": 3
+    },
+    {
+      "id": "q3",
+      "kind": "context_enriching",
+      "text": "Since the rash started, have you begun using any new soaps, laundry detergents, lotions, or cleaning products, or touched anything new (like plants) that might touch your elbows?",
+      "answer_type": "free_text",
+      "choices": null,
+      "target_field_ids": [],
+      "clinical_rationale": "Identifies possible irritant or allergen exposures and product use that may contribute to or worsen a flexural itchy rash that responds only partly to hydrocortisone.",
+      "evidence_snippets": [
+        [
+          {
+            "quote": "I have been putting hydrocortisone 1% on it and it only helps a little.",
+            "message_id": "f9c0cd22-012e-52d6-8e8a-d35f152f7504"
+          },
+          {
+            "quote": "Skincare products (like those with fragrances)",
+            "source_url": "https://my.clevelandclinic.org/health/diseases/24299-atopic-dermatitis"
+          }
+        ]
+      ],
+      "sources": [],
+      "priority": 2
+    }
+  ]
+}

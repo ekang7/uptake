@@ -108,11 +108,13 @@ def selection(sid: str, req: SetSelectionRequest, repo: Repo = Depends(get_repo)
 
 @router.get("/{sid}/questions")
 def questions(sid: str, repo: Repo = Depends(get_repo)) -> QuestionBatch:
+    """Poll for the open batch, chat history and background progress."""
     return orchestrator.batch(repo, sid)
 
 
 @router.post("/{sid}/answers")
 def answers(sid: str, req: PostAnswersRequest, repo: Repo = Depends(get_repo)) -> SessionStatus:
+    """Save any subset of the open batch and return while background work continues."""
     try:
         return orchestrator.answer(repo, sid, req.answers)
     except pipeline.InvalidInput as e:

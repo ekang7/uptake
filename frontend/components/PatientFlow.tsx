@@ -2,9 +2,9 @@
 import { useEffect, useRef, useState } from "react";
 import * as api from "@/lib/api";
 import type { ConversationInfo, QuestionBatch, SummaryResponse } from "@/lib/types";
+import { Chat } from "./Chat";
 import { Picker } from "./Picker";
 import { PlainSummary } from "./PlainSummary";
-import { Questions } from "./Questions";
 import { Upload } from "./Upload";
 import { button } from "./ui";
 
@@ -17,6 +17,17 @@ type Step =
   | { name: "pick"; sessionId: string; conversations: ConversationInfo[] }
   | { name: "questions"; batch: QuestionBatch }
   | { name: "summary"; data: SummaryResponse };
+
+async function next(sessionId: string): Promise<Step> {
+  const batch = await api.getQuestions(sessionId);
+  if (batch.state === "RENDERED") return { name: "summary", data: await api.getSummary(sessionId) };
+  if (batch.questions.length || batch.working || batch.state === "COMPLETE") return { name: "questions", batch };
+  if (batch.state === "INGESTED") {
+    const { conversations } = await api.getConversations(sessionId);
+    return { name: "pick", sessionId, conversations };
+  }
+  throw new Error("The intake has not finished");
+}
 
 export function PatientFlow() {
   const [step, setStep] = useState<Step>({ name: "upload" });
@@ -34,7 +45,9 @@ export function PatientFlow() {
       const step = await action();
       if (mine === generation.current) setStep(step);
     } catch (e) {
-      if (mine === generation.current) setError(e instanceof Error ? e.message : "Something went wrong");
+      if (mine === generation.current) {
+        setError(`${e instanceof Error ? e.message : "Something went wrong"}. Please try again.`);
+      }
     } finally {
       if (mine === generation.current) setBusy(false);
     }
@@ -51,23 +64,6 @@ export function PatientFlow() {
   const startOver = (
     <button type="button" className={button} onClick={reset}>Start a new upload</button>
   );
-
-  // Where the session stands, read from the API. Used after every transition and after a reload.
-  const next = async (sessionId: string, resume = true): Promise<Step> => {
-    const batch = await api.getQuestions(sessionId);
-    if (batch.questions.length) return { name: "questions", batch };
-    if (batch.state === "RENDERED") return { name: "summary", data: await api.getSummary(sessionId) };
-    const { conversations } = await api.getConversations(sessionId);
-    if (batch.state === "INGESTED") return { name: "pick", sessionId, conversations };
-    if (!resume) throw new Error("The intake has not finished");
-    // A step failed part way: sending the same selection again continues it.
-    const chat_ids = conversations.filter((c) => c.selected).map((c) => c.chat_id);
-    await api.setSelection(sessionId, { chat_ids }).catch((err) => {
-      // 409: the interrupted request got further in the meantime, so read the session again.
-      if (!(err instanceof api.ApiError && err.status === 409)) throw err;
-    });
-    return next(sessionId, false);
-  };
 
   const restore = (id: string) => {
     setStep({ name: "restore", sessionId: id }); // stays, with a retry button, if the read fails
@@ -90,9 +86,33 @@ export function PatientFlow() {
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once per page load
   }, []);
 
+  useEffect(() => {
+    if (step.name !== "questions" || step.batch.questions.length || busy) return;
+    const sessionId = step.batch.session_id;
+    const mine = generation.current;
+    let cancelled = false;
+    async function poll() {
+      try {
+        const update = await next(sessionId);
+        if (cancelled || mine !== generation.current) return;
+        setStep(update);
+        setError("");
+      } catch {
+        if (cancelled || mine !== generation.current) return;
+        setError("Couldn’t refresh the intake. Retrying…");
+        timer = window.setTimeout(poll, 1000);
+      }
+    }
+    let timer = window.setTimeout(poll, 1000);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, [step, busy]);
+
   return (
     <div className="space-y-4">
-      {error && <p role="alert" className="text-red-700">{error}. Please try again.</p>}
+      {error && <p role="alert" className="text-red-700">{error}</p>}
       {step.name === "restore" && !busy && (
         <button type="button" className={button} onClick={() => restore(step.sessionId)}>Try again</button>
       )}
@@ -118,14 +138,19 @@ export function PatientFlow() {
         />
       )}
       {step.name === "questions" && (
-        <Questions
-          key={step.batch.round}
-          questions={step.batch.questions}
+        <Chat
+          batch={step.batch}
           busy={busy}
-          onSubmit={(answers) => run(async () => {
-            const id = step.batch.session_id;
-            await api.postAnswers(id, { answers });
-            return next(id);
+          onSubmit={(answer) => run(async () => {
+            const batch = step.batch;
+            const { state } = await api.postAnswers(batch.session_id, { answers: [answer] });
+            if (state === "COMPLETE" || state === "RENDERED") {
+              return { name: "questions", batch: {
+                ...batch, state: "COMPLETE", questions: [], remaining_in_batch: 0, working: true,
+                history: [...batch.history, { question: batch.questions[0].text, answer }],
+              } };
+            }
+            return next(batch.session_id);
           })}
         />
       )}

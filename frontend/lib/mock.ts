@@ -1,7 +1,7 @@
 // Synthetic data only: quotes from fixtures/patients/p01, plus two invented portal answers.
 import type {
-  ClinicalFact, ConversationInfo, FollowUpQuestion, ProviderSessionView,
-  SourceMessage, Summary, TimelineRow,
+  AnswerSubmission, ClinicalFact, ConversationInfo, FollowUpQuestion, ProviderSessionView,
+  QuestionBatch, SessionState, SourceMessage, Summary, TimelineRow,
 } from "./types";
 
 export const messages: SourceMessage[] = [
@@ -412,7 +412,7 @@ const question = (
   clinical_rationale: "Closes an open intake field.", evidence_snippets: [], sources: [], priority: 2,
 });
 
-export const rounds: FollowUpQuestion[][] = [
+const rounds: FollowUpQuestion[][] = [
   [
     question("q1", "date", "About when did the elbow rash first start?", HPI),
     question("q2", "scale", "In the past week, how bad was the itch at its worst? (0 = none, 10 = worst)", "subjective.presenting_concern.pruritus_pain_symptoms"),
@@ -423,6 +423,56 @@ export const rounds: FollowUpQuestion[][] = [
     question("q5", "free_text", "Is there anything that makes the rash worse?", HPI),
   ],
 ];
+
+let selected = false;
+let round = 0;
+let readyAt = 0;
+let history: QuestionBatch["history"] = [];
+
+export function resetChat() {
+  selected = false;
+  round = 0;
+  readyAt = 0;
+  history = [];
+}
+
+export function selectChat() {
+  selected = true;
+}
+
+export function chatState(): SessionState {
+  if (!selected) return "INGESTED";
+  if (round < rounds.length) return "QUESTIONING";
+  return Date.now() < readyAt ? "COMPLETE" : "RENDERED";
+}
+
+export function chatBatch(id: string): QuestionBatch {
+  const state = chatState();
+  const working = selected && Date.now() < readyAt;
+  const questions = !working && state === "QUESTIONING"
+    ? rounds[round].filter((q) => !history.some((turn) => turn.answer.question_id === q.id))
+    : [];
+  return {
+    session_id: id, state, round: selected ? Math.min(round + 1, rounds.length) : 0,
+    working, remaining_in_batch: questions.length, history,
+    questions: questions.map(({ id, kind, text, answer_type, choices, priority }) => ({
+      id, kind, text, answer_type, choices, priority,
+    })),
+  };
+}
+
+export function saveChatAnswers(id: string, submitted: AnswerSubmission[]) {
+  const { questions } = chatBatch(id);
+  const turns = questions.flatMap((q) => {
+    const answer = submitted.find((a) => a.question_id === q.id);
+    return answer ? [{ question: q.text, answer }] : [];
+  });
+  history = [...history, ...turns];
+  if (turns.length && turns.length === questions.length) {
+    round += 1;
+    readyAt = Date.now() + 750;
+  }
+}
 
 export const providerView: ProviderSessionView = {
   session_id: "demo", state: "RENDERED", summary, facts, timeline, messages,

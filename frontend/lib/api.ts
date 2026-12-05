@@ -28,13 +28,11 @@ const post = <T>(path: string, body: unknown) =>
   http<T>(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
 const at = (id: string) => `/sessions/${encodeURIComponent(id)}`;
 
-// Mock state.
-let round = 0;
 const status = (state: SessionStatus["state"]): SessionStatus => ({ session_id: "demo", state });
 
 export async function upload(req: UploadRequest, file?: File): Promise<SessionStatus> {
   if (MOCK) {
-    round = 0;
+    mock.resetChat();
     return status("INGESTED");
   }
   const form = new FormData();
@@ -49,29 +47,22 @@ export async function getConversations(id: string): Promise<ConversationList> {
 }
 
 export async function setSelection(id: string, req: SetSelectionRequest): Promise<SessionStatus> {
-  if (MOCK) return status("QUESTIONING");
+  if (MOCK) {
+    mock.selectChat();
+    return status(mock.chatState());
+  }
   return post(`${at(id)}/selection`, req);
 }
 
 export async function getQuestions(id: string): Promise<QuestionBatch> {
-  if (MOCK) {
-    const questions = mock.rounds[round] ?? [];
-    return {
-      ...status(questions.length ? "QUESTIONING" : "RENDERED"),
-      round: round + 1,
-      // Strip provider-only parts, as the API does.
-      questions: questions.map(({ id, kind, text, answer_type, choices, priority }) => ({
-        id, kind, text, answer_type, choices, priority,
-      })),
-    };
-  }
+  if (MOCK) return mock.chatBatch(id);
   return http(`${at(id)}/questions`);
 }
 
 export async function postAnswers(id: string, req: PostAnswersRequest): Promise<SessionStatus> {
   if (MOCK) {
-    round += 1;
-    return status(round < mock.rounds.length ? "QUESTIONING" : "RENDERED");
+    mock.saveChatAnswers(id, req.answers);
+    return status(mock.chatState());
   }
   return post(`${at(id)}/answers`, req);
 }

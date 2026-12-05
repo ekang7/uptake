@@ -1,7 +1,9 @@
 """The state machine against stubbed agents. Other test modules reuse Stubs."""
 
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
+from threading import Event
 from types import SimpleNamespace as NS
 
 import pytest
@@ -23,6 +25,7 @@ class Stubs:
     repeats everything already asked, reuses ids and never runs dry."""
 
     def __init__(self, monkeypatch, parsers=True):
+        monkeypatch.setattr(orch, "_submit", lambda job, *args: job(*args))
         self.calls: list[tuple[str, str]] = []  # (step, message id)
         self.generated = 0
         modules = {
@@ -91,10 +94,11 @@ def start(repo, text, chats=("skin",)):
 
 def reply(repo, sid, value="fine", terminal=None):
     open_ids = [q.id for q in orch.batch(repo, sid).questions]
-    return orch.answer(repo, sid, [
+    orch.answer(repo, sid, [
         AnswerSubmission(question_id=i, terminal=terminal) if terminal
         else AnswerSubmission(question_id=i, value=value) for i in open_ids
     ])
+    return orch.status(orch.load(repo, sid))
 
 
 TEXT = "skin|itchy rash\nskin|on my elbow\nrecipes|pancakes"
@@ -108,8 +112,10 @@ def test_extraction_skips_deselected_and_takes_only_new_messages(stubs):
     assert [m.id for m in orch.messages(repo, orch.load(repo, sid))] == ["m0", "m1"]
 
     stubs.calls.clear()
-    reply(repo, sid)
-    assert [step for step, _ in stubs.calls] == ["extract"] * 5  # only the new messages
+    q = orch.batch(repo, sid).questions[0]
+    orch.answer(repo, sid, [AnswerSubmission(question_id=q.id, value="fine")])
+    assert [step for step, _ in stubs.calls] == ["extract"]  # only the new message
+    assert orch.batch(repo, sid).remaining_in_batch == 2
 
 
 def test_same_upload_twice(stubs):
@@ -138,7 +144,7 @@ def test_retry_after_a_partly_saved_answer_batch(stubs, monkeypatch):
     reply(repo, sid, "itchy at night")
     portal = {m.id: m for m in orch.messages(repo, orch.load(repo, sid)) if m.source == "portal"}
     given = orch.answers(repo, sid)
-    assert len(given) == len(portal) == 5
+    assert len(given) == len(portal) == 3
     assert all(a.value == "itchy at night" and "itchy at night" in portal[a.message_id].text for a in given)
 
 
@@ -153,7 +159,7 @@ def test_answered_contradiction_is_not_reasked(stubs, monkeypatch):
     sid, _ = start(repo, "skin|rash")
     assert FIELDS[0] in orch.questions(repo, sid)[0].target_field_ids
     reply(repo, sid)
-    later = orch.questions(repo, sid)[5:]
+    later = orch.questions(repo, sid)[3:]
     assert later and all(FIELDS[0] not in q.target_field_ids for q in later)
     assert Gap(field_id=FIELDS[0], reason="contradictory") in orch.load(repo, sid).gaps
 
@@ -197,28 +203,130 @@ def test_budgets_and_no_reasks(stubs, terminal):
         stubs.calls.clear()
         out = reply(repo, sid, terminal=terminal)
         assert ("extract" in [s for s, _ in stubs.calls]) == (terminal is None)
-    assert sizes == [5, 5, 5, 5] and out.state == State.RENDERED
+    assert sizes == [3, 3, 3, 3, 3, 3, 2] and out.state == State.RENDERED
     asked = orch.questions(repo, sid)
     assert len({q.text for q in asked}) == len({q.target_field_ids[0] for q in asked}) == 20
     assert orch.summary(repo, sid).open_gaps
 
 
-def test_question_cap_below_round_cap(stubs, monkeypatch):
-    monkeypatch.setattr(orch, "MAX_QUESTIONS", 7)
+def test_separate_budgets_and_form_questions_first(stubs, monkeypatch):
+    monkeypatch.setattr(orch, "MAX_FORM_QUESTIONS", 4)
+    monkeypatch.setattr(orch, "MAX_EXTRA_QUESTIONS", 6)
+    slots = []
+
+    def generate(i):
+        slots.append((i.form_slots, i.extra_slots))
+        forms = stubs.question_gen(i).questions
+        extras = [FollowUpQuestion(
+            id="q", kind="context_enriching", text=f"Extra {len(slots)}.{n}?",
+            answer_type="free_text", clinical_rationale="r", priority=1,
+        ) for n in range(5)]
+        return QuestionGenOut(questions=extras + forms)
+
+    monkeypatch.setattr(sys.modules["app.agents.question_gen"], "run_question_gen", generate)
     repo = InMemoryRepo()
     sid, out = start(repo, "skin|rash")
     while out.state == State.QUESTIONING:
         out = reply(repo, sid)
-    assert len(orch.questions(repo, sid)) == 7
+    assert slots == [(3, 0), (1, 2), (0, 3), (0, 1)]
+    assert [q.kind for q in orch.questions(repo, sid)] == ["form_filling"] * 4 + ["context_enriching"] * 6
 
 
-def test_round_cap_below_question_cap(stubs, monkeypatch):
-    monkeypatch.setattr(orch, "MAX_BATCH", 2)
+def test_answers_save_while_speculation_is_in_flight(stubs, monkeypatch):
+    entered, release = Event(), Event()
+
+    def generate(i):
+        if i.asked and not entered.is_set():
+            entered.set()
+            assert release.wait(5)
+        return stubs.question_gen(i)
+
+    monkeypatch.setattr(sys.modules["app.agents.question_gen"], "run_question_gen", generate)
     repo = InMemoryRepo()
-    sid, out = start(repo, "skin|rash")
-    while out.state == State.QUESTIONING:
-        out = reply(repo, sid)
-    assert orch.load(repo, sid).round == 4 and len(orch.questions(repo, sid)) == 8
+    jobs = []
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        monkeypatch.setattr(orch, "_submit", lambda job, *args: jobs.append(pool.submit(job, *args)))
+        sid, _ = start(repo, "skin|rash")
+        try:
+            assert entered.wait(5)
+            assert pool.submit(reply, repo, sid).result(timeout=2).state == State.QUESTIONING
+            batch = orch.batch(repo, sid)
+            assert batch.working and batch.remaining_in_batch == 0 and not batch.questions
+            assert len(batch.history) == 3
+            assert stubs.calls == [("extract", "m0")]
+        finally:
+            release.set()
+        jobs[0].result(timeout=5)
+        assert orch.batch(repo, sid).remaining_in_batch == 3
+        assert len(stubs.calls) == 4
+
+
+@pytest.mark.parametrize("closed_count", [1, 3])
+def test_ready_batch_promotes_without_waiting_and_drops_newly_closed_gaps(stubs, monkeypatch, closed_count):
+    def extract(i):
+        out = stubs.extractor(i)
+        for f in out.facts:
+            if "covered while waiting" in f.evidence[0].quote:
+                f.field_ids = FIELDS[3:3 + closed_count]
+        return out
+
+    def completeness(i):
+        covered = {field for fact in i.facts for field in fact.field_ids}
+        return CompletenessOut(gaps=[g for g in stubs.completeness(i).gaps if g.field_id not in covered])
+
+    monkeypatch.setattr(sys.modules["app.agents.extractor"], "run_extractor", extract)
+    monkeypatch.setattr(sys.modules["app.agents.completeness"], "run_completeness", completeness)
+    jobs = []
+    monkeypatch.setattr(orch, "_submit", lambda job, *args: jobs.append(lambda: job(*args)))
+    repo = InMemoryRepo()
+    sid, _ = start(repo, "skin|rash")
+    jobs.pop(0)()  # prepare while the first batch is open
+    first = orch.batch(repo, sid)
+    pending = orch.load(repo, sid).pending
+    assert len(pending) == 3 and len(orch.questions(repo, sid)) == 3
+    orch.answer(repo, sid, [AnswerSubmission(question_id=first.questions[0].id, value="covered while waiting")])
+    jobs.pop(0)()  # commit the fact while later questions in the first batch are open
+    reply(repo, sid)
+    assert [q.id for q in orch.batch(repo, sid).questions] == pending[closed_count:]
+    assert [q.id for q in orch.questions(repo, sid)][3:] == pending[closed_count:]
+    assert orch.load(repo, sid).unextracted  # the POST didn't wait for the last answers
+    if closed_count == 3:
+        assert orch.batch(repo, sid).working
+        jobs.pop(0)()
+        assert {f for q in orch.questions(repo, sid)[3:] for f in q.target_field_ids} == set(FIELDS[6:9])
+
+
+def test_failed_background_jobs_resume_on_get_or_duplicate_post(stubs, monkeypatch):
+    monkeypatch.setattr(orch, "MAX_FORM_QUESTIONS", 3)
+    monkeypatch.setattr(orch, "MAX_EXTRA_QUESTIONS", 0)
+    jobs = []
+    monkeypatch.setattr(orch, "_submit", lambda job, *args: jobs.append(lambda: job(*args)))
+    repo = InMemoryRepo()
+    sid, _ = start(repo, "skin|rash")
+
+    def boom(_):
+        raise RuntimeError("down")
+
+    completeness = sys.modules["app.agents.completeness"]
+    monkeypatch.setattr(completeness, "run_completeness", boom)
+    jobs.pop(0)()
+    assert orch.load(repo, sid).pending is None
+    assert orch.batch(repo, sid).working and len(jobs) == 1
+    monkeypatch.setattr(completeness, "run_completeness", stubs.completeness)
+    jobs.pop(0)()
+
+    submitted = [AnswerSubmission(question_id=q.id, value="fine") for q in orch.batch(repo, sid).questions]
+    assert orch.answer(repo, sid, submitted).state == State.COMPLETE
+    assert orch.summary(repo, sid) is None
+    extractor = sys.modules["app.agents.extractor"]
+    monkeypatch.setattr(extractor, "run_extractor", boom)
+    jobs.pop(0)()
+    assert len(orch.load(repo, sid).unextracted) == 3
+    assert orch.answer(repo, sid, submitted).state == State.COMPLETE and len(jobs) == 1
+    monkeypatch.setattr(extractor, "run_extractor", stubs.extractor)
+    jobs.pop(0)()
+    assert orch.batch(repo, sid).state == State.RENDERED
+    assert len(orch.answers(repo, sid)) == 3
 
 
 def test_opt_out_sent_as_a_value_is_terminal(stubs):

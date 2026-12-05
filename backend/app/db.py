@@ -1,7 +1,8 @@
 """All data access goes through Repo. Rows are pydantic models with a str `id`."""
 
+from contextlib import contextmanager
 from copy import deepcopy
-from typing import Any, Protocol, TypeVar
+from typing import Any, ContextManager, Protocol, TypeVar
 
 from pydantic import BaseModel
 from pydantic_core import to_jsonable_python
@@ -19,6 +20,7 @@ class Repo(Protocol):
     def get(self, table: str, id: str, type: type[T]) -> T | None: ...
     def query(self, table: str, type: type[T], **equals: Any) -> list[T]: ...
     def update(self, table: str, id: str, **fields: Any) -> None: ...
+    def worker(self) -> ContextManager["Repo"]: ...
 
 
 def _check(table: str) -> None:
@@ -53,23 +55,28 @@ class InMemoryRepo:
         want = to_jsonable_python(equals)
         return [
             type.model_validate(deepcopy(d))
-            for d in self._tables[table].values()
+            for d in self._tables[table].copy().values()
             if all(d.get(k) == v for k, v in want.items())
         ]
 
     def update(self, table, id, **fields):
         _check_update(table, fields)
-        self._tables[table][id].update(to_jsonable_python(fields))  # KeyError if absent
+        self._tables[table][id] = self._tables[table][id] | to_jsonable_python(fields)
+
+    @contextmanager
+    def worker(self):
+        yield self
 
 
 class SupabaseRepo:
-    """Postgres via psycopg; one connection per repo (per request), opened on first use.
+    """Postgres via psycopg; a lazy connection for each request or background job.
 
     Autocommit: every operation commits on its own, as with a connection per operation, so work
     done before a failure stays saved. A new connection costs ~120 ms against ~13 ms per reuse.
     """
 
     def __init__(self, settings) -> None:
+        self._settings = settings
         self._url = settings.supabase_db_url
         self._schema = settings.db_schema
         self._conn = None
@@ -89,6 +96,14 @@ class SupabaseRepo:
     def close(self) -> None:
         if self._conn is not None:
             self._conn.close()
+
+    @contextmanager
+    def worker(self):
+        repo = SupabaseRepo(self._settings)
+        try:
+            yield repo
+        finally:
+            repo.close()
 
     def add(self, table, row):
         from psycopg.types.json import Jsonb

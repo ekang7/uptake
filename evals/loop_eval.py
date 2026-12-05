@@ -4,6 +4,7 @@ import json
 import sys
 from collections import Counter
 from pathlib import Path
+from time import monotonic, sleep
 
 from app.agents.simulated_patient import run_simulated_patient
 from app.db import InMemoryRepo
@@ -54,25 +55,39 @@ def run_patient(patient: Path) -> dict:
     orchestrator.select(repo, sid, [c.chat_id for c in chats if c.selected])
 
     record = (patient / "record.json").read_text()
-    for _ in range(orchestrator.MAX_ROUNDS + 1):  # bounds spend if the loop fails to terminate
+    max_questions = orchestrator.MAX_FORM_QUESTIONS + orchestrator.MAX_EXTRA_QUESTIONS
+    sent, wait_until = 0, monotonic() + 120
+    while True:
         batch = orchestrator.batch(repo, sid)
-        if not batch.questions:
+        if batch.state == "RENDERED":
             break
+        if not batch.questions:
+            if not batch.working or monotonic() >= wait_until:
+                raise RuntimeError(f"loop stalled in state {batch.state}")
+            sleep(1)
+            continue
+        if sent >= max_questions:
+            raise RuntimeError("question budget exceeded")
         asked = {q.id: q for q in orchestrator.questions(repo, sid)}
-        questions = [asked[q.id] for q in batch.questions]
-        out = run_simulated_patient(SimulatedPatientIn(record=record, questions=questions))
+        q = asked[batch.questions[0].id]
+        out = run_simulated_patient(SimulatedPatientIn(record=record, questions=[q]))
+        if len(out.answers) != 1 or out.answers[0].question_id != q.id:
+            raise RuntimeError("simulated patient did not answer the current question")
         orchestrator.answer(repo, sid, out.answers)
+        sent += 1
+        wait_until = monotonic() + 120
 
     session = orchestrator.load(repo, sid)
-    if session.state != "RENDERED":
-        raise RuntimeError(f"loop stopped in state {session.state}")
+    asked = orchestrator.questions(repo, sid)
+    form = sum(q.kind == "form_filling" for q in asked)
+    extra = len(asked) - form
     return score(
         orchestrator.facts(repo, sid),
         orchestrator.answers(repo, sid),
         session.gaps,
         set(target_field_ids()) - PROFILE_FIELDS,
-        len(orchestrator.questions(repo, sid)),
-    )
+        len(asked),
+    ) | {"form_questions": form, "extra_questions": extra}
 
 
 def loop_metrics(patients: list[Path]) -> dict:
