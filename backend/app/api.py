@@ -1,5 +1,6 @@
 """HTTP API for the frontend (frontend/lib/api.ts). Everything but /health needs the bearer token."""
 
+from collections.abc import Iterator
 from functools import cache
 
 from fastapi import (
@@ -41,9 +42,16 @@ def _conflict(request: Request, e: Exception):
 
 
 @cache
-def get_repo() -> Repo:
+def get_repo() -> Iterator[Repo]:
     settings = Settings()
-    return SupabaseRepo(settings) if settings.supabase_db_url else InMemoryRepo()
+    if not settings.supabase_db_url:
+        yield InMemoryRepo()
+        return
+    repo = SupabaseRepo(settings)
+    try:
+        yield repo
+    finally:
+        repo.close()
 
 
 @app.get("/health")

@@ -33,3 +33,4 @@ One line per decision: what, and why.
 | 2026-12-05 | FHIR export and the CI eval regression gate dropped for v1. | Non-goal / no baseline branch. |
 | 2026-12-05 | No patient profile in the API yet: name/dob/age_sex are not asked and the search PHI guard has no identifiers to check. | Known gap; follow-up. |
 | 2026-12-05 | Safety screens (per message) and web-search page fetches (per URL) run in thread pools; tool calls and other agents stay sequential. | Only embarrassingly parallel steps; ~4 s and up to ~15 s saved per round. Screen: any emergency keeps failures from raising, regardless of order. |
+| 2026-12-05 | SupabaseRepo keeps one autocommit connection per request (closed by the get_repo dependency) instead of one per operation. | ~120 ms -> ~20 ms per DB op, ~40-60 ops per round. Autocommit keeps per-operation commits so work before a failure stays saved. No pool dependency: the container venv is baked at build time. |
