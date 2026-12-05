@@ -1,0 +1,150 @@
+dermatology_soap_note:
+  patient_information:
+    patient_details:
+      name: str
+      dob: str
+      age_sex: str
+      mrn_patient_id: str
+      date_of_service: str
+      provider: str
+      credentials: str
+      visit_type: str            # consultation / follow-up / skin check / rash eval / lesion eval / procedure follow-up / telehealth
+      care_setting: str          # outpatient / dermatology clinic / primary care / telehealth
+      primary_care_provider: str
+      referring_provider: str
+      interpreter_used: str
+      chaperone_present: str
+
+  chief_complaint:
+    primary_dermatology_concern: str
+
+  subjective:
+    presenting_concern:
+      reason_for_dermatology_evaluation: str
+      history_of_present_illness: str
+      skin_lesion_history: str
+      rash_history: str
+      pruritus_pain_symptoms: str
+    condition_specific_history:
+      acne_rosacea_symptoms: str
+      eczema_atopic_dermatitis_history: str
+      psoriasis_history: str
+      hair_and_scalp_symptoms: str
+      nail_symptoms: str
+      mucosal_genital_skin_symptoms: str
+    exposures_and_risk:
+      sun_exposure_and_skin_cancer_risk: str
+      medication_and_product_exposure_history: str
+      infectious_exposure_history: str
+      autoimmune_systemic_symptoms: str
+    treatment_and_background:
+      treatment_history_and_response: str
+      past_dermatologic_history: str
+      family_history: str
+      social_occupational_history: str
+      pertinent_negatives: str
+
+  review_of_systems:
+    pertinent_positives_and_negatives:
+      rash_itching_burning_pain_swelling_drainage_scaling_crusting_blistering_ulceration: str
+      new_changing_bleeding_painful_nonhealing_lesion: str
+      acne_rosacea_flares_scarring_hyperpigmentation_treatment_irritation: str
+      hair_loss_scalp_scaling_scalp_pain_nail_changes_mucosal_lesions: str
+      systemic_symptoms: str
+      medication_reaction_symptoms: str
+      sun_tanning_skin_cancer_immunosuppression: str
+      psychosocial_sleep_pain_functional_impact: str
+
+  objective:
+    vitals:
+      temperature: str
+      blood_pressure: str
+      heart_rate: str
+      respiratory_rate: str
+      oxygen_saturation: str
+      height: str
+      weight: str
+      bmi: str
+      pain_score: str
+    examination:
+      general_appearance: str
+      skin_examination: str
+      lesion_specific_examination: str
+      full_body_skin_examination: str
+      scalp_hair: str
+      nails: str
+      mucosa: str
+      lymph_nodes: str
+      musculoskeletal: str
+
+  morphology_distribution_assessment:
+    primary_lesion_type: str
+    secondary_skin_changes: str
+    distribution_and_symmetry: str
+    body_surface_area_affected: str
+    severity_grading: str
+    infection_excoriation_lichenification_scarring_pigment_ulceration: str
+    dermoscopic_findings: str
+    comparison_with_prior_photographs_or_measurements: str
+    functional_or_cosmetic_impact: str
+
+  procedures_performed:
+    in_office_procedures: str
+
+  screening_assessment_tools:
+    scores_and_interpretation: str
+
+  laboratory_and_diagnostic_results:
+    pathology: str
+    microbiology: str
+    laboratory_testing: str
+    allergy_contact_dermatitis_testing: str
+    imaging: str
+    prior_records_reviewed: str
+
+  assessment:
+    dermatologic_clinical_interpretation: str
+
+  plan:
+    topical_treatment_plan: str
+    systemic_treatment_plan: str
+    procedure_plan: str
+    skin_cancer_prevention_plan: str
+    rash_or_dermatitis_plan: str
+    acne_rosacea_plan: str
+    psoriasis_eczema_plan: str
+    hair_nail_plan: str
+    infection_plan: str
+    medication_monitoring_plan: str
+    referral_and_care_coordination_plan: str
+    patient_education: str
+
+  follow_up:
+    reassessment_plan: str
+
+  time_documentation_and_billing:
+    time_documentation:
+      total_time_spent: str
+      counseling_education_time: str
+      procedure_time: str
+      skin_cancer_counseling_time: str
+      medication_monitoring_time: str
+      care_coordination_time: str
+      records_review_time: str
+    billing_considerations:
+      em_level: str
+      biopsy_codes: str
+      destruction_cryotherapy_codes: str
+      injection_codes: str
+      excision_repair_codes: str
+      pathology_test_interpretation_codes: str
+      basis_for_billing: str
+      icd10_primary_diagnosis_code: str
+      icd10_secondary_diagnosis_codes: str
+
+  signature:
+    provider_name: str
+    credentials: str
+    specialty: str             # pre-filled as "Dermatology" on the form
+    date: str
+    time: str
