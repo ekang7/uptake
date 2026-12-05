@@ -173,12 +173,12 @@ Easy, factual questions first; sensitive ones (sexual health, substances, mood) 
 Hosted Supabase is the only database. Tables: `patients, sessions, source_messages, facts, fact_evidence, gaps, questions, answers, outputs, agent_runs`. Facts are append-only with `superseded_by` to preserve history.
 
 ## 5. Evaluation (build early, run often)
-- **Fixtures:** 5–10 synthetic patient histories with dermatological issues where one has symptoms of hidradenitis suppurativa (not diagnosed). Generate realistic patients with **Synthea**, then have an LLM write realistic ChatGPT-style conversation exports *from* each record over simulated months. The Synthea record is the hidden ground truth.
+- **Fixtures:** 10 synthetic patient histories with dermatological issues; one has symptoms of hidradenitis suppurativa (not diagnosed). Generate realistic patients with **Synthea**, then have an LLM write realistic ChatGPT and Claude conversation exports *from* each record over ≥ 3 simulated months. Tricky cases spread across the set: AI-suggested diagnosis, a parent's symptoms, a negation, a contradiction, a non-health conversation, a prompt-injection string. The Synthea record is the hidden ground truth.
 - **Simulated patient:** an LLM role-playing the patient with access to the hidden record answers the follow-up questions. That lets you run the whole loop end to end automatically.
 - **Metrics:**
   - Extraction precision/recall vs. ground truth; **hallucinated-fact rate** (facts without valid evidence spans, which must be 0); attribution errors (`subject`, `asserted_by`).
   - Intake completeness at end of loop; questions asked to reach it (efficiency).
-  - Red-flag recall on a dedicated adversarial set (target: 100% on the emergency set).
+  - Red-flag scores on the adversarial set in `evals/red_flags/` (emergency, historical, near-miss cases). Target: 100% recall on emergency cases.
 - `make eval` prints a scorecard and writes it to `evals/results/<timestamp>.json`, so prompt changes can be compared.
 
 ## 6. Suggested repo layout

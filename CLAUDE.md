@@ -5,7 +5,7 @@ Read this every session. Then read `docs/SPEC.md` (what we're building) and `doc
 ## How to work
 1. A milestone is done only when its acceptance criteria pass: tests green, eval script runs, demo command works. Then check it off in PLAN.md.
 2. Log every non-obvious decision (library choice, schema change, prompt change) in `docs/DECISIONS.md` with a one-line rationale.
-3. Utilize git worktrees to parallelize work.
+3. Milestones with no dependency between them run in parallel, each in its own git worktree (see `Depends on:` in PLAN.md).
 
 ## Hard rules
 - **No real patient data, ever.** Use only the synthetic fixtures in `fixtures/` or data you generate. Never commit anything that looks like real PHI.
