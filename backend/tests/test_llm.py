@@ -46,7 +46,7 @@ def sdk(monkeypatch):
 def test_record_then_replay_is_offline_and_logs_only_metadata(fixture_root, sdk, strict_tool):
     constructor, client = sdk
     fixtures = fixture_root / "fixtures"
-    request = Request(text="private synthetic text")
+    request = Request(text="private synthetic text UF-0193")
     settings = Settings(_env_file=None, anthropic_api_key="fake-key", classifier_model="test-model")
     tool_options = {"strict_tool": True} if strict_tool else {}
     output = llm.complete(
@@ -79,7 +79,7 @@ def test_record_then_replay_is_offline_and_logs_only_metadata(fixture_root, sdk,
 
     run_data = [path.read_text() for path in (fixture_root / "runs").glob("*.json")]
     assert len(run_data) == 3
-    assert all("private synthetic text" not in run and "relevant" not in run for run in run_data)
+    assert all(marker not in run for run in run_data for marker in ("UF-0193", "private synthetic text", "relevant"))
     live = next(record for run in run_data if (record := json.loads(run))["mode"] == "live")
     assert live["input_tokens"] == 100
     assert live["output_tokens"] == 5
@@ -115,13 +115,19 @@ def test_safe_provider_and_validation_errors(fixture_root, sdk, strict_tool):
     client.create.return_value.content[0].input = {"relevant": "secret response"}
     with pytest.raises(llm.CompletionError, match="failed validation") as validation:
         llm.complete(
-            "classifier", Request(text="synthetic"), Result, settings=settings, strict_tool=strict_tool,
+            "classifier", Request(text="Synthetic identifier 0193"), Result, settings=settings, strict_tool=strict_tool,
         )
     assert "secret response" not in str(validation.value)
 
     client.create.side_effect = APIConnectionError(message="secret provider response", request=None)
     with pytest.raises(llm.CompletionError, match="APIConnectionError") as api:
         llm.complete(
-            "classifier", Request(text="synthetic"), Result, settings=settings, strict_tool=strict_tool,
+            "classifier", Request(text="Synthetic identifier 0193"), Result, settings=settings, strict_tool=strict_tool,
         )
     assert "secret provider response" not in str(api.value)
+
+    records = [path.read_text() for path in (fixture_root / "runs").glob("*.json")]
+    assert len(records) == 2 and all(json.loads(row)["outcome"] == "error" for row in records)
+    assert all(marker not in row for row in records for marker in (
+        "Synthetic identifier 0193", "secret response", "secret provider response", "fake-key",
+    ))
