@@ -206,3 +206,26 @@ def test_bad_answer_reference_does_not_discard_valid_answers(monkeypatch):
         ],
     ))
     assert NAME not in {gap.field_id for gap in gaps}
+
+
+def test_real_answer_after_opt_out_is_scored(monkeypatch):
+    def complete(agent, request, output, **kwargs):
+        field, = request.fields
+        answer, = field.answers
+        assert field.field_id == NAME
+        assert answer.evidence.quote == "A later answer"
+        return output(fields=[{"field_id": NAME, "status": "vague", "evidence": [answer.evidence]}])
+
+    monkeypatch.setattr(llm, "complete", complete)
+    gaps = run_completeness(CompletenessInput(
+        facts=[], questions=[question("name", NAME)],
+        messages=[message("first", "Prefer not to say"), message("later", "A later answer")],
+        answers=[
+            Answer(question_id="name", message_id="first", status="prefer_not_to_say"),
+            Answer(question_id="name", message_id="later", value="A later answer"),
+        ],
+    ))
+    gap = next(gap for gap in gaps if gap.field_id == NAME)
+    assert gap.reason == "vague"
+    assert gap.terminal_answer_status is None
+    assert [evidence.message_id for evidence in gap.current_evidence] == ["later"]

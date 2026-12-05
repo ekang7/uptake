@@ -132,9 +132,11 @@ def run_completeness(
         for field_id in dict.fromkeys(question.target_field_ids):
             if field_id not in targets:
                 continue
+            candidates[field_id].answers.clear()
             if answer.status != AnswerStatus.ANSWERED:
                 terminal[field_id] = FieldAnswer(answer=answer, evidence=evidence)
             else:
+                terminal.pop(field_id, None)
                 candidates[field_id].answers.append(FieldAnswer(answer=answer, evidence=evidence))
 
     # Transcripts can contain overlapping provider exports, so ambiguous citations cannot ground a verdict.

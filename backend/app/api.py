@@ -13,6 +13,8 @@ from pydantic import Field, TypeAdapter
 from starlette.concurrency import run_in_threadpool
 
 from .agents.completeness import CompletenessInput, run_completeness
+from .agents.question_gen import ResearchReplay
+from .agents.safety import escalation_messages
 from .agents.summarizer import SummarizationInput, run_summarization
 from .config import Settings
 from .db import Database, MemoryDatabase
@@ -20,8 +22,9 @@ from .ingest.chatgpt import parse_chatgpt
 from .ingest.claude import parse_claude
 from .ingest.paste import parse_pasted
 from .llm import CompletionError
-from .models import ChatId, Contract, NonBlank, SafetyFlag, SessionState
-from .outputs import IntakeOutput
+from .models import AnswerStatus, AnswerType, ChatId, Contract, NonBlank, SafetyFlag, SessionState
+from .orchestrator import ANSWER_OPTIONS, AnswerBatch, InteractiveIntake, InvalidAnswer, Orchestrator, StaleBatch
+from .outputs import IntakeOutput, PatientView
 from .outputs.render import render_json, render_pdf
 from .pipeline import ReviewedConversation, process_selection, review_conversations
 
@@ -66,6 +69,47 @@ class FinishedIntake(Contract):
     result: IntakeOutput | Escalated
 
 
+class PatientQuestion(Contract):
+    id: str
+    text: str
+    answer_type: AnswerType
+    choices: list[str] | None
+
+
+class PatientState(Contract):
+    state: SessionState
+    round: int
+    questions: list[PatientQuestion]
+    answer_options: dict[AnswerStatus, str]
+    escalation: list[str]
+    result: PatientView | None
+
+
+def patient_state(intake: InteractiveIntake) -> PatientState:
+    active = intake.state == SessionState.QUESTIONING
+    return PatientState(
+        state=intake.state, round=len(intake.batches),
+        questions=[
+            PatientQuestion(id=q.id, text=q.text, answer_type=q.answer_type, choices=q.choices)
+            for q in (intake.batches[-1] if active else [])
+        ],
+        answer_options=ANSWER_OPTIONS if active else {},
+        escalation=escalation_messages(intake.safety),
+        result=intake.result.patient_view if intake.result else None,
+    )
+
+
+def provider_result(saved: dict) -> IntakeOutput | Escalated:
+    if "state" not in saved:
+        return FinishedIntake.model_validate(saved).result
+    intake = InteractiveIntake.model_validate(saved)
+    if intake.state == SessionState.ESCALATED:
+        return Escalated(escalation=escalation_messages(intake.safety), red_flags=intake.safety.flags)
+    if intake.result is None:
+        raise HTTPException(409, "Intake is still in progress.")
+    return intake.result
+
+
 async def read_body(request: Request, limit: int) -> bytes:
     data = bytearray()
     async for chunk in request.stream():
@@ -91,8 +135,12 @@ def create_app(
     test_repository: MemoryDatabase | None = None,
     replay: Path | None = None,
     screened_at: datetime | None = None,
+    research_replay: ResearchReplay | None = None,
 ) -> FastAPI:
     app = FastAPI(title="Uptake")
+    orchestrator = Orchestrator(
+        settings=settings, replay=replay, screened_at=screened_at, research_replay=research_replay,
+    )
 
     def repository() -> Database | MemoryDatabase:
         if test_repository is not None:
@@ -147,23 +195,35 @@ def create_app(
             for chat in chats
         ])
 
+    async def read_intake_json[T: Contract](request: Request, model: type[T]) -> T:
+        if request.headers.get("content-type", "").split(";", 1)[0] != "application/json":
+            raise HTTPException(415, "Unsupported input format.")
+        try:
+            return model.model_validate_json(await read_body(request, 32 * 1024))
+        except ValueError:
+            raise HTTPException(400, "Invalid intake input.") from None
+
     @app.post(f"{INTAKE_PATH}/{{session_id}}/outputs", response_model=IntakeOutput | Escalated)
     async def outputs(
         session_id: str, request: Request, response: Response, owner: Annotated[str, Depends(session_owner)],
     ) -> IntakeOutput | Escalated:
-        if request.headers.get("content-type", "").split(";", 1)[0] != "application/json":
-            raise HTTPException(415, "Unsupported input format.")
-        try:
-            selection = Selection.model_validate_json(await read_body(request, 32 * 1024))
-        except ValueError:
-            raise HTTPException(400, "Invalid conversation selection.") from None
-
+        selection = await read_intake_json(request, Selection)
         response.headers.update(PRIVATE)
-        return await run_in_threadpool(generate_outputs, repository(), owner, session_id, selection)
+        saved = await run_in_threadpool(select_intake, repository(), owner, session_id, selection, interactive=False)
+        return provider_result(saved)
 
-    def generate_outputs(
-        repo: Database | MemoryDatabase, owner: str, session_id: str, selection: Selection,
-    ) -> IntakeOutput | Escalated:
+    @app.post(f"{INTAKE_PATH}/{{session_id}}/state", response_model=PatientState)
+    async def start_intake(
+        session_id: str, request: Request, response: Response, owner: Annotated[str, Depends(session_owner)],
+    ) -> PatientState:
+        selection = await read_intake_json(request, Selection)
+        response.headers.update(PRIVATE)
+        saved = await run_in_threadpool(select_intake, repository(), owner, session_id, selection, interactive=True)
+        return patient_state(InteractiveIntake.model_validate(saved))
+
+    def select_intake(
+        repo: Database | MemoryDatabase, owner: str, session_id: str, selection: Selection, *, interactive: bool,
+    ) -> dict:
         raw_review = repo.intake_data(owner, session_id, "review")
         if raw_review is None:
             raise HTTPException(404, "Intake session unavailable.")
@@ -173,9 +233,16 @@ def create_app(
         if not set(chat_ids) <= relevant.keys() or len(chat_ids) != len(selection.chat_ids):
             raise HTTPException(400, "Invalid conversation selection.")
 
-        def generate() -> tuple[SessionState, dict]:
+        def transition(saved: dict | None) -> tuple[SessionState, dict] | None:
+            if saved is not None:
+                if saved["selection"] != chat_ids or ("state" in saved) != interactive:
+                    raise HTTPException(409, "This intake already has a selection.")
+                return None
             processed = process_selection(chats, [relevant[ident] for ident in chat_ids],
                                           settings=settings, replay=replay, screened_at=screened_at)
+            if interactive:
+                intake = orchestrator.start(chat_ids, processed)
+                return intake.state, intake.model_dump(mode="json")
             if processed.state == SessionState.ESCALATED:
                 result = Escalated(escalation=processed.escalation, red_flags=processed.safety.flags)
                 state = SessionState.ESCALATED
@@ -192,13 +259,55 @@ def create_app(
                 state = SessionState.RENDERED
             return state, FinishedIntake(selection=chat_ids, result=result).model_dump(mode="json")
 
-        saved = repo.finish_intake(owner, session_id, generate)
+        saved = repo.update_intake(owner, session_id, transition)
         if saved is None:
             raise HTTPException(404, "Intake session unavailable.")
-        finished = FinishedIntake.model_validate(saved)
-        if finished.selection != chat_ids:
-            raise HTTPException(409, "This intake already has a completed selection.")
-        return finished.result
+        return saved
+
+    def load_intake(owner: str, session_id: str) -> dict:
+        saved = repository().intake_data(owner, session_id, "intake")
+        if saved is None:
+            raise HTTPException(404, "Intake session unavailable.")
+        return saved
+
+    @app.get(f"{INTAKE_PATH}/{{session_id}}/state", response_model=PatientState)
+    def get_state(session_id: str, response: Response, owner: Annotated[str, Depends(session_owner)]) -> PatientState:
+        saved = load_intake(owner, session_id)
+        if "state" not in saved:
+            raise HTTPException(404, "Interactive intake unavailable.")
+        response.headers.update(PRIVATE)
+        return patient_state(InteractiveIntake.model_validate(saved))
+
+    @app.post(f"{INTAKE_PATH}/{{session_id}}/answers", response_model=PatientState)
+    async def submit_answers(
+        session_id: str, request: Request, response: Response, owner: Annotated[str, Depends(session_owner)],
+    ) -> PatientState:
+        batch = await read_intake_json(request, AnswerBatch)
+
+        def transition(saved: dict | None) -> tuple[SessionState, dict]:
+            if saved is None or "state" not in saved:
+                raise HTTPException(404, "Interactive intake unavailable.")
+            intake = InteractiveIntake.model_validate(saved)
+            try:
+                intake = orchestrator.submit(intake, batch)
+            except StaleBatch as error:
+                raise HTTPException(409, str(error)) from None
+            except InvalidAnswer:
+                raise HTTPException(400, "Invalid answers for the active batch.") from None
+            return intake.state, intake.model_dump(mode="json")
+
+        saved = await run_in_threadpool(repository().update_intake, owner, session_id, transition)
+        if saved is None:
+            raise HTTPException(404, "Intake session unavailable.")
+        response.headers.update(PRIVATE)
+        return patient_state(InteractiveIntake.model_validate(saved))
+
+    @app.get(f"{INTAKE_PATH}/{{session_id}}/outputs", response_model=IntakeOutput | Escalated)
+    def get_outputs(
+        session_id: str, response: Response, owner: Annotated[str, Depends(session_owner)],
+    ) -> IntakeOutput | Escalated:
+        response.headers.update(PRIVATE)
+        return provider_result(load_intake(owner, session_id))
 
     @app.get(f"{INTAKE_PATH}/{{session_id}}/exports/{{format}}")
     def export(
@@ -207,7 +316,7 @@ def create_app(
         saved = repository().intake_data(owner, session_id, "intake")
         if saved is None:
             raise HTTPException(404, "Intake export unavailable.")
-        result = FinishedIntake.model_validate(saved).result
+        result = provider_result(saved)
         if isinstance(result, Escalated):
             raise HTTPException(404, "Intake export unavailable.")
         data = render_pdf(result) if format == "pdf" else render_json(result)

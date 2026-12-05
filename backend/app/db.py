@@ -105,9 +105,10 @@ class Database:
             ).fetchone()
             return row[0] if row else None
 
-    def finish_intake(
-        self, patient_id: str, session_id: str, generate: Callable[[], tuple[SessionState, dict]],
+    def update_intake(
+        self, patient_id: str, session_id: str, transition: Callable[[dict | None], tuple[SessionState, dict] | None],
     ) -> dict | None:
+        # The session lock covers both the round check and the write.
         with connect(self.settings) as conn:
             owner = conn.execute(
                 "SELECT id FROM uptake_codex.sessions WHERE id = %s AND patient_id = %s FOR UPDATE",
@@ -119,11 +120,16 @@ class Database:
                 "SELECT data FROM uptake_codex.outputs WHERE session_id = %s AND kind = 'intake'",
                 (session_id,),
             ).fetchone()
-            if existing:
-                return existing[0]
-            state, data = generate()
+            current = existing[0] if existing else None
+            updated = transition(current)
+            if updated is None:
+                return current
+            state, data = updated
             conn.execute(
-                "INSERT INTO uptake_codex.outputs (session_id, kind, data) VALUES (%s, 'intake', %s)",
+                """
+                INSERT INTO uptake_codex.outputs (session_id, kind, data) VALUES (%s, 'intake', %s)
+                ON CONFLICT (session_id, kind) DO UPDATE SET data = EXCLUDED.data
+                """,
                 (session_id, Jsonb(data)),
             )
             conn.execute("UPDATE uptake_codex.sessions SET state = %s WHERE id = %s", (state, session_id))
@@ -211,16 +217,17 @@ class MemoryDatabase:
             owner, data = self._intakes.get(session_id, (None, {}))
             return deepcopy(data.get(kind)) if patient_id == owner else None
 
-    def finish_intake(
-        self, patient_id: str, session_id: str, generate: Callable[[], tuple[SessionState, dict]],
+    def update_intake(
+        self, patient_id: str, session_id: str, transition: Callable[[dict | None], tuple[SessionState, dict] | None],
     ) -> dict | None:
         with self._lock:
             owner, data = self._intakes.get(session_id, (None, {}))
             if patient_id != owner:
                 return None
-            if "intake" not in data:
-                _, data["intake"] = generate()
-            return deepcopy(data["intake"])
+            updated = transition(deepcopy(data.get("intake")))
+            if updated is not None:
+                _, data["intake"] = updated
+            return deepcopy(data.get("intake"))
 
     def add_message(self, session_id: str, message: SourceMessage) -> None:
         with self._lock:

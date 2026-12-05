@@ -1,0 +1,213 @@
+"""Deterministic transitions for an interactive intake."""
+
+from datetime import UTC, date, datetime
+from pathlib import Path
+from typing import Annotated, get_args
+
+from pydantic import Field
+
+from .agents.completeness import CompletenessInput, run_completeness
+from .agents.extractor import ExtractionInput, run_extraction
+from .agents.question_gen import QuestionInput, ResearchReplay, ResearchTopic, run_question_generation
+from .agents.reconciler import ReconciliationInput, ReconciliationResult, run_reconciliation
+from .agents.safety import escalation_messages, run_safety
+from .agents.summarizer import SummarizationInput, run_summarization
+from .config import Settings
+from .ingest.portal import portal_message
+from .models import (
+    Answer, AnswerStatus, AnswerType, ChatId, ClinicalFact, Contract, FollowUpQuestion,
+    Gap, QuestionKind, Role, SafetyResult, SafetyStatus, SessionState, SourceMessage,
+)
+from .outputs import IntakeOutput
+from .pipeline import ProcessedSelection
+
+ROUND_SIZE = 5
+MAX_ROUNDS = 4
+MAX_QUESTIONS = 20
+
+ANSWER_OPTIONS = {
+    AnswerStatus.DONT_KNOW: "Not sure",
+    AnswerStatus.PREFER_NOT_TO_SAY: "Prefer not to say",
+    AnswerStatus.NOT_APPLICABLE: "Not applicable",
+}
+
+
+class SubmittedAnswer(Contract):
+    question_id: Annotated[str, Field(min_length=1, max_length=128)]
+    status: AnswerStatus = AnswerStatus.ANSWERED
+    value: str | bool | int | float | None = None
+
+
+class AnswerBatch(Contract):
+    round: Annotated[int, Field(strict=True, ge=1, le=MAX_ROUNDS)]
+    answers: Annotated[list[SubmittedAnswer], Field(min_length=1, max_length=ROUND_SIZE)]
+
+
+class InteractiveIntake(Contract):
+    selection: list[ChatId]
+    state: SessionState
+    transcript: list[SourceMessage]
+    safety: SafetyResult
+    facts: list[ClinicalFact] = Field(default_factory=list)
+    messages: list[SourceMessage] = Field(default_factory=list)
+    gaps: list[Gap] = Field(default_factory=list)
+    batches: list[list[FollowUpQuestion]] = Field(default_factory=list)
+    answers: list[Answer] = Field(default_factory=list)
+    result: IntakeOutput | None = None
+
+
+class StaleBatch(ValueError):
+    pass
+
+
+class InvalidAnswer(ValueError):
+    pass
+
+
+class Orchestrator:
+    def __init__(
+        self, *, settings: Settings | None = None, replay: Path | None = None,
+        screened_at: datetime | None = None, research_replay: ResearchReplay | None = None,
+    ):
+        self.research_replay = research_replay
+        self.options = dict(settings=settings, replay=replay)
+        self.screened_at = screened_at
+
+    def start(self, selection: list[ChatId], processed: ProcessedSelection) -> InteractiveIntake:
+        intake = InteractiveIntake(
+            selection=selection, state=processed.state, transcript=processed.messages, safety=processed.safety,
+        )
+        if intake.state == SessionState.ESCALATED:
+            return intake
+        assert processed.extraction is not None and processed.reconciliation is not None
+        intake.facts = processed.extraction.facts
+        return self._check(intake, processed.reconciliation)
+
+    def submit(self, intake: InteractiveIntake, batch: AnswerBatch) -> InteractiveIntake:
+        if intake.state != SessionState.QUESTIONING or batch.round != len(intake.batches):
+            raise StaleBatch("This question batch is no longer active.")
+        questions = intake.batches[-1]
+        submitted = {answer.question_id: answer for answer in batch.answers}
+        if len(submitted) != len(batch.answers) or submitted.keys() != {q.id for q in questions}:
+            raise InvalidAnswer("Submit one answer for each question in the active batch.")
+
+        intake = intake.model_copy(deep=True)
+        intake.state = SessionState.ANSWERED
+        now = self.screened_at or datetime.now(UTC)
+        messages = []
+        preceding_questions = {}
+        used_ids = {message.id for message in intake.transcript + intake.messages}
+        chat_id = "uptake-portal"
+        used_chats = {message.chat_id for message in intake.transcript}
+        while chat_id in used_chats:
+            chat_id += "-portal"
+        for question in questions:
+            entry = submitted[question.id]
+            message_id = f"portal-{question.id}"
+            while message_id in used_ids:
+                message_id += "-portal"
+            used_ids.add(message_id)
+            try:
+                answer = Answer(**entry.model_dump(), message_id=message_id)
+                text = self._answer_text(question, answer)
+            except ValueError as error:
+                raise InvalidAnswer("Answer does not match the question's input type.") from error
+            messages.append(portal_message(chat_id, message_id, text, now))
+            preceding_questions[message_id] = portal_message(
+                chat_id, question.id, question.text, now,
+            ).model_copy(update={"role": Role.ASSISTANT})
+            intake.answers.append(answer)
+        intake.messages.extend(messages)
+        new_safety = run_safety(
+            messages, screened_at=now, preceding_questions=preceding_questions, **self.options,
+        )
+        intake.safety.flags.extend(new_safety.flags)
+        intake.state = SessionState.SCREENED
+        if new_safety.status == SafetyStatus.ESCALATED:
+            intake.state = SessionState.ESCALATED
+            return intake
+
+        extracted = run_extraction(ExtractionInput(messages=messages), **self.options)
+        # Stable IDs keep later reconciliation and output replays reproducible.
+        intake.facts.extend(
+            fact.model_copy(update={"id": f"portal-fact-{batch.round}-{index}"})
+            for index, fact in enumerate(extracted.facts)
+        )
+        intake.state = SessionState.EXTRACTED
+        reconciled = run_reconciliation(ReconciliationInput(facts=intake.facts), **self.options)
+        return self._check(intake, reconciled)
+
+    @staticmethod
+    def _answer_text(question: FollowUpQuestion, answer: Answer) -> str:
+        if answer.status != AnswerStatus.ANSWERED:
+            return ANSWER_OPTIONS[answer.status]
+        value = answer.value
+        match question.answer_type:
+            case AnswerType.YES_NO if type(value) is bool:
+                return "Yes" if value else "No"
+            case AnswerType.SCALE if type(value) in (int, float) and 0 <= value <= 10:
+                return str(value)
+            case AnswerType.DATE if isinstance(value, str):
+                if date.fromisoformat(value).isoformat() == value:
+                    return value
+            case AnswerType.CHOICE if isinstance(value, str) and value in (question.choices or []):
+                return value
+            case AnswerType.FREE_TEXT if isinstance(value, str):
+                return value
+        raise ValueError("Answer does not match the question's input type.")
+
+    def _check(self, intake: InteractiveIntake, reconciled: ReconciliationResult) -> InteractiveIntake:
+        messages = intake.transcript + intake.messages
+        history = [question for batch in intake.batches for question in batch]
+        intake.gaps = run_completeness(CompletenessInput(
+            facts=reconciled.facts, contradictions=reconciled.contradictions,
+            questions=history, answers=intake.answers, messages=intake.messages, transcript=intake.transcript,
+        ), **self.options)
+        intake.state = SessionState.CHECKED
+        remaining = min(ROUND_SIZE, MAX_QUESTIONS - len(history))
+        open_gaps = [gap for gap in intake.gaps if gap.terminal_answer_status is None]
+        if open_gaps and remaining > 0 and len(intake.batches) < MAX_ROUNDS:
+            complaint = next(
+                (
+                    fact.name for fact in reconciled.facts
+                    if fact.category == "symptom" and fact.asserted_by == "patient" and fact.subject == "self"
+                ),
+                "",
+            )
+            topic = None
+            if self.options["replay"] is None or self.research_replay is not None:
+                topic = next((term for term in get_args(ResearchTopic) if term == complaint.casefold()), None)
+            generated = run_question_generation(QuestionInput(
+                gaps=open_gaps, facts=reconciled.facts, messages=messages, chief_complaint=complaint,
+                research_topic=topic,
+            ), research_replay=self.research_replay, **self.options)
+            available = {gap.field_id for gap in open_gaps}
+            texts = {" ".join(question.text.casefold().split()) for question in history}
+            batch = []
+            for question in sorted(generated.questions, key=lambda item: item.priority):
+                text = " ".join(question.text.casefold().split())
+                targets = set(question.target_field_ids)
+                if (
+                    text in texts
+                    or not targets <= available
+                    or len(targets) != len(question.target_field_ids)
+                    or (question.kind == QuestionKind.FORM_FILLING and not targets)
+                ):
+                    continue
+                batch.append(question.model_copy(update={"id": f"q{len(intake.batches) + 1}-{len(batch) + 1}"}))
+                texts.add(text)
+                available.difference_update(targets)
+                if len(batch) == remaining:
+                    break
+            if batch:
+                intake.batches.append(batch)
+                intake.state = SessionState.QUESTIONING
+                return intake
+
+        intake.state = SessionState.COMPLETE
+        intake.result = run_summarization(SummarizationInput(
+            facts=reconciled.facts, messages=messages, contradictions=reconciled.contradictions,
+            open_gaps=intake.gaps, red_flags=intake.safety.flags,
+        ), **self.options)
+        intake.state = SessionState.RENDERED
+        return intake

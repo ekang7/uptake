@@ -1,0 +1,21 @@
+{
+  "model": "synthetic-fixture",
+  "output": {
+    "questions": [
+      {
+        "id": "name",
+        "kind": "form_filling",
+        "text": "What name do you go by?",
+        "answer_type": "free_text",
+        "choices": null,
+        "target_field_ids": [
+          "patient_information.patient_details.name"
+        ],
+        "clinical_rationale": "Populate the name field.",
+        "evidence_snippets": [],
+        "sources": [],
+        "priority": 1
+      }
+    ]
+  }
+}

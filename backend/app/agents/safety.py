@@ -1,6 +1,6 @@
 """Screen selected transcripts or a new patient message before intake agents run."""
 
-from collections.abc import Iterable, Iterator
+from collections.abc import Iterable, Iterator, Mapping
 from datetime import UTC, datetime, timedelta
 from functools import cache
 from pathlib import Path
@@ -101,6 +101,7 @@ def run_safety(
     messages: Iterable[SourceMessage],
     *,
     screened_at: datetime | None = None,
+    preceding_questions: Mapping[str, SourceMessage] | None = None,
     settings: Settings | None = None,
     replay: Path | None = None,
     budget: llm.Budget | None = None,
@@ -114,6 +115,8 @@ def run_safety(
     for message in messages:
         chat = (message.source, message.chat_id)
         previous_message, previous_flags = previous.get(chat, (None, []))
+        if preceding_questions is not None and message.id in preceding_questions:
+            previous_message, previous_flags = preceding_questions[message.id], []
         case = SafetyInput(message=message, previous_message=previous_message, screened_at=screened_at)
         classification = llm.complete("safety", case, SafetyClassification, **options)
         if classification.findings and message.role != Role.USER:
