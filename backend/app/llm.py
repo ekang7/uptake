@@ -10,7 +10,7 @@ from threading import Lock
 from time import monotonic
 from uuid import uuid4
 
-from anthropic import APIError, Anthropic
+from anthropic import Anthropic, APIError, transform_schema
 from pydantic import BaseModel, ValidationError
 
 from .config import Settings
@@ -109,6 +109,7 @@ def complete[Output: BaseModel](
     max_input_tokens: int | None = None,
     max_output_tokens: int = 4096,
     prompt_name: str | None = None,
+    strict_tool: bool = False,
 ) -> Output:
     """Return one locally validated tool result. Replay paths are fixture directories."""
     if agent not in PROMPTS:
@@ -158,15 +159,18 @@ def complete[Output: BaseModel](
                 raise CompletionError(f"Replay fixture already exists for {agent} ({key})")
             if settings is None or settings.anthropic_api_key is None or model is None:
                 raise CompletionError(f"Configure ANTHROPIC_API_KEY and {agent.upper()}_MODEL")
+            tool = {
+                "name": "submit_result",
+                "description": "Return the structured result.",
+                "input_schema": schema,
+            }
+            if strict_tool:
+                tool.update(input_schema=transform_schema(output_type), strict=True)
             request = {
                 "model": model,
                 "system": prompt,
                 "messages": [{"role": "user", "content": payload}],
-                "tools": [{
-                    "name": "submit_result",
-                    "description": "Return the structured result.",
-                    "input_schema": schema,
-                }],
+                "tools": [tool],
                 "tool_choice": {
                     "type": "tool", "name": "submit_result", "disable_parallel_tool_use": True,
                 },

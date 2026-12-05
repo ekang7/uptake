@@ -171,7 +171,9 @@ def run_extraction(
             records = [fact.model_dump(mode="json") for fact in legacy.facts]
         else:
             span_input, offered = _span_input(messages, identities)
-            candidates = llm.complete("extraction", span_input, SpanCandidates, prompt_name="extractor_spans", **options)
+            candidates = llm.complete(
+                "extraction", span_input, SpanCandidates, prompt_name="extractor_spans", strict_tool=True, **options,
+            )
             records = _evidence_records(candidates, offered)
         raw_records.extend(records)
         # Citations omit the provider, so identity must also be unique across conversations.

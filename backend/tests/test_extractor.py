@@ -154,6 +154,7 @@ def test_source_spans_preserve_literal_case_and_count_all_invalid_selectors(monk
 
     def complete(agent, input, output_type, **kwargs):
         assert kwargs["prompt_name"] == "extractor_spans"
+        assert kwargs["strict_tool"] is True
         assert input.messages[0].spans == {
             "s1": "The rash started Monday.", "s2": "It's red.", "s3": "Itching began Tuesday.",
         }

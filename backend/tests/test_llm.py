@@ -4,7 +4,7 @@ from types import SimpleNamespace
 from unittest.mock import MagicMock
 
 import pytest
-from anthropic import APIConnectionError
+from anthropic import APIConnectionError, transform_schema
 from pydantic import BaseModel
 
 from app import llm
@@ -42,19 +42,37 @@ def sdk(monkeypatch):
     return constructor, client
 
 
-def test_record_then_replay_is_offline_and_logs_only_metadata(fixture_root, sdk):
+@pytest.mark.parametrize("strict_tool", [False, True])
+def test_record_then_replay_is_offline_and_logs_only_metadata(fixture_root, sdk, strict_tool):
     constructor, client = sdk
     fixtures = fixture_root / "fixtures"
     request = Request(text="private synthetic text")
     settings = Settings(_env_file=None, anthropic_api_key="fake-key", classifier_model="test-model")
-    output = llm.complete("classifier", request, Result, settings=settings, record=fixtures, synthetic=True)
+    tool_options = {"strict_tool": True} if strict_tool else {}
+    output = llm.complete(
+        "classifier", request, Result, settings=settings, record=fixtures, synthetic=True,
+        max_input_tokens=100, **tool_options,
+    )
 
     constructor.assert_called_once()
     assert constructor.call_args.kwargs["max_retries"] == 0
     kwargs = client.create.call_args.kwargs
     assert len(kwargs["tools"]) == 1
+    tool = kwargs["tools"][0]
+    assert client.count_tokens.call_args.kwargs["tools"] == [tool]
+    if strict_tool:
+        assert tool["strict"] is True
+        assert tool["input_schema"] == transform_schema(Result)
+    else:
+        assert "strict" not in tool
+        assert tool["input_schema"] == Result.model_json_schema()
+    key = llm._replay_key(
+        "classifier", llm._hash("Synthetic prompt"), llm._hash(llm._json(request.model_dump(mode="json"))),
+        Result.model_json_schema(),
+    )
+    assert (fixtures / f"{key}.json").is_file()
     assert kwargs["tool_choice"]["disable_parallel_tool_use"] is True
-    assert llm.complete("classifier", request, Result, replay=fixtures) == output
+    assert llm.complete("classifier", request, Result, replay=fixtures, **tool_options) == output
     with pytest.raises(llm.CompletionError, match="No replay fixture"):
         llm.complete("classifier", Request(text="other"), Result, replay=fixtures)
     constructor.assert_called_once()
@@ -90,15 +108,20 @@ def test_budget_reserves_then_reconciles_usage(fixture_root, sdk):
     client.create.assert_called_once()
 
 
-def test_safe_provider_and_validation_errors(fixture_root, sdk):
+@pytest.mark.parametrize("strict_tool", [False, True])
+def test_safe_provider_and_validation_errors(fixture_root, sdk, strict_tool):
     _, client = sdk
     settings = Settings(_env_file=None, anthropic_api_key="fake-key", classifier_model="test-model")
     client.create.return_value.content[0].input = {"relevant": "secret response"}
     with pytest.raises(llm.CompletionError, match="failed validation") as validation:
-        llm.complete("classifier", Request(text="synthetic"), Result, settings=settings)
+        llm.complete(
+            "classifier", Request(text="synthetic"), Result, settings=settings, strict_tool=strict_tool,
+        )
     assert "secret response" not in str(validation.value)
 
     client.create.side_effect = APIConnectionError(message="secret provider response", request=None)
     with pytest.raises(llm.CompletionError, match="APIConnectionError") as api:
-        llm.complete("classifier", Request(text="synthetic"), Result, settings=settings)
+        llm.complete(
+            "classifier", Request(text="synthetic"), Result, settings=settings, strict_tool=strict_tool,
+        )
     assert "secret provider response" not in str(api.value)
