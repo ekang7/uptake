@@ -39,7 +39,7 @@ Inputs:
 
 > Export formats change. Verify against a freshly generated real export from your own account (not health-related), and write the parser defensively with schema-version detection.
 
-Output: a list of `SourceMessage {id, source, conversation_id, conversation_title, role: user|assistant, timestamp|null, text}`.
+Output: a list of `SourceMessage {id, source, chat_id, chat_title, role: user|assistant, timestamp|null, text}`.
 
 Pre-filter: classify each conversation as health-relevant or not (cheap model) so recipes and code chats aren't sent through extraction. Let the patient review and deselect conversations before processing.
 
@@ -84,16 +84,18 @@ Input: gaps, facts so far, chief complaint. Tools (wrap each as a typed tool):
 - **Web search restricted to an allowlist** (nih.gov, cdc.gov, nhs.uk, mayoclinic.org, clevelandclinic.org, jamanetwork.com, specialty society sites)
 - **NLM Clinical Table Search Service:** conditions, ICD-10-CM, RxTerms autocomplete (also used for normalization in [C]).
 
-Output:
-FollowUpQuestion[] {
+Output: `FollowUpQuestion[]`:
+```
+FollowUpQuestion {
   id, text, answer_type: scale|yes_no|choice|date|free_text, choices?,
   target_field_ids, clinical_rationale (provider-only reasoning),
   evidence_snippets: list[tuple[PatientTranscriptSnippet, ExternalSourceSnippet]],
   sources[], priority 1-5
-}.
+}
 
-PatientTranscriptSnippet = {quote: str, message_id: str}
-ExternalSourceSnippet = {quote: str, source_url: str}
+PatientTranscriptSnippet {quote: str, message_id: str}
+ExternalSourceSnippet {quote: str, source_url: str}
+```
 
 `evidence_snippets` must contain at least one tuple per question. Tuple order is (patient transcript, external source); both snippets and their references are required and non-null.
 
@@ -101,9 +103,7 @@ Two kinds of questions:
 1. **Form-filling** questions that close gaps from [D].
 2. **Context-enriching** questions a good clinician would ask given the complaint (e.g. for recurring headaches: visual aura? worse in the morning? new medication started around onset?). These are grounded in tool results and cited.
 
-Guidelines for question generation:
-
-1. **Principles for a good question**
+#### Principles for a good question
 | Principle | Good | Avoid |
 |---|---|---|
 | Targets a real gap or useful context | "About how many flare-ups have you had in the last 3 months?" | Asking something already answered in the transcript |
@@ -117,8 +117,8 @@ Guidelines for question generation:
 | Always lets the patient opt out | Include "Not sure" and "Prefer not to say" | Forcing an answer on sensitive topics |
 | Grounded | Has `target_field_ids` or a cited source, and a `clinical_rationale` | No rationale |
 
-2. ** Ordering within a batch:** easy, factual questions first; sensitive ones (sexual health,
-substances, mood) later, with a one-line note that skipping is fine.
+#### Ordering within a batch
+Easy, factual questions first; sensitive ones (sexual health, substances, mood) later, with a one-line note that skipping is fine.
 
 ### [F] Question delivery
 - Ask in batches of **≤ 5 questions per round**, highest priority first, and use structured inputs (sliders, chips, date pickers) where possible. Patient fatigue is a real constraint.
@@ -140,7 +140,7 @@ substances, mood) later, with a one-line note that skipping is fine.
 Postgres tables: `patients, sessions, source_messages, facts, fact_evidence, gaps, questions, critiques, answers, outputs, agent_runs`. Facts are append-only with `superseded_by` to preserve history.
 
 ## 5. Evaluation (build early, run often)
-- **Fixtures:** 5–10 synthetic patient histories with dermatological issues where one has symptoms of hidradenitis suppurativa (not diagnosed). Generate realistic patients with **Synthea**, then have an LLM write realistic ChatGPT-style conversation exports *from* each record over simulated months. The Synthea record is the hidden ground truth.  
+- **Fixtures:** 5–10 synthetic patient histories with dermatological issues where one has symptoms of hidradenitis suppurativa (not diagnosed). Generate realistic patients with **Synthea**, then have an LLM write realistic ChatGPT-style conversation exports *from* each record over simulated months. The Synthea record is the hidden ground truth.
 - **Simulated patient:** an LLM role-playing the patient with access to the hidden record answers the follow-up questions. That lets you run the whole loop end to end automatically.
 - **Metrics:**
   - Extraction precision/recall vs. ground truth; **hallucinated-fact rate** (facts without valid evidence spans, which must be 0); attribution errors (`subject`, `asserted_by`).

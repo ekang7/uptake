@@ -3,7 +3,7 @@
 Work top to bottom. Each milestone must meet its acceptance criteria before the next starts. Check boxes as you go.
 
 ## M0 — Scaffolding & source-of-truth schemas
-- [ ] Repo layout per SPEC §7, docker compose (Postgres, backend, frontend), Makefile (`dev`, `test`, `eval`)
+- [ ] Repo layout per SPEC §6, docker compose (Postgres, backend, frontend), Makefile (`dev`, `test`, `eval`)
 - [ ] Pydantic models for every type in SPEC §3 (`models.py`)
 - [ ] `schemas/intake_form.yaml` with all sections from SPEC §3[D]
 - [ ] `schemas/red_flags.yaml` starter list
@@ -25,7 +25,7 @@ Work top to bottom. Each milestone must meet its acceptance criteria before the 
 **Accept:** hallucinated-fact rate = 0 on fixtures; `subject` and `asserted_by` handled correctly in the tricky cases; red-flag emergency set at 100% recall.
 
 ## M3 — Vertical slice: outputs without follow-ups
-- [ ] Summarizer → SOAP-shaped provider summary with sentence-level citations (SPEC §3[H])
+- [ ] Summarizer → SOAP-shaped provider summary with sentence-level citations (SPEC §3[G])
 - [ ] Symptom timeline table + chart
 - [ ] Minimal UI: upload → pick conversations → view summary & timeline → PDF/JSON export
 **Accept:** a fixture upload produces a summary in the browser where every HPI sentence links back to its source quote. A/P sections contain no diagnostic language (automated check).
