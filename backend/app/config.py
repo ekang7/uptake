@@ -2,14 +2,14 @@ from pathlib import Path
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-# Repo root locally; "/" in the container, where compose supplies the environment instead.
+# Repo root, locally and in the container (compose mounts it at /repo).
 ROOT = Path(__file__).resolve().parents[2]
 SONNET = "claude-sonnet-5-5"
 HAIKU = "claude-haiku-5-5"
 
 
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_file=ROOT / ".env", extra="ignore")
+    model_config = SettingsConfigDict(env_file=ROOT / ".env", extra="ignore", env_ignore_empty=True)
 
     anthropic_api_key: str = ""
     supabase_url: str = ""
@@ -17,9 +17,11 @@ class Settings(BaseSettings):
     supabase_secret_key: str = ""
     supabase_db_url: str = ""
     db_schema: str = "claude"
+    api_token: str = "dev-token"
 
     budget_usd: float = 100
-    spend_ledger_path: Path = ROOT / "runs" / "spend.json"
+    # Outside the repo so all worktrees share one budget.
+    spend_ledger_path: Path = Path.home() / ".local/state/uptake-claude/spend.json"
 
     relevance_classifier_model: str = HAIKU
     safety_model: str = HAIKU
