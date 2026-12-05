@@ -17,7 +17,7 @@ def cassette(table: str, term: str) -> Path:
 @pytest.fixture
 def replay(tmp_path, monkeypatch):
     """Serves recorded responses offline; counts requests."""
-    monkeypatch.setattr(ct, "CACHE_DIR", tmp_path / "cache")
+    monkeypatch.setattr(ct, "_cache_dir", lambda: tmp_path / "cache")
     calls = []
 
     def handler(request: httpx.Request) -> httpx.Response:
@@ -33,13 +33,21 @@ def replay(tmp_path, monkeypatch):
     "table, term, first",
     [
         ("icd10cm", "psoriasis", ("L40.0", "Psoriasis vulgaris")),
-        ("conditions", "psoriasis", (None, "Psoriasis")),
-        ("rxterms", "aspirin", (None, "Aspirin (Chewable)")),
+        ("conditions", "psoriasis", ("2298", "Psoriasis")),
+        ("rxterms", "aspirin", ("1294937", "Aspirin (Chewable)")),
     ],
 )
-def test_search_parses_each_table(replay, table, term, first):
+def test_search_returns_codes_for_each_table(replay, table, term, first):
     client, _ = replay
     assert ct.search(table, term, client=client)[0] == first
+
+
+def test_same_term_stays_separate_per_table(replay):
+    client, _ = replay
+    icd = ct.search("icd10cm", "psoriasis", client=client)
+    cond = ct.search("conditions", "psoriasis", client=client)
+    assert icd != cond
+    assert icd[0][0] == "L40.0" and cond[0][0] == "2298"
 
 
 def test_no_results_is_empty(replay):
@@ -55,8 +63,13 @@ def test_cache_keys_on_normalized_term(replay):
 
 
 def test_failed_request_is_not_cached(tmp_path, monkeypatch):
-    monkeypatch.setattr(ct, "CACHE_DIR", tmp_path / "cache")
+    monkeypatch.setattr(ct, "_cache_dir", lambda: tmp_path / "cache")
     client = httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(503)))
     with pytest.raises(httpx.HTTPStatusError):
         ct.search("rxterms", "aspirin", client=client)
     assert not (tmp_path / "cache").exists()
+
+
+def test_cache_sits_beside_spend_ledger(tmp_path, monkeypatch):
+    monkeypatch.setenv("SPEND_LEDGER_PATH", str(tmp_path / "state" / "spend.json"))
+    assert ct._cache_dir() == tmp_path / "state" / "clinical_tables"

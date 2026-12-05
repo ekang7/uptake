@@ -1,5 +1,7 @@
 from datetime import UTC, datetime
 
+import pytest
+
 from app import validators as v
 from app.models import (
     ClinicalFact,
@@ -104,17 +106,29 @@ def test_patient_quote_must_be_in_message():
 
 def test_source_must_be_on_allowlist():
     q = ctx_question(evidence_snippets=[(PatientTranscriptSnippet(quote="itchy rash", message_id="m1"), ExternalSourceSnippet(quote="worse at night", source_url="https://example.com/rash"))])
-    assert "not on the allowlist" in check(q)[0]
+    assert "not an allowlisted http(s) URL" in check(q)[0]
 
 
 def test_lookalike_domain_is_not_allowlisted():
     q = ctx_question(evidence_snippets=[(PatientTranscriptSnippet(quote="itchy rash", message_id="m1"), ExternalSourceSnippet(quote="worse at night", source_url="https://evilnhs.uk/rash"))])
-    assert "not on the allowlist" in check(q)[0]
+    assert "not an allowlisted http(s) URL" in check(q)[0]
 
 
 def test_external_quote_must_be_in_fetched_page():
     q = ctx_question(evidence_snippets=[(PatientTranscriptSnippet(quote="itchy rash", message_id="m1"), ExternalSourceSnippet(quote="worse in summer", source_url=PAGE.url))])
     assert "external quote not in fetched page" in check(q)[0]
+
+
+def test_quote_found_in_any_snapshot_of_the_url():
+    stale = FetchedPage(url=PAGE.url, text="Old copy.", fetched_at=NOW)
+    q = ctx_question()
+    assert v.check_question(q, OPEN, MESSAGES, [stale, PAGE]) == []
+
+
+@pytest.mark.parametrize("url", ["http://[::1/rash", "ftp://www.nhs.uk/rash", "nhs.uk/rash", "https:///rash"])
+def test_malformed_or_non_http_url_is_an_error_not_a_crash(url):
+    q = ctx_question(evidence_snippets=[(PatientTranscriptSnippet(quote="itchy rash", message_id="m1"), ExternalSourceSnippet(quote="worse at night", source_url=url))])
+    assert "not an allowlisted http(s) URL" in check(q)[0]
 
 
 def test_external_source_must_have_been_fetched():
@@ -132,8 +146,22 @@ def test_choice_with_opt_outs_passes():
     assert check(q) == []
 
 
-def test_question_must_not_name_a_diagnosis():
-    assert "names a diagnosis" in check(ctx_question(text="Could this be psoriasis?"))[0]
+@pytest.mark.parametrize("term", ["psoriasis", "ringworm", "urticaria"])
+def test_question_must_not_name_a_diagnosis(term):
+    assert "names a diagnosis" in check(ctx_question(text=f"Could this be {term}?"))[0]
+
+
+def test_order_batch_keeps_first_question_per_gap():
+    first = form_question(id="first", priority=3)
+    second = form_question(id="second", priority=1)
+    assert [q.id for q in v.order_batch([first, second])] == ["first"]
+
+
+def test_order_batch_puts_genital_topics_last_despite_priority():
+    routine = ctx_question(id="routine", text="Is the rash itchy?", priority=3)
+    genital = ctx_question(id="genital", text="Any genital sores?", priority=1)
+    field = form_question(id="field", target_field_ids=["subjective.condition_specific_history.mucosal_genital_skin_symptoms"], priority=1)
+    assert v.order_batch([genital, routine, field])[0].id == "routine"
 
 
 def test_order_batch_puts_sensitive_last():

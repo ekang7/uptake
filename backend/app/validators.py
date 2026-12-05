@@ -13,9 +13,11 @@ from app.models import (
 
 # shortcut: hand-picked term lists, not a classifier; paraphrased diagnoses slip through. Upgrade to an LLM check.
 DIAGNOSIS = re.compile(
-    r"\b(acne|rosacea|eczema|dermatitis|psoriasis|hidradenitis|melanoma|carcinoma|cancer|tumou?r|lupus|diabetes|lymphoma|shingles|cellulitis)"
+    r"\b(acne|rosacea|eczema|dermatitis|psoriasis|hidradenitis|melanoma|carcinoma|cancer|tumou?r|lupus|"
+    r"diabetes|lymphoma|shingles|cellulitis|ringworm|urticaria)"
 )
-SENSITIVE = re.compile(r"\b(sex|sexual|smok|vap|tobacco|alcohol|drug|substance|mood|depress|anxi|suicid|self-harm)")
+SENSITIVE = re.compile(r"\b(sex|sexual|smok|vap|tobacco|alcohol|drug|substance|mood|depress|anxi|suicid|self-harm|genit)")
+GENITAL_FIELD = "mucosal_genital_skin_symptoms"  # intake form field (SPEC §3[D])
 NOT_SURE, PREFER_NOT = "Not sure", "Prefer not to say"
 
 
@@ -33,7 +35,13 @@ def check_fact(fact: ClinicalFact, messages_by_id: dict[str, SourceMessage]) -> 
 
 
 def _allowed(url: str) -> bool:
-    host = urlsplit(url).hostname or ""
+    try:
+        parts = urlsplit(url)
+    except ValueError:  # malformed, e.g. an unclosed IPv6 bracket
+        return False
+    host = parts.hostname or ""
+    if parts.scheme not in ("http", "https") or not host:
+        return False
     return any(host == d or host.endswith("." + d) for d in ALLOWLIST)
 
 
@@ -63,9 +71,10 @@ def check_question(
         if msg is None or not quote_in(msg.text, transcript.quote):
             err(f"patient quote not in message {transcript.message_id!r}")
         if not _allowed(external.source_url):
-            err(f"{external.source_url} is not on the allowlist")
-        page = next((p for p in fetched_pages if p.url == external.source_url), None)
-        if page is None or not quote_in(page.text, external.quote):
+            err(f"{external.source_url!r} is not an allowlisted http(s) URL")
+        # A URL may have been fetched more than once: any snapshot may hold the quote.
+        pages = [p for p in fetched_pages if p.url == external.source_url]
+        if not any(quote_in(p.text, external.quote) for p in pages):
             err(f"external quote not in fetched page {external.source_url}")
     if q.answer_type == "choice" and not {NOT_SURE, PREFER_NOT} <= set(q.choices or []):
         err(f"choice question needs {NOT_SURE!r} and {PREFER_NOT!r}")
@@ -74,6 +83,18 @@ def check_question(
     return errors
 
 
+def _sensitive(q: FollowUpQuestion) -> bool:
+    return bool(SENSITIVE.search(q.text.lower())) or any(GENITAL_FIELD in f for f in q.target_field_ids)
+
+
 def order_batch(questions: list[FollowUpQuestion]) -> list[FollowUpQuestion]:
-    """Easy questions first, by priority; sensitive topics last."""
-    return sorted(questions, key=lambda q: (bool(SENSITIVE.search(q.text.lower())), q.priority))
+    """Drops a question whose gap an earlier question already targets (first in delivery order wins),
+    then sorts easy questions first by priority and sensitive topics last."""
+    claimed: set[str] = set()
+    kept = []
+    for q in questions:
+        if claimed & set(q.target_field_ids):
+            continue
+        claimed |= set(q.target_field_ids)
+        kept.append(q)
+    return sorted(kept, key=lambda q: (_sensitive(q), q.priority))
