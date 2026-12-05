@@ -27,6 +27,7 @@ def test_accepts_exact_quote_and_preserves_attribution(asserted_by):
     pytest.param([{"chat_id": "other", "message_id": "m1", "quote": "red rash"}], id="wrong-chat"),
     pytest.param([{"chat_id": "c1", "message_id": "missing", "quote": "red rash"}], id="unknown-message"),
     pytest.param([{"chat_id": "c1", "message_id": "m1", "quote": ""}], id="empty-quote"),
+    pytest.param([{"chat_id": "c1", "message_id": "m1", "quote": "   "}], id="whitespace-quote"),
     pytest.param([{"chat_id": "c1", "message_id": "m1", "quote": "rash red"}], id="changed-quote"),
 ])
 def test_rejects_bad_citation_and_preserves_raw_record(evidence):

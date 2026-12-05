@@ -98,6 +98,14 @@ def test_context_requires_ordered_complete_evidence_pair(pair_case):
     assert validate(record) == ([], [record])
 
 
+@pytest.mark.parametrize("quote", ["", "   "])
+@pytest.mark.parametrize("index", [0, 1], ids=["patient", "external"])
+def test_context_rejects_empty_or_whitespace_quotes(index, quote):
+    record = context_question()
+    record["evidence_snippets"][0][index]["quote"] = quote
+    assert validate(record) == ([], [record])
+
+
 @pytest.mark.parametrize(("index", "changes"), [
     pytest.param(0, {"quote": "it burns"}, id="non-verbatim-patient-quote"),
     pytest.param(0, {"message_id": "m2"}, id="wrong-message"),
@@ -121,3 +129,20 @@ def test_off_list_source_is_rejected_even_with_grounded_pair():
 def test_unknown_question_kind_is_rejected():
     record = question(kind="unknown")
     assert validate(record) == ([], [record])
+
+
+@pytest.mark.parametrize("record", [None, "malformed", 1])
+def test_malformed_batch_items_are_rejected_without_crashing(record):
+    assert validate(record) == ([], [record])
+
+
+def test_fetched_url_keys_use_http_url_normalization():
+    record = context_question()
+    record["evidence_snippets"][0][1]["source_url"] = "https://medical.test"
+    accepted, rejected = validate_questions(
+        [record], open_gaps=set(), messages={"m1": "It burns today."},
+        fetched_pages={"https://medical.test/": "A skin finding was noted."},
+        is_allowed_url=lambda url: url == "https://medical.test/" or url == SOURCE,
+    )
+    assert len(accepted) == 1
+    assert not rejected

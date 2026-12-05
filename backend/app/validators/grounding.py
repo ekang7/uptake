@@ -3,11 +3,12 @@ from collections import Counter
 from collections.abc import Callable
 from typing import Any
 
-from pydantic import ValidationError
+from pydantic import HttpUrl, TypeAdapter, ValidationError
 
 from app.models import FollowUpQuestion, QuestionKind
 
 logger = logging.getLogger(__name__)
+http_url = TypeAdapter(HttpUrl)
 
 
 def validate_questions(
@@ -15,12 +16,20 @@ def validate_questions(
     messages: dict[str, str], fetched_pages: dict[str, str],
     is_allowed_url: Callable[[str], bool],
 ) -> tuple[list[FollowUpQuestion], list[dict[str, Any]]]:
-    """Return grounded questions and original rejected records for metric evaluation."""
+    """Return grounded questions and rejected records; message IDs must be unambiguous keys."""
     accepted, rejected = [], []
     targeted: set[str] = set()
-    ids = Counter(str(r.get("id", "")) for r in records)
+    ids = Counter(str(r.get("id", "")) for r in records if isinstance(r, dict))
+    pages = {}
+    for url, text in fetched_pages.items():
+        try:
+            pages[str(http_url.validate_python(url))] = text
+        except ValidationError:
+            continue
     for index, record in enumerate(records):
         try:
+            if not isinstance(record, dict):
+                raise ValueError("question record must be an object")
             question = FollowUpQuestion.model_validate(record)
             if ids[question.id] != 1:
                 raise ValueError("duplicate question id")
@@ -35,7 +44,7 @@ def validate_questions(
                 if messages.get(patient.message_id) is None or patient.quote not in messages[patient.message_id]:
                     raise ValueError("patient quote is not present in referenced message")
                 url = str(source.source_url)
-                if not is_allowed_url(url) or url not in fetched_pages or source.quote not in fetched_pages[url]:
+                if not is_allowed_url(url) or url not in pages or source.quote not in pages[url]:
                     raise ValueError("source quote is not grounded in an allowed fetched page")
             if any(not is_allowed_url(str(url)) for url in question.sources):
                 raise ValueError("source URL is not allowed")

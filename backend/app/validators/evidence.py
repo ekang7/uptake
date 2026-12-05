@@ -20,7 +20,7 @@ def validate_facts(
             fact = ClinicalFact.model_validate(record)
             for evidence in fact.evidence:
                 matches = [m for m in by_id.get(evidence.message_id, []) if m.chat_id == evidence.chat_id]
-                if len(matches) != 1 or not evidence.quote or evidence.quote not in matches[0].text:
+                if len(matches) != 1 or not evidence.quote.strip() or evidence.quote not in matches[0].text:
                     raise ValueError("evidence must cite one matching message and an exact quote")
         except (ValidationError, ValueError, TypeError):
             rejected.append(record)
