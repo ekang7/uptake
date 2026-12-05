@@ -241,7 +241,7 @@ def test_legacy_exact_key_replays_raw_quotes_without_correction(monkeypatch, tmp
 
 
 def test_flat_span_replay_uses_original_key_and_retains_bad_message_id(tmp_path, monkeypatch):
-    source = message("a", "It's red. It's red.")
+    source = message("a", "My sister had a biopsy. My sister had a biopsy.")
     input = extractor.ExtractionInput(messages=[source])
     span_input, _ = extractor._span_input([source], Counter({(source.chat_id, source.id): 1}))
     prompt = (extractor.llm.ROOT / "prompts" / "extractor_spans.md").read_text(encoding="utf-8")
@@ -252,7 +252,7 @@ def test_flat_span_replay_uses_original_key_and_retains_bad_message_id(tmp_path,
     )
     records = []
     for message_id in (source.id, "wrong-message"):
-        candidate = fact("rash", source).model_dump(mode="json")
+        candidate = fact("biopsy", source, category="procedure", subject="family:sister").model_dump(mode="json")
         candidate["evidence"] = [{"chat_id": source.chat_id, "message_id": message_id, "span_id": "s2"}]
         records.append(candidate)
     (tmp_path / f"{key}.json").write_text(json.dumps({
@@ -263,7 +263,9 @@ def test_flat_span_replay_uses_original_key_and_retains_bad_message_id(tmp_path,
 
     result = extractor.run_extraction(input, replay=tmp_path)
 
-    assert [item.evidence[0].quote for item in result.facts] == ["It's red."]
+    assert [(item.category, item.evidence[0].quote) for item in result.facts] == [
+        ("procedure", "My sister had a biopsy."),
+    ]
     assert result.raw_records[1] == records[1]
     assert score_raw(result.raw_records, [source])["raw_facts_with_invalid_evidence"] == 1
     provider.assert_not_called()
@@ -353,3 +355,28 @@ def test_span_facts_keep_explicit_diagnosis_and_distinct_patient_statements(
     assert result.facts[-1].certainty == "suspected"
     assert len(result.raw_records) == 5
     assert score_raw(result.raw_records, [source])["raw_facts_with_invalid_evidence"] == 0
+
+
+def test_role_bound_categories_keep_suggestions_and_family_procedures_visible(monkeypatch):
+    patient = message("a", "I had a rash. My brother had a mole removed. I had a biopsy.")
+    assistant = message("b", "Your rash could be eczema.", role="assistant", day=2)
+    facts = [
+        with_spans(fact("rash", patient, category="symptom").model_dump(), "s1"),
+        with_spans(fact("mole removal", patient, category="procedure", subject="family:brother").model_dump(), "s2"),
+        with_spans(fact("biopsy", patient, category="procedure").model_dump(), "s3"),
+        with_spans(fact(
+            "eczema", assistant, category="symptom", asserted_by="ai_suggestion", certainty="suspected",
+        ).model_dump(), "s4"),
+    ]
+    monkeypatch.setattr(extractor.llm, "complete", lambda agent, input, output_type, **options: output_type(facts=facts))
+
+    result = extractor.run_extraction(extractor.ExtractionInput(messages=[patient, assistant]))
+
+    assert [(item.name, item.category, item.asserted_by, item.evidence[0].quote) for item in result.facts] == [
+        ("rash", "symptom", "patient", "I had a rash."),
+        ("mole removal", "family_history", "patient", "My brother had a mole removed."),
+        ("biopsy", "procedure", "patient", "I had a biopsy."),
+        ("eczema", "condition", "ai_suggestion", assistant.text),
+    ]
+    assert [record["category"] for record in result.raw_records] == ["symptom", "procedure", "procedure", "symptom"]
+    assert score_raw(result.raw_records, [patient, assistant])["raw_facts_with_invalid_evidence"] == 0

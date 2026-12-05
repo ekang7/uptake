@@ -244,7 +244,7 @@ def _normalized_code(fact: ClinicalFact) -> NormalizedCode | None:
 
 def _span_records(
     messages: list[SourceMessage], identities: Counter, *, replay: Path | None, **options: Any,
-) -> list[dict[str, Any]]:
+) -> tuple[list[dict[str, Any]], bool]:
     if replay is not None:
         old_input, old_offered = _span_input(messages, identities)
         if llm.has_replay_fixture(
@@ -253,15 +253,15 @@ def _span_records(
             old = llm.complete(
                 "extraction", old_input, SpanCandidates, replay=replay, prompt_name="extractor_spans", **options,
             )
-            return _evidence_records(old, old_offered)
+            return _evidence_records(old, old_offered), False
     span_input, offered = _span_input(messages, identities, deduplicate=True)
     if not offered:
-        return []
+        return [], True
     candidates = llm.complete(
         "extraction", span_input, RoleBoundCandidates, replay=replay, prompt_name="extractor_provenance",
         strict_tool=True, tool_schema=_role_bound_schema(offered), **options,
     )
-    return _role_bound_records(candidates, offered)
+    return _role_bound_records(candidates, offered), True
 
 
 def run_extraction(
@@ -293,8 +293,9 @@ def run_extraction(
         if legacy_replay:
             legacy = llm.complete("extraction", legacy_input, ExtractionCandidates, **options)
             records = [fact.model_dump(mode="json") for fact in legacy.facts]
+            role_bound = False
         else:
-            records = _span_records(messages, identities, **options)
+            records, role_bound = _span_records(messages, identities, **options)
         raw_records.extend(records)
         # Citations omit the provider, so identity must also be unique across conversations.
         unambiguous = [message for message in messages if identities[message.chat_id, message.id] == 1]
@@ -308,10 +309,11 @@ def run_extraction(
             for index, fact in enumerate(grounded):
                 subject = _family_subject(fact.subject)
                 category = fact.category
-                if (
-                    category == FactCategory.CONDITION
-                    and subject.startswith("family:")
-                    and fact.asserted_by != AssertedBy.AI_SUGGESTION
+                if fact.asserted_by == AssertedBy.AI_SUGGESTION:
+                    if role_bound and category == FactCategory.SYMPTOM:
+                        category = FactCategory.CONDITION
+                elif subject.startswith("family:") and (
+                    category == FactCategory.CONDITION or (role_bound and category == FactCategory.PROCEDURE)
                 ):
                     category = FactCategory.FAMILY_HISTORY
                 grounded[index] = fact.model_copy(update={"subject": subject, "category": category})
