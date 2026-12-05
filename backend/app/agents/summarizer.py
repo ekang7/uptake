@@ -1,0 +1,260 @@
+"""Build the intake output from verified, attributed transcript evidence."""
+
+from collections import Counter, defaultdict
+from pathlib import Path
+
+from pydantic import Field
+
+from app import llm
+from app.config import Settings
+from app.intake_form import IntakeForm, load_intake_form
+from app.models import (
+    AssertedBy,
+    ChatProvenance,
+    CitedStatement,
+    ClinicalFact,
+    ClinicianSlot,
+    Contract,
+    FactCategory,
+    FactEvidence,
+    FactId,
+    FieldId,
+    Gap,
+    Role,
+    SafetyFlag,
+    SourceMessage,
+    Summary,
+    SummaryField,
+    TimelineRow,
+)
+from app.outputs import FactSource, IntakeOutput, PatientView
+
+CHIEF = "chief_complaint"
+HPI = "subjective.presenting_concern.history_of_present_illness"
+ROS = "review_of_systems"
+SOAP_SUBJECTIVE = {CHIEF, "subjective", ROS}
+SOAP_CLINICIAN = {"objective", "assessment", "plan", "o", "a", "p"}
+NOTES = "patient_notes."
+QUESTIONS = "patient_questions_and_goals"
+READINGS = "patient_reported_measurements_and_results"
+SUGGESTIONS = "conditions_researched_or_ai_suggested"
+NOTE_LABELS = {
+    QUESTIONS: "Patient question or goal",
+    READINGS: "Patient-reported measurement or result",
+    SUGGESTIONS: "AI-suggested condition",
+}
+
+
+class SummarizationInput(Contract):
+    facts: list[ClinicalFact]
+    messages: list[SourceMessage]
+    contradictions: list[tuple[FactId, FactId]] = Field(default_factory=list)
+    open_gaps: list[Gap] = Field(default_factory=list)
+    red_flags: list[SafetyFlag] = Field(default_factory=list)
+
+
+class SummarySelection(Contract):
+    field_id: FieldId
+    fact_id: FactId
+    evidence: FactEvidence
+
+
+class SummarySelections(Contract):
+    selections: list[SummarySelection]
+
+
+class SummaryPromptInput(Contract):
+    fields: list[FieldId]
+    facts: list[ClinicalFact]
+
+
+def _note(fact: ClinicalFact) -> str | None:
+    if fact.asserted_by == AssertedBy.AI_SUGGESTION:
+        return SUGGESTIONS if fact.category == FactCategory.CONDITION else None
+    if fact.category in {FactCategory.SELF_REPORTED_MEASUREMENT, FactCategory.REPORTED_RESULT}:
+        return READINGS
+    if fact.asserted_by == AssertedBy.PATIENT and fact.category in {
+        FactCategory.PATIENT_QUESTION, FactCategory.GOAL, FactCategory.PROVIDER_PREFERENCE,
+    }:
+        return QUESTIONS
+    return None
+
+
+def _statement(fact: ClinicalFact, evidence: FactEvidence, label: str = "Patient reports") -> CitedStatement:
+    return CitedStatement(text=f'{label}: “{evidence.quote}”', fact_ids=[fact.id])
+
+
+def _timeline(facts: list[ClinicalFact]) -> list[TimelineRow]:
+    rows = []
+    for fact in facts:
+        when = fact.observed_at or fact.reported_at
+        if fact.category != FactCategory.SYMPTOM or when is None:
+            continue
+        # shortcut: reported dates stand in for unknown observation dates until rows carry both dates.
+        attributes = fact.attributes.model_dump(exclude_none=True)
+        severity = attributes.pop("severity_0_10", None)
+        values = {"presence": "Absent" if fact.negated else "Reported present"}
+        if not fact.negated:
+            values.update({
+                key: value for key, value in attributes.items()
+                if key != "presence" and isinstance(value, (str, int, float, bool))
+            })
+        rows.extend(
+            TimelineRow(
+                date=when.date(), symptom=fact.name, attribute=key, value=value,
+                severity=severity if key == "presence" and not fact.negated else None,
+                source=fact.evidence[0],
+            )
+            for key, value in values.items()
+        )
+    return sorted(rows, key=lambda row: row.date)
+
+
+def run_summarization(
+    input: SummarizationInput,
+    *,
+    form: IntakeForm | None = None,
+    settings: Settings | None = None,
+    replay: Path | None = None,
+    record: Path | None = None,
+    synthetic: bool = False,
+    budget: llm.Budget | None = None,
+    max_input_tokens: int | None = None,
+    max_output_tokens: int = 4096,
+) -> IntakeOutput:
+    form = form if form is not None else load_intake_form()
+    messages = defaultdict(list)
+    chats = defaultdict(list)
+    for message in input.messages:
+        messages[message.chat_id, message.id].append(message)
+        chats[message.chat_id].append(message.timestamp)
+
+    def verified(evidence: FactEvidence, role: Role | None = None) -> bool:
+        matches = messages[evidence.chat_id, evidence.message_id]
+        return (
+            len(matches) == 1
+            and (role is None or matches[0].role == role)
+            and bool(evidence.quote.strip())
+            and evidence.quote in matches[0].text
+        )
+
+    ids = Counter(fact.id for fact in input.facts)
+    facts = {
+        fact.id: fact for fact in input.facts
+        if ids[fact.id] == 1 and fact.subject == "self"
+        and all(
+            verified(item, Role.ASSISTANT if fact.asserted_by == AssertedBy.AI_SUGGESTION else Role.USER)
+            for item in fact.evidence
+        )
+    }
+    clinical = {
+        fact.id: fact for fact in facts.values()
+        if _note(fact) is None and fact.asserted_by != AssertedBy.AI_SUGGESTION
+    }
+    model_fields = [
+        field_id for field_id in form.target_fields
+        if field_id.split(".")[0] in SOAP_SUBJECTIVE
+    ]
+    content = defaultdict(list)
+    seen = set()
+    if clinical and model_fields:
+        result = llm.complete(
+            "summarization", SummaryPromptInput(fields=model_fields, facts=list(clinical.values())),
+            SummarySelections, settings=settings, replay=replay, record=record,
+            synthetic=synthetic, budget=budget, max_input_tokens=max_input_tokens,
+            max_output_tokens=max_output_tokens,
+        )
+        for selection in result.selections:
+            field_id = selection.field_id
+            fact = clinical.get(selection.fact_id)
+            section = field_id.split(".")[0]
+            if (
+                field_id not in model_fields or fact is None or selection.evidence not in fact.evidence
+                or (section == CHIEF and (
+                    fact.negated or fact.asserted_by != AssertedBy.PATIENT
+                    or fact.category not in {FactCategory.SYMPTOM, FactCategory.CONDITION}
+                ))
+                or (section == ROS and fact.category != FactCategory.SYMPTOM)
+            ):
+                continue
+            key = (field_id, fact.id, selection.evidence.quote)
+            if key in seen or (section == CHIEF and content[field_id]):
+                continue
+            seen.add(key)
+            if section == CHIEF:
+                statement = CitedStatement(text=selection.evidence.quote, fact_ids=[fact.id])
+            else:
+                label = (
+                    "Patient recalls a clinician saying"
+                    if fact.asserted_by == AssertedBy.CLINICIAN_REPORTED else "Patient reports"
+                )
+                statement = _statement(fact, selection.evidence, label)
+            content[field_id].append(statement)
+
+    for fact in facts.values():
+        note = _note(fact)
+        if note and NOTES + note in form.target_fields:
+            content[NOTES + note].append(_statement(fact, fact.evidence[0], NOTE_LABELS[note]))
+
+    contradictions = []
+    seen_pairs = set()
+    for left, right in input.contradictions:
+        pair = frozenset((left, right))
+        if len(pair) != 2 or pair in seen_pairs or not pair <= facts.keys():
+            continue
+        first, second = facts[left], facts[right]
+        note = _note(first)
+        if (
+            first.category != second.category or first.asserted_by != second.asserted_by
+            or (left not in clinical and note != READINGS)
+        ):
+            continue
+        seen_pairs.add(pair)
+        contradictions.append(CitedStatement(
+            text=(
+                f'{NOTE_LABELS[note] if note else "Differing reports"}: '
+                f'“{first.evidence[0].quote}” and “{second.evidence[0].quote}”'
+            ),
+            fact_ids=[left, right],
+        ))
+
+    provenance = []
+    for chat_id, timestamps in chats.items():
+        dated = [timestamp for timestamp in timestamps if timestamp is not None]
+        provenance.append(ChatProvenance(
+            chat_id=chat_id, first_message_at=min(dated, default=None),
+            last_message_at=max(dated, default=None),
+        ))
+
+    return IntakeOutput(
+        summary=Summary(
+            fields=[
+                ClinicianSlot(field_id=field_id, content=None)
+                if field_id not in form.target_fields or field_id.split(".")[0].lower() in SOAP_CLINICIAN
+                else SummaryField(field_id=field_id, content=content[field_id])
+                for field_id in form.leaf_fields
+            ],
+            contradictions=contradictions,
+            open_gaps=[
+                gap.model_copy(update={"current_evidence": [
+                    item for item in gap.current_evidence if verified(item, Role.USER)
+                ]})
+                for gap in input.open_gaps
+                if gap.field_id in form.target_fields
+                and gap.field_id.split(".")[0].lower() not in SOAP_CLINICIAN
+            ],
+            red_flags=[flag for flag in input.red_flags if verified(flag.evidence, Role.USER)],
+            provenance=provenance,
+        ),
+        timeline=_timeline([fact for fact in clinical.values() if fact.asserted_by == AssertedBy.PATIENT]),
+        facts=[FactSource(id=fact.id, evidence=fact.evidence) for fact in facts.values()],
+        patient_view=PatientView(
+            concerns=content[HPI] or [
+                statement for field_id in model_fields
+                if field_id.split(".")[0] == CHIEF for statement in content[field_id]
+            ],
+            questions_and_goals=content[NOTES + QUESTIONS],
+            patient_reported_measurements_and_results=content[NOTES + READINGS],
+            ai_suggestions_and_researched_conditions=content[NOTES + SUGGESTIONS],
+        ),
+    )

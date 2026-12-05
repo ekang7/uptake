@@ -1,0 +1,152 @@
+import re
+from datetime import UTC, datetime
+
+from app import llm
+from app.agents.summarizer import HPI, SummarizationInput, run_summarization
+from app.intake_form import IntakeForm, load_intake_form
+from app.models import ClinicalFact, FactEvidence, Gap, SourceMessage
+from app.outputs import IntakeOutput
+from app.outputs.render import render_json, render_pdf
+
+
+def observation(id, quote, *, category="symptom", subject="self", asserted_by="patient",
+                role="user", day=1, negated=False, attributes=None):
+    stamp = datetime(2026, 8, day, tzinfo=UTC)
+    message = SourceMessage(
+        id=id, chat_id="intake", source="pasted", chat_title="Synthetic intake",
+        role=role, timestamp=stamp, text=quote,
+    )
+    evidence = FactEvidence(chat_id=message.chat_id, message_id=id, quote=quote)
+    fact = ClinicalFact(
+        id=id, category=category, name="rash", subject=subject, asserted_by=asserted_by,
+        certainty="confirmed", negated=negated, attributes=attributes or {},
+        reported_at=stamp, evidence=[evidence],
+    )
+    return fact, message
+
+
+def test_cited_output_and_exports(monkeypatch):
+    chief_field = "chief_complaint.primary_dermatology_concern"
+    ros_field = "review_of_systems.pertinent_positives_and_negatives.systemic_symptoms"
+    facts, messages = map(list, zip(
+        observation("early", "My rash burns (4/10).", attributes={"severity_0_10": 4}),
+        observation("late", "My rash burns (7/10).", day=3, attributes={"severity_0_10": 7}),
+        observation("negative", "I have no fever.", negated=True),
+        observation("relative", "My sister has a rash.", subject="family:sister"),
+        observation("hypothetical", "Imagine I had a rash.", subject="hypothetical"),
+        observation("ai", "Possibly eczema.", category="condition", asserted_by="ai_suggestion",
+                    role="assistant"),
+        observation("assistant", "You mentioned a rash.", role="assistant"),
+        observation("reading", "My scale said 160 lb.", category="self_reported_measurement"),
+        observation("question", "What should I ask at the visit?", category="patient_question"),
+        observation("result", "They told me the test was normal.", category="reported_result"),
+        observation("ambiguous", "My neck itches."),
+    ))
+    invalid, message = observation("invalid", "The quote I supplied.")
+    facts.append(invalid)
+    messages.extend([message.model_copy(update={"text": "The actual quote."}), messages[-1]])
+    by_id = {fact.id: fact for fact in facts}
+    form = load_intake_form()
+
+    def synthetic_completion(agent, prompt, output_type, **kwargs):
+        assert agent == "summarization"
+        assert [fact.id for fact in prompt.facts] == ["early", "late", "negative"]
+        valid = [(chief_field, "early"), (HPI, "early"), (HPI, "late"), (ros_field, "negative")]
+        attacks = [(HPI, id) for id in ("relative", "hypothetical", "ai", "assistant", "reading",
+                                        "invalid", "ambiguous")]
+        attacks.extend((field_id, "early") for field_id in form.leaf_fields if field_id not in form.target_fields)
+        selections = [
+            {"field_id": field_id, "fact_id": id, "evidence": by_id[id].evidence[0]}
+            for field_id, id in valid + attacks
+        ]
+        selections += [
+            {"field_id": HPI, "fact_id": "early", "evidence": by_id["late"].evidence[0]},
+            {"field_id": HPI, "fact_id": "missing", "evidence": by_id["early"].evidence[0]},
+        ]
+        return output_type.model_validate({"selections": selections})
+
+    monkeypatch.setattr(llm, "complete", synthetic_completion)
+    output = run_summarization(SummarizationInput(
+        facts=facts, messages=messages,
+        open_gaps=[Gap(field_id=HPI, reason="vague", current_evidence=invalid.evidence)],
+        contradictions=[("early", "late"), ("late", "early"), ("early", "missing"), ("early", "ai")],
+    ))
+    fields = {field.field_id: field.content for field in output.summary.fields}
+    assert list(fields) == list(form.leaf_fields)
+    assert all(fields[field_id] is None for field_id in form.leaf_fields if field_id not in form.target_fields)
+    assert fields[chief_field][0].text == messages[0].text
+    assert fields[ros_field][0].fact_ids == ["negative"]
+    assert [item.fact_ids for item in fields[HPI]] == [["early"], ["late"]]
+    sources = {fact.id: fact.evidence for fact in output.facts}
+    transcript = {(message.chat_id, message.id): message.text for message in messages}
+    for sentence in fields[HPI]:
+        for fact_id in sentence.fact_ids:
+            for evidence in sources[fact_id]:
+                assert evidence.quote in sentence.text
+                assert evidence.quote in transcript[evidence.chat_id, evidence.message_id]
+    assert output.summary.contradictions[0].fact_ids == ["early", "late"]
+    assert len(output.summary.contradictions) == 1
+    assert output.summary.open_gaps[0].current_evidence == []
+    assert output.summary.provenance[0].last_message_at == messages[1].timestamp
+    assert [row.value for row in output.timeline] == ["Reported present", "Absent", "Reported present"]
+    assert [row.severity for row in output.timeline] == [4, None, 7]
+    view = output.patient_view
+    assert view.concerns == fields[HPI]
+    assert view.ai_suggestions_and_researched_conditions[0].text.startswith("AI-suggested condition")
+    assert view.questions_and_goals[0].text.startswith("Patient question or goal")
+    assert len(view.patient_reported_measurements_and_results) == 2
+    assert all(item.text.startswith("Patient-reported") for item in view.patient_reported_measurements_and_results)
+
+    assert IntakeOutput.model_validate_json(render_json(output)) == output
+    pdf = render_pdf(output)
+    assert pdf.startswith(b"%PDF-1.4")
+    assert b"My rash burns \\(4/10\\)." in pdf
+    assert b"Patient-reported measurement or result" in pdf
+    assert b"Conversations used" in pdf
+    assert b"Symptom timeline" in pdf
+    xref = int(re.search(rb"startxref\n(\d+)", pdf)[1])
+    assert pdf[xref:].startswith(b"xref\n")
+    offsets = re.findall(rb"(\d{10}) 00000 n", pdf[xref:])
+    assert len(offsets) >= 7
+    for index, offset in enumerate(offsets, start=1):
+        assert pdf[int(offset):].startswith(f"{index} 0 obj\n".encode())
+
+
+def test_empty_input_and_implicit_clinician_sections(monkeypatch):
+    def no_completion(*args, **kwargs):
+        raise AssertionError("Empty intake should render offline")
+
+    monkeypatch.setattr(llm, "complete", no_completion)
+    form = IntakeForm(name="test", clinician_only=[], sections={
+        "objective": {"findings": "str"}, "assessment": "str", "plan": "str",
+    })
+    output = run_summarization(SummarizationInput(facts=[], messages=[]), form=form)
+    assert [field.content for field in output.summary.fields] == [None, None, None]
+    assert not output.timeline
+
+
+def test_replay_uses_typed_selections_and_real_prompt(tmp_path, monkeypatch):
+    from app.agents.summarizer import SummaryPromptInput, SummarySelections
+
+    fact, message = observation("early", "My rash burns.")
+    form = IntakeForm(name="test", clinician_only=[], sections={
+        "subjective": {"presenting_concern": {"history_of_present_illness": "str"}},
+    })
+    request = SummaryPromptInput(fields=[HPI], facts=[fact])
+    prompt = (llm.ROOT / "prompts" / "summarizer.md").read_text(encoding="utf-8")
+    key = llm._hash(llm._json([
+        "summarization", llm._hash(prompt), llm._hash(llm._json(request.model_dump(mode="json"))),
+        SummarySelections.model_json_schema(),
+    ]))
+    (tmp_path / f"{key}.json").write_text(llm._json({
+        "model": "synthetic",
+        "output": {"selections": [
+            {"field_id": HPI, "fact_id": fact.id, "evidence": fact.evidence[0].model_dump()},
+        ]},
+    }), encoding="utf-8")
+    monkeypatch.setattr(llm, "write_run_metadata", lambda *args: None)
+    output = run_summarization(
+        SummarizationInput(facts=[fact], messages=[message]), replay=tmp_path, form=form,
+    )
+    assert output.patient_view.concerns[0].fact_ids == [fact.id]
+    assert message.text in output.patient_view.concerns[0].text
