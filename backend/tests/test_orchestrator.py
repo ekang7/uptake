@@ -226,7 +226,7 @@ def test_round_and_total_caps(monkeypatch, stubs, cap, asked, rounds):
         assert state.state == "QUESTIONING"
         batch = state.batches[-1]
         assert batch[0].text == f"Top priority {i}?"
-        assert len({q.target_field_ids[0] for q in batch}) == len(batch) <= 5
+        assert len({q.target_field_ids[0] for q in batch}) == len(batch) == min(5, cap - 5 * (i - 1))
         state = stubs.submit(state, flow.AnswerBatch(round=i, answers=[
             {"question_id": q.id, "value": "Some answer"} for q in reversed(batch)
         ]))

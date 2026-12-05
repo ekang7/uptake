@@ -81,9 +81,14 @@ def context_question():
     )
 
 
+def indexed_context(**changes):
+    return context_question() | {"evidence_snippets": [{"patient_id": "p0", "passage_id": "w0"}], "sources": []} | changes
+
+
 @pytest.mark.parametrize("invalid", [False, True])
+@pytest.mark.parametrize("legacy_prompt", ["question_gen", "question_round"])
 def test_question_round_uses_offline_wrappers_and_scores_raw_records(
-    question_input, research_replay, tmp_path, monkeypatch, caplog, invalid,
+    question_input, research_replay, tmp_path, monkeypatch, caplog, invalid, legacy_prompt,
 ):
     records = [form_question(), context_question()]
     if invalid:
@@ -96,7 +101,9 @@ def test_question_round_uses_offline_wrappers_and_scores_raw_records(
     context = QuestionContext(gaps=[question_input.gaps[0]], facts=question_input.facts,
                               chief_complaint=question_input.chief_complaint, patient_excerpts={"m1": [QUOTE]},
                               fetched_pages={URL: PAGE}, clinical_terms=["Contact dermatitis"])
-    prompt = (llm.ROOT / "prompts/question_gen.md").read_text()
+    if legacy_prompt == "question_round":
+        context.fetched_pages = {URL: "A rash can blister where it touches an irritant."}
+    prompt = (llm.ROOT / "prompts" / f"{legacy_prompt}.md").read_text()
     input_hash = llm._hash(llm._json(context.model_dump(mode="json")))
     key = llm._replay_key("question_generation", llm._hash(prompt), input_hash, QuestionCandidates.model_json_schema())
     (tmp_path / f"{key}.json").write_text(json.dumps({"model": "synthetic", "output": {"questions": records}}))
@@ -120,6 +127,7 @@ def test_question_round_uses_offline_wrappers_and_scores_raw_records(
         "question_grounding_rate": 2 / len(records),
         "question_raw_count": len(records),
         "question_fixture_coverage": 1.0,
+        "question_round_limit_passed": not invalid,
         "question_acceptance_passed": not invalid,
     }
 
@@ -137,6 +145,7 @@ def test_terminal_only_round_does_not_complete_and_cannot_pass_metric(question_i
         "question_grounding_rate": 0.0,
         "question_raw_count": 0,
         "question_fixture_coverage": 0.0,
+        "question_round_limit_passed": True,
         "question_acceptance_passed": False,
     }
 
@@ -185,16 +194,19 @@ def test_rejects_unsafe_patient_language_without_reserving_the_gap(
 def test_context_cannot_reserve_open_gap_or_cite_unsupplied_excerpt(
     question_input, research_replay, monkeypatch
 ):
-    claims_gap = context_question()
+    claims_gap = indexed_context()
     claims_gap.update(id="claims-gap", target_field_ids=[ONSET])
-    unsupplied = context_question()
+    unsupplied = indexed_context()
     unsupplied.update(id="unsupplied")
-    unsupplied["evidence_snippets"][0][0]["quote"] = PRIVATE
-    records = [claims_gap, unsupplied, form_question(), context_question()]
+    unsupplied["evidence_snippets"][0]["patient_id"] = "unknown"
+    flat = indexed_context(id="flat", evidence_snippets=[
+        {"message_id": "m1", "quote": QUOTE}, {"source_url": URL, "quote": "can blister"},
+    ])
+    records = [claims_gap, unsupplied, flat, form_question(), indexed_context()]
     monkeypatch.setattr(llm, "complete", lambda agent, ctx, output, **kw: output(questions=records))
     result = run_question_generation(question_input, research_replay=research_replay)
     assert [question.id for question in result.questions] == ["form", "context"]
-    assert result.raw_count == 4 and result.rejected_count == 2
+    assert result.raw_count == 5 and result.rejected_count == 3
 
 
 def test_open_gap_can_be_answered_without_research(question_input, monkeypatch):
@@ -219,9 +231,9 @@ def test_open_gap_can_be_answered_without_research(question_input, monkeypatch):
 
 def test_question_tool_schema_guides_provider_and_preserves_raw_replay(question_input, monkeypatch, tmp_path):
     (tmp_path / "prompts").mkdir()
-    for name in ("question_gen", "question_round"):
+    for name in ("question_gen", "question_round", "question_citations"):
         (tmp_path / "prompts" / f"{name}.md").write_bytes((llm.ROOT / "prompts" / f"{name}.md").read_bytes())
-    prompt = (tmp_path / "prompts/question_round.md").read_text()
+    prompt = (tmp_path / "prompts/question_citations.md").read_text()
     monkeypatch.setattr(llm, "ROOT", tmp_path)
     question_input.research_topic = None
     settings = Settings(_env_file=None, anthropic_api_key="fake-key", question_generation_model="test-model")
@@ -244,18 +256,14 @@ def test_question_tool_schema_guides_provider_and_preserves_raw_replay(question_
     assert "strict" not in tool
     schema = tool["input_schema"]
     assert schema["properties"]["questions"]["maxItems"] == 5
-    assert schema["properties"]["questions"]["items"] == {"$ref": "#/$defs/FollowUpQuestion"}
+    assert schema["properties"]["questions"]["items"] == {"$ref": "#/$defs/IndexedQuestion"}
     definitions = schema["$defs"]
-    question = definitions["FollowUpQuestion"]
+    question = definitions["IndexedQuestion"]
     assert {"answer_type", "target_field_ids", "clinical_rationale", "evidence_snippets"} <= set(question["required"])
     assert set(definitions["QuestionKind"]["enum"]) == {"form_filling", "context_enriching"}
     assert "yes_no" in definitions["AnswerType"]["enum"]
-    assert question["properties"]["evidence_snippets"]["items"]["prefixItems"] == [
-        {"$ref": "#/$defs/PatientTranscriptSnippet"},
-        {"$ref": "#/$defs/ExternalSourceSnippet"},
-    ]
-    assert set(definitions["PatientTranscriptSnippet"]["required"]) == {"quote", "message_id"}
-    assert set(definitions["ExternalSourceSnippet"]["required"]) == {"quote", "source_url"}
+    assert question["properties"]["evidence_snippets"]["items"] == {"$ref": "#/$defs/CitationPair"}
+    assert definitions["CitationPair"]["required"] == ["patient_id", "passage_id"]
 
     assert [item.id for item in result.questions] == ["form"]
     assert result.raw_count == 3 and result.rejected_count == 2
@@ -279,19 +287,22 @@ def test_new_round_offers_bounded_literals_and_validates_the_pair(question_input
     )
 
     def complete(agent, context, output, **options):
-        assert options["prompt_name"] == "question_round"
-        excerpts = context.fetched_pages[URL].splitlines()
+        assert options["prompt_name"] == "question_citations"
+        assert {page.source_url.unicode_string() for page in context.fetched_pages.values()} == {URL}
+        excerpts = [page.quote for page in context.fetched_pages.values()]
         assert excerpts[0] == headline
         assert len(excerpts) == 12 and all(excerpt in research_replay.pages[URL] for excerpt in excerpts)
         assert "Read more about rash history." in excerpts
         assert "A rash can also have gaps" in excerpts
         assert all("<a" not in excerpt and "gaps & changes" not in excerpt for excerpt in excerpts)
         assert all("outside excerpts" not in excerpt for excerpt in excerpts)
-        return output(questions=[form_question(), context_question()])
+        return output(questions=[form_question(), indexed_context()])
 
     monkeypatch.setattr(llm, "complete", complete)
     result = run_question_generation(question_input, research_replay=research_replay)
     assert len(result.questions) == result.raw_count == 2
+    pair, = result.questions[1].evidence_snippets
+    assert (pair[0].message_id, pair[0].quote, str(pair[1].source_url), pair[1].quote) == ("m1", QUOTE, URL, headline)
 
 
 def test_oversized_round_counts_every_raw_record(question_input, monkeypatch):
@@ -305,7 +316,7 @@ def test_oversized_round_counts_every_raw_record(question_input, monkeypatch):
     assert not score_questions({"sample": result})["question_acceptance_passed"]
 
 
-def test_oversized_valid_round_retains_five_by_priority(question_input, monkeypatch):
+def test_oversized_valid_round_scores_grounding_and_capacity_independently(question_input, monkeypatch):
     question_input.research_topic = None
     keys = [f"subjective.gap{i}" for i in range(6)]
     question_input.gaps = [Gap(field_id=key, current_evidence=[], reason="missing") for key in keys]
@@ -313,9 +324,11 @@ def test_oversized_valid_round_retains_five_by_priority(question_input, monkeypa
                   for i, key in enumerate(keys)]
     monkeypatch.setattr(llm, "complete", lambda agent, ctx, output, **kw: output(questions=candidates))
     result = run_question_generation(question_input)
-    assert [q.id for q in result.questions] == keys[1:]
-    assert result.raw_count == 6 and result.rejected_count == 1
-    assert not score_questions({"sample": result})["question_acceptance_passed"]
+    assert [q.id for q in result.questions] == keys
+    assert result.raw_count == 6 and result.rejected_count == 0
+    score = score_questions({"sample": result})
+    assert score["question_grounding_rate"] == 1 and score["question_raw_count"] == 6
+    assert not score["question_round_limit_passed"] and not score["question_acceptance_passed"]
 
 
 def test_medication_timing_is_neutral_and_duplicate_targets_are_counted(question_input, monkeypatch):
@@ -349,3 +362,11 @@ def test_clinical_terms_allow_exact_symptoms_and_keep_disease_names_blocked(ques
     result = run_question_generation(question_input, research_replay=research_replay)
     assert [q.id for q in result.questions] == ["symptom"]
     assert result.raw_count == 3 and result.rejected_count == 2
+
+
+def test_closed_round_without_quotable_page_skips_completion(question_input, research_replay, monkeypatch):
+    question_input.gaps = []
+    research_replay.pages[URL] = "<nav><p>This page only has a navigation menu.</p></nav>"
+    monkeypatch.setattr(llm, "complete", lambda *a, **kw: pytest.fail("No open question or usable passage"))
+    result = run_question_generation(question_input, research_replay=research_replay)
+    assert result.questions == [] and result.raw_count == 0

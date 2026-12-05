@@ -9,12 +9,13 @@ from pathlib import Path
 from typing import Any, Literal
 
 import httpx2 as httpx
-from pydantic import Field
+from pydantic import Field, ValidationError
 
 from .. import llm
 from ..config import Settings
 from ..models import (
-    AnswerStatus, ClinicalFact, Contract, FactCategory, FollowUpQuestion, Gap, Role, SourceMessage,
+    AnswerStatus, ClinicalFact, Contract, ExternalSourceSnippet, FactCategory, FollowUpQuestion, Gap,
+    PatientTranscriptSnippet, Role, SourceMessage,
 )
 from ..tools import clinical_tables, web_search
 from ..validators.grounding import validate_questions
@@ -82,8 +83,39 @@ class QuestionCandidates(Contract):
     questions: list[Any]
 
 
+class IndexedQuestionContext(QuestionContext):
+    patient_excerpts: dict[str, PatientTranscriptSnippet]
+    fetched_pages: dict[str, ExternalSourceSnippet]
+
+
+class CitationPair(Contract):
+    patient_id: str
+    passage_id: str
+
+
+class IndexedQuestion(FollowUpQuestion):
+    evidence_snippets: list[CitationPair]
+    sources: list[str] = Field(default_factory=list, max_length=0)
+
+
 class QuestionToolResult(Contract):
-    questions: list[FollowUpQuestion] = Field(max_length=ROUND_SIZE)
+    questions: list[IndexedQuestion] = Field(max_length=ROUND_SIZE)
+
+
+def _resolve_citations(raw: Any, context: IndexedQuestionContext) -> Any:
+    try:
+        question = IndexedQuestion.model_validate(raw)
+        pairs = [
+            [context.patient_excerpts[pair.patient_id], context.fetched_pages[pair.passage_id]]
+            for pair in question.evidence_snippets
+        ]
+    except (ValidationError, KeyError):
+        # Preserve the raw ID so malformed duplicates still invalidate each other.
+        return {"id": raw.get("id")} if isinstance(raw, dict) else raw
+    return question.model_dump(exclude={"evidence_snippets", "sources"}) | {
+        "evidence_snippets": pairs,
+        "sources": list(dict.fromkeys(source.source_url for _, source in pairs)),
+    }
 
 
 class QuestionRound(Contract):
@@ -221,17 +253,37 @@ def run_question_generation(
         gaps=gaps, facts=input.facts, chief_complaint=input.chief_complaint,
         patient_excerpts=excerpts, fetched_pages=pages, clinical_terms=terms,
     )
-    legacy = replay is not None and llm.has_replay_fixture("question_generation", context, QuestionCandidates, replay)
-    if not legacy:
+    prompt = None
+    if replay is None or not llm.has_replay_fixture("question_generation", context, QuestionCandidates, replay):
+        prompt = "question_round"
         context.fetched_pages = _page_excerpts(pages, input.research_topic or "")
         if not gaps and not context.fetched_pages:
             return QuestionRound(questions=[], raw_count=0)
+        if replay is None or not llm.has_replay_fixture(
+            "question_generation", context, QuestionCandidates, replay, prompt_name=prompt,
+        ):
+            prompt = "question_citations"
+            patient_options = [
+                PatientTranscriptSnippet(message_id=message_id, quote=quote)
+                for message_id, quotes in excerpts.items() for quote in quotes
+            ]
+            page_options = [
+                ExternalSourceSnippet(source_url=url, quote=line)
+                for url, passage in context.fetched_pages.items() for line in passage.splitlines() if line.strip()
+            ]
+            context = IndexedQuestionContext(
+                **context.model_dump(exclude={"patient_excerpts", "fetched_pages"}),
+                patient_excerpts={f"p{i}": item for i, item in enumerate(patient_options)},
+                fetched_pages={f"w{i}": item for i, item in enumerate(page_options)},
+            )
     candidates = llm.complete(
         "question_generation", context, QuestionCandidates, tool_schema=QuestionToolResult.model_json_schema(),
-        prompt_name=None if legacy else "question_round",
-        settings=settings, replay=replay, record=record, synthetic=synthetic, budget=budget,
+        prompt_name=prompt, settings=settings, replay=replay, record=record, synthetic=synthetic, budget=budget,
         max_input_tokens=max_input_tokens, max_output_tokens=max_output_tokens,
     )
+    records = candidates.questions
+    if isinstance(context, IndexedQuestionContext):
+        records = [_resolve_citations(record, context) for record in records]
     conditions = {
         _words(term) for term in [
             *terms, *(fact.name for fact in input.facts if fact.category == FactCategory.CONDITION),
@@ -240,11 +292,8 @@ def run_question_generation(
     blocked = [_UNSAFE_WORDING, *(re.escape(term) for term in sorted(conditions - _SYMPTOM_TERMS - {""}))]
     unsafe_patient_text = re.compile(r"\b(?:" + "|".join(blocked) + r")\b")
     questions, _ = validate_questions(
-        candidates.questions, open_gaps={gap.field_id for gap in gaps},
+        records, open_gaps={gap.field_id for gap in gaps},
         messages=excerpts, fetched_pages=pages, is_allowed_url=web_search.is_allowed_url,
         is_allowed_patient_text=lambda text: unsafe_patient_text.search(_words(text)) is None,
     )
-    if len(questions) > ROUND_SIZE:
-        logger.warning("Question round exceeds the limit by %d valid candidates", len(questions) - ROUND_SIZE)
-        questions = sorted(questions, key=lambda question: question.priority)[:ROUND_SIZE]
     return QuestionRound(questions=questions, raw_count=len(candidates.questions))
