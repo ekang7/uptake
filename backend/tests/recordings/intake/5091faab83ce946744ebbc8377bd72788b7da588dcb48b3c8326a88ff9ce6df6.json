@@ -1,0 +1,27 @@
+{
+  "model": "synthetic-fixture",
+  "output": {
+    "facts": [
+      {
+        "id": "candidate",
+        "category": "symptom",
+        "name": "Itch",
+        "attributes": {
+          "severity_0_10": 4
+        },
+        "negated": false,
+        "subject": "self",
+        "asserted_by": "patient",
+        "certainty": "confirmed",
+        "reported_at": null,
+        "evidence": [
+          {
+            "chat_id": "itch",
+            "message_id": "itch-message",
+            "quote": "The simulated itch reached 4 out of 10."
+          }
+        ]
+      }
+    ]
+  }
+}

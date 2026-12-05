@@ -1,17 +1,18 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { generateOutputs, reviewIntake, type IntakeOutput, type Review } from "./intake-api";
+import { generateOutputs, reviewIntake, type Escalated, type IntakeOutput, type Review } from "./intake-api";
 import { IntakeResults } from "./intake-results";
 
 export default function Home() {
   const [mode, setMode] = useState<"upload" | "paste">("upload");
   const [review, setReview] = useState<Review>();
   const [selected, setSelected] = useState<string[]>([]);
-  const [output, setOutput] = useState<IntakeOutput>();
+  const [output, setOutput] = useState<IntakeOutput | Escalated>();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const heading = useRef<HTMLHeadingElement>(null);
+  const escalated = output && "status" in output ? output : undefined;
   const step = output ? "results" : review ? "review" : "input";
 
   useEffect(() => {
@@ -58,15 +59,19 @@ export default function Home() {
         Uptake
       </header>
       <h1 ref={heading} tabIndex={-1} className="mb-5 text-3xl font-semibold tracking-tight sm:text-4xl">
-        {output ? "Pre-visit summary" : review ? "Choose conversations" : "Add conversations"}
+        {escalated ? "Urgent safety instruction" : output ? "Pre-visit summary" : review ? "Choose conversations" : "Add conversations"}
       </h1>
       {error && <p className="mb-4 font-medium text-red-800" role="alert">{error}</p>}
       <p className="mb-4 empty:mb-0" role="status">
         {busy && (review ? "Preparing your summary…" : "Checking conversation relevance…")}
       </p>
 
-      {output ? (
-        <IntakeResults output={output} titles={new Map(review?.conversations.map((chat) => [chat.chat_id, chat.chat_title]))} />
+      {escalated ? (
+        <div role="alert" className="workspace-panel border-red-800 font-semibold text-red-900">
+          {escalated.escalation.map((instruction) => <p key={instruction}>{instruction}</p>)}
+        </div>
+      ) : output && !("status" in output) && review ? (
+        <IntakeResults output={output} sessionId={review.session_id} titles={new Map(review.conversations.map((chat) => [chat.chat_id, chat.chat_title]))} />
       ) : review ? (
         <form onSubmit={generate} className="workspace-panel max-w-2xl">
           <fieldset disabled={busy}>
@@ -78,6 +83,7 @@ export default function Home() {
                 <input
                   type="checkbox"
                   className="mt-1 size-5 shrink-0 accent-teal-800"
+                  disabled={!chat.relevant}
                   checked={selected.includes(chat.chat_id)}
                   onChange={(event) => setSelected(event.target.checked
                     ? [...selected, chat.chat_id]

@@ -1,0 +1,16 @@
+{
+  "model": "synthetic-fixture",
+  "output": {
+    "selections": [
+      {
+        "field_id": "subjective.presenting_concern.history_of_present_illness",
+        "fact_id": "fact-0",
+        "evidence": {
+          "chat_id": "itch",
+          "message_id": "itch-message",
+          "quote": "The simulated itch reached 4 out of 10."
+        }
+      }
+    ]
+  }
+}

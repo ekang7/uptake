@@ -1,6 +1,8 @@
 """Explicit schema commands and session-scoped persistence."""
 
 import argparse
+from collections.abc import Callable
+from copy import deepcopy
 from pathlib import Path
 from threading import Lock
 
@@ -74,7 +76,7 @@ class Database:
     def __init__(self, settings: Settings | None = None):
         self.settings = settings
 
-    def create_session(self, patient_id: str, session_id: str) -> None:
+    def create_session(self, patient_id: str, session_id: str, *, review: list[dict] | None = None) -> None:
         with connect(self.settings) as conn:
             conn.execute(
                 "INSERT INTO uptake_codex.patients (id) VALUES (%s) ON CONFLICT DO NOTHING",
@@ -84,6 +86,48 @@ class Database:
                 "INSERT INTO uptake_codex.sessions (id, patient_id, state) VALUES (%s, %s, %s)",
                 (session_id, patient_id, SessionState.INGESTED),
             )
+
+            if review is not None:
+                conn.execute(
+                    "INSERT INTO uptake_codex.outputs (session_id, kind, data) VALUES (%s, 'review', %s)",
+                    (session_id, Jsonb(review)),
+                )
+
+    def intake_data(self, patient_id: str, session_id: str, kind: str) -> list[dict] | dict | None:
+        with connect(self.settings) as conn:
+            row = conn.execute(
+                """
+                SELECT data FROM uptake_codex.outputs JOIN uptake_codex.sessions
+                    ON session_id = sessions.id
+                WHERE session_id = %s AND patient_id = %s AND kind = %s
+                """,
+                (session_id, patient_id, kind),
+            ).fetchone()
+            return row[0] if row else None
+
+    def finish_intake(
+        self, patient_id: str, session_id: str, generate: Callable[[], tuple[SessionState, dict]],
+    ) -> dict | None:
+        with connect(self.settings) as conn:
+            owner = conn.execute(
+                "SELECT id FROM uptake_codex.sessions WHERE id = %s AND patient_id = %s FOR UPDATE",
+                (session_id, patient_id),
+            ).fetchone()
+            if owner is None:
+                return None
+            existing = conn.execute(
+                "SELECT data FROM uptake_codex.outputs WHERE session_id = %s AND kind = 'intake'",
+                (session_id,),
+            ).fetchone()
+            if existing:
+                return existing[0]
+            state, data = generate()
+            conn.execute(
+                "INSERT INTO uptake_codex.outputs (session_id, kind, data) VALUES (%s, 'intake', %s)",
+                (session_id, Jsonb(data)),
+            )
+            conn.execute("UPDATE uptake_codex.sessions SET state = %s WHERE id = %s", (state, session_id))
+            return data
 
     def add_message(self, session_id: str, message: SourceMessage) -> None:
         with connect(self.settings) as conn:
@@ -150,13 +194,33 @@ class MemoryDatabase:
         self._messages: dict[str, dict[str, SourceMessage]] = {}
         self._facts: dict[str, dict[str, tuple[ClinicalFact, str | None]]] = {}
         self._lock = Lock()
+        self._intakes: dict[str, tuple[str, dict]] = {}
 
-    def create_session(self, patient_id: str, session_id: str) -> None:
+    def create_session(self, patient_id: str, session_id: str, *, review: list[dict] | None = None) -> None:
         with self._lock:
             if session_id in self._messages:
                 raise ValueError("Session already exists")
             self._messages[session_id] = {}
             self._facts[session_id] = {}
+
+            if review is not None:
+                self._intakes[session_id] = (patient_id, {"review": deepcopy(review)})
+
+    def intake_data(self, patient_id: str, session_id: str, kind: str) -> list[dict] | dict | None:
+        with self._lock:
+            owner, data = self._intakes.get(session_id, (None, {}))
+            return deepcopy(data.get(kind)) if patient_id == owner else None
+
+    def finish_intake(
+        self, patient_id: str, session_id: str, generate: Callable[[], tuple[SessionState, dict]],
+    ) -> dict | None:
+        with self._lock:
+            owner, data = self._intakes.get(session_id, (None, {}))
+            if patient_id != owner:
+                return None
+            if "intake" not in data:
+                _, data["intake"] = generate()
+            return deepcopy(data["intake"])
 
     def add_message(self, session_id: str, message: SourceMessage) -> None:
         with self._lock:

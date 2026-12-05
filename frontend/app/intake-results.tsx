@@ -1,4 +1,4 @@
-import type { FactEvidence, IntakeOutput, TimelineRow } from "./intake-api";
+import { exportUrl, type FactEvidence, type IntakeOutput, type TimelineRow } from "./intake-api";
 
 const sectionTitles: Record<string, string> = {
   chief_complaint: "Chief complaint",
@@ -88,7 +88,7 @@ function Timeline({ rows }: { rows: TimelineRow[] }) {
   );
 }
 
-export function IntakeResults({ output, titles }: { output: IntakeOutput; titles: Map<string, string> }) {
+export function IntakeResults({ output, sessionId, titles }: { output: IntakeOutput; sessionId: string; titles: Map<string, string> }) {
   const { summary, timeline, facts } = output;
   const evidence = new Map(facts.map((fact) => [fact.id, fact.evidence]));
   const sections = new Map<string, typeof summary.fields>();
@@ -110,20 +110,12 @@ export function IntakeResults({ output, titles }: { output: IntakeOutput; titles
     );
   }
 
-  function downloadJson() {
-    const url = URL.createObjectURL(new Blob([JSON.stringify(output, null, 2)], { type: "application/json" }));
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "uptake-summary.json";
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  }
-
   return (
     <div className="space-y-5 [overflow-wrap:anywhere]">
       <div className="flex flex-wrap gap-3 print:hidden">
         <button type="button" onClick={() => window.print()}>Print / Save as PDF</button>
-        <button type="button" onClick={downloadJson}>Download JSON</button>
+        <a className="self-center underline" href={exportUrl(sessionId, "pdf")} download>Download PDF</a>
+        <a className="self-center underline" href={exportUrl(sessionId, "json")} download>Download JSON</a>
       </div>
       <div className="workspace-panel space-y-5">
         {[...sections].map(([section, fields]) => (

@@ -47,9 +47,13 @@ def review_conversations(
     if classifier is None:
         classifier = LLMRelevanceClassifier(settings=settings, replay=replay, budget=budget)
     conversations: dict[ConversationId, list[SourceMessage]] = {}
-    for message in sorted(messages, key=lambda item: (item.timestamp is None, item.timestamp)):
+    for message in messages:
         identity = ConversationId(source=message.source, chat_id=message.chat_id)
         conversations.setdefault(identity, []).append(message)
+
+    for chat in conversations.values():
+        if all(message.timestamp is not None for message in chat):
+            chat.sort(key=lambda message: message.timestamp)
 
     return [
         ReviewedConversation(

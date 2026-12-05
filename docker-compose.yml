@@ -13,6 +13,8 @@ services:
 
   frontend:
     build: ./frontend
+    environment:
+      UPTAKE_BACKEND_ORIGIN: http://backend:8000
     ports:
       - "127.0.0.1:3000:3000"
     volumes:

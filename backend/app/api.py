@@ -1,8 +1,220 @@
-from fastapi import FastAPI
+from datetime import date as CalendarDate
+from datetime import datetime
+from hashlib import sha256
+from pathlib import Path
+from secrets import token_urlsafe
+from typing import Annotated, Literal
+from uuid import uuid4
 
-app = FastAPI(title="Uptake")
+import psycopg
+from fastapi import Cookie, Depends, FastAPI, HTTPException, Request, Response
+from fastapi.responses import JSONResponse
+from pydantic import Field, TypeAdapter
+from starlette.concurrency import run_in_threadpool
+
+from .agents.completeness import CompletenessInput, run_completeness
+from .agents.summarizer import SummarizationInput, run_summarization
+from .config import Settings
+from .db import Database, MemoryDatabase
+from .ingest.chatgpt import parse_chatgpt
+from .ingest.claude import parse_claude
+from .ingest.paste import parse_pasted
+from .llm import CompletionError
+from .models import ChatId, Contract, NonBlank, SafetyFlag, SessionState
+from .outputs import IntakeOutput
+from .outputs.render import render_json, render_pdf
+from .pipeline import ReviewedConversation, process_selection, review_conversations
+
+INTAKE_PATH = "/api/intake"
+MAX_UPLOAD = 8 * 1024 * 1024  # Also fits through Next's default proxy body limit.
+MAX_PASTE = 256 * 1024
+MAX_CONVERSATIONS = 100
+MAX_MESSAGES = 1000
+PRIVATE = {"Cache-Control": "no-store"}
+ReviewData = TypeAdapter(list[ReviewedConversation])
 
 
-@app.get("/health")
-def health() -> dict[str, str]:
-    return {"status": "ok"}
+class Paste(Contract):
+    text: NonBlank
+    date: CalendarDate | None = None
+
+
+class ConversationReview(Contract):
+    chat_id: ChatId
+    chat_title: str
+    relevant: bool
+
+
+class Review(Contract):
+    session_id: str
+    conversations: list[ConversationReview]
+
+
+class Selection(Contract):
+    chat_ids: list[ChatId] = Field(min_length=1, max_length=MAX_CONVERSATIONS)
+
+
+class Escalated(Contract):
+    status: Literal["escalated"] = "escalated"
+    escalation: list[str]
+    red_flags: list[SafetyFlag]
+
+
+class FinishedIntake(Contract):
+    selection: list[ChatId]
+    result: IntakeOutput | Escalated
+
+
+async def read_body(request: Request, limit: int) -> bytes:
+    data = bytearray()
+    async for chunk in request.stream():
+        if len(data) + len(chunk) > limit:
+            raise HTTPException(413, "Input exceeds the size limit.")
+        data.extend(chunk)
+    return bytes(data)
+
+
+def owner_key(token: str) -> str:
+    return sha256(token.encode()).hexdigest()
+
+
+def session_owner(uptake_owner: Annotated[str | None, Cookie()] = None) -> str:
+    if not uptake_owner:
+        raise HTTPException(404, "Intake session unavailable.")
+    return owner_key(uptake_owner)
+
+
+def create_app(
+    *,
+    settings: Settings | None = None,
+    test_repository: MemoryDatabase | None = None,
+    replay: Path | None = None,
+    screened_at: datetime | None = None,
+) -> FastAPI:
+    app = FastAPI(title="Uptake")
+
+    def repository() -> Database | MemoryDatabase:
+        if test_repository is not None:
+            return test_repository
+        config = settings if settings is not None else Settings()
+        if config.supabase_db_url is None:
+            raise HTTPException(503, "Intake is temporarily unavailable.")
+        return Database(config)
+
+    @app.exception_handler(CompletionError)
+    @app.exception_handler(psycopg.Error)
+    async def service_error(request: Request, error: Exception) -> JSONResponse:
+        return JSONResponse({"detail": "Intake is temporarily unavailable."}, status_code=503, headers=PRIVATE)
+
+    @app.get("/health")
+    def health() -> dict[str, str]:
+        return {"status": "ok"}
+
+    @app.post(INTAKE_PATH, status_code=201, response_model=Review)
+    async def intake(request: Request, response: Response) -> Review:
+        repo = repository()
+        content_type = request.headers.get("content-type", "").split(";", 1)[0]
+        try:
+            if content_type == "application/json":
+                pasted = Paste.model_validate_json(await read_body(request, MAX_PASTE))
+                messages = parse_pasted(pasted.text, pasted.date)
+            elif content_type == "application/octet-stream":
+                data = await read_body(request, MAX_UPLOAD)
+                parser = parse_chatgpt if data.startswith(b"PK") else parse_claude
+                messages = await run_in_threadpool(parser, data)
+            else:
+                raise HTTPException(415, "Unsupported input format.")
+        except ValueError:
+            raise HTTPException(400, "Invalid conversation input.") from None
+
+        if not messages:
+            raise HTTPException(400, "No conversations were found.")
+        if (len(messages) > MAX_MESSAGES or len({message.chat_id for message in messages}) > MAX_CONVERSATIONS
+                or sum(len(message.text.encode("utf-8", errors="replace")) for message in messages) > MAX_PASTE):
+            raise HTTPException(413, "Input exceeds the size limit.")
+
+        chats = await run_in_threadpool(review_conversations, messages, settings=settings, replay=replay)
+        session_id = uuid4().hex
+        token = token_urlsafe(32)
+        await run_in_threadpool(repo.create_session, owner_key(token), session_id,
+                                review=ReviewData.dump_python(chats, mode="json"))
+        response.set_cookie("uptake_owner", token, path=f"{INTAKE_PATH}/{session_id}",
+                            httponly=True, samesite="strict", secure=request.url.scheme == "https")
+        response.headers.update(PRIVATE)
+        return Review(session_id=session_id, conversations=[
+            ConversationReview(chat_id=chat.identity.chat_id, chat_title=chat.title, relevant=chat.relevant)
+            for chat in chats
+        ])
+
+    @app.post(f"{INTAKE_PATH}/{{session_id}}/outputs", response_model=IntakeOutput | Escalated)
+    async def outputs(
+        session_id: str, request: Request, response: Response, owner: Annotated[str, Depends(session_owner)],
+    ) -> IntakeOutput | Escalated:
+        if request.headers.get("content-type", "").split(";", 1)[0] != "application/json":
+            raise HTTPException(415, "Unsupported input format.")
+        try:
+            selection = Selection.model_validate_json(await read_body(request, 32 * 1024))
+        except ValueError:
+            raise HTTPException(400, "Invalid conversation selection.") from None
+
+        response.headers.update(PRIVATE)
+        return await run_in_threadpool(generate_outputs, repository(), owner, session_id, selection)
+
+    def generate_outputs(
+        repo: Database | MemoryDatabase, owner: str, session_id: str, selection: Selection,
+    ) -> IntakeOutput | Escalated:
+        raw_review = repo.intake_data(owner, session_id, "review")
+        if raw_review is None:
+            raise HTTPException(404, "Intake session unavailable.")
+        chats = ReviewData.validate_python(raw_review)
+        relevant = {chat.identity.chat_id: chat.identity for chat in chats if chat.relevant}
+        chat_ids = sorted(set(selection.chat_ids))
+        if not set(chat_ids) <= relevant.keys() or len(chat_ids) != len(selection.chat_ids):
+            raise HTTPException(400, "Invalid conversation selection.")
+
+        def generate() -> tuple[SessionState, dict]:
+            processed = process_selection(chats, [relevant[ident] for ident in chat_ids],
+                                          settings=settings, replay=replay, screened_at=screened_at)
+            if processed.state == SessionState.ESCALATED:
+                result = Escalated(escalation=processed.escalation, red_flags=processed.safety.flags)
+                state = SessionState.ESCALATED
+            else:
+                reconciled = processed.reconciliation
+                assert reconciled is not None
+                gaps = run_completeness(CompletenessInput(
+                    facts=reconciled.facts, contradictions=reconciled.contradictions, transcript=processed.messages,
+                ), settings=settings, replay=replay)
+                result = run_summarization(SummarizationInput(
+                    facts=reconciled.facts, messages=processed.messages, contradictions=reconciled.contradictions,
+                    open_gaps=gaps, red_flags=processed.safety.flags,
+                ), settings=settings, replay=replay)
+                state = SessionState.RENDERED
+            return state, FinishedIntake(selection=chat_ids, result=result).model_dump(mode="json")
+
+        saved = repo.finish_intake(owner, session_id, generate)
+        if saved is None:
+            raise HTTPException(404, "Intake session unavailable.")
+        finished = FinishedIntake.model_validate(saved)
+        if finished.selection != chat_ids:
+            raise HTTPException(409, "This intake already has a completed selection.")
+        return finished.result
+
+    @app.get(f"{INTAKE_PATH}/{{session_id}}/exports/{{format}}")
+    def export(
+        session_id: str, format: Literal["pdf", "json"], owner: Annotated[str, Depends(session_owner)],
+    ) -> Response:
+        saved = repository().intake_data(owner, session_id, "intake")
+        if saved is None:
+            raise HTTPException(404, "Intake export unavailable.")
+        result = FinishedIntake.model_validate(saved).result
+        if isinstance(result, Escalated):
+            raise HTTPException(404, "Intake export unavailable.")
+        data = render_pdf(result) if format == "pdf" else render_json(result)
+        return Response(data, media_type=f"application/{format}", headers={
+            **PRIVATE, "Content-Disposition": f'attachment; filename="uptake-summary.{format}"',
+        })
+
+    return app
+
+
+app = create_app()

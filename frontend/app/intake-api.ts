@@ -39,6 +39,12 @@ export type IntakeOutput = {
   facts: { id: string; evidence: FactEvidence[] }[];
 };
 
+export type Escalated = { status: "escalated"; escalation: string[] };
+
+export function exportUrl(sessionId: string, format: "pdf" | "json") {
+  return `/api/intake/${encodeURIComponent(sessionId)}/exports/${format}`;
+}
+
 export type Review = {
   session_id: string;
   conversations: { chat_id: string; chat_title: string; relevant: boolean }[];
@@ -51,11 +57,21 @@ async function post<T>(path: string, options: RequestInit): Promise<T> {
 }
 
 export function reviewIntake(input: FormData) {
-  return post<Review>("/api/intake", { body: input });
+  const file = input.get("file");
+  if (file instanceof File) {
+    return post<Review>("/api/intake", {
+      headers: { "Content-Type": "application/octet-stream" },
+      body: file,
+    });
+  }
+  return post<Review>("/api/intake", {
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ text: input.get("text"), date: input.get("date") || null }),
+  });
 }
 
 export function generateOutputs(sessionId: string, chatIds: string[]) {
-  return post<IntakeOutput>(`/api/intake/${encodeURIComponent(sessionId)}/outputs`, {
+  return post<IntakeOutput | Escalated>(`/api/intake/${encodeURIComponent(sessionId)}/outputs`, {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ chat_ids: chatIds }),
   });

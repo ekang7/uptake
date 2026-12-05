@@ -1,0 +1,24 @@
+[
+  {
+    "uuid": "itch",
+    "name": "Simulated itch",
+    "chat_messages": [
+      {"uuid": "check-in", "sender": "assistant", "text": "What have you noticed?"},
+      {"uuid": "itch-message", "sender": "human", "created_at": "2026-01-02T00:00:00Z", "text": "The simulated itch reached 4 out of 10."}
+    ]
+  },
+  {
+    "uuid": "urgent",
+    "name": "Simulated urgent chat",
+    "chat_messages": [
+      {"uuid": "urgent-message", "sender": "human", "created_at": "2026-01-02T00:00:00Z", "text": "I have chest pain with exertion."}
+    ]
+  },
+  {
+    "uuid": "recipe",
+    "name": "Sample recipe",
+    "chat_messages": [
+      {"uuid": "recipe-message", "sender": "human", "text": "Mix the flour and water."}
+    ]
+  }
+]
