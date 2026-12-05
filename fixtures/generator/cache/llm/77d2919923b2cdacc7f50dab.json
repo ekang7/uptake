@@ -1,0 +1,42 @@
+{
+ "model": "claude-sonnet-5-5",
+ "prompt": "You write one synthetic chat between a (fictional) patient and a consumer AI assistant. It is test data for software that extracts clinical facts, so what the patient says about health must be exactly what is planned.\n\nPatient: 58-year-old female. Date: 2026-11-18. Assistant: Claude. Topic: preparing notes for my skin appointment\n\nWrite exactly the turns below, in order. One turn is one user message and the assistant reply.\n\nTurn 1. starts organizing notes and says who sent them to the appointment\n  user message must contain verbatim: \"My family doctor referred me to the dermatologist.\"\n  user message must contain verbatim: \"My regular family doctor is my primary care provider.\"\nTurn 2. lists skin conditions they have never had\n  user message must contain verbatim: \"I have never had a rash anywhere on my body.\"\n  user message must contain verbatim: \"I have no itching or burning on my skin.\"\n  user message must contain verbatim: \"I have never had eczema.\"\nTurn 3. covers other skin history to bring up\n  user message must contain verbatim: \"I have never had acne or rosacea.\"\n  user message must contain verbatim: \"I have never seen a dermatologist before this.\"\n  user message must contain verbatim: \"I have never had psoriasis.\"\nTurn 4. notes skin spots and nails and mouth\n  user message must contain verbatim: \"I have not noticed any new or changing spots on my skin.\"\n  user message must contain verbatim: \"I have no nail changes.\"\n  user message must contain verbatim: \"I have no genital skin problems or sores.\"\nTurn 5. records sun and tanning risk\n  user message must contain verbatim: \"I have never had skin cancer and I do not use tanning beds.\"\nTurn 6. mentions exposures and general symptoms\n  user message must contain verbatim: \"I have not had any contact with anyone with a skin infection.\"\n  user message must contain verbatim: \"I have had no fever or tiredness lately.\"\n  user message must contain verbatim: \"I have no joint pain, swelling or other autoimmune symptoms.\"\nTurn 7. adds family history and medication reactions\n  user message must contain verbatim: \"No one in my family has had a skin condition like psoriasis or eczema.\"\n  user message must contain verbatim: \"I have had no skin reaction to any medicine.\"\n  user message must contain verbatim: \"I want to know how long the hair loss will last.\"\n\nRules:\n- Copy every \"must contain verbatim\" sentence character for character into the message named, once.\n- User messages are casual, 1-4 sentences. Beyond the required sentences, state no other health fact about anyone (no extra symptoms, timing, medicines, history or measurements); add only greetings, questions about general information, and reactions.\n- Assistant replies are under 120 words. They give general information and do not suggest any condition by name unless a required sentence does.\n- No real people, clinics or phone numbers.\n- title: a short chat title.\n",
+ "output": {
+  "title": "Preparing notes for my dermatology appointment",
+  "turns": [
+   {
+    "user": "Hi Claude, I'm getting my notes ready for a skin appointment. My family doctor referred me to the dermatologist. My regular family doctor is my primary care provider.",
+    "assistant": "Hello! Good idea to prepare ahead. Note the referral source, which you've done, and bring any referral paperwork. It also helps to write down your questions, a list of your current medicines, and your insurance details so check-in goes smoothly."
+   },
+   {
+    "user": "Thanks! I have never had a rash anywhere on my body. I have no itching or burning on my skin. I have never had eczema.",
+    "assistant": "That's helpful to record. Writing down what you have not experienced is just as useful as what you have, since it gives the dermatologist a clear picture. Keep these in a short list at the top of your notes so they're easy to share."
+   },
+   {
+    "user": "Okay, next part. I have never had acne or rosacea. I have never seen a dermatologist before this. I have never had psoriasis.",
+    "assistant": "Good to note. Since this is your first dermatology visit, you might arrive a little early for forms, and ask the office what to expect. It's fine to ask the doctor to explain terms or steps as you go."
+   },
+   {
+    "user": "Got it. I have not noticed any new or changing spots on my skin. I have no nail changes. I have no genital skin problems or sores.",
+    "assistant": "Thanks for sharing those details. Add them to your notes as they are. Some offices do a full skin check, so you may be asked to change into a gown. You can ask the staff beforehand how the exam works and what to wear."
+   },
+   {
+    "user": "Sun stuff now. I have never had skin cancer and I do not use tanning beds.",
+    "assistant": "Noted. For your list, you could also jot down questions about sun protection in general, such as sunscreen choices and how often to reapply. Dermatologists are usually happy to talk through everyday skin care habits."
+   },
+   {
+    "user": "A few more things. I have not had any contact with anyone with a skin infection. I have had no fever or tiredness lately. I have no joint pain, swelling or other autoimmune symptoms.",
+    "assistant": "Thank you, that makes your notes more complete. Keep them organized under headings like referral, skin history, exposures, and general health. A tidy page helps the visit stay focused and saves time for your questions."
+   },
+   {
+    "user": "Last bit. No one in my family has had a skin condition like psoriasis or eczema. I have had no skin reaction to any medicine. I want to know how long the hair loss will last.",
+    "assistant": "Great, that's a thorough set of notes. Put your hair loss question at the top of your list so it gets covered. The dermatologist can explain what they find and what to expect, so write down their answers during the visit. Good luck with your appointment!"
+   }
+  ]
+ },
+ "latency_s": 9.4,
+ "input_tokens": 1408,
+ "output_tokens": 919,
+ "cache_creation_input_tokens": 0,
+ "cache_read_input_tokens": 0
+}

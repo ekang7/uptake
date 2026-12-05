@@ -122,101 +122,277 @@
    "field_ids": [
     "patient_notes.patient_questions_and_goals"
    ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "d558021d-a670-58da-89b4-6119b7565269",
+   "message_id": "a3fb5ebb-941b-5436-a294-f680c662852b",
+   "quote": "I am booking this skin appointment myself without a referral.",
+   "category": "social_history",
+   "name": "self-referred",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "patient_information.patient_details.referring_provider"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "d558021d-a670-58da-89b4-6119b7565269",
+   "message_id": "a3fb5ebb-941b-5436-a294-f680c662852b",
+   "quote": "My regular family doctor has not seen me for the redness.",
+   "category": "social_history",
+   "name": "regular family doctor",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "patient_information.patient_details.primary_care_provider"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "d558021d-a670-58da-89b4-6119b7565269",
+   "message_id": "d88e975e-4fbd-5d03-9f87-6951d5fb55dd",
+   "quote": "I have never seen a dermatologist before.",
+   "category": "procedure",
+   "name": "never seen a dermatologist",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.treatment_and_background.past_dermatologic_history"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "d558021d-a670-58da-89b4-6119b7565269",
+   "message_id": "d88e975e-4fbd-5d03-9f87-6951d5fb55dd",
+   "quote": "I have no eczema.",
+   "category": "condition",
+   "name": "eczema",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.condition_specific_history.eczema_atopic_dermatitis_history"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "d558021d-a670-58da-89b4-6119b7565269",
+   "message_id": "d88e975e-4fbd-5d03-9f87-6951d5fb55dd",
+   "quote": "I have never had psoriasis.",
+   "category": "condition",
+   "name": "psoriasis",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.condition_specific_history.psoriasis_history"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "d558021d-a670-58da-89b4-6119b7565269",
+   "message_id": "6bcc0ba5-855c-55d4-9da9-2a3a79961b89",
+   "quote": "I have not noticed any rash on my body.",
+   "category": "symptom",
+   "name": "rash on my body",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.presenting_concern.rash_history"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "d558021d-a670-58da-89b4-6119b7565269",
+   "message_id": "6bcc0ba5-855c-55d4-9da9-2a3a79961b89",
+   "quote": "I have no new or changing moles or sores that will not heal.",
+   "category": "symptom",
+   "name": "new or changing moles or sores",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.presenting_concern.skin_lesion_history",
+    "review_of_systems.pertinent_positives_and_negatives.new_changing_bleeding_painful_nonhealing_lesion"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "d558021d-a670-58da-89b4-6119b7565269",
+   "message_id": "6bcc0ba5-855c-55d4-9da9-2a3a79961b89",
+   "quote": "I have no nail changes.",
+   "category": "symptom",
+   "name": "nail changes",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.condition_specific_history.nail_symptoms"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "d558021d-a670-58da-89b4-6119b7565269",
+   "message_id": "6bcc0ba5-855c-55d4-9da9-2a3a79961b89",
+   "quote": "I have no mouth sores or genital skin problems.",
+   "category": "symptom",
+   "name": "mouth sores or genital skin problems",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.condition_specific_history.mucosal_genital_skin_symptoms"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "d558021d-a670-58da-89b4-6119b7565269",
+   "message_id": "6bcc0ba5-855c-55d4-9da9-2a3a79961b89",
+   "quote": "My scalp and hair are normal.",
+   "category": "symptom",
+   "name": "scalp and hair normal",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.condition_specific_history.hair_and_scalp_symptoms"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "d558021d-a670-58da-89b4-6119b7565269",
+   "message_id": "9d92c5c3-3a0a-5f3a-84b0-cca7bd1c84af",
+   "quote": "I have not had any contact with anyone with a skin infection.",
+   "category": "exposure",
+   "name": "contact with skin infection",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.exposures_and_risk.infectious_exposure_history"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "d558021d-a670-58da-89b4-6119b7565269",
+   "message_id": "9d92c5c3-3a0a-5f3a-84b0-cca7bd1c84af",
+   "quote": "I have no fever or unexplained weight loss.",
+   "category": "symptom",
+   "name": "fever or weight loss",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "review_of_systems.pertinent_positives_and_negatives.systemic_symptoms"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "d558021d-a670-58da-89b4-6119b7565269",
+   "message_id": "9d92c5c3-3a0a-5f3a-84b0-cca7bd1c84af",
+   "quote": "I have no joint pain or other autoimmune symptoms.",
+   "category": "symptom",
+   "name": "joint pain or autoimmune symptoms",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.exposures_and_risk.autoimmune_systemic_symptoms"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "d558021d-a670-58da-89b4-6119b7565269",
+   "message_id": "71a9af72-d00a-5073-944f-43dc2ac21486",
+   "quote": "I have never used a tanning bed and I have never had skin cancer.",
+   "category": "exposure",
+   "name": "tanning bed use",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.exposures_and_risk.sun_exposure_and_skin_cancer_risk",
+    "review_of_systems.pertinent_positives_and_negatives.sun_tanning_skin_cancer_immunosuppression"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "d558021d-a670-58da-89b4-6119b7565269",
+   "message_id": "71a9af72-d00a-5073-944f-43dc2ac21486",
+   "quote": "I do not take any medicine that suppresses my immune system.",
+   "category": "medication",
+   "name": "immune suppressing medicine",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "review_of_systems.pertinent_positives_and_negatives.sun_tanning_skin_cancer_immunosuppression"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "d558021d-a670-58da-89b4-6119b7565269",
+   "message_id": "fe72f3b0-f027-5637-a73e-482baa0e852b",
+   "quote": "The glycolic acid toner is the only thing I have tried on my face and it made the stinging worse.",
+   "category": "medication",
+   "name": "glycolic acid toner only thing tried",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.treatment_and_background.treatment_history_and_response"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "d558021d-a670-58da-89b4-6119b7565269",
+   "message_id": "fe72f3b0-f027-5637-a73e-482baa0e852b",
+   "quote": "My mother has no skin conditions.",
+   "category": "family_history",
+   "name": "mother no skin conditions",
+   "subject": "family:mother",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.treatment_and_background.family_history"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "d558021d-a670-58da-89b4-6119b7565269",
+   "message_id": "fe72f3b0-f027-5637-a73e-482baa0e852b",
+   "quote": "I work as an elementary school teacher and I do not smoke.",
+   "category": "social_history",
+   "name": "elementary school teacher, does not smoke",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.treatment_and_background.social_occupational_history"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "d558021d-a670-58da-89b4-6119b7565269",
+   "message_id": "fe72f3b0-f027-5637-a73e-482baa0e852b",
+   "quote": "My sleep is fine but I feel self-conscious about the redness.",
+   "category": "symptom",
+   "name": "sleep fine, self-conscious about redness",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "review_of_systems.pertinent_positives_and_negatives.psychosocial_sleep_pain_functional_impact"
+   ]
   }
  ],
  "expected_gaps": [
-  {
-   "field_id": "patient_information.patient_details.name",
-   "reason": "missing"
-  },
-  {
-   "field_id": "patient_information.patient_details.dob",
-   "reason": "missing"
-  },
-  {
-   "field_id": "patient_information.patient_details.age_sex",
-   "reason": "missing"
-  },
-  {
-   "field_id": "patient_information.patient_details.primary_care_provider",
-   "reason": "missing"
-  },
-  {
-   "field_id": "patient_information.patient_details.referring_provider",
-   "reason": "missing"
-  },
-  {
-   "field_id": "subjective.presenting_concern.skin_lesion_history",
-   "reason": "missing"
-  },
-  {
-   "field_id": "subjective.presenting_concern.rash_history",
-   "reason": "missing"
-  },
-  {
-   "field_id": "subjective.condition_specific_history.eczema_atopic_dermatitis_history",
-   "reason": "missing"
-  },
-  {
-   "field_id": "subjective.condition_specific_history.psoriasis_history",
-   "reason": "missing"
-  },
-  {
-   "field_id": "subjective.condition_specific_history.hair_and_scalp_symptoms",
-   "reason": "missing"
-  },
-  {
-   "field_id": "subjective.condition_specific_history.nail_symptoms",
-   "reason": "missing"
-  },
-  {
-   "field_id": "subjective.condition_specific_history.mucosal_genital_skin_symptoms",
-   "reason": "missing"
-  },
-  {
-   "field_id": "subjective.exposures_and_risk.sun_exposure_and_skin_cancer_risk",
-   "reason": "missing"
-  },
-  {
-   "field_id": "subjective.exposures_and_risk.infectious_exposure_history",
-   "reason": "missing"
-  },
-  {
-   "field_id": "subjective.exposures_and_risk.autoimmune_systemic_symptoms",
-   "reason": "missing"
-  },
-  {
-   "field_id": "subjective.treatment_and_background.treatment_history_and_response",
-   "reason": "missing"
-  },
-  {
-   "field_id": "subjective.treatment_and_background.past_dermatologic_history",
-   "reason": "missing"
-  },
-  {
-   "field_id": "subjective.treatment_and_background.family_history",
-   "reason": "missing"
-  },
-  {
-   "field_id": "subjective.treatment_and_background.social_occupational_history",
-   "reason": "missing"
-  },
-  {
-   "field_id": "review_of_systems.pertinent_positives_and_negatives.new_changing_bleeding_painful_nonhealing_lesion",
-   "reason": "missing"
-  },
-  {
-   "field_id": "review_of_systems.pertinent_positives_and_negatives.systemic_symptoms",
-   "reason": "missing"
-  },
-  {
-   "field_id": "review_of_systems.pertinent_positives_and_negatives.sun_tanning_skin_cancer_immunosuppression",
-   "reason": "missing"
-  },
-  {
-   "field_id": "review_of_systems.pertinent_positives_and_negatives.psychosocial_sleep_pain_functional_impact",
-   "reason": "missing"
-  },
   {
    "field_id": "patient_notes.patient_reported_measurements_and_results",
    "reason": "missing"

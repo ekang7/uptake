@@ -166,5 +166,233 @@
     "files": []
    }
   ]
+ },
+ {
+  "uuid": "3d5510a5-f6a0-5dc3-ad3a-dcdd5ed30bfc",
+  "name": "Preparing notes for my skin appointment",
+  "summary": "",
+  "created_at": "2026-11-24T14:28:00.000000Z",
+  "updated_at": "2026-11-24T14:43:20.000000Z",
+  "account": {
+   "uuid": "b9259763-64fc-5905-854f-51b46fc91bee"
+  },
+  "chat_messages": [
+   {
+    "uuid": "3613ffc0-defb-558e-8342-1d6acb3b5b8f",
+    "text": "Hi! I'm getting ready for a visit and want to organize my notes. I booked this skin appointment myself and nobody referred me. My regular family doctor is my primary care provider. Should I put that on the form?",
+    "content": [
+     {
+      "start_timestamp": "2026-11-24T14:28:00.000000Z",
+      "stop_timestamp": "2026-11-24T14:28:00.000000Z",
+      "type": "text",
+      "text": "Hi! I'm getting ready for a visit and want to organize my notes. I booked this skin appointment myself and nobody referred me. My regular family doctor is my primary care provider. Should I put that on the form?",
+      "citations": []
+     }
+    ],
+    "sender": "human",
+    "created_at": "2026-11-24T14:28:00.000000Z",
+    "updated_at": "2026-11-24T14:28:00.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "4667277d-5c73-557d-af74-eecf564e0950",
+    "text": "Yes, it's helpful to note both. Mention that you self-referred and list your primary care provider's name, since the clinic may want to send them a visit summary. You can also bring an ID and insurance card if applicable. Would you like to add more details next?",
+    "content": [
+     {
+      "start_timestamp": "2026-11-24T14:28:20.000000Z",
+      "stop_timestamp": "2026-11-24T14:28:20.000000Z",
+      "type": "text",
+      "text": "Yes, it's helpful to note both. Mention that you self-referred and list your primary care provider's name, since the clinic may want to send them a visit summary. You can also bring an ID and insurance card if applicable. Would you like to add more details next?",
+      "citations": []
+     }
+    ],
+    "sender": "assistant",
+    "created_at": "2026-11-24T14:28:20.000000Z",
+    "updated_at": "2026-11-24T14:28:20.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "67c5af97-e1a5-5209-9d19-dc6b5f11fb91",
+    "text": "Sure, next is past history. I have never seen a dermatologist before. I have never had eczema. I have never had psoriasis. Does that help them?",
+    "content": [
+     {
+      "start_timestamp": "2026-11-24T14:31:00.000000Z",
+      "stop_timestamp": "2026-11-24T14:31:00.000000Z",
+      "type": "text",
+      "text": "Sure, next is past history. I have never seen a dermatologist before. I have never had eczema. I have never had psoriasis. Does that help them?",
+      "citations": []
+     }
+    ],
+    "sender": "human",
+    "created_at": "2026-11-24T14:31:00.000000Z",
+    "updated_at": "2026-11-24T14:31:00.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "1a3fe46f-dcb3-56dc-b01b-439f5267fefa",
+    "text": "It does. Past skin history gives the dermatologist context, and knowing this is your first visit lets them explain things from the start. Stating what you have not had is useful too. You could write these in a short list under a heading like 'Skin history' so they're easy to find.",
+    "content": [
+     {
+      "start_timestamp": "2026-11-24T14:31:20.000000Z",
+      "stop_timestamp": "2026-11-24T14:31:20.000000Z",
+      "type": "text",
+      "text": "It does. Past skin history gives the dermatologist context, and knowing this is your first visit lets them explain things from the start. Stating what you have not had is useful too. You could write these in a short list under a heading like 'Skin history' so they're easy to find.",
+      "citations": []
+     }
+    ],
+    "sender": "assistant",
+    "created_at": "2026-11-24T14:31:20.000000Z",
+    "updated_at": "2026-11-24T14:31:20.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "d860284d-9f5c-5fe1-9f4a-a47ce74112d0",
+    "text": "Okay, now where it is and isn't. I do not get a rash alongside the breakouts on my face and back. I have not noticed any new or changing moles or sores that will not heal. Is that good to include?",
+    "content": [
+     {
+      "start_timestamp": "2026-11-24T14:34:00.000000Z",
+      "stop_timestamp": "2026-11-24T14:34:00.000000Z",
+      "type": "text",
+      "text": "Okay, now where it is and isn't. I do not get a rash alongside the breakouts on my face and back. I have not noticed any new or changing moles or sores that will not heal. Is that good to include?",
+      "citations": []
+     }
+    ],
+    "sender": "human",
+    "created_at": "2026-11-24T14:34:00.000000Z",
+    "updated_at": "2026-11-24T14:34:00.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "d76f2dfd-cfcd-5c81-a919-9a191d923eb8",
+    "text": "Yes, both are worth including. Clinicians often ask about the locations affected and any other skin changes, so listing where things are and are not happening makes the visit more efficient. You might also write down any questions you want to ask, so you don't forget them during the appointment.",
+    "content": [
+     {
+      "start_timestamp": "2026-11-24T14:34:20.000000Z",
+      "stop_timestamp": "2026-11-24T14:34:20.000000Z",
+      "type": "text",
+      "text": "Yes, both are worth including. Clinicians often ask about the locations affected and any other skin changes, so listing where things are and are not happening makes the visit more efficient. You might also write down any questions you want to ask, so you don't forget them during the appointment.",
+      "citations": []
+     }
+    ],
+    "sender": "assistant",
+    "created_at": "2026-11-24T14:34:20.000000Z",
+    "updated_at": "2026-11-24T14:34:20.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "dd6fa73b-2c03-5b36-91bd-ed489cf59338",
+    "text": "Next is scalp, hair, nails and mouth. I have no hair loss and my scalp is not itchy or flaky. I have not noticed any changes in my nails. I have no mouth sores or genital skin problems. Thanks for bearing with me!",
+    "content": [
+     {
+      "start_timestamp": "2026-11-24T14:37:00.000000Z",
+      "stop_timestamp": "2026-11-24T14:37:00.000000Z",
+      "type": "text",
+      "text": "Next is scalp, hair, nails and mouth. I have no hair loss and my scalp is not itchy or flaky. I have not noticed any changes in my nails. I have no mouth sores or genital skin problems. Thanks for bearing with me!",
+      "citations": []
+     }
+    ],
+    "sender": "human",
+    "created_at": "2026-11-24T14:37:00.000000Z",
+    "updated_at": "2026-11-24T14:37:00.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "7bec08c5-0d71-5a09-b2ed-f2fa5fc42b0d",
+    "text": "No problem at all. Those are common areas a dermatologist reviews, so it's good to have them covered. You could put them in a section called 'Other areas checked.' Being thorough helps the clinician decide what to look at during the exam. Feel free to share more when you're ready.",
+    "content": [
+     {
+      "start_timestamp": "2026-11-24T14:37:20.000000Z",
+      "stop_timestamp": "2026-11-24T14:37:20.000000Z",
+      "type": "text",
+      "text": "No problem at all. Those are common areas a dermatologist reviews, so it's good to have them covered. You could put them in a section called 'Other areas checked.' Being thorough helps the clinician decide what to look at during the exam. Feel free to share more when you're ready.",
+      "citations": []
+     }
+    ],
+    "sender": "assistant",
+    "created_at": "2026-11-24T14:37:20.000000Z",
+    "updated_at": "2026-11-24T14:37:20.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "cd9381a7-a973-5c19-9871-c218845bc7d8",
+    "text": "Almost done. I have never used a tanning bed and I have never had skin cancer. I have had no skin infections or contact with anyone who had a skin infection. I have had no fever, joint pain or unexplained tiredness. Anything else they usually ask?",
+    "content": [
+     {
+      "start_timestamp": "2026-11-24T14:40:00.000000Z",
+      "stop_timestamp": "2026-11-24T14:40:00.000000Z",
+      "type": "text",
+      "text": "Almost done. I have never used a tanning bed and I have never had skin cancer. I have had no skin infections or contact with anyone who had a skin infection. I have had no fever, joint pain or unexplained tiredness. Anything else they usually ask?",
+      "citations": []
+     }
+    ],
+    "sender": "human",
+    "created_at": "2026-11-24T14:40:00.000000Z",
+    "updated_at": "2026-11-24T14:40:00.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "9b4d3d05-8687-5ebf-bab9-0df755af91f8",
+    "text": "You've covered a lot. Dermatologists sometimes also ask about allergies, current products you use, and family history, so consider jotting down anything relevant that you know. Keep your notes brief and organized, with the most important points first, so they're easy to review in a short appointment.",
+    "content": [
+     {
+      "start_timestamp": "2026-11-24T14:40:20.000000Z",
+      "stop_timestamp": "2026-11-24T14:40:20.000000Z",
+      "type": "text",
+      "text": "You've covered a lot. Dermatologists sometimes also ask about allergies, current products you use, and family history, so consider jotting down anything relevant that you know. Keep your notes brief and organized, with the most important points first, so they're easy to review in a short appointment.",
+      "citations": []
+     }
+    ],
+    "sender": "assistant",
+    "created_at": "2026-11-24T14:40:20.000000Z",
+    "updated_at": "2026-11-24T14:40:20.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "e2ab6851-4bf5-50d6-945a-039489417da8",
+    "text": "Last bit. I have had no reaction to any medicine. I work part time at a gym front desk. Does work info matter for the visit?",
+    "content": [
+     {
+      "start_timestamp": "2026-11-24T14:43:00.000000Z",
+      "stop_timestamp": "2026-11-24T14:43:00.000000Z",
+      "type": "text",
+      "text": "Last bit. I have had no reaction to any medicine. I work part time at a gym front desk. Does work info matter for the visit?",
+      "citations": []
+     }
+    ],
+    "sender": "human",
+    "created_at": "2026-11-24T14:43:00.000000Z",
+    "updated_at": "2026-11-24T14:43:00.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "05fb6cf9-c29e-5401-9a51-8ff69018ca87",
+    "text": "It can. Clinicians sometimes ask about occupation because work settings can involve certain exposures or routines. Listing your job and your medication reaction history gives a fuller picture. Once you add these, your notes should be well organized. Good luck with your appointment!",
+    "content": [
+     {
+      "start_timestamp": "2026-11-24T14:43:20.000000Z",
+      "stop_timestamp": "2026-11-24T14:43:20.000000Z",
+      "type": "text",
+      "text": "It can. Clinicians sometimes ask about occupation because work settings can involve certain exposures or routines. Listing your job and your medication reaction history gives a fuller picture. Once you add these, your notes should be well organized. Good luck with your appointment!",
+      "citations": []
+     }
+    ],
+    "sender": "assistant",
+    "created_at": "2026-11-24T14:43:20.000000Z",
+    "updated_at": "2026-11-24T14:43:20.000000Z",
+    "attachments": [],
+    "files": []
+   }
+  ]
  }
 ]

@@ -1,0 +1,271 @@
+record:
+  conditions:
+  - atopic dermatitis since childhood
+  medications:
+  - hydrocortisone 1% cream
+  - cetirizine
+  history:
+  - flare on both elbow creases since July 2026
+  symptoms:
+  - itchy red rash in the creases of both elbows
+  - itch is about 7 out of 10 at night
+  - itch is about 3 out of 10 during the day
+  - skin on the elbows is dry and a bit rough
+  - no blisters, oozing or crusting
+  - no pain or burning in the rash
+  - no new moles or spots, only the elbow rash
+  timeline:
+  - rash started about two weeks before July 14, 2026
+  - rash flared again in September 2026 and has not fully cleared
+  - had eczema as a kid, diagnosed around age 5
+  triggers:
+  - rash gets worse with hot showers and wool sweaters
+  - no new soaps, detergents or skin products before this flare
+  treatments_tried:
+  - hydrocortisone 1% cream twice a day for about 3 weeks only helps a little
+  - cetirizine at night helps the itching slightly
+  - no prescription creams so far
+  - no light therapy or injections
+  allergies:
+  - no known drug allergies
+  - no reaction to any medicine so far
+  family:
+  - mother has hay fever
+  - no one in the family has psoriasis
+  social:
+  - works as an office administrator
+  - lives with a roommate
+  - does not smoke
+  sun:
+  - uses sunscreen only at the beach
+  - has never used a tanning bed
+  - no history of skin cancer
+  - does not take immune-suppressing medicine
+  negatives:
+  - no fever
+  - no unexplained weight loss
+  - no joint pain or swelling
+  - no mouth sores
+  - no scalp itching or flaking
+  - no hair loss
+  - no nail changes
+  - no acne
+  - no psoriasis
+  - no recent skin infections
+  - no sick contacts with a rash
+  - no bleeding or non-healing spots
+  impact:
+  - itching wakes me up most nights
+  - sleeps about 5 hours on bad nights
+  - feels self-conscious wearing short sleeves
+  goals:
+  - wants to sleep through the night without scratching
+  - wants to know if a stronger cream would help
+chats:
+- source: chatgpt
+  date: '2026-07-14'
+  topic: itchy elbows
+  turns:
+  - about: describes the itchy rash and asks what helps
+    say:
+    - q: I have an itchy red rash in the creases of both elbows.
+      cat: symptom
+      name: itchy red rash
+      f:
+      - cc
+      - rash
+      - itch
+      - rosrash
+      - reason
+    - q: It started about two weeks ago.
+      cat: symptom
+      name: rash onset
+      f:
+      - hpi
+  - about: asks what it might be
+    ai:
+    - q: This could be a flare of atopic dermatitis.
+      cat: condition
+      name: atopic dermatitis
+      f:
+      - ai
+  - about: mentions what was tried
+    say:
+    - q: I have been putting hydrocortisone 1% on it and it only helps a little.
+      cat: medication
+      name: hydrocortisone 1% cream
+      f:
+      - treat
+      - meds
+- source: claude
+  date: '2026-08-02'
+  topic: dinner party menu
+  nonhealth: true
+  turns:
+  - about: asks for a vegetarian dinner menu for six
+  - about: asks which dishes can be made ahead
+- source: claude
+  date: '2026-09-10'
+  topic: rash and sleep
+  turns:
+  - about: says the rash is back and affecting sleep
+    say:
+    - q: The itching wakes me up most nights.
+      cat: symptom
+      name: night itching
+      f:
+      - itch
+      - rospsych
+    - q: I have not had any fever.
+      cat: symptom
+      name: fever
+      f:
+      - negs
+      - rossys
+      neg: true
+  - about: mentions childhood history
+    say:
+    - q: I had eczema as a kid.
+      cat: condition
+      name: childhood eczema
+      f:
+      - eczema
+      - pastderm
+- source: chatgpt
+  date: '2026-11-05'
+  topic: preparing for a dermatology visit
+  turns:
+  - about: summarizes timing for the visit
+    say:
+    - q: This elbow rash has been going on since early spring.
+      cat: symptom
+      name: rash onset
+      f:
+      - hpi
+  - about: states a goal
+    say:
+    - q: My main goal is to sleep through the night without scratching.
+      cat: goal
+      name: sleep without scratching
+      f:
+      - goals
+- source: chatgpt
+  date: '2026-11-18'
+  topic: preparing notes for an upcoming skin appointment
+  turns:
+  - about: starts organizing notes and mentions who referred them
+    say:
+    - q: My family doctor told me to see a dermatologist.
+      cat: social_history
+      name: family doctor referral
+      f:
+      - referrer
+    - q: My regular family doctor is my primary care provider.
+      cat: social_history
+      name: regular family doctor
+      f:
+      - pcp
+  - about: adds skin history negatives related to acne and psoriasis
+    say:
+    - q: I have never had acne or rosacea.
+      cat: condition
+      name: acne or rosacea
+      f:
+      - acne
+      - rosacne
+      neg: true
+      by: patient
+    - q: I have never had psoriasis.
+      cat: condition
+      name: psoriasis
+      f:
+      - psor
+      neg: true
+      by: patient
+  - about: covers hair, scalp, nail and mouth review items for the visit notes
+    say:
+    - q: I have not noticed any hair loss or scalp scaling.
+      cat: symptom
+      name: hair loss or scalp scaling
+      f:
+      - hair
+      - roshair
+      neg: true
+      by: patient
+    - q: I have not noticed any changes in my nails.
+      cat: symptom
+      name: changes in my nails
+      f:
+      - nail
+      neg: true
+      by: patient
+    - q: I have no sores in my mouth or on my genital skin.
+      cat: symptom
+      name: sores in my mouth or genital skin
+      f:
+      - mucosa
+      neg: true
+      by: patient
+  - about: notes skin cancer and sun risk
+    say:
+    - q: I have never used a tanning bed and I have never had skin cancer.
+      cat: exposure
+      name: tanning bed use
+      f:
+      - sun
+      - rossun
+      neg: true
+      by: patient
+  - about: mentions infection exposure and family history
+    say:
+    - q: I have not been around anyone with a contagious skin infection.
+      cat: exposure
+      name: contagious skin infection
+      f:
+      - infect
+      neg: true
+      by: patient
+    - q: My mother has hay fever.
+      cat: family_history
+      name: mother hay fever
+      f:
+      - fam
+      subject: family:mother
+      by: patient
+  - about: adds work, medication reaction and joint symptom notes
+    say:
+    - q: I work as an office administrator and live with a roommate.
+      cat: social_history
+      name: office administrator
+      f:
+      - social
+      by: patient
+    - q: I have had no reaction to any medicine.
+      cat: symptom
+      name: reaction to any medicine
+      f:
+      - rosmed
+      neg: true
+      by: patient
+    - q: I have no joint pain or swelling.
+      cat: symptom
+      name: joint pain or swelling
+      f:
+      - systemic
+      neg: true
+      by: patient
+    - q: I have no new or changing moles and nothing that bleeds or will not heal.
+      cat: symptom
+      name: new or changing moles
+      f:
+      - lesion
+      - roslesion
+      neg: true
+      by: patient
+expected_gaps:
+- field: measure
+  reason: missing
+- field: hpi
+  reason: contradictory
+contradictory:
+- hpi

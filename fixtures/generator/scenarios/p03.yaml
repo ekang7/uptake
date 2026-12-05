@@ -1,0 +1,268 @@
+record:
+  conditions:
+  - hidradenitis suppurativa (undiagnosed; patient believes these are boils)
+  medications:
+  - ibuprofen
+  history:
+  - recurrent draining nodules in armpits and groin for about a year
+  - smokes
+  symptoms:
+  - painful lump in the right armpit that first appeared in June 2026
+  - painful lumps that drain pus in the armpits and groin
+  - thinks these lumps are just boils
+  - draining nodule in the groin with smelly pus since July 2026
+  - pain is about 8 out of 10 when a lump is active
+  - rope-like scars and little holes under the skin in the armpit
+  - lumps return in the same spots in the armpits and groin
+  - no itching in the affected spots
+  timeline:
+  - first lump appeared in June 2026
+  - about five or six lumps in the past year
+  - each lump takes about two to three weeks to settle
+  triggers:
+  - lumps seem worse in hot weather and after shaving
+  treatments_tried:
+  - warm compresses and ibuprofen 400 mg when the pain is bad
+  - no antibiotics prescribed so far
+  - has never had a lump drained by a doctor
+  allergies:
+  - no known drug allergies
+  - no reaction to ibuprofen
+  family:
+  - older sister gets boils like this too
+  - no one in the family has psoriasis
+  social:
+  - works in retail management
+  - smokes about half a pack of cigarettes a day
+  - weighs 212 pounds
+  - does not drink alcohol
+  sun:
+  - uses sunscreen at the beach only
+  - has never used a tanning bed
+  - no history of skin cancer
+  negatives:
+  - no fever
+  - no rash anywhere else
+  - no acne on the face or back
+  - no hair loss
+  - no scalp itching or flaking
+  - no nail changes
+  - no mouth sores
+  - no joint pain
+  - no psoriasis
+  - no eczema
+  - no new or changing moles
+  impact:
+  - pain makes it hard to lift the right arm at work
+  - feels embarrassed about the smell and scars
+  - pain wakes me up on bad nights
+  goals:
+  - wants the lumps to stop coming back
+  - wants to know why they keep coming back in the same spots
+chats:
+- source: claude
+  date: '2026-06-18'
+  topic: boil in armpit
+  turns:
+  - about: asks how to treat a boil
+    say:
+    - q: I have a painful lump like a boil in my right armpit.
+      cat: symptom
+      name: painful axillary nodule
+      f:
+      - cc
+      - lesion
+      - roslesion
+      - reason
+  - about: asks about home care
+    say:
+    - q: I have been using warm compresses and ibuprofen.
+      cat: medication
+      name: ibuprofen and warm compresses
+      f:
+      - treat
+      - meds
+- source: chatgpt
+  date: '2026-07-29'
+  topic: another boil
+  turns:
+  - about: says a new one appeared in a different place
+    say:
+    - q: Now there is another one in my groin and it is draining smelly pus.
+      cat: symptom
+      name: draining groin nodule
+      f:
+      - hpi
+      - lesion
+      - rosrash
+    - q: This keeps happening in the same spots, maybe five or six times in the past
+        year.
+      cat: symptom
+      name: recurrent nodules
+      f:
+      - hpi
+      - pastderm
+- source: claude
+  date: '2026-08-30'
+  topic: resume edits
+  nonhealth: true
+  turns:
+  - about: asks to tighten a resume bullet about retail management
+  - about: asks for a stronger action verb
+- source: chatgpt
+  date: '2026-09-22'
+  topic: scars and smoking
+  turns:
+  - about: describes what is left behind
+    say:
+    - q: My armpit has rope-like scars and little holes that connect under the skin.
+      cat: symptom
+      name: scarring and sinus tracts
+      f:
+      - lesion
+    - q: I smoke about half a pack of cigarettes a day.
+      cat: social_history
+      name: smoking
+      f:
+      - social
+  - about: mentions weight
+    say:
+    - q: I weighed 212 pounds this morning.
+      cat: self_reported_measurement
+      name: weight
+      f:
+      - measure
+- source: claude
+  date: '2026-10-27'
+  topic: impact on daily life
+  turns:
+  - about: talks about work and mood
+    say:
+    - q: The pain makes it hard to lift my arm at work and I feel embarrassed.
+      cat: symptom
+      name: functional and emotional impact
+      f:
+      - rospsych
+      - itch
+    - q: I do not have any rash anywhere else.
+      cat: symptom
+      name: rash elsewhere
+      f:
+      - negs
+      neg: true
+  - about: mentions a relative
+    say:
+    - q: My older sister gets boils like this too.
+      cat: family_history
+      name: recurrent boils
+      f:
+      - fam
+      subject: family:sister
+- source: chatgpt
+  date: '2026-11-18'
+  topic: preparing notes for an upcoming skin appointment
+  turns:
+  - about: starts organizing notes and mentions who referred them
+    say:
+    - q: I am getting notes ready for a skin appointment and I referred myself.
+      cat: social_history
+      name: referred myself
+      f:
+      - referrer
+  - about: mentions primary care for the notes
+    say:
+    - q: My regular family doctor is my primary care provider.
+      cat: social_history
+      name: regular family doctor primary care provider
+      f:
+      - pcp
+  - about: covers skin history negatives for acne and eczema
+    say:
+    - q: I have never had acne on my face or back.
+      cat: symptom
+      name: acne
+      f:
+      - acne
+      - rosacne
+      neg: true
+    - q: I have never had eczema.
+      cat: condition
+      name: eczema
+      f:
+      - eczema
+      neg: true
+    - q: I have never had psoriasis.
+      cat: condition
+      name: psoriasis
+      f:
+      - psor
+      neg: true
+  - about: covers hair, nails and mouth
+    say:
+    - q: I have not noticed any hair loss or scalp flaking.
+      cat: symptom
+      name: hair loss or scalp flaking
+      f:
+      - hair
+      - roshair
+      neg: true
+    - q: I have not noticed any changes in my nails.
+      cat: symptom
+      name: changes in nails
+      f:
+      - nail
+      - roshair
+      neg: true
+    - q: I have no sores in my mouth or on my genital skin.
+      cat: symptom
+      name: sores in mouth or genital skin
+      f:
+      - mucosa
+      - roshair
+      neg: true
+  - about: covers sun exposure and skin cancer risk
+    say:
+    - q: I have never used a tanning bed and I have never had skin cancer.
+      cat: exposure
+      name: tanning bed use
+      f:
+      - sun
+      - rossun
+      neg: true
+  - about: covers rash elsewhere, systemic symptoms and exposures
+    say:
+    - q: I have no rash on any other part of my body.
+      cat: symptom
+      name: rash on other part of body
+      f:
+      - rash
+      neg: true
+    - q: I have had no fever, chills or joint pain.
+      cat: symptom
+      name: fever, chills or joint pain
+      f:
+      - rossys
+      - systemic
+      neg: true
+    - q: I have not been around anyone with a skin infection.
+      cat: exposure
+      name: around anyone with a skin infection
+      f:
+      - infect
+      neg: true
+    - q: I have not had any reaction to a medication or skin product.
+      cat: symptom
+      name: reaction to a medication or skin product
+      f:
+      - rosmed
+      neg: true
+  - about: states what they want from the visit
+    say:
+    - q: I want to find out why the lumps keep coming back in the same spots.
+      cat: goal
+      name: why lumps keep coming back
+      f:
+      - goals
+expected_gaps:
+- field: ai
+  reason: missing

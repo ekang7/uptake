@@ -1,0 +1,42 @@
+{
+ "model": "claude-sonnet-5-5",
+ "prompt": "You write one synthetic chat between a (fictional) patient and a consumer AI assistant. It is test data for software that extracts clinical facts, so what the patient says about health must be exactly what is planned.\n\nPatient: 40-year-old male. Date: 2026-11-18. Assistant: ChatGPT. Topic: preparing notes for upcoming skin appointment\n\nWrite exactly the turns below, in order. One turn is one user message and the assistant reply.\n\nTurn 1. wants to organize notes and says who referred them\n  user message must contain verbatim: \"I booked the skin appointment myself, so I am self-referred.\"\n  user message must contain verbatim: \"My regular family doctor has not looked at the ring.\"\nTurn 2. gives itch details for the notes\n  user message must contain verbatim: \"The ring itches but it never burns or hurts.\"\nTurn 3. mentions skin history and lesion concerns\n  user message must contain verbatim: \"I have never seen a dermatologist before this.\"\n  user message must contain verbatim: \"I have not noticed any bleeding or non-healing spots anywhere else on my skin.\"\nTurn 4. covers condition-specific negatives\n  user message must contain verbatim: \"I have never had psoriasis.\"\n  user message must contain verbatim: \"I have never had eczema.\"\n  user message must contain verbatim: \"I have not had acne or rosacea flares, scarring, or dark marks.\"\n  user message must contain verbatim: \"My family has no skin conditions like psoriasis or eczema.\"\nTurn 5. covers hair, nail, and mouth for the notes\n  user message must contain verbatim: \"I have not had hair loss or scalp scaling.\"\n  user message must contain verbatim: \"I have not noticed any changes in my nails.\"\n  user message must contain verbatim: \"I have no sores in my mouth or on my genitals.\"\nTurn 6. adds sun, systemic and medication reaction negatives\n  user message must contain verbatim: \"I have never used a tanning bed and have never had skin cancer.\"\n  user message must contain verbatim: \"I have had no joint pain or other autoimmune symptoms.\"\n  user message must contain verbatim: \"I have had no reaction to any medication.\"\nTurn 7. describes impact and goal\n  user message must contain verbatim: \"My sleep and daily activities are not affected by the rash.\"\n  user message must contain verbatim: \"I want to get rid of the ring for good.\"\n\nRules:\n- Copy every \"must contain verbatim\" sentence character for character into the message named, once.\n- User messages are casual, 1-4 sentences. Beyond the required sentences, state no other health fact about anyone (no extra symptoms, timing, medicines, history or measurements); add only greetings, questions about general information, and reactions.\n- Assistant replies are under 120 words. They give general information and do not suggest any condition by name unless a required sentence does.\n- No real people, clinics or phone numbers.\n- title: a short chat title.\n",
+ "output": {
+  "title": "Preparing notes for my skin appointment",
+  "turns": [
+   {
+    "user": "Hi! I want to organize my notes before my visit. I booked the skin appointment myself, so I am self-referred. My regular family doctor has not looked at the ring.",
+    "assistant": "Happy to help. A simple structure works well: reason for visit, how you were referred, what the area looks like, and your questions. Noting that you self-referred and that your family doctor hasn't examined the area gives the clinic useful context. Would you like a template to start with?"
+   },
+   {
+    "user": "Yes please. The ring itches but it never burns or hurts. Where would that go in the notes?",
+    "assistant": "Put it under a symptoms heading. Record the sensation exactly as you described it: itching present, no burning, no pain. Clear wording like that helps the clinician. You can also add a line for anything that makes the itch better or worse, if you notice it later."
+   },
+   {
+    "user": "Okay, good. I have never seen a dermatologist before this. I have not noticed any bleeding or non-healing spots anywhere else on my skin.",
+    "assistant": "Both belong in a skin history section. Note that this is your first dermatology visit and that you've seen no bleeding or non-healing spots elsewhere. Clinicians often ask about this, so having it written down saves time during the appointment."
+   },
+   {
+    "user": "Got it. I have never had psoriasis. I have never had eczema. I have not had acne or rosacea flares, scarring, or dark marks. My family has no skin conditions like psoriasis or eczema.",
+    "assistant": "Those work well as a short list of pertinent negatives under past skin history and family history. Keep personal and family items in separate lines so they're easy to read. Doctors value these details because they help narrow down what is relevant."
+   },
+   {
+    "user": "Thanks! I have not had hair loss or scalp scaling. I have not noticed any changes in my nails. I have no sores in my mouth or on my genitals.",
+    "assistant": "Add these to a review-of-areas section covering hair and scalp, nails, and mucous membranes. Writing them as brief negatives keeps the page tidy. Skin specialists often check these areas, so your notes will match what they typically ask."
+   },
+   {
+    "user": "Nice. I have never used a tanning bed and have never had skin cancer. I have had no joint pain or other autoimmune symptoms. I have had no reaction to any medication.",
+    "assistant": "Great. Sun exposure and skin cancer history go under sun and cancer history, joint or autoimmune symptoms under general health review, and medication reactions under allergies and reactions. Bringing a list of current products and medicines is also commonly helpful."
+   },
+   {
+    "user": "Last part. My sleep and daily activities are not affected by the rash. I want to get rid of the ring for good.",
+    "assistant": "Add an impact section noting that sleep and daily activities aren't affected, and a goals section stating that you want the ring gone for good. Then list a few questions to ask, such as treatment options, expected timeline, and follow-up. You're well prepared."
+   }
+  ]
+ },
+ "latency_s": 7.5,
+ "input_tokens": 1419,
+ "output_tokens": 986,
+ "cache_creation_input_tokens": 0,
+ "cache_read_input_tokens": 0
+}

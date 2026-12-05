@@ -1,0 +1,42 @@
+{
+ "model": "claude-sonnet-5-5",
+ "prompt": "You write one synthetic chat between a (fictional) patient and a consumer AI assistant. It is test data for software that extracts clinical facts, so what the patient says about health must be exactly what is planned.\n\nPatient: 25-year-old female. Date: 2026-11-18. Assistant: ChatGPT. Topic: preparing notes for an upcoming skin appointment\n\nWrite exactly the turns below, in order. One turn is one user message and the assistant reply.\n\nTurn 1. starts organizing notes and mentions who referred them\n  user message must contain verbatim: \"I am getting notes ready for a skin appointment and I referred myself.\"\nTurn 2. mentions primary care for the notes\n  user message must contain verbatim: \"My regular family doctor is my primary care provider.\"\nTurn 3. covers skin history negatives for acne and eczema\n  user message must contain verbatim: \"I have never had acne on my face or back.\"\n  user message must contain verbatim: \"I have never had eczema.\"\n  user message must contain verbatim: \"I have never had psoriasis.\"\nTurn 4. covers hair, nails and mouth\n  user message must contain verbatim: \"I have not noticed any hair loss or scalp flaking.\"\n  user message must contain verbatim: \"I have not noticed any changes in my nails.\"\n  user message must contain verbatim: \"I have no sores in my mouth or on my genital skin.\"\nTurn 5. covers sun exposure and skin cancer risk\n  user message must contain verbatim: \"I have never used a tanning bed and I have never had skin cancer.\"\nTurn 6. covers rash elsewhere, systemic symptoms and exposures\n  user message must contain verbatim: \"I have no rash on any other part of my body.\"\n  user message must contain verbatim: \"I have had no fever, chills or joint pain.\"\n  user message must contain verbatim: \"I have not been around anyone with a skin infection.\"\n  user message must contain verbatim: \"I have not had any reaction to a medication or skin product.\"\nTurn 7. states what they want from the visit\n  user message must contain verbatim: \"I want to find out why the lumps keep coming back in the same spots.\"\n\nRules:\n- Copy every \"must contain verbatim\" sentence character for character into the message named, once.\n- User messages are casual, 1-4 sentences. Beyond the required sentences, state no other health fact about anyone (no extra symptoms, timing, medicines, history or measurements); add only greetings, questions about general information, and reactions.\n- Assistant replies are under 120 words. They give general information and do not suggest any condition by name unless a required sentence does.\n- No real people, clinics or phone numbers.\n- title: a short chat title.\n",
+ "output": {
+  "title": "Preparing notes for a skin appointment",
+  "turns": [
+   {
+    "user": "Hi! I am getting notes ready for a skin appointment and I referred myself. Where should I start?",
+    "assistant": "Happy to help! Start with a simple outline: the main reason for the visit, your questions, and any relevant background. Keeping the notes brief and organized helps you use appointment time well. Would you like a template to fill in?"
+   },
+   {
+    "user": "Yes please. My regular family doctor is my primary care provider. Should that go in the notes?",
+    "assistant": "Yes, it's helpful to list your primary care provider's name in your notes, since the skin clinic may want to share information with them. Add a section for care team contacts. You can also note which pharmacy you use, if you like."
+   },
+   {
+    "user": "Okay, adding that. I have never had acne on my face or back. I have never had eczema. I have never had psoriasis. Does that belong in a skin history section?",
+    "assistant": "Yes, a skin history section is a good place for that. Listing past and absent skin conditions gives the clinician a clear picture. You can write them as short bullet points under a heading like 'Past skin history.'"
+   },
+   {
+    "user": "Got it. I have not noticed any hair loss or scalp flaking. I have not noticed any changes in my nails. I have no sores in my mouth or on my genital skin. Is it useful to include these?",
+    "assistant": "It can be. Clinicians often review hair, nails, and mucous membranes as part of a full skin review, so noting what's normal is useful. Put these under a 'Hair, nails, and mouth' heading in your notes."
+   },
+   {
+    "user": "Thanks! I have never used a tanning bed and I have never had skin cancer. What else about sun stuff do people usually write down?",
+    "assistant": "People often note general sun habits, such as how often they use sunscreen, protective clothing, and time outdoors. Clinicians may also ask about family history of skin cancer. Add a short 'Sun exposure' section so you can answer quickly at the visit."
+   },
+   {
+    "user": "Nice. I have no rash on any other part of my body. I have had no fever, chills or joint pain. I have not been around anyone with a skin infection. I have not had any reaction to a medication or skin product. Can all that go in one section?",
+    "assistant": "Yes, you can combine them into a section like 'Other symptoms and exposures.' Grouping rash elsewhere, general symptoms, contact with others, and past reactions keeps things tidy and easy for a clinician to scan."
+   },
+   {
+    "user": "Perfect. I want to find out why the lumps keep coming back in the same spots. Can I put that at the top as my main goal?",
+    "assistant": "Absolutely. Putting your main goal at the top helps the visit stay focused. You might write it as a clear question, then add a few other questions below it. Bringing a printed or phone copy of your notes is a good idea."
+   }
+  ]
+ },
+ "latency_s": 9.3,
+ "input_tokens": 1326,
+ "output_tokens": 933,
+ "cache_creation_input_tokens": 0,
+ "cache_read_input_tokens": 0
+}

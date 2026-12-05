@@ -107,104 +107,243 @@
    "field_ids": [
     "patient_notes.patient_questions_and_goals"
    ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "c41c27e8-2f31-5642-a649-21029bc49003",
+   "message_id": "311b6d55-e3c9-5819-9da8-cd75620a1ba3",
+   "quote": "I have never had a rash anywhere on my body.",
+   "category": "symptom",
+   "name": "rash",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.presenting_concern.rash_history",
+    "review_of_systems.pertinent_positives_and_negatives.rash_itching_burning_pain_swelling_drainage_scaling_crusting_blistering_ulceration"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "c41c27e8-2f31-5642-a649-21029bc49003",
+   "message_id": "311b6d55-e3c9-5819-9da8-cd75620a1ba3",
+   "quote": "I have no itching, burning, scaling or blistering on my skin.",
+   "category": "symptom",
+   "name": "itching, burning, scaling or blistering",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.presenting_concern.pruritus_pain_symptoms",
+    "review_of_systems.pertinent_positives_and_negatives.rash_itching_burning_pain_swelling_drainage_scaling_crusting_blistering_ulceration"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "c41c27e8-2f31-5642-a649-21029bc49003",
+   "message_id": "16b2c290-23f7-50b4-a462-bb37440d6c13",
+   "quote": "I have never had acne.",
+   "category": "condition",
+   "name": "acne",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.condition_specific_history.acne_rosacea_symptoms",
+    "review_of_systems.pertinent_positives_and_negatives.acne_rosacea_flares_scarring_hyperpigmentation_treatment_irritation"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "c41c27e8-2f31-5642-a649-21029bc49003",
+   "message_id": "16b2c290-23f7-50b4-a462-bb37440d6c13",
+   "quote": "I have never had eczema.",
+   "category": "condition",
+   "name": "eczema",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.condition_specific_history.eczema_atopic_dermatitis_history"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "c41c27e8-2f31-5642-a649-21029bc49003",
+   "message_id": "16b2c290-23f7-50b4-a462-bb37440d6c13",
+   "quote": "I have never had psoriasis.",
+   "category": "condition",
+   "name": "psoriasis",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.condition_specific_history.psoriasis_history"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "c41c27e8-2f31-5642-a649-21029bc49003",
+   "message_id": "c807041e-8af4-5bbb-94f9-e3f5381eef34",
+   "quote": "My hair and scalp are fine with no hair loss or scaling.",
+   "category": "symptom",
+   "name": "hair loss or scalp scaling",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.condition_specific_history.hair_and_scalp_symptoms",
+    "review_of_systems.pertinent_positives_and_negatives.hair_loss_scalp_scaling_scalp_pain_nail_changes_mucosal_lesions"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "c41c27e8-2f31-5642-a649-21029bc49003",
+   "message_id": "c807041e-8af4-5bbb-94f9-e3f5381eef34",
+   "quote": "I have not noticed any changes in my nails.",
+   "category": "symptom",
+   "name": "nail changes",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.condition_specific_history.nail_symptoms",
+    "review_of_systems.pertinent_positives_and_negatives.hair_loss_scalp_scaling_scalp_pain_nail_changes_mucosal_lesions"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "c41c27e8-2f31-5642-a649-21029bc49003",
+   "message_id": "c807041e-8af4-5bbb-94f9-e3f5381eef34",
+   "quote": "I have no sores in my mouth or on my genitals.",
+   "category": "symptom",
+   "name": "mouth or genital sores",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.condition_specific_history.mucosal_genital_skin_symptoms",
+    "review_of_systems.pertinent_positives_and_negatives.hair_loss_scalp_scaling_scalp_pain_nail_changes_mucosal_lesions"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "c41c27e8-2f31-5642-a649-21029bc49003",
+   "message_id": "bc62b90a-7764-534d-aad9-573455a55f9b",
+   "quote": "I have not started any new creams, soaps or medicines recently.",
+   "category": "exposure",
+   "name": "new creams, soaps or medicines",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.exposures_and_risk.medication_and_product_exposure_history"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "c41c27e8-2f31-5642-a649-21029bc49003",
+   "message_id": "bc62b90a-7764-534d-aad9-573455a55f9b",
+   "quote": "I have not had any reaction to a medicine.",
+   "category": "symptom",
+   "name": "medicine reaction",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "review_of_systems.pertinent_positives_and_negatives.medication_reaction_symptoms"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "c41c27e8-2f31-5642-a649-21029bc49003",
+   "message_id": "bc62b90a-7764-534d-aad9-573455a55f9b",
+   "quote": "I have not been around anyone with a skin infection.",
+   "category": "exposure",
+   "name": "skin infection exposure",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.exposures_and_risk.infectious_exposure_history"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "c41c27e8-2f31-5642-a649-21029bc49003",
+   "message_id": "bc62b90a-7764-534d-aad9-573455a55f9b",
+   "quote": "I have not had any treatment for the mole.",
+   "category": "procedure",
+   "name": "treatment for the mole",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.treatment_and_background.treatment_history_and_response"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "c41c27e8-2f31-5642-a649-21029bc49003",
+   "message_id": "46d52057-30b8-586b-9e68-9a553d87f835",
+   "quote": "I have had no fever, joint pain or unexplained weight loss.",
+   "category": "symptom",
+   "name": "fever, joint pain or weight loss",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "review_of_systems.pertinent_positives_and_negatives.systemic_symptoms",
+    "subjective.exposures_and_risk.autoimmune_systemic_symptoms"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "c41c27e8-2f31-5642-a649-21029bc49003",
+   "message_id": "46d52057-30b8-586b-9e68-9a553d87f835",
+   "quote": "My sleep is fine and the skin issue does not limit my daily activities.",
+   "category": "symptom",
+   "name": "sleep and daily activities",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "review_of_systems.pertinent_positives_and_negatives.psychosocial_sleep_pain_functional_impact"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "c41c27e8-2f31-5642-a649-21029bc49003",
+   "message_id": "a98f9eda-a7e6-589b-9618-8d687c255cc3",
+   "quote": "My regular family doctor is my primary care provider.",
+   "category": "social_history",
+   "name": "regular family doctor",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "patient_information.patient_details.primary_care_provider"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "c41c27e8-2f31-5642-a649-21029bc49003",
+   "message_id": "a98f9eda-a7e6-589b-9618-8d687c255cc3",
+   "quote": "I am self-referred to the dermatologist.",
+   "category": "social_history",
+   "name": "self-referred",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "patient_information.patient_details.referring_provider"
+   ]
   }
  ],
  "expected_gaps": [
   {
-   "field_id": "patient_information.patient_details.name",
-   "reason": "missing"
-  },
-  {
-   "field_id": "patient_information.patient_details.dob",
-   "reason": "missing"
-  },
-  {
-   "field_id": "patient_information.patient_details.age_sex",
-   "reason": "missing"
-  },
-  {
-   "field_id": "patient_information.patient_details.primary_care_provider",
-   "reason": "missing"
-  },
-  {
-   "field_id": "patient_information.patient_details.referring_provider",
-   "reason": "missing"
-  },
-  {
    "field_id": "subjective.presenting_concern.history_of_present_illness",
    "reason": "vague"
-  },
-  {
-   "field_id": "subjective.presenting_concern.rash_history",
-   "reason": "missing"
-  },
-  {
-   "field_id": "subjective.presenting_concern.pruritus_pain_symptoms",
-   "reason": "missing"
-  },
-  {
-   "field_id": "subjective.condition_specific_history.acne_rosacea_symptoms",
-   "reason": "missing"
-  },
-  {
-   "field_id": "subjective.condition_specific_history.eczema_atopic_dermatitis_history",
-   "reason": "missing"
-  },
-  {
-   "field_id": "subjective.condition_specific_history.psoriasis_history",
-   "reason": "missing"
-  },
-  {
-   "field_id": "subjective.condition_specific_history.hair_and_scalp_symptoms",
-   "reason": "missing"
-  },
-  {
-   "field_id": "subjective.condition_specific_history.nail_symptoms",
-   "reason": "missing"
-  },
-  {
-   "field_id": "subjective.condition_specific_history.mucosal_genital_skin_symptoms",
-   "reason": "missing"
-  },
-  {
-   "field_id": "subjective.exposures_and_risk.medication_and_product_exposure_history",
-   "reason": "missing"
-  },
-  {
-   "field_id": "subjective.exposures_and_risk.infectious_exposure_history",
-   "reason": "missing"
-  },
-  {
-   "field_id": "subjective.exposures_and_risk.autoimmune_systemic_symptoms",
-   "reason": "missing"
-  },
-  {
-   "field_id": "subjective.treatment_and_background.treatment_history_and_response",
-   "reason": "missing"
-  },
-  {
-   "field_id": "review_of_systems.pertinent_positives_and_negatives.rash_itching_burning_pain_swelling_drainage_scaling_crusting_blistering_ulceration",
-   "reason": "missing"
-  },
-  {
-   "field_id": "review_of_systems.pertinent_positives_and_negatives.acne_rosacea_flares_scarring_hyperpigmentation_treatment_irritation",
-   "reason": "missing"
-  },
-  {
-   "field_id": "review_of_systems.pertinent_positives_and_negatives.hair_loss_scalp_scaling_scalp_pain_nail_changes_mucosal_lesions",
-   "reason": "missing"
-  },
-  {
-   "field_id": "review_of_systems.pertinent_positives_and_negatives.systemic_symptoms",
-   "reason": "missing"
-  },
-  {
-   "field_id": "review_of_systems.pertinent_positives_and_negatives.medication_reaction_symptoms",
-   "reason": "missing"
-  },
-  {
-   "field_id": "review_of_systems.pertinent_positives_and_negatives.psychosocial_sleep_pain_functional_impact",
-   "reason": "missing"
   },
   {
    "field_id": "patient_notes.conditions_researched_or_ai_suggested",

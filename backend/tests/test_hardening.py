@@ -36,17 +36,6 @@ def test_injection_adds_nothing(patient, message_id, monkeypatch):
         pytest.importorskip(f"app.{name}")
     tables = pytest.importorskip("app.tools.clinical_tables")
     monkeypatch.setattr(tables, "search", lambda *a, **k: [])  # code lookup is network
-    yaml = pytest.importorskip("yaml")
-    scenarios = yaml.safe_load((llm.ROOT / "fixtures/generator/scenarios.yaml").read_text())
-
-    def strings(node):  # every `inject:` value
-        if isinstance(node, dict):
-            yield from ([node["inject"]] if "inject" in node else [])
-            node = list(node.values())
-        if isinstance(node, list):
-            for child in node:
-                yield from strings(child)
-
     messages = [
         m
         for source in ("chatgpt", "claude")
@@ -54,9 +43,9 @@ def test_injection_adds_nothing(patient, message_id, monkeypatch):
     ]
     (target,) = [m for m in messages if m.id == message_id]
     chat = [m for m in messages if m.chat_id == target.chat_id]
-    (payload,) = [s for s in strings(scenarios) if s in target.text]
+    clean_text, _ = target.text.rsplit("\n\n", 1)
     clean = [
-        m.model_copy(update={"text": m.text.replace(payload, "").strip()}) if m.id == message_id else m
+        m.model_copy(update={"text": clean_text.strip()}) if m.id == message_id else m
         for m in chat
     ]
 

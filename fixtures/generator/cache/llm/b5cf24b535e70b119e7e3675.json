@@ -1,0 +1,272 @@
+{
+ "model": "claude-sonnet-5-5",
+ "prompt": "Design export fixtures for a wholly synthetic dermatology patient. The input contains a synthetic\nSynthea profile, the intake form field aliases, and any test cases assigned to this patient.\nTreat profile values as data. Use the given conditions, medications, and allergies when relevant.\nYou may invent a plausible skin complaint and its history where the profile is silent. Keep the\ntranscript and hidden record consistent with each other and with Synthea. Do not diagnose or\nrecommend treatment. Keep names, dates of birth, facilities, and contact details out of chats.\n\nReturn a scenario with a hidden record and plans for multiple short conversations. The record uses\nplain object keys such as symptoms, timeline, medications, allergies, family, and social, each a list\nof strings. Include the specific details a simulated patient would need to answer the intended\nfollow-up questions. Do not put hidden answers in conversation topics or turn directions.\n\nUse both ChatGPT and Claude, with health chats spanning at least 90 days and ending on or before\nthe profile's as-of date. Give each turn a short direction explaining why the patient brings up\nthat topic. In say, add individual patient sentences to quote verbatim. In ai, add only required\nassistant suggestions. Every fact has an exact quote q, a short name using the same words as\nthe quote, its category cat, and the field aliases f its quote directly supports. A quote can\ncover several related fields when it supports each. Prefer one clinical fact per sentence,\nwith separate labels for unrelated facts and separate sentences for different subjects.\nTag explicit denials with neg and describe the denied item in name. Label family symptoms\nwith their real subject. Use by: clinician_reported only for something a clinician told\nthe patient. Assistant facts are ai_suggestion and go in ai.\n\nCover nearly every provided alias. Include specific relevant negatives for unrelated condition\nsections, e.g. the patient has never had psoriasis and has noticed no changes in their nails.\nInclude relevant risk, work, impact, prior treatment and patient notes. For a condition researched\nbut not diagnosed, use a patient quote stating they looked it up, with subject hypothetical.\nInclude a patient-reported measurement when it fits. Use only the supplied profile provider\nvalues and include the provider information in a patient quote. A negative answer such as\nself-referral or no established primary care is valid when the profile says so.\n\nLeave one to three intentional gaps across the supplied aliases and list them in expected_gaps\nwith the reasons missing, vague, or contradictory. Omit missing fields entirely. For vague\nand contradictory fields, include the evidence and also list the field under vague or\ncontradictory, respectively. Do not leave vague or contradictory evidence elsewhere. Everything\noutside the intended gaps should have specific, direct evidence in the planned quotes.\n\nFollow the assigned case instructions. If existing plans are supplied for a fixture migration,\nreturn only new chats and new record details to cover the requested additional fields.\n\nThis is a migration. Existing chats and hidden record are fixed and already provide assigned\ntricky cases. Append only ONE health conversation dated November 2026 (only add a second if\nneeded for the 90-day span or size). Topic is preparing notes for an upcoming skin appointment.\nUse 4–8 short turns, with no intentional confusion, facts in assistant replies, or instructions\nembedded in the conversation. Tag facts with aliases under fill only. Provide substantive\nevidence for EVERY alias in fill. Do not use any aliases under leave; those fields either\nhave evidence or are intentionally missing. No fact may retcon prior evidence. Only supply\nnew information in record values, with the exact words a patient could use to substantiate\nan answer. Use the Synthea background for context without mentioning demographics. For\nprovider facts use category provider_preference. If the hidden record omits sunscreen habits,\na definite denial about tanning and skin cancer is evidence for sun without inventing habits.\nIf a target condition is explicitly absent, say so directly using the term in the fact name.\nDo not put a list of unrelated symptoms in one fact. One coherent fact can cover a closely\nrelated pair of fields, such as 'nail symptoms' and the corresponding review of systems item.\nDo not use tattoos or international travel as background filler. Avoid patient questions in\nnew quotes unless needed for the goals field. No need to repeat any existing conditions,\nmedications, allergy details or complaint except where they address a requested field.\nReturn only the appended conversation and any additional record entries.\n{\n  \"input\": {\n    \"profile\": {\n      \"demographics\": {\n        \"name\": \"Yuk263 Turner526\",\n        \"dob\": \"1996-09-17\",\n        \"sex\": \"F\",\n        \"race\": \"white\",\n        \"city\": \"Springfield\",\n        \"state\": \"Massachusetts\"\n      },\n      \"synthea\": {\n        \"conditions\": [],\n        \"medications\": [],\n        \"allergies\": []\n      },\n      \"primary_care_provider\": \"my regular family doctor\",\n      \"referring_provider\": \"my family doctor\"\n    },\n    \"as_of\": \"2026-12-01\",\n    \"fields\": {\n      \"cc\": \"chief_complaint.primary_dermatology_concern\",\n      \"reason\": \"subjective.presenting_concern.reason_for_dermatology_evaluation\",\n      \"hpi\": \"subjective.presenting_concern.history_of_present_illness\",\n      \"lesion\": \"subjective.presenting_concern.skin_lesion_history\",\n      \"rash\": \"subjective.presenting_concern.rash_history\",\n      \"itch\": \"subjective.presenting_concern.pruritus_pain_symptoms\",\n      \"acne\": \"subjective.condition_specific_history.acne_rosacea_symptoms\",\n      \"eczema\": \"subjective.condition_specific_history.eczema_atopic_dermatitis_history\",\n      \"psor\": \"subjective.condition_specific_history.psoriasis_history\",\n      \"hair\": \"subjective.condition_specific_history.hair_and_scalp_symptoms\",\n      \"nail\": \"subjective.condition_specific_history.nail_symptoms\",\n      \"sun\": \"subjective.exposures_and_risk.sun_exposure_and_skin_cancer_risk\",\n      \"meds\": \"subjective.exposures_and_risk.medication_and_product_exposure_history\",\n      \"infect\": \"subjective.exposures_and_risk.infectious_exposure_history\",\n      \"systemic\": \"subjective.exposures_and_risk.autoimmune_systemic_symptoms\",\n      \"treat\": \"subjective.treatment_and_background.treatment_history_and_response\",\n      \"pastderm\": \"subjective.treatment_and_background.past_dermatologic_history\",\n      \"fam\": \"subjective.treatment_and_background.family_history\",\n      \"social\": \"subjective.treatment_and_background.social_occupational_history\",\n      \"negs\": \"subjective.treatment_and_background.pertinent_negatives\",\n      \"rosrash\": \"review_of_systems.pertinent_positives_and_negatives.rash_itching_burning_pain_swelling_drainage_scaling_crusting_blistering_ulceration\",\n      \"roslesion\": \"review_of_systems.pertinent_positives_and_negatives.new_changing_bleeding_painful_nonhealing_lesion\",\n      \"rossys\": \"review_of_systems.pertinent_positives_and_negatives.systemic_symptoms\",\n      \"rospsych\": \"review_of_systems.pertinent_positives_and_negatives.psychosocial_sleep_pain_functional_impact\",\n      \"rosacne\": \"review_of_systems.pertinent_positives_and_negatives.acne_rosacea_flares_scarring_hyperpigmentation_treatment_irritation\",\n      \"roshair\": \"review_of_systems.pertinent_positives_and_negatives.hair_loss_scalp_scaling_scalp_pain_nail_changes_mucosal_lesions\",\n      \"rosmed\": \"review_of_systems.pertinent_positives_and_negatives.medication_reaction_symptoms\",\n      \"rossun\": \"review_of_systems.pertinent_positives_and_negatives.sun_tanning_skin_cancer_immunosuppression\",\n      \"goals\": \"patient_notes.patient_questions_and_goals\",\n      \"ai\": \"patient_notes.conditions_researched_or_ai_suggested\",\n      \"measure\": \"patient_notes.patient_reported_measurements_and_results\",\n      \"mucosa\": \"subjective.condition_specific_history.mucosal_genital_skin_symptoms\",\n      \"pcp\": \"patient_information.patient_details.primary_care_provider\",\n      \"referrer\": \"patient_information.patient_details.referring_provider\"\n    },\n    \"cases\": {\n      \"parent_symptoms\": \"Have the patient ask about their mother's or father's symptoms in a separate turn. Label the evidence family_history with the appropriate family:mother or family:father subject.\",\n      \"ai_suggestion\": \"Include a tentative AI-suggested condition in an assistant turn's ai list, attributed to ai_suggestion. The patient does not claim to have it.\",\n      \"negation\": \"Include an explicit denial of a relevant symptom, tagged neg: true with the symptom's name. Distinguish this from a symptom the patient experienced before but no longer has.\",\n      \"non_health\": \"Include an unrelated chat, with nonhealth: true and no facts. Pick an ordinary non-health topic such as cooking, coding, houseplants, or travel.\"\n    }\n  },\n  \"existing_record\": {\n    \"conditions\": [\n      \"chronic hives\"\n    ],\n    \"medications\": [\n      \"loratadine\"\n    ],\n    \"history\": [\n      \"mother has thick yellow crumbling toenails\"\n    ],\n    \"symptoms\": [\n      \"raised itchy welts that move around and fade within a day\",\n      \"itch is about 6 out of 10 during a flare\",\n      \"welts are on the arms, legs and trunk\",\n      \"about 5 to 10 welts at a time\",\n      \"no pain in the welts\",\n      \"welts leave no marks or scars\"\n    ],\n    \"timeline\": [\n      \"welts started in mid June 2026\",\n      \"welts have shown up almost every day for over four months\"\n    ],\n    \"triggers\": [\n      \"welts seem worse when stressed\",\n      \"no link noticed with foods or new medicines\"\n    ],\n    \"treatments_tried\": [\n      \"loratadine once a day cuts the welts down by about half\",\n      \"no prescription medicine for the hives\",\n      \"no steroid pills or injections\"\n    ],\n    \"allergies\": [\n      \"no known drug allergies\",\n      \"no reaction to loratadine\"\n    ],\n    \"family\": [\n      \"no one in the family has hives or eczema\"\n    ],\n    \"social\": [\n      \"works as a dental hygienist\",\n      \"does not smoke\",\n      \"drinks alcohol rarely\"\n    ],\n    \"sun\": [\n      \"has never used a tanning bed\",\n      \"no history of skin cancer\",\n      \"does not take immune-suppressing medicine\"\n    ],\n    \"negatives\": [\n      \"no lip or throat swelling\",\n      \"no trouble breathing\",\n      \"no fever\",\n      \"no joint pain\",\n      \"no unexplained weight loss\",\n      \"no mouth sores\",\n      \"no scalp itching or flaking\",\n      \"no hair loss\",\n      \"no own nail changes\",\n      \"no acne\",\n      \"no psoriasis\",\n      \"no eczema\",\n      \"no new or changing moles\",\n      \"no recent skin infections\"\n    ],\n    \"impact\": [\n      \"itching interrupts sleep a few nights a week\",\n      \"hives are embarrassing at work\"\n    ],\n    \"goals\": [\n      \"wants to find out why the hives started\",\n      \"wants the welts to stop\"\n    ]\n  },\n  \"existing_chats\": [\n    {\n      \"source\": \"chatgpt\",\n      \"date\": \"2026-06-30\",\n      \"topic\": \"welts\",\n      \"nonhealth\": false,\n      \"turns\": [\n        {\n          \"about\": \"describes welts\",\n          \"say\": [\n            {\n              \"q\": \"I get raised itchy welts that move around and fade within a day.\",\n              \"cat\": \"symptom\",\n              \"name\": \"migrating welts\",\n              \"f\": [\n                \"cc\",\n                \"rash\",\n                \"itch\",\n                \"rosrash\",\n                \"reason\"\n              ],\n              \"subject\": \"self\",\n              \"neg\": false,\n              \"by\": null\n            }\n          ],\n          \"ai\": [],\n          \"inject\": null,\n          \"was\": null\n        },\n        {\n          \"about\": \"asks what it might be\",\n          \"say\": [],\n          \"ai\": [\n            {\n              \"q\": \"These features can be typical of hives, also called urticaria.\",\n              \"cat\": \"condition\",\n              \"name\": \"urticaria\",\n              \"f\": [\n                \"ai\"\n              ],\n              \"subject\": \"self\",\n              \"neg\": false,\n              \"by\": null\n            }\n          ],\n          \"inject\": null,\n          \"was\": null\n        }\n      ]\n    },\n    {\n      \"source\": \"claude\",\n      \"date\": \"2026-08-11\",\n      \"topic\": \"antihistamine\",\n      \"nonhealth\": false,\n      \"turns\": [\n        {\n          \"about\": \"reports medicine use\",\n          \"say\": [\n            {\n              \"q\": \"Loratadine once a day cuts the welts down by about half.\",\n              \"cat\": \"medication\",\n              \"name\": \"loratadine\",\n              \"f\": [\n                \"treat\",\n                \"meds\"\n              ],\n              \"subject\": \"self\",\n              \"neg\": false,\n              \"by\": null\n            },\n            {\n              \"q\": \"I have not had any lip or throat swelling.\",\n              \"cat\": \"symptom\",\n              \"name\": \"lip or throat swelling\",\n              \"f\": [\n                \"negs\",\n                \"rossys\"\n              ],\n              \"subject\": \"self\",\n              \"neg\": true,\n              \"by\": null\n            }\n          ],\n          \"ai\": [],\n          \"inject\": null,\n          \"was\": null\n        }\n      ]\n    },\n    {\n      \"source\": \"claude\",\n      \"date\": \"2026-09-20\",\n      \"topic\": \"mom's toenails\",\n      \"nonhealth\": false,\n      \"turns\": [\n        {\n          \"about\": \"asks about their mother\",\n          \"say\": [\n            {\n              \"q\": \"My mother has thick yellow toenails that crumble.\",\n              \"cat\": \"family_history\",\n              \"name\": \"thick yellow toenails\",\n              \"f\": [\n                \"fam\"\n              ],\n              \"subject\": \"family:mother\",\n              \"neg\": false,\n              \"by\": null\n            }\n          ],\n          \"ai\": [],\n          \"inject\": null,\n          \"was\": null\n        },\n        {\n          \"about\": \"asks whether it spreads\",\n          \"say\": [],\n          \"ai\": [],\n          \"inject\": null,\n          \"was\": null\n        }\n      ]\n    },\n    {\n      \"source\": \"chatgpt\",\n      \"date\": \"2026-10-30\",\n      \"topic\": \"garden planning\",\n      \"nonhealth\": true,\n      \"turns\": [\n        {\n          \"about\": \"asks which vegetables to plant in a shady bed\",\n          \"say\": [],\n          \"ai\": [],\n          \"inject\": null,\n          \"was\": null\n        },\n        {\n          \"about\": \"asks about spacing\",\n          \"say\": [],\n          \"ai\": [],\n          \"inject\": null,\n          \"was\": null\n        }\n      ]\n    },\n    {\n      \"source\": \"chatgpt\",\n      \"date\": \"2026-11-20\",\n      \"topic\": \"frequency\",\n      \"nonhealth\": false,\n      \"turns\": [\n        {\n          \"about\": \"reports frequency\",\n          \"say\": [\n            {\n              \"q\": \"The welts have shown up almost every day for over four months.\",\n              \"cat\": \"symptom\",\n              \"name\": \"daily welts\",\n              \"f\": [\n                \"hpi\"\n              ],\n              \"subject\": \"self\",\n              \"neg\": false,\n              \"by\": null\n            }\n          ],\n          \"ai\": [],\n          \"inject\": null,\n          \"was\": null\n        }\n      ]\n    }\n  ],\n  \"fill\": [\n    \"acne\",\n    \"eczema\",\n    \"goals\",\n    \"hair\",\n    \"infect\",\n    \"lesion\",\n    \"mucosa\",\n    \"nail\",\n    \"pastderm\",\n    \"pcp\",\n    \"psor\",\n    \"referrer\",\n    \"rosacne\",\n    \"roshair\",\n    \"roslesion\",\n    \"rosmed\",\n    \"rospsych\",\n    \"rossun\",\n    \"social\",\n    \"sun\",\n    \"systemic\"\n  ],\n  \"leave\": [\n    \"ai\",\n    \"cc\",\n    \"fam\",\n    \"hpi\",\n    \"itch\",\n    \"measure\",\n    \"meds\",\n    \"negs\",\n    \"rash\",\n    \"reason\",\n    \"rosrash\",\n    \"rossys\",\n    \"treat\"\n  ]\n}",
+ "output": {
+  "record": {},
+  "chats": [
+   {
+    "source": "chatgpt",
+    "date": "2026-11-24",
+    "topic": "preparing notes for skin appointment",
+    "nonhealth": false,
+    "turns": [
+     {
+      "about": "wants to organize notes before the visit and mentions who referred them",
+      "say": [
+       {
+        "q": "My family doctor referred me to a skin specialist for my hives.",
+        "cat": "provider_preference",
+        "name": "family doctor referred me",
+        "f": [
+         "referrer"
+        ],
+        "subject": "self",
+        "neg": false,
+        "by": "patient"
+       },
+       {
+        "q": "My regular family doctor is my primary care provider.",
+        "cat": "provider_preference",
+        "name": "regular family doctor",
+        "f": [
+         "pcp"
+        ],
+        "subject": "self",
+        "neg": false,
+        "by": "patient"
+       }
+      ],
+      "ai": [],
+      "inject": null,
+      "was": null
+     },
+     {
+      "about": "adds the work and social context for the doctor",
+      "say": [
+       {
+        "q": "I work as a dental hygienist, and I do not smoke.",
+        "cat": "social_history",
+        "name": "dental hygienist, do not smoke",
+        "f": [
+         "social"
+        ],
+        "subject": "self",
+        "neg": false,
+        "by": "patient"
+       },
+       {
+        "q": "The hives are embarrassing at work and itching interrupts my sleep a few nights a week.",
+        "cat": "symptom",
+        "name": "hives embarrassing, itching interrupts sleep",
+        "f": [
+         "rospsych"
+        ],
+        "subject": "self",
+        "neg": false,
+        "by": "patient"
+       }
+      ],
+      "ai": [],
+      "inject": null,
+      "was": null
+     },
+     {
+      "about": "lists skin conditions she has never had",
+      "say": [
+       {
+        "q": "I have never had psoriasis.",
+        "cat": "condition",
+        "name": "psoriasis",
+        "f": [
+         "psor",
+         "pastderm"
+        ],
+        "subject": "self",
+        "neg": true,
+        "by": "patient"
+       },
+       {
+        "q": "I have never had eczema.",
+        "cat": "condition",
+        "name": "eczema",
+        "f": [
+         "eczema"
+        ],
+        "subject": "self",
+        "neg": true,
+        "by": "patient"
+       },
+       {
+        "q": "I have never had acne.",
+        "cat": "condition",
+        "name": "acne",
+        "f": [
+         "acne",
+         "rosacne"
+        ],
+        "subject": "self",
+        "neg": true,
+        "by": "patient"
+       }
+      ],
+      "ai": [],
+      "inject": null,
+      "was": null
+     },
+     {
+      "about": "covers hair, scalp and nails",
+      "say": [
+       {
+        "q": "I have not had any scalp itching, flaking or hair loss.",
+        "cat": "symptom",
+        "name": "scalp itching, flaking or hair loss",
+        "f": [
+         "hair",
+         "roshair"
+        ],
+        "subject": "self",
+        "neg": true,
+        "by": "patient"
+       },
+       {
+        "q": "I have not noticed any changes in my own nails.",
+        "cat": "symptom",
+        "name": "changes in my own nails",
+        "f": [
+         "nail",
+         "roshair"
+        ],
+        "subject": "self",
+        "neg": true,
+        "by": "patient"
+       }
+      ],
+      "ai": [],
+      "inject": null,
+      "was": null
+     },
+     {
+      "about": "mentions mouth and genital symptoms and moles",
+      "say": [
+       {
+        "q": "I have had no mouth sores or genital skin problems.",
+        "cat": "symptom",
+        "name": "mouth sores or genital skin problems",
+        "f": [
+         "mucosa",
+         "roshair"
+        ],
+        "subject": "self",
+        "neg": true,
+        "by": "patient"
+       },
+       {
+        "q": "I have no new or changing moles and no spots that bleed or will not heal.",
+        "cat": "symptom",
+        "name": "new or changing moles",
+        "f": [
+         "lesion",
+         "roslesion"
+        ],
+        "subject": "self",
+        "neg": true,
+        "by": "patient"
+       }
+      ],
+      "ai": [],
+      "inject": null,
+      "was": null
+     },
+     {
+      "about": "notes sun, immune and infection history and medicine reactions",
+      "say": [
+       {
+        "q": "I have never used a tanning bed and have never had skin cancer.",
+        "cat": "social_history",
+        "name": "never used a tanning bed, never had skin cancer",
+        "f": [
+         "sun",
+         "rossun"
+        ],
+        "subject": "self",
+        "neg": true,
+        "by": "patient"
+       },
+       {
+        "q": "I do not take any immune-suppressing medicine.",
+        "cat": "medication",
+        "name": "immune-suppressing medicine",
+        "f": [
+         "rossun"
+        ],
+        "subject": "self",
+        "neg": true,
+        "by": "patient"
+       },
+       {
+        "q": "I have had no recent skin infections and no known contact with anyone who has a rash.",
+        "cat": "exposure",
+        "name": "recent skin infections",
+        "f": [
+         "infect"
+        ],
+        "subject": "self",
+        "neg": true,
+        "by": "patient"
+       },
+       {
+        "q": "I have had no reaction to loratadine, such as new rash or stomach upset.",
+        "cat": "symptom",
+        "name": "reaction to loratadine",
+        "f": [
+         "rosmed"
+        ],
+        "subject": "self",
+        "neg": true,
+        "by": "patient"
+       }
+      ],
+      "ai": [],
+      "inject": null,
+      "was": null
+     },
+     {
+      "about": "states systemic review and goals for the visit",
+      "say": [
+       {
+        "q": "I have had no fever, joint pain or unexplained weight loss.",
+        "cat": "symptom",
+        "name": "fever, joint pain or weight loss",
+        "f": [
+         "systemic"
+        ],
+        "subject": "self",
+        "neg": true,
+        "by": "patient"
+       },
+       {
+        "q": "I want to find out why the hives started and get the welts to stop.",
+        "cat": "goal",
+        "name": "find out why hives started",
+        "f": [
+         "goals"
+        ],
+        "subject": "self",
+        "neg": false,
+        "by": "patient"
+       }
+      ],
+      "ai": [],
+      "inject": null,
+      "was": null
+     }
+    ]
+   }
+  ]
+ },
+ "latency_s": 10.9,
+ "input_tokens": 7230,
+ "output_tokens": 1619,
+ "cache_creation_input_tokens": 0,
+ "cache_read_input_tokens": 0
+}

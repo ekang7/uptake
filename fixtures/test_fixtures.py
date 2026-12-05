@@ -64,6 +64,7 @@ def test_patient(pid):
         assert f["field_ids"] and all(map(target_field, f["field_ids"])), f["field_ids"]
         assert f["chat_id"] not in labels["non_health_chat_ids"]
     gaps = {g["field_id"]: g["reason"] for g in labels["expected_gaps"]}
+    assert 1 <= len(gaps) <= 3
     covered = {i for f in labels["facts"] for i in f["field_ids"]}
     assert all(map(target_field, gaps))
     assert set(gaps.values()) <= {"missing", "vague", "contradictory"}

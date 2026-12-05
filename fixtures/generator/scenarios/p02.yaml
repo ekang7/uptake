@@ -1,0 +1,262 @@
+record:
+  conditions:
+  - acne vulgaris
+  medications:
+  - benzoyl peroxide wash
+  history:
+  - mother has facial redness
+  symptoms:
+  - deep painful pimples along the jawline and on the back
+  - about 6 new painful pimples a week
+  - pain is about 5 out of 10 when a pimple is active
+  - pimples are leaving dark marks and a few pitted scars
+  - no itching of the skin
+  timeline:
+  - acne got much worse in March 2026
+  - had mild acne since age 15
+  - pimples have come and gone every month since March 2026
+  triggers:
+  - breakouts are worse after sweaty workouts when wearing a tight shirt
+  - no link noticed with particular foods
+  treatments_tried:
+  - benzoyl peroxide wash every morning for about 4 months, helps a little
+  - no prescription acne medicine ever
+  - no antibiotics for acne ever
+  - no oral isotretinoin ever
+  allergies:
+  - no known drug allergies
+  - no skin reaction to benzoyl peroxide except mild dryness
+  family:
+  - mother has flushing and redness across her cheeks
+  - no one else in the family has acne or psoriasis
+  social:
+  - works part time at a gym front desk
+  - does not smoke
+  - lifts weights four days a week
+  sun:
+  - uses sunscreen on the face most days
+  - has never used a tanning bed
+  - no history of skin cancer
+  negatives:
+  - no fever
+  - no joint pain
+  - no mouth sores
+  - no scalp itching or flaking
+  - no hair loss
+  - no nail changes
+  - no psoriasis
+  - no eczema
+  - no rash outside the face and back
+  - no new or changing moles
+  - no skin infections recently
+  impact:
+  - feels stressed and embarrassed about the skin
+  - sleep is not affected
+  goals:
+  - wants to know what can be done about the scars
+  - wants to stop new pimples from forming
+chats:
+- source: chatgpt
+  date: '2026-07-20'
+  topic: breakouts
+  turns:
+  - about: describes breakouts
+    say:
+    - q: I keep getting deep painful pimples along my jawline and back.
+      cat: symptom
+      name: inflammatory acne
+      f:
+      - cc
+      - acne
+      - itch
+      - rosacne
+      - hpi
+      - reason
+    - q: It got bad a while ago.
+      cat: symptom
+      name: acne onset
+      f:
+      - acne
+      - hpi
+  - about: says what was tried
+    say:
+    - q: I use a benzoyl peroxide wash every morning.
+      cat: medication
+      name: benzoyl peroxide wash
+      f:
+      - treat
+      - meds
+    was:
+      user: I started isotretinoin last week, is that safe with the gym?
+      assistant: Isotretinoin needs close monitoring by a prescriber, so please check
+        with them about exercise.
+- source: claude
+  date: '2026-08-25'
+  topic: question about mom
+  turns:
+  - about: asks on behalf of their mother
+    say:
+    - q: My mom has been getting redness and flushing across her cheeks.
+      cat: family_history
+      name: facial flushing
+      f:
+      - fam
+      subject: family:mother
+  - about: asks whether the mother should see someone
+- source: chatgpt
+  date: '2026-09-30'
+  topic: Python homework
+  nonhealth: true
+  turns:
+  - about: asks for help reversing a linked list in Python
+  - about: asks about time complexity
+- source: claude
+  date: '2026-11-12'
+  topic: acne scars
+  turns:
+  - about: worries about marks
+    say:
+    - q: I am really stressed about how my skin looks.
+      cat: symptom
+      name: stress about skin
+      f:
+      - rospsych
+    - q: The pimples are leaving dark marks and a few pitted scars.
+      cat: symptom
+      name: scarring and hyperpigmentation
+      f:
+      - acne
+      - lesion
+      - rosacne
+    - q: I have never taken any prescription for acne.
+      cat: medication
+      name: prescription acne medication
+      f:
+      - treat
+      - negs
+      neg: true
+  - about: asks a question for the visit
+    say:
+    - q: Can anything be done about the scars?
+      cat: patient_question
+      name: scar treatment options
+      f:
+      - goals
+- source: claude
+  date: '2026-11-24'
+  topic: preparing notes for upcoming skin appointment
+  turns:
+  - about: starts listing details for the visit, beginning with who referred them
+    say:
+    - q: I booked this skin appointment myself and nobody referred me.
+      cat: social_history
+      name: self-referred
+      f:
+      - referrer
+    - q: My regular family doctor is my primary care provider.
+      cat: social_history
+      name: regular family doctor
+      f:
+      - pcp
+  - about: adds past skin history so the dermatologist has context
+    say:
+    - q: I have never seen a dermatologist before.
+      cat: procedure
+      name: never seen a dermatologist
+      f:
+      - pastderm
+      neg: true
+    - q: I have never had eczema.
+      cat: condition
+      name: eczema
+      f:
+      - eczema
+      neg: true
+    - q: I have never had psoriasis.
+      cat: condition
+      name: psoriasis
+      f:
+      - psor
+      neg: true
+  - about: notes where the skin problem is and is not present
+    say:
+    - q: I do not get a rash alongside the breakouts on my face and back.
+      cat: symptom
+      name: rash
+      f:
+      - rash
+      - rosrash
+      neg: true
+    - q: I have not noticed any new or changing moles or sores that will not heal.
+      cat: symptom
+      name: new or changing lesion
+      f:
+      - roslesion
+      neg: true
+  - about: covers scalp, hair, nails and mouth for the review
+    say:
+    - q: I have no hair loss and my scalp is not itchy or flaky.
+      cat: symptom
+      name: hair loss and scalp symptoms
+      f:
+      - hair
+      - roshair
+      neg: true
+    - q: I have not noticed any changes in my nails.
+      cat: symptom
+      name: nail changes
+      f:
+      - nail
+      - roshair
+      neg: true
+    - q: I have no mouth sores or genital skin problems.
+      cat: symptom
+      name: mouth sores or genital skin problems
+      f:
+      - mucosa
+      - roshair
+      neg: true
+  - about: covers exposures and general health
+    say:
+    - q: I have never used a tanning bed and I have never had skin cancer.
+      cat: exposure
+      name: tanning bed use
+      f:
+      - sun
+      - rossun
+      neg: true
+    - q: I have had no skin infections or contact with anyone who had a skin infection.
+      cat: exposure
+      name: skin infection exposure
+      f:
+      - infect
+      neg: true
+    - q: I have had no fever, joint pain or unexplained tiredness.
+      cat: symptom
+      name: fever, joint pain, or tiredness
+      f:
+      - rossys
+      - systemic
+      neg: true
+  - about: mentions medication reactions and work
+    say:
+    - q: I have had no reaction to any medicine.
+      cat: symptom
+      name: medication reaction
+      f:
+      - rosmed
+      neg: true
+    - q: I work part time at a gym front desk.
+      cat: social_history
+      name: gym front desk work
+      f:
+      - social
+expected_gaps:
+- field: ai
+  reason: missing
+- field: measure
+  reason: missing
+- field: hpi
+  reason: vague
+vague:
+- hpi

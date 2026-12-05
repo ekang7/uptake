@@ -17,6 +17,8 @@
    "Allergic disposition (finding)"
   ]
  },
+ "primary_care_provider": "my regular family doctor",
+ "referring_provider": "self-referred",
  "derm": {
   "conditions": [
    "hidradenitis suppurativa (undiagnosed; patient believes these are boils)"

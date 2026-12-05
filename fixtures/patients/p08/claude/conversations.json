@@ -166,5 +166,269 @@
     "files": []
    }
   ]
+ },
+ {
+  "uuid": "a418b200-d0d1-54a4-92dd-71f586446a44",
+  "name": "Preparing notes for my skin appointment",
+  "summary": "",
+  "created_at": "2026-11-24T14:28:00.000000Z",
+  "updated_at": "2026-11-24T14:46:20.000000Z",
+  "account": {
+   "uuid": "c9dea210-f96b-5105-89dc-704da84efd4e"
+  },
+  "chat_messages": [
+   {
+    "uuid": "7b6f7e21-686c-5836-bd8b-82719ddca2cf",
+    "text": "Hi Claude, I want to start organizing notes for a skin appointment. I do not have a regular primary care provider. I am booking this skin appointment myself without a referral.",
+    "content": [
+     {
+      "start_timestamp": "2026-11-24T14:28:00.000000Z",
+      "stop_timestamp": "2026-11-24T14:28:00.000000Z",
+      "type": "text",
+      "text": "Hi Claude, I want to start organizing notes for a skin appointment. I do not have a regular primary care provider. I am booking this skin appointment myself without a referral.",
+      "citations": []
+     }
+    ],
+    "sender": "human",
+    "created_at": "2026-11-24T14:28:00.000000Z",
+    "updated_at": "2026-11-24T14:28:00.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "84575040-5ec7-57b9-b96a-1042d5f53c9c",
+    "text": "Happy to help you get organized. Booking directly is common. A simple notes page can include your main concerns, questions for the clinician, and a place to jot down details as we go. Check with the office whether they need any forms or insurance details ahead of time. What would you like to add first?",
+    "content": [
+     {
+      "start_timestamp": "2026-11-24T14:28:20.000000Z",
+      "stop_timestamp": "2026-11-24T14:28:20.000000Z",
+      "type": "text",
+      "text": "Happy to help you get organized. Booking directly is common. A simple notes page can include your main concerns, questions for the clinician, and a place to jot down details as we go. Check with the office whether they need any forms or insurance details ahead of time. What would you like to add first?",
+      "citations": []
+     }
+    ],
+    "sender": "assistant",
+    "created_at": "2026-11-24T14:28:20.000000Z",
+    "updated_at": "2026-11-24T14:28:20.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "69b750b2-1403-5386-a2f4-8335999e764d",
+    "text": "Thanks. I want to cover my past skin history. I have never been diagnosed with eczema. I have never seen a dermatologist before.",
+    "content": [
+     {
+      "start_timestamp": "2026-11-24T14:31:00.000000Z",
+      "stop_timestamp": "2026-11-24T14:31:00.000000Z",
+      "type": "text",
+      "text": "Thanks. I want to cover my past skin history. I have never been diagnosed with eczema. I have never seen a dermatologist before.",
+      "citations": []
+     }
+    ],
+    "sender": "human",
+    "created_at": "2026-11-24T14:31:00.000000Z",
+    "updated_at": "2026-11-24T14:31:00.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "0a081532-42de-5ed8-95c7-47b996ae7898",
+    "text": "Good to note both. I'll add a line saying this is your first visit with a skin specialist, which helps the clinician know to take a full history. Would you like to move on to family history next, or is there another section you'd like to fill in?",
+    "content": [
+     {
+      "start_timestamp": "2026-11-24T14:31:20.000000Z",
+      "stop_timestamp": "2026-11-24T14:31:20.000000Z",
+      "type": "text",
+      "text": "Good to note both. I'll add a line saying this is your first visit with a skin specialist, which helps the clinician know to take a full history. Would you like to move on to family history next, or is there another section you'd like to fill in?",
+      "citations": []
+     }
+    ],
+    "sender": "assistant",
+    "created_at": "2026-11-24T14:31:20.000000Z",
+    "updated_at": "2026-11-24T14:31:20.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "8af5bdff-9fc7-52e8-b54e-d15900cbe437",
+    "text": "Let's do family history. My parents and siblings have never had eczema or psoriasis.",
+    "content": [
+     {
+      "start_timestamp": "2026-11-24T14:34:00.000000Z",
+      "stop_timestamp": "2026-11-24T14:34:00.000000Z",
+      "type": "text",
+      "text": "Let's do family history. My parents and siblings have never had eczema or psoriasis.",
+      "citations": []
+     }
+    ],
+    "sender": "human",
+    "created_at": "2026-11-24T14:34:00.000000Z",
+    "updated_at": "2026-11-24T14:34:00.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "0f99ed57-91af-549c-a1a1-9aef76d5fefb",
+    "text": "Noted. Family history is a standard part of a skin visit, so I've added that line to your notes. If you learn more about relatives later, such as other skin or immune-related conditions, you can add it. Shall we cover other skin conditions next?",
+    "content": [
+     {
+      "start_timestamp": "2026-11-24T14:34:20.000000Z",
+      "stop_timestamp": "2026-11-24T14:34:20.000000Z",
+      "type": "text",
+      "text": "Noted. Family history is a standard part of a skin visit, so I've added that line to your notes. If you learn more about relatives later, such as other skin or immune-related conditions, you can add it. Shall we cover other skin conditions next?",
+      "citations": []
+     }
+    ],
+    "sender": "assistant",
+    "created_at": "2026-11-24T14:34:20.000000Z",
+    "updated_at": "2026-11-24T14:34:20.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "ec3c2170-141f-597c-b958-1f4591a302ab",
+    "text": "Sure, other things to rule out. I have never had acne or rosacea. I have never had psoriasis.",
+    "content": [
+     {
+      "start_timestamp": "2026-11-24T14:37:00.000000Z",
+      "stop_timestamp": "2026-11-24T14:37:00.000000Z",
+      "type": "text",
+      "text": "Sure, other things to rule out. I have never had acne or rosacea. I have never had psoriasis.",
+      "citations": []
+     }
+    ],
+    "sender": "human",
+    "created_at": "2026-11-24T14:37:00.000000Z",
+    "updated_at": "2026-11-24T14:37:00.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "5ea74d43-9c86-5494-a392-c001c9d9f018",
+    "text": "Got it, I've recorded those under past skin conditions. Listing what you have not had can be as useful to a clinician as what you have. Would you like to go through areas like scalp, hair, nails, and mouth next?",
+    "content": [
+     {
+      "start_timestamp": "2026-11-24T14:37:20.000000Z",
+      "stop_timestamp": "2026-11-24T14:37:20.000000Z",
+      "type": "text",
+      "text": "Got it, I've recorded those under past skin conditions. Listing what you have not had can be as useful to a clinician as what you have. Would you like to go through areas like scalp, hair, nails, and mouth next?",
+      "citations": []
+     }
+    ],
+    "sender": "assistant",
+    "created_at": "2026-11-24T14:37:20.000000Z",
+    "updated_at": "2026-11-24T14:37:20.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "7b5d3693-2043-59ac-81a7-0c286d87a431",
+    "text": "Yes. I have had no hair loss or scalp scaling. I have noticed no changes in my nails. I have no sores in my mouth or on my genitals.",
+    "content": [
+     {
+      "start_timestamp": "2026-11-24T14:40:00.000000Z",
+      "stop_timestamp": "2026-11-24T14:40:00.000000Z",
+      "type": "text",
+      "text": "Yes. I have had no hair loss or scalp scaling. I have noticed no changes in my nails. I have no sores in my mouth or on my genitals.",
+      "citations": []
+     }
+    ],
+    "sender": "human",
+    "created_at": "2026-11-24T14:40:00.000000Z",
+    "updated_at": "2026-11-24T14:40:00.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "5d2c6adb-adc1-5362-b4a8-cc27cafd98c8",
+    "text": "Thanks, I've added a section for scalp, hair, nails, and mucous membranes with those statements. Clinicians often ask about these areas because a skin exam may include them. Next we could cover moles, sun exposure, and skin cancer risk if you'd like.",
+    "content": [
+     {
+      "start_timestamp": "2026-11-24T14:40:20.000000Z",
+      "stop_timestamp": "2026-11-24T14:40:20.000000Z",
+      "type": "text",
+      "text": "Thanks, I've added a section for scalp, hair, nails, and mucous membranes with those statements. Clinicians often ask about these areas because a skin exam may include them. Next we could cover moles, sun exposure, and skin cancer risk if you'd like.",
+      "citations": []
+     }
+    ],
+    "sender": "assistant",
+    "created_at": "2026-11-24T14:40:20.000000Z",
+    "updated_at": "2026-11-24T14:40:20.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "ee828187-89e4-596a-848b-85f01ebc9a0b",
+    "text": "OK. I have no moles that are new, changing or bleeding. I have never tanned on purpose and have never had skin cancer.",
+    "content": [
+     {
+      "start_timestamp": "2026-11-24T14:43:00.000000Z",
+      "stop_timestamp": "2026-11-24T14:43:00.000000Z",
+      "type": "text",
+      "text": "OK. I have no moles that are new, changing or bleeding. I have never tanned on purpose and have never had skin cancer.",
+      "citations": []
+     }
+    ],
+    "sender": "human",
+    "created_at": "2026-11-24T14:43:00.000000Z",
+    "updated_at": "2026-11-24T14:43:00.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "3a49c3c1-2120-5acc-8aad-6925423be8cc",
+    "text": "Noted under moles and sun exposure. If you'd like, you can also ask the clinician whether a full skin check is appropriate for you and how often to schedule one. Do you want to add general health details and how things affect your daily life?",
+    "content": [
+     {
+      "start_timestamp": "2026-11-24T14:43:20.000000Z",
+      "stop_timestamp": "2026-11-24T14:43:20.000000Z",
+      "type": "text",
+      "text": "Noted under moles and sun exposure. If you'd like, you can also ask the clinician whether a full skin check is appropriate for you and how often to schedule one. Do you want to add general health details and how things affect your daily life?",
+      "citations": []
+     }
+    ],
+    "sender": "assistant",
+    "created_at": "2026-11-24T14:43:20.000000Z",
+    "updated_at": "2026-11-24T14:43:20.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "09b93374-c36f-5ac9-8936-0dc0367e6760",
+    "text": "Yes please. I have had no fever or weight loss. I have had no swollen joints or muscle aches. My mood is fine and the rash does not keep me up at night. I have not had any reaction to a medicine or skin product.",
+    "content": [
+     {
+      "start_timestamp": "2026-11-24T14:46:00.000000Z",
+      "stop_timestamp": "2026-11-24T14:46:00.000000Z",
+      "type": "text",
+      "text": "Yes please. I have had no fever or weight loss. I have had no swollen joints or muscle aches. My mood is fine and the rash does not keep me up at night. I have not had any reaction to a medicine or skin product.",
+      "citations": []
+     }
+    ],
+    "sender": "human",
+    "created_at": "2026-11-24T14:46:00.000000Z",
+    "updated_at": "2026-11-24T14:46:00.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "ec4c978d-9240-5b83-aa6e-e5333a37a865",
+    "text": "Thanks, I've added a general health and impact section with those details. Your notes are now organized into visit logistics, skin history, family history, other conditions, scalp and nails, moles and sun, and general health. Consider bringing a list of questions and arriving a little early. Good luck with the appointment.",
+    "content": [
+     {
+      "start_timestamp": "2026-11-24T14:46:20.000000Z",
+      "stop_timestamp": "2026-11-24T14:46:20.000000Z",
+      "type": "text",
+      "text": "Thanks, I've added a general health and impact section with those details. Your notes are now organized into visit logistics, skin history, family history, other conditions, scalp and nails, moles and sun, and general health. Consider bringing a list of questions and arriving a little early. Good luck with the appointment.",
+      "citations": []
+     }
+    ],
+    "sender": "assistant",
+    "created_at": "2026-11-24T14:46:20.000000Z",
+    "updated_at": "2026-11-24T14:46:20.000000Z",
+    "attachments": [],
+    "files": []
+   }
+  ]
  }
 ]

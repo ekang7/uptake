@@ -16,6 +16,8 @@
   "medications": [],
   "allergies": []
  },
+ "primary_care_provider": "my regular family doctor",
+ "referring_provider": "self-referred",
  "derm": {
   "conditions": [
    "changing mole on left shoulder"

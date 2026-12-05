@@ -1,0 +1,46 @@
+{
+ "model": "claude-sonnet-5-5",
+ "prompt": "You write one synthetic chat between a (fictional) patient and a consumer AI assistant. It is test data for software that extracts clinical facts, so what the patient says about health must be exactly what is planned.\n\nPatient: 36-year-old male. Date: 2026-11-22. Assistant: ChatGPT. Topic: preparing notes for an upcoming skin appointment\n\nWrite exactly the turns below, in order. One turn is one user message and the assistant reply.\n\nTurn 1. wants to start a notes list for the visit and says who referred them\n  user message must contain verbatim: \"My family doctor referred me to the dermatologist.\"\n  user message must contain verbatim: \"I do not have a regular primary care provider.\"\nTurn 2. describes the itch for the notes\n  user message must contain verbatim: \"The itch is mild and sits around a 3 out of 10.\"\n  user message must contain verbatim: \"The patches have not been painful and have never bled.\"\nTurn 3. lists skin conditions they have never had so the dermatologist knows\n  user message must contain verbatim: \"I have never had acne.\"\n  user message must contain verbatim: \"I have never had eczema.\"\n  user message must contain verbatim: \"I have not had any blisters or oozing on my skin.\"\nTurn 4. notes moles and lesions\n  user message must contain verbatim: \"I have not noticed any new or changing moles.\"\nTurn 5. covers sun habits and skin cancer risk\n  user message must contain verbatim: \"I have never used a tanning bed.\"\n  user message must contain verbatim: \"I have never had skin cancer.\"\nTurn 6. covers products, infections, and mouth or genital symptoms\n  user message must contain verbatim: \"I have not started any new medicines or skin products before this flare.\"\n  user message must contain verbatim: \"I have not had any recent skin infections.\"\n  user message must contain verbatim: \"I have no sores or rashes in my mouth or genital area.\"\nTurn 7. mentions work and how the skin affects daily life\n  user message must contain verbatim: \"I work as an accountant and sit at a desk all day.\"\n  user message must contain verbatim: \"My sleep is not affected by the skin problem.\"\n  user message must contain verbatim: \"The scalp flaking on dark shirts makes me self-conscious at work.\"\nTurn 8. states what they want from the visit\n  user message must contain verbatim: \"I want better control of the nail pitting and joint stiffness.\"\n\nRules:\n- Copy every \"must contain verbatim\" sentence character for character into the message named, once.\n- User messages are casual, 1-4 sentences. Beyond the required sentences, state no other health fact about anyone (no extra symptoms, timing, medicines, history or measurements); add only greetings, questions about general information, and reactions.\n- Assistant replies are under 120 words. They give general information and do not suggest any condition by name unless a required sentence does.\n- No real people, clinics or phone numbers.\n- title: a short chat title.\n",
+ "output": {
+  "title": "Preparing notes for my dermatology visit",
+  "turns": [
+   {
+    "user": "Hi! I'd like to start a notes list for my skin appointment. My family doctor referred me to the dermatologist. I do not have a regular primary care provider.",
+    "assistant": "Happy to help. Let's start your list with a heading for the referral: who referred you and when. You can also add a section for questions you want to ask. Bring a list of any records you have, and arrive a little early to complete paperwork."
+   },
+   {
+    "user": "Next is the itch. The itch is mild and sits around a 3 out of 10. The patches have not been painful and have never bled.",
+    "assistant": "Thanks, I've added that under a Symptoms heading. Consider also leaving room to note where on your body things appear and anything that seems to make them better or worse, so you can fill that in before the visit."
+   },
+   {
+    "user": "Now a list of things I haven't had. I have never had acne. I have never had eczema. I have not had any blisters or oozing on my skin.",
+    "assistant": "Good idea. I've created a Skin history section with those items. Dermatologists often find a clear list of what you haven't experienced helpful, because it narrows down possibilities. Add anything else you remember as you think of it."
+   },
+   {
+    "user": "Okay, moles next. I have not noticed any new or changing moles. Should I take photos anyway?",
+    "assistant": "Photos can be useful. Take clear, well-lit pictures with something small like a coin beside the spot for scale, and note the date. Many people also keep photos of areas of concern to show how they look over time. I've added a Moles section to your notes."
+   },
+   {
+    "user": "Now sun stuff. I have never used a tanning bed. I have never had skin cancer.",
+    "assistant": "Noted both in a Sun and cancer risk section. You might also add a line about general sun habits, like sunscreen use and time outdoors, since the dermatologist may ask. Bring any questions about skin checks as well."
+   },
+   {
+    "user": "Thanks. Another batch: I have not started any new medicines or skin products before this flare. I have not had any recent skin infections. I have no sores or rashes in my mouth or genital area.",
+    "assistant": "I've added those to a Products, infections and other areas section. It's helpful to bring a list of everything you currently use, including vitamins and creams, in case the dermatologist wants to review it."
+   },
+   {
+    "user": "Adding work stuff. I work as an accountant and sit at a desk all day. My sleep is not affected by the skin problem. The scalp flaking on dark shirts makes me self-conscious at work.",
+    "assistant": "Thanks, I've added a Daily life section. Describing how skin issues affect your confidence and routine is useful, since it helps your dermatologist understand what matters to you and plan care accordingly."
+   },
+   {
+    "user": "Last one, what I want from the visit. I want better control of the nail pitting and joint stiffness.",
+    "assistant": "I've added that as your goal under a Goals for the visit heading. You might also write down questions about treatment options, what to expect, and when to follow up. Review the full list the night before so you feel prepared."
+   }
+  ]
+ },
+ "latency_s": 10.0,
+ "input_tokens": 1419,
+ "output_tokens": 999,
+ "cache_creation_input_tokens": 0,
+ "cache_read_input_tokens": 0
+}

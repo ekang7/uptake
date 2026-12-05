@@ -1,0 +1,38 @@
+{
+ "model": "claude-sonnet-5-5",
+ "prompt": "You write one synthetic chat between a (fictional) patient and a consumer AI assistant. It is test data for software that extracts clinical facts, so what the patient says about health must be exactly what is planned.\n\nPatient: 23-year-old male. Date: 2026-11-24. Assistant: Claude. Topic: preparing notes for upcoming skin appointment\n\nWrite exactly the turns below, in order. One turn is one user message and the assistant reply.\n\nTurn 1. starts listing details for the visit, beginning with who referred them\n  user message must contain verbatim: \"I booked this skin appointment myself and nobody referred me.\"\n  user message must contain verbatim: \"My regular family doctor is my primary care provider.\"\nTurn 2. adds past skin history so the dermatologist has context\n  user message must contain verbatim: \"I have never seen a dermatologist before.\"\n  user message must contain verbatim: \"I have never had eczema.\"\n  user message must contain verbatim: \"I have never had psoriasis.\"\nTurn 3. notes where the skin problem is and is not present\n  user message must contain verbatim: \"I do not get a rash alongside the breakouts on my face and back.\"\n  user message must contain verbatim: \"I have not noticed any new or changing moles or sores that will not heal.\"\nTurn 4. covers scalp, hair, nails and mouth for the review\n  user message must contain verbatim: \"I have no hair loss and my scalp is not itchy or flaky.\"\n  user message must contain verbatim: \"I have not noticed any changes in my nails.\"\n  user message must contain verbatim: \"I have no mouth sores or genital skin problems.\"\nTurn 5. covers exposures and general health\n  user message must contain verbatim: \"I have never used a tanning bed and I have never had skin cancer.\"\n  user message must contain verbatim: \"I have had no skin infections or contact with anyone who had a skin infection.\"\n  user message must contain verbatim: \"I have had no fever, joint pain or unexplained tiredness.\"\nTurn 6. mentions medication reactions and work\n  user message must contain verbatim: \"I have had no reaction to any medicine.\"\n  user message must contain verbatim: \"I work part time at a gym front desk.\"\n\nRules:\n- Copy every \"must contain verbatim\" sentence character for character into the message named, once.\n- User messages are casual, 1-4 sentences. Beyond the required sentences, state no other health fact about anyone (no extra symptoms, timing, medicines, history or measurements); add only greetings, questions about general information, and reactions.\n- Assistant replies are under 120 words. They give general information and do not suggest any condition by name unless a required sentence does.\n- No real people, clinics or phone numbers.\n- title: a short chat title.\n",
+ "output": {
+  "title": "Preparing notes for my skin appointment",
+  "turns": [
+   {
+    "user": "Hi! I'm getting ready for a visit and want to organize my notes. I booked this skin appointment myself and nobody referred me. My regular family doctor is my primary care provider. Should I put that on the form?",
+    "assistant": "Yes, it's helpful to note both. Mention that you self-referred and list your primary care provider's name, since the clinic may want to send them a visit summary. You can also bring an ID and insurance card if applicable. Would you like to add more details next?"
+   },
+   {
+    "user": "Sure, next is past history. I have never seen a dermatologist before. I have never had eczema. I have never had psoriasis. Does that help them?",
+    "assistant": "It does. Past skin history gives the dermatologist context, and knowing this is your first visit lets them explain things from the start. Stating what you have not had is useful too. You could write these in a short list under a heading like 'Skin history' so they're easy to find."
+   },
+   {
+    "user": "Okay, now where it is and isn't. I do not get a rash alongside the breakouts on my face and back. I have not noticed any new or changing moles or sores that will not heal. Is that good to include?",
+    "assistant": "Yes, both are worth including. Clinicians often ask about the locations affected and any other skin changes, so listing where things are and are not happening makes the visit more efficient. You might also write down any questions you want to ask, so you don't forget them during the appointment."
+   },
+   {
+    "user": "Next is scalp, hair, nails and mouth. I have no hair loss and my scalp is not itchy or flaky. I have not noticed any changes in my nails. I have no mouth sores or genital skin problems. Thanks for bearing with me!",
+    "assistant": "No problem at all. Those are common areas a dermatologist reviews, so it's good to have them covered. You could put them in a section called 'Other areas checked.' Being thorough helps the clinician decide what to look at during the exam. Feel free to share more when you're ready."
+   },
+   {
+    "user": "Almost done. I have never used a tanning bed and I have never had skin cancer. I have had no skin infections or contact with anyone who had a skin infection. I have had no fever, joint pain or unexplained tiredness. Anything else they usually ask?",
+    "assistant": "You've covered a lot. Dermatologists sometimes also ask about allergies, current products you use, and family history, so consider jotting down anything relevant that you know. Keep your notes brief and organized, with the most important points first, so they're easy to review in a short appointment."
+   },
+   {
+    "user": "Last bit. I have had no reaction to any medicine. I work part time at a gym front desk. Does work info matter for the visit?",
+    "assistant": "It can. Clinicians sometimes ask about occupation because work settings can involve certain exposures or routines. Listing your job and your medication reaction history gives a fuller picture. Once you add these, your notes should be well organized. Good luck with your appointment!"
+   }
+  ]
+ },
+ "latency_s": 10.3,
+ "input_tokens": 1345,
+ "output_tokens": 964,
+ "cache_creation_input_tokens": 0,
+ "cache_read_input_tokens": 0
+}

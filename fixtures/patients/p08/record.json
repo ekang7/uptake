@@ -13,6 +13,8 @@
   "medications": [],
   "allergies": []
  },
+ "primary_care_provider": "no regular primary care provider",
+ "referring_provider": "self-referred",
  "derm": {
   "conditions": [
    "hand contact dermatitis"

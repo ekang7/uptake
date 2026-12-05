@@ -15,6 +15,8 @@
   "medications": [],
   "allergies": []
  },
+ "primary_care_provider": "no regular primary care provider",
+ "referring_provider": "my family doctor",
  "derm": {
   "conditions": [
    "plaque psoriasis"

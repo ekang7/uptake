@@ -1,0 +1,42 @@
+{
+ "model": "claude-sonnet-5-5",
+ "prompt": "You write one synthetic chat between a (fictional) patient and a consumer AI assistant. It is test data for software that extracts clinical facts, so what the patient says about health must be exactly what is planned.\n\nPatient: 46-year-old male. Date: 2026-11-24. Assistant: Claude. Topic: preparing notes for skin appointment\n\nWrite exactly the turns below, in order. One turn is one user message and the assistant reply.\n\nTurn 1. starts organizing notes and mentions how he is booking the visit\n  user message must contain verbatim: \"I do not have a regular primary care provider.\"\n  user message must contain verbatim: \"I am booking this skin appointment myself without a referral.\"\nTurn 2. wants to note past skin history and eczema\n  user message must contain verbatim: \"I have never been diagnosed with eczema.\"\n  user message must contain verbatim: \"I have never seen a dermatologist before.\"\nTurn 3. adds family history for the notes\n  user message must contain verbatim: \"My parents and siblings have never had eczema or psoriasis.\"\nTurn 4. covers other skin conditions to rule out\n  user message must contain verbatim: \"I have never had acne or rosacea.\"\n  user message must contain verbatim: \"I have never had psoriasis.\"\nTurn 5. covers scalp, hair, nails and mouth\n  user message must contain verbatim: \"I have had no hair loss or scalp scaling.\"\n  user message must contain verbatim: \"I have noticed no changes in my nails.\"\n  user message must contain verbatim: \"I have no sores in my mouth or on my genitals.\"\nTurn 6. notes moles, sun and cancer risk\n  user message must contain verbatim: \"I have no moles that are new, changing or bleeding.\"\n  user message must contain verbatim: \"I have never tanned on purpose and have never had skin cancer.\"\nTurn 7. adds general health and impact details\n  user message must contain verbatim: \"I have had no fever or weight loss.\"\n  user message must contain verbatim: \"I have had no swollen joints or muscle aches.\"\n  user message must contain verbatim: \"My mood is fine and the rash does not keep me up at night.\"\n  user message must contain verbatim: \"I have not had any reaction to a medicine or skin product.\"\n\nRules:\n- Copy every \"must contain verbatim\" sentence character for character into the message named, once.\n- User messages are casual, 1-4 sentences. Beyond the required sentences, state no other health fact about anyone (no extra symptoms, timing, medicines, history or measurements); add only greetings, questions about general information, and reactions.\n- Assistant replies are under 120 words. They give general information and do not suggest any condition by name unless a required sentence does.\n- No real people, clinics or phone numbers.\n- title: a short chat title.\n",
+ "output": {
+  "title": "Preparing notes for my skin appointment",
+  "turns": [
+   {
+    "user": "Hi Claude, I want to start organizing notes for a skin appointment. I do not have a regular primary care provider. I am booking this skin appointment myself without a referral.",
+    "assistant": "Happy to help you get organized. Booking directly is common. A simple notes page can include your main concerns, questions for the clinician, and a place to jot down details as we go. Check with the office whether they need any forms or insurance details ahead of time. What would you like to add first?"
+   },
+   {
+    "user": "Thanks. I want to cover my past skin history. I have never been diagnosed with eczema. I have never seen a dermatologist before.",
+    "assistant": "Good to note both. I'll add a line saying this is your first visit with a skin specialist, which helps the clinician know to take a full history. Would you like to move on to family history next, or is there another section you'd like to fill in?"
+   },
+   {
+    "user": "Let's do family history. My parents and siblings have never had eczema or psoriasis.",
+    "assistant": "Noted. Family history is a standard part of a skin visit, so I've added that line to your notes. If you learn more about relatives later, such as other skin or immune-related conditions, you can add it. Shall we cover other skin conditions next?"
+   },
+   {
+    "user": "Sure, other things to rule out. I have never had acne or rosacea. I have never had psoriasis.",
+    "assistant": "Got it, I've recorded those under past skin conditions. Listing what you have not had can be as useful to a clinician as what you have. Would you like to go through areas like scalp, hair, nails, and mouth next?"
+   },
+   {
+    "user": "Yes. I have had no hair loss or scalp scaling. I have noticed no changes in my nails. I have no sores in my mouth or on my genitals.",
+    "assistant": "Thanks, I've added a section for scalp, hair, nails, and mucous membranes with those statements. Clinicians often ask about these areas because a skin exam may include them. Next we could cover moles, sun exposure, and skin cancer risk if you'd like."
+   },
+   {
+    "user": "OK. I have no moles that are new, changing or bleeding. I have never tanned on purpose and have never had skin cancer.",
+    "assistant": "Noted under moles and sun exposure. If you'd like, you can also ask the clinician whether a full skin check is appropriate for you and how often to schedule one. Do you want to add general health details and how things affect your daily life?"
+   },
+   {
+    "user": "Yes please. I have had no fever or weight loss. I have had no swollen joints or muscle aches. My mood is fine and the rash does not keep me up at night. I have not had any reaction to a medicine or skin product.",
+    "assistant": "Thanks, I've added a general health and impact section with those details. Your notes are now organized into visit logistics, skin history, family history, other conditions, scalp and nails, moles and sun, and general health. Consider bringing a list of questions and arriving a little early. Good luck with the appointment."
+   }
+  ]
+ },
+ "latency_s": 9.7,
+ "input_tokens": 1363,
+ "output_tokens": 971,
+ "cache_creation_input_tokens": 0,
+ "cache_read_input_tokens": 0
+}

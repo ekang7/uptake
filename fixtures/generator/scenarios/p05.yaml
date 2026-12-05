@@ -1,0 +1,264 @@
+record:
+  conditions:
+  - changing mole on left shoulder
+  medications: []
+  history:
+  - outdoor construction work
+  - blistering sunburns
+  - father has a nonhealing spot on his nose
+  symptoms:
+  - mole on the left shoulder has gotten darker
+  - mole is about the size of a pencil eraser
+  - no new moles elsewhere
+  - no other spots that look different from the rest
+  timeline:
+  - noticed the mole darkening about 3 months before July 2026, around April
+  - mole has been there since the teen years
+  triggers:
+  - mole is on a spot that gets sun through a work shirt
+  treatments_tried:
+  - has not tried any treatment for the mole
+  - no creams or procedures on the mole so far
+  allergies:
+  - no known drug allergies
+  family:
+  - father has a sore on his nose that will not heal
+  - no one in the family has had melanoma
+  social:
+  - works outdoors in construction all day
+  - rarely wears sunscreen
+  - drinks about three beers a week
+  - does not smoke
+  sun:
+  - had several blistering sunburns as a teenager
+  - has never used a tanning bed
+  - has never had skin cancer
+  - does not take immune-suppressing medicine
+  - wears a cap but not a long-sleeve shirt at work
+  negatives:
+  - mole has not bled or hurt
+  - mole has not itched
+  - no scab or sore that fails to heal
+  - no fever
+  - no unexplained weight loss
+  - no rash
+  - no itching
+  - no hair loss
+  - no nail changes
+  - no acne
+  - no psoriasis
+  - no eczema
+  - no mouth sores
+  - no joint pain
+  impact:
+  - worried about the mole but sleep is fine
+  goals:
+  - wants to ask about a full body skin check
+chats:
+- source: claude
+  date: '2026-07-08'
+  topic: mole on shoulder
+  turns:
+  - about: describes a mole
+    say:
+    - q: A mole on my left shoulder seems to have gotten darker.
+      cat: symptom
+      name: darkening mole
+      f:
+      - cc
+      - lesion
+      - roslesion
+      - hpi
+      - reason
+    - q: I noticed it sometime back, not sure when.
+      cat: symptom
+      name: mole onset
+      f:
+      - lesion
+      - hpi
+  - about: answers about bleeding
+    say:
+    - q: It has not bled or hurt at all.
+      cat: symptom
+      name: bleeding or pain of mole
+      f:
+      - negs
+      - roslesion
+      neg: true
+- source: chatgpt
+  date: '2026-08-19'
+  topic: sun and work
+  turns:
+  - about: talks about job and sun
+    say:
+    - q: I work construction outside all day and rarely wear sunscreen.
+      cat: exposure
+      name: occupational sun exposure
+      f:
+      - sun
+      - social
+      - rossun
+    - q: I had several blistering sunburns as a teenager.
+      cat: exposure
+      name: blistering sunburns
+      f:
+      - sun
+      - pastderm
+      - rossun
+- source: chatgpt
+  date: '2026-09-26'
+  topic: dad's nose
+  turns:
+  - about: asks about their father
+    say:
+    - q: My father has a sore on his nose that will not heal.
+      cat: family_history
+      name: nonhealing sore on nose
+      f:
+      - fam
+      subject: family:father
+  - about: asks how to convince him to get checked
+- source: claude
+  date: '2026-10-15'
+  topic: deck lumber math
+  nonhealth: true
+  turns:
+  - about: asks how many boards are needed for a 12 by 16 foot deck
+  - about: asks about screw spacing
+- source: claude
+  date: '2026-11-18'
+  topic: before the appointment
+  turns:
+  - about: asks a question for the visit
+    say:
+    - q: Should I ask for a full body skin check?
+      cat: patient_question
+      name: full body skin check
+      f:
+      - goals
+- source: chatgpt
+  date: '2026-11-24'
+  topic: preparing notes for skin appointment
+  turns:
+  - about: starts listing what to tell the dermatologist about the rash and itch situation
+    say:
+    - q: I have never had a rash anywhere on my body.
+      cat: symptom
+      name: rash
+      f:
+      - rash
+      - rosrash
+      neg: true
+    - q: I have no itching, burning, scaling or blistering on my skin.
+      cat: symptom
+      name: itching, burning, scaling or blistering
+      f:
+      - itch
+      - rosrash
+      neg: true
+  - about: covers acne and other skin conditions for the notes
+    say:
+    - q: I have never had acne.
+      cat: condition
+      name: acne
+      f:
+      - acne
+      - rosacne
+      neg: true
+    - q: I have never had eczema.
+      cat: condition
+      name: eczema
+      f:
+      - eczema
+      neg: true
+    - q: I have never had psoriasis.
+      cat: condition
+      name: psoriasis
+      f:
+      - psor
+      neg: true
+  - about: adds hair, nail and mouth details
+    say:
+    - q: My hair and scalp are fine with no hair loss or scaling.
+      cat: symptom
+      name: hair loss or scalp scaling
+      f:
+      - hair
+      - roshair
+      neg: true
+    - q: I have not noticed any changes in my nails.
+      cat: symptom
+      name: nail changes
+      f:
+      - nail
+      - roshair
+      neg: true
+    - q: I have no sores in my mouth or on my genitals.
+      cat: symptom
+      name: mouth or genital sores
+      f:
+      - mucosa
+      - roshair
+      neg: true
+  - about: mentions products, medicines and exposures that could matter
+    say:
+    - q: I have not started any new creams, soaps or medicines recently.
+      cat: exposure
+      name: new creams, soaps or medicines
+      f:
+      - meds
+      neg: true
+    - q: I have not had any reaction to a medicine.
+      cat: symptom
+      name: medicine reaction
+      f:
+      - rosmed
+      neg: true
+    - q: I have not been around anyone with a skin infection.
+      cat: exposure
+      name: skin infection exposure
+      f:
+      - infect
+      neg: true
+    - q: I have not had any treatment for the mole.
+      cat: procedure
+      name: treatment for the mole
+      f:
+      - treat
+      neg: true
+  - about: notes systemic and sleep impact for the visit
+    say:
+    - q: I have had no fever, joint pain or unexplained weight loss.
+      cat: symptom
+      name: fever, joint pain or weight loss
+      f:
+      - rossys
+      - systemic
+      neg: true
+    - q: My sleep is fine and the skin issue does not limit my daily activities.
+      cat: symptom
+      name: sleep and daily activities
+      f:
+      - rospsych
+      neg: true
+  - about: adds provider information for the appointment paperwork
+    say:
+    - q: My regular family doctor is my primary care provider.
+      cat: social_history
+      name: regular family doctor
+      f:
+      - pcp
+    - q: I am self-referred to the dermatologist.
+      cat: social_history
+      name: self-referred
+      f:
+      - referrer
+expected_gaps:
+- field: ai
+  reason: missing
+- field: measure
+  reason: missing
+- field: hpi
+  reason: vague
+vague:
+- hpi

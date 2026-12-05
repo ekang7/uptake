@@ -438,5 +438,461 @@
   "id": "e222ab17-5bb5-54e9-a0a8-acff4480f2dc",
   "is_archived": false,
   "default_model_slug": "auto"
+ },
+ {
+  "title": "Preparing notes for my skin appointment",
+  "create_time": 1795530900.0,
+  "update_time": 1795532000.0,
+  "mapping": {
+   "client-created-root": {
+    "id": "client-created-root",
+    "message": null,
+    "parent": null,
+    "children": [
+     "a20138d4-8c5b-58f2-9b56-bc8bbee5f3cc"
+    ]
+   },
+   "a20138d4-8c5b-58f2-9b56-bc8bbee5f3cc": {
+    "id": "a20138d4-8c5b-58f2-9b56-bc8bbee5f3cc",
+    "message": {
+     "id": "a20138d4-8c5b-58f2-9b56-bc8bbee5f3cc",
+     "author": {
+      "role": "system",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": null,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       ""
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 0.0,
+     "metadata": {
+      "is_visually_hidden_from_conversation": true
+     },
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "client-created-root",
+    "children": [
+     "753f4110-d777-5729-a9a5-82ccbe4319d8"
+    ]
+   },
+   "753f4110-d777-5729-a9a5-82ccbe4319d8": {
+    "id": "753f4110-d777-5729-a9a5-82ccbe4319d8",
+    "message": {
+     "id": "753f4110-d777-5729-a9a5-82ccbe4319d8",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795530900.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Hi! I want to organize my notes before my visit. My family doctor referred me to a skin specialist for my hives. My regular family doctor is my primary care provider."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "a20138d4-8c5b-58f2-9b56-bc8bbee5f3cc",
+    "children": [
+     "a50b1a86-5a99-51d9-a866-ac6add5a525a"
+    ]
+   },
+   "a50b1a86-5a99-51d9-a866-ac6add5a525a": {
+    "id": "a50b1a86-5a99-51d9-a866-ac6add5a525a",
+    "message": {
+     "id": "a50b1a86-5a99-51d9-a866-ac6add5a525a",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795530920.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Happy to help you get organized. A simple notes page works well: reason for the visit, who referred you, questions you want answered, and a list of anything you want to mention. Bringing a short, clear summary helps the specialist use your appointment time well."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "753f4110-d777-5729-a9a5-82ccbe4319d8",
+    "children": [
+     "ac5d13f7-5d12-5c17-93fd-0cd8fbbac09a"
+    ]
+   },
+   "ac5d13f7-5d12-5c17-93fd-0cd8fbbac09a": {
+    "id": "ac5d13f7-5d12-5c17-93fd-0cd8fbbac09a",
+    "message": {
+     "id": "ac5d13f7-5d12-5c17-93fd-0cd8fbbac09a",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795531080.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Thanks. I work as a dental hygienist, and I do not smoke. The hives are embarrassing at work and itching interrupts my sleep a few nights a week."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "a50b1a86-5a99-51d9-a866-ac6add5a525a",
+    "children": [
+     "0050ff12-2e0d-5093-81c3-d6c0d8c31991"
+    ]
+   },
+   "0050ff12-2e0d-5093-81c3-d6c0d8c31991": {
+    "id": "0050ff12-2e0d-5093-81c3-d6c0d8c31991",
+    "message": {
+     "id": "0050ff12-2e0d-5093-81c3-d6c0d8c31991",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795531100.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Work and lifestyle details are useful context, so add a short section for them. It's also worth noting how the symptoms affect your daily life, including work and sleep. Doctors often ask about that, and it helps them understand how much the problem affects you."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "ac5d13f7-5d12-5c17-93fd-0cd8fbbac09a",
+    "children": [
+     "5622763d-9d5c-543d-b935-ba0d86a41a04"
+    ]
+   },
+   "5622763d-9d5c-543d-b935-ba0d86a41a04": {
+    "id": "5622763d-9d5c-543d-b935-ba0d86a41a04",
+    "message": {
+     "id": "5622763d-9d5c-543d-b935-ba0d86a41a04",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795531260.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Okay, adding that. I have never had psoriasis. I have never had eczema. I have never had acne. Should I list things I haven't had?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "0050ff12-2e0d-5093-81c3-d6c0d8c31991",
+    "children": [
+     "d24a3899-58ab-5e85-a927-981843ed3667"
+    ]
+   },
+   "d24a3899-58ab-5e85-a927-981843ed3667": {
+    "id": "d24a3899-58ab-5e85-a927-981843ed3667",
+    "message": {
+     "id": "d24a3899-58ab-5e85-a927-981843ed3667",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795531280.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Yes, a short list of conditions you have not had can be helpful. It gives the specialist a quick picture of your skin background and saves time during the visit. Keep it brief and put it under a heading like past skin history."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "5622763d-9d5c-543d-b935-ba0d86a41a04",
+    "children": [
+     "c12ad10f-0c4f-5299-8e89-28d6fd9f0381"
+    ]
+   },
+   "c12ad10f-0c4f-5299-8e89-28d6fd9f0381": {
+    "id": "c12ad10f-0c4f-5299-8e89-28d6fd9f0381",
+    "message": {
+     "id": "c12ad10f-0c4f-5299-8e89-28d6fd9f0381",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795531440.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Got it. I have not had any scalp itching, flaking or hair loss. I have not noticed any changes in my own nails. Is that the kind of thing to include?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "d24a3899-58ab-5e85-a927-981843ed3667",
+    "children": [
+     "ee7b1d23-bcfe-57f6-bbcb-93e1b041e7a4"
+    ]
+   },
+   "ee7b1d23-bcfe-57f6-bbcb-93e1b041e7a4": {
+    "id": "ee7b1d23-bcfe-57f6-bbcb-93e1b041e7a4",
+    "message": {
+     "id": "ee7b1d23-bcfe-57f6-bbcb-93e1b041e7a4",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795531460.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Yes, that fits well. Doctors often review the scalp, hair and nails during a skin visit, so noting what you have and haven't noticed gives them a helpful starting point. You could add these under a heading such as hair, scalp and nails."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "c12ad10f-0c4f-5299-8e89-28d6fd9f0381",
+    "children": [
+     "1301ece7-9da7-52c4-8a77-5eceda6396d6"
+    ]
+   },
+   "1301ece7-9da7-52c4-8a77-5eceda6396d6": {
+    "id": "1301ece7-9da7-52c4-8a77-5eceda6396d6",
+    "message": {
+     "id": "1301ece7-9da7-52c4-8a77-5eceda6396d6",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795531620.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Nice. I have had no mouth sores or genital skin problems. I have no new or changing moles and no spots that bleed or will not heal. Does that go in the same section?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "ee7b1d23-bcfe-57f6-bbcb-93e1b041e7a4",
+    "children": [
+     "a917aab1-3b2e-5fa4-ae38-05d9a2e8e90b"
+    ]
+   },
+   "a917aab1-3b2e-5fa4-ae38-05d9a2e8e90b": {
+    "id": "a917aab1-3b2e-5fa4-ae38-05d9a2e8e90b",
+    "message": {
+     "id": "a917aab1-3b2e-5fa4-ae38-05d9a2e8e90b",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795531640.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "You can make a separate section such as other areas and moles. Specialists often ask about the mouth, genital area and moles during a full skin review, so having your answers written down makes the conversation smoother."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "1301ece7-9da7-52c4-8a77-5eceda6396d6",
+    "children": [
+     "4db62ff3-a695-59d8-8c08-c812cb42bd24"
+    ]
+   },
+   "4db62ff3-a695-59d8-8c08-c812cb42bd24": {
+    "id": "4db62ff3-a695-59d8-8c08-c812cb42bd24",
+    "message": {
+     "id": "4db62ff3-a695-59d8-8c08-c812cb42bd24",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795531800.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Perfect. I have never used a tanning bed and have never had skin cancer. I do not take any immune-suppressing medicine. I have had no recent skin infections and no known contact with anyone who has a rash. I have had no reaction to loratadine, such as new rash or stomach upset. Anything else to group these?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "a917aab1-3b2e-5fa4-ae38-05d9a2e8e90b",
+    "children": [
+     "62d73d18-71c2-5b7d-8631-8deca16c2bb5"
+    ]
+   },
+   "62d73d18-71c2-5b7d-8631-8deca16c2bb5": {
+    "id": "62d73d18-71c2-5b7d-8631-8deca16c2bb5",
+    "message": {
+     "id": "62d73d18-71c2-5b7d-8631-8deca16c2bb5",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795531820.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "You could group them under sun exposure, immune health, infections and medicine reactions. Those topics help a specialist understand your overall background. Keep each item to one line so the page stays easy to scan during your appointment."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "4db62ff3-a695-59d8-8c08-c812cb42bd24",
+    "children": [
+     "a659b051-6f8b-5f6d-a99f-b5a582aaa440"
+    ]
+   },
+   "a659b051-6f8b-5f6d-a99f-b5a582aaa440": {
+    "id": "a659b051-6f8b-5f6d-a99f-b5a582aaa440",
+    "message": {
+     "id": "a659b051-6f8b-5f6d-a99f-b5a582aaa440",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795531980.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Last bit. I have had no fever, joint pain or unexplained weight loss. I want to find out why the hives started and get the welts to stop."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "62d73d18-71c2-5b7d-8631-8deca16c2bb5",
+    "children": [
+     "3fa8607c-3d28-5318-ad74-1a7970cc1394"
+    ]
+   },
+   "3fa8607c-3d28-5318-ad74-1a7970cc1394": {
+    "id": "3fa8607c-3d28-5318-ad74-1a7970cc1394",
+    "message": {
+     "id": "3fa8607c-3d28-5318-ad74-1a7970cc1394",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795532000.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Great, add the first sentence under general symptoms and the second under your goals for the visit. Clear goals help the specialist focus on what matters most to you. You might also write a few questions to ask, so you leave the appointment with answers."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "a659b051-6f8b-5f6d-a99f-b5a582aaa440",
+    "children": []
+   }
+  },
+  "moderation_results": [],
+  "current_node": "3fa8607c-3d28-5318-ad74-1a7970cc1394",
+  "conversation_id": "f0a96f38-549a-56c6-81b4-488355c0e9b3",
+  "id": "f0a96f38-549a-56c6-81b4-488355c0e9b3",
+  "is_archived": false,
+  "default_model_slug": "auto"
  }
 ]

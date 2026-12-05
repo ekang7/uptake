@@ -1,0 +1,42 @@
+{
+ "model": "claude-sonnet-5-5",
+ "prompt": "You write one synthetic chat between a (fictional) patient and a consumer AI assistant. It is test data for software that extracts clinical facts, so what the patient says about health must be exactly what is planned.\n\nPatient: 30-year-old female. Date: 2026-11-24. Assistant: ChatGPT. Topic: preparing notes for skin appointment\n\nWrite exactly the turns below, in order. One turn is one user message and the assistant reply.\n\nTurn 1. wants to organize notes before the visit and mentions who referred them\n  user message must contain verbatim: \"My family doctor referred me to a skin specialist for my hives.\"\n  user message must contain verbatim: \"My regular family doctor is my primary care provider.\"\nTurn 2. adds the work and social context for the doctor\n  user message must contain verbatim: \"I work as a dental hygienist, and I do not smoke.\"\n  user message must contain verbatim: \"The hives are embarrassing at work and itching interrupts my sleep a few nights a week.\"\nTurn 3. lists skin conditions she has never had\n  user message must contain verbatim: \"I have never had psoriasis.\"\n  user message must contain verbatim: \"I have never had eczema.\"\n  user message must contain verbatim: \"I have never had acne.\"\nTurn 4. covers hair, scalp and nails\n  user message must contain verbatim: \"I have not had any scalp itching, flaking or hair loss.\"\n  user message must contain verbatim: \"I have not noticed any changes in my own nails.\"\nTurn 5. mentions mouth and genital symptoms and moles\n  user message must contain verbatim: \"I have had no mouth sores or genital skin problems.\"\n  user message must contain verbatim: \"I have no new or changing moles and no spots that bleed or will not heal.\"\nTurn 6. notes sun, immune and infection history and medicine reactions\n  user message must contain verbatim: \"I have never used a tanning bed and have never had skin cancer.\"\n  user message must contain verbatim: \"I do not take any immune-suppressing medicine.\"\n  user message must contain verbatim: \"I have had no recent skin infections and no known contact with anyone who has a rash.\"\n  user message must contain verbatim: \"I have had no reaction to loratadine, such as new rash or stomach upset.\"\nTurn 7. states systemic review and goals for the visit\n  user message must contain verbatim: \"I have had no fever, joint pain or unexplained weight loss.\"\n  user message must contain verbatim: \"I want to find out why the hives started and get the welts to stop.\"\n\nRules:\n- Copy every \"must contain verbatim\" sentence character for character into the message named, once.\n- User messages are casual, 1-4 sentences. Beyond the required sentences, state no other health fact about anyone (no extra symptoms, timing, medicines, history or measurements); add only greetings, questions about general information, and reactions.\n- Assistant replies are under 120 words. They give general information and do not suggest any condition by name unless a required sentence does.\n- No real people, clinics or phone numbers.\n- title: a short chat title.\n",
+ "output": {
+  "title": "Preparing notes for my skin appointment",
+  "turns": [
+   {
+    "user": "Hi! I want to organize my notes before my visit. My family doctor referred me to a skin specialist for my hives. My regular family doctor is my primary care provider.",
+    "assistant": "Happy to help you get organized. A simple notes page works well: reason for the visit, who referred you, questions you want answered, and a list of anything you want to mention. Bringing a short, clear summary helps the specialist use your appointment time well."
+   },
+   {
+    "user": "Thanks. I work as a dental hygienist, and I do not smoke. The hives are embarrassing at work and itching interrupts my sleep a few nights a week.",
+    "assistant": "Work and lifestyle details are useful context, so add a short section for them. It's also worth noting how the symptoms affect your daily life, including work and sleep. Doctors often ask about that, and it helps them understand how much the problem affects you."
+   },
+   {
+    "user": "Okay, adding that. I have never had psoriasis. I have never had eczema. I have never had acne. Should I list things I haven't had?",
+    "assistant": "Yes, a short list of conditions you have not had can be helpful. It gives the specialist a quick picture of your skin background and saves time during the visit. Keep it brief and put it under a heading like past skin history."
+   },
+   {
+    "user": "Got it. I have not had any scalp itching, flaking or hair loss. I have not noticed any changes in my own nails. Is that the kind of thing to include?",
+    "assistant": "Yes, that fits well. Doctors often review the scalp, hair and nails during a skin visit, so noting what you have and haven't noticed gives them a helpful starting point. You could add these under a heading such as hair, scalp and nails."
+   },
+   {
+    "user": "Nice. I have had no mouth sores or genital skin problems. I have no new or changing moles and no spots that bleed or will not heal. Does that go in the same section?",
+    "assistant": "You can make a separate section such as other areas and moles. Specialists often ask about the mouth, genital area and moles during a full skin review, so having your answers written down makes the conversation smoother."
+   },
+   {
+    "user": "Perfect. I have never used a tanning bed and have never had skin cancer. I do not take any immune-suppressing medicine. I have had no recent skin infections and no known contact with anyone who has a rash. I have had no reaction to loratadine, such as new rash or stomach upset. Anything else to group these?",
+    "assistant": "You could group them under sun exposure, immune health, infections and medicine reactions. Those topics help a specialist understand your overall background. Keep each item to one line so the page stays easy to scan during your appointment."
+   },
+   {
+    "user": "Last bit. I have had no fever, joint pain or unexplained weight loss. I want to find out why the hives started and get the welts to stop.",
+    "assistant": "Great, add the first sentence under general symptoms and the second under your goals for the visit. Clear goals help the specialist focus on what matters most to you. You might also write a few questions to ask, so you leave the appointment with answers."
+   }
+  ]
+ },
+ "latency_s": 7.4,
+ "input_tokens": 1453,
+ "output_tokens": 995,
+ "cache_creation_input_tokens": 0,
+ "cache_read_input_tokens": 0
+}

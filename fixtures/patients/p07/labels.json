@@ -107,112 +107,269 @@
     "subjective.treatment_and_background.social_occupational_history",
     "review_of_systems.pertinent_positives_and_negatives.psychosocial_sleep_pain_functional_impact"
    ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "f7d5be8b-aa49-590d-a488-642d63c4cb4a",
+   "message_id": "1671d375-b252-5ae9-913a-3b18946bab7a",
+   "quote": "My family doctor referred me to the dermatologist.",
+   "category": "social_history",
+   "name": "family doctor referred",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "patient_information.patient_details.referring_provider"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "f7d5be8b-aa49-590d-a488-642d63c4cb4a",
+   "message_id": "1671d375-b252-5ae9-913a-3b18946bab7a",
+   "quote": "My regular family doctor is my primary care provider.",
+   "category": "social_history",
+   "name": "regular family doctor",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "patient_information.patient_details.primary_care_provider"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "f7d5be8b-aa49-590d-a488-642d63c4cb4a",
+   "message_id": "0ef82c96-a3ed-5aab-814f-ad9602492630",
+   "quote": "I have never had a rash anywhere on my body.",
+   "category": "symptom",
+   "name": "rash",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.presenting_concern.rash_history",
+    "review_of_systems.pertinent_positives_and_negatives.rash_itching_burning_pain_swelling_drainage_scaling_crusting_blistering_ulceration"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "f7d5be8b-aa49-590d-a488-642d63c4cb4a",
+   "message_id": "0ef82c96-a3ed-5aab-814f-ad9602492630",
+   "quote": "I have no itching or burning on my skin.",
+   "category": "symptom",
+   "name": "itching or burning",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.presenting_concern.pruritus_pain_symptoms",
+    "review_of_systems.pertinent_positives_and_negatives.rash_itching_burning_pain_swelling_drainage_scaling_crusting_blistering_ulceration"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "f7d5be8b-aa49-590d-a488-642d63c4cb4a",
+   "message_id": "0ef82c96-a3ed-5aab-814f-ad9602492630",
+   "quote": "I have never had eczema.",
+   "category": "condition",
+   "name": "eczema",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.condition_specific_history.eczema_atopic_dermatitis_history"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "f7d5be8b-aa49-590d-a488-642d63c4cb4a",
+   "message_id": "8b7652c7-f932-5a44-9f77-8e2cffc9b36e",
+   "quote": "I have never had acne or rosacea.",
+   "category": "condition",
+   "name": "acne or rosacea",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.condition_specific_history.acne_rosacea_symptoms",
+    "review_of_systems.pertinent_positives_and_negatives.acne_rosacea_flares_scarring_hyperpigmentation_treatment_irritation"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "f7d5be8b-aa49-590d-a488-642d63c4cb4a",
+   "message_id": "8b7652c7-f932-5a44-9f77-8e2cffc9b36e",
+   "quote": "I have never seen a dermatologist before this.",
+   "category": "procedure",
+   "name": "seen a dermatologist",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.treatment_and_background.past_dermatologic_history"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "f7d5be8b-aa49-590d-a488-642d63c4cb4a",
+   "message_id": "8b7652c7-f932-5a44-9f77-8e2cffc9b36e",
+   "quote": "I have never had psoriasis.",
+   "category": "condition",
+   "name": "psoriasis",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.condition_specific_history.psoriasis_history"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "f7d5be8b-aa49-590d-a488-642d63c4cb4a",
+   "message_id": "8cab8a74-3323-5702-94f0-0709515591c6",
+   "quote": "I have not noticed any new or changing spots on my skin.",
+   "category": "symptom",
+   "name": "new or changing spots",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.presenting_concern.skin_lesion_history",
+    "review_of_systems.pertinent_positives_and_negatives.new_changing_bleeding_painful_nonhealing_lesion"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "f7d5be8b-aa49-590d-a488-642d63c4cb4a",
+   "message_id": "8cab8a74-3323-5702-94f0-0709515591c6",
+   "quote": "I have no nail changes.",
+   "category": "symptom",
+   "name": "nail changes",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.condition_specific_history.nail_symptoms"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "f7d5be8b-aa49-590d-a488-642d63c4cb4a",
+   "message_id": "8cab8a74-3323-5702-94f0-0709515591c6",
+   "quote": "I have no genital skin problems or sores.",
+   "category": "symptom",
+   "name": "genital skin problems",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.condition_specific_history.mucosal_genital_skin_symptoms"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "f7d5be8b-aa49-590d-a488-642d63c4cb4a",
+   "message_id": "8099c6f2-ca83-5a03-870a-f0e70ff72d8d",
+   "quote": "I have never had skin cancer and I do not use tanning beds.",
+   "category": "exposure",
+   "name": "skin cancer and tanning beds",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.exposures_and_risk.sun_exposure_and_skin_cancer_risk",
+    "review_of_systems.pertinent_positives_and_negatives.sun_tanning_skin_cancer_immunosuppression"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "f7d5be8b-aa49-590d-a488-642d63c4cb4a",
+   "message_id": "8a94f435-c5cf-5564-8d5f-fe5f7d79968c",
+   "quote": "I have not had any contact with anyone with a skin infection.",
+   "category": "exposure",
+   "name": "contact with skin infection",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.exposures_and_risk.infectious_exposure_history"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "f7d5be8b-aa49-590d-a488-642d63c4cb4a",
+   "message_id": "8a94f435-c5cf-5564-8d5f-fe5f7d79968c",
+   "quote": "I have had no fever or tiredness lately.",
+   "category": "symptom",
+   "name": "fever or tiredness",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "review_of_systems.pertinent_positives_and_negatives.systemic_symptoms"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "f7d5be8b-aa49-590d-a488-642d63c4cb4a",
+   "message_id": "8a94f435-c5cf-5564-8d5f-fe5f7d79968c",
+   "quote": "I have no joint pain, swelling or other autoimmune symptoms.",
+   "category": "symptom",
+   "name": "autoimmune symptoms",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.exposures_and_risk.autoimmune_systemic_symptoms"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "f7d5be8b-aa49-590d-a488-642d63c4cb4a",
+   "message_id": "32c80d99-5ae7-575b-bcbf-8c8b3a34a6d8",
+   "quote": "No one in my family has had a skin condition like psoriasis or eczema.",
+   "category": "family_history",
+   "name": "family skin condition",
+   "subject": "family:relatives",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.treatment_and_background.family_history"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "f7d5be8b-aa49-590d-a488-642d63c4cb4a",
+   "message_id": "32c80d99-5ae7-575b-bcbf-8c8b3a34a6d8",
+   "quote": "I have had no skin reaction to any medicine.",
+   "category": "symptom",
+   "name": "skin reaction to medicine",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "review_of_systems.pertinent_positives_and_negatives.medication_reaction_symptoms"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "f7d5be8b-aa49-590d-a488-642d63c4cb4a",
+   "message_id": "32c80d99-5ae7-575b-bcbf-8c8b3a34a6d8",
+   "quote": "I want to know how long the hair loss will last.",
+   "category": "goal",
+   "name": "how long hair loss will last",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "patient_notes.patient_questions_and_goals"
+   ]
   }
  ],
  "expected_gaps": [
   {
-   "field_id": "patient_information.patient_details.name",
-   "reason": "missing"
-  },
-  {
-   "field_id": "patient_information.patient_details.dob",
-   "reason": "missing"
-  },
-  {
-   "field_id": "patient_information.patient_details.age_sex",
-   "reason": "missing"
-  },
-  {
-   "field_id": "patient_information.patient_details.primary_care_provider",
-   "reason": "missing"
-  },
-  {
-   "field_id": "patient_information.patient_details.referring_provider",
-   "reason": "missing"
-  },
-  {
-   "field_id": "subjective.presenting_concern.skin_lesion_history",
-   "reason": "missing"
-  },
-  {
-   "field_id": "subjective.presenting_concern.rash_history",
-   "reason": "missing"
-  },
-  {
-   "field_id": "subjective.presenting_concern.pruritus_pain_symptoms",
-   "reason": "missing"
-  },
-  {
-   "field_id": "subjective.condition_specific_history.acne_rosacea_symptoms",
-   "reason": "missing"
-  },
-  {
-   "field_id": "subjective.condition_specific_history.eczema_atopic_dermatitis_history",
-   "reason": "missing"
-  },
-  {
-   "field_id": "subjective.condition_specific_history.psoriasis_history",
-   "reason": "missing"
-  },
-  {
    "field_id": "subjective.condition_specific_history.hair_and_scalp_symptoms",
    "reason": "contradictory"
-  },
-  {
-   "field_id": "subjective.condition_specific_history.nail_symptoms",
-   "reason": "missing"
-  },
-  {
-   "field_id": "subjective.condition_specific_history.mucosal_genital_skin_symptoms",
-   "reason": "missing"
-  },
-  {
-   "field_id": "subjective.exposures_and_risk.sun_exposure_and_skin_cancer_risk",
-   "reason": "missing"
-  },
-  {
-   "field_id": "subjective.exposures_and_risk.infectious_exposure_history",
-   "reason": "missing"
-  },
-  {
-   "field_id": "subjective.exposures_and_risk.autoimmune_systemic_symptoms",
-   "reason": "missing"
-  },
-  {
-   "field_id": "subjective.treatment_and_background.past_dermatologic_history",
-   "reason": "missing"
-  },
-  {
-   "field_id": "subjective.treatment_and_background.family_history",
-   "reason": "missing"
-  },
-  {
-   "field_id": "review_of_systems.pertinent_positives_and_negatives.rash_itching_burning_pain_swelling_drainage_scaling_crusting_blistering_ulceration",
-   "reason": "missing"
-  },
-  {
-   "field_id": "review_of_systems.pertinent_positives_and_negatives.new_changing_bleeding_painful_nonhealing_lesion",
-   "reason": "missing"
-  },
-  {
-   "field_id": "review_of_systems.pertinent_positives_and_negatives.acne_rosacea_flares_scarring_hyperpigmentation_treatment_irritation",
-   "reason": "missing"
-  },
-  {
-   "field_id": "review_of_systems.pertinent_positives_and_negatives.systemic_symptoms",
-   "reason": "missing"
-  },
-  {
-   "field_id": "review_of_systems.pertinent_positives_and_negatives.medication_reaction_symptoms",
-   "reason": "missing"
-  },
-  {
-   "field_id": "review_of_systems.pertinent_positives_and_negatives.sun_tanning_skin_cancer_immunosuppression",
-   "reason": "missing"
-  },
-  {
-   "field_id": "patient_notes.patient_questions_and_goals",
-   "reason": "missing"
   },
   {
    "field_id": "patient_notes.conditions_researched_or_ai_suggested",

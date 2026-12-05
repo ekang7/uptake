@@ -73,7 +73,7 @@ Open http://localhost:3100. These steps make live LLM calls and cost money.
    |---|---|---|
    | `p02` | Jawline and back breakouts; Reversing a Linked List in Python | Relevance filter: the coding chat is marked not health-related |
    | `p05` | Sun protection for outdoor construction work; Dad's nose sore | Subject attribution: the dad's sore is not the patient's |
-   | `p01` | Itchy elbows; Preparing for a dermatology visit | Plain happy path |
+   | `p01` | Itchy elbows; Preparing for a dermatology visit | Conflicting timelines for the same rash |
    | `p10` | Two welts chats and a gardening chat | Facts merged across conversations |
 
    From a Windows browser with the repo in WSL, type `\\wsl$` in the file picker to reach the files.

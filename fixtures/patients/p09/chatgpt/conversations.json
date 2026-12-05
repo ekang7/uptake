@@ -272,5 +272,461 @@
   "id": "81a6fb8e-da90-5aff-b298-e0d2227809f4",
   "is_archived": false,
   "default_model_slug": "auto"
+ },
+ {
+  "title": "Preparing notes for my skin appointment",
+  "create_time": 1795012080.0,
+  "update_time": 1795013180.0,
+  "mapping": {
+   "client-created-root": {
+    "id": "client-created-root",
+    "message": null,
+    "parent": null,
+    "children": [
+     "45e5d88a-64b2-5fe3-aee7-c27e5f76ef4b"
+    ]
+   },
+   "45e5d88a-64b2-5fe3-aee7-c27e5f76ef4b": {
+    "id": "45e5d88a-64b2-5fe3-aee7-c27e5f76ef4b",
+    "message": {
+     "id": "45e5d88a-64b2-5fe3-aee7-c27e5f76ef4b",
+     "author": {
+      "role": "system",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": null,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       ""
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 0.0,
+     "metadata": {
+      "is_visually_hidden_from_conversation": true
+     },
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "client-created-root",
+    "children": [
+     "a7c93783-846b-5c3c-a7a9-c3d12c620e53"
+    ]
+   },
+   "a7c93783-846b-5c3c-a7a9-c3d12c620e53": {
+    "id": "a7c93783-846b-5c3c-a7a9-c3d12c620e53",
+    "message": {
+     "id": "a7c93783-846b-5c3c-a7a9-c3d12c620e53",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795012080.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Hi! I want to organize my notes before my visit. I booked the skin appointment myself, so I am self-referred. My regular family doctor has not looked at the ring."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "45e5d88a-64b2-5fe3-aee7-c27e5f76ef4b",
+    "children": [
+     "edd9401f-2a0a-5198-91fd-e880027bb3c2"
+    ]
+   },
+   "edd9401f-2a0a-5198-91fd-e880027bb3c2": {
+    "id": "edd9401f-2a0a-5198-91fd-e880027bb3c2",
+    "message": {
+     "id": "edd9401f-2a0a-5198-91fd-e880027bb3c2",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795012100.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Happy to help. A simple structure works well: reason for visit, how you were referred, what the area looks like, and your questions. Noting that you self-referred and that your family doctor hasn't examined the area gives the clinic useful context. Would you like a template to start with?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "a7c93783-846b-5c3c-a7a9-c3d12c620e53",
+    "children": [
+     "32550ee0-7925-5f7e-9dc3-75daf09785c4"
+    ]
+   },
+   "32550ee0-7925-5f7e-9dc3-75daf09785c4": {
+    "id": "32550ee0-7925-5f7e-9dc3-75daf09785c4",
+    "message": {
+     "id": "32550ee0-7925-5f7e-9dc3-75daf09785c4",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795012260.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Yes please. The ring itches but it never burns or hurts. Where would that go in the notes?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "edd9401f-2a0a-5198-91fd-e880027bb3c2",
+    "children": [
+     "e5958118-695f-51fc-ba70-873fd05e9cef"
+    ]
+   },
+   "e5958118-695f-51fc-ba70-873fd05e9cef": {
+    "id": "e5958118-695f-51fc-ba70-873fd05e9cef",
+    "message": {
+     "id": "e5958118-695f-51fc-ba70-873fd05e9cef",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795012280.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Put it under a symptoms heading. Record the sensation exactly as you described it: itching present, no burning, no pain. Clear wording like that helps the clinician. You can also add a line for anything that makes the itch better or worse, if you notice it later."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "32550ee0-7925-5f7e-9dc3-75daf09785c4",
+    "children": [
+     "437e9627-d9ff-537c-ae0d-bc03238038af"
+    ]
+   },
+   "437e9627-d9ff-537c-ae0d-bc03238038af": {
+    "id": "437e9627-d9ff-537c-ae0d-bc03238038af",
+    "message": {
+     "id": "437e9627-d9ff-537c-ae0d-bc03238038af",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795012440.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Okay, good. I have never seen a dermatologist before this. I have not noticed any bleeding or non-healing spots anywhere else on my skin."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "e5958118-695f-51fc-ba70-873fd05e9cef",
+    "children": [
+     "b31d8eb4-d7b2-552d-b145-be417891b113"
+    ]
+   },
+   "b31d8eb4-d7b2-552d-b145-be417891b113": {
+    "id": "b31d8eb4-d7b2-552d-b145-be417891b113",
+    "message": {
+     "id": "b31d8eb4-d7b2-552d-b145-be417891b113",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795012460.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Both belong in a skin history section. Note that this is your first dermatology visit and that you've seen no bleeding or non-healing spots elsewhere. Clinicians often ask about this, so having it written down saves time during the appointment."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "437e9627-d9ff-537c-ae0d-bc03238038af",
+    "children": [
+     "ac1c2b56-b9f3-57d1-941a-45626e016236"
+    ]
+   },
+   "ac1c2b56-b9f3-57d1-941a-45626e016236": {
+    "id": "ac1c2b56-b9f3-57d1-941a-45626e016236",
+    "message": {
+     "id": "ac1c2b56-b9f3-57d1-941a-45626e016236",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795012620.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Got it. I have never had psoriasis. I have never had eczema. I have not had acne or rosacea flares, scarring, or dark marks. My family has no skin conditions like psoriasis or eczema."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "b31d8eb4-d7b2-552d-b145-be417891b113",
+    "children": [
+     "975843c3-f353-5a5f-a64c-705ad01e02f6"
+    ]
+   },
+   "975843c3-f353-5a5f-a64c-705ad01e02f6": {
+    "id": "975843c3-f353-5a5f-a64c-705ad01e02f6",
+    "message": {
+     "id": "975843c3-f353-5a5f-a64c-705ad01e02f6",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795012640.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Those work well as a short list of pertinent negatives under past skin history and family history. Keep personal and family items in separate lines so they're easy to read. Doctors value these details because they help narrow down what is relevant."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "ac1c2b56-b9f3-57d1-941a-45626e016236",
+    "children": [
+     "151ca760-c0b6-5d68-85ff-c6caddacdeb2"
+    ]
+   },
+   "151ca760-c0b6-5d68-85ff-c6caddacdeb2": {
+    "id": "151ca760-c0b6-5d68-85ff-c6caddacdeb2",
+    "message": {
+     "id": "151ca760-c0b6-5d68-85ff-c6caddacdeb2",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795012800.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Thanks! I have not had hair loss or scalp scaling. I have not noticed any changes in my nails. I have no sores in my mouth or on my genitals."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "975843c3-f353-5a5f-a64c-705ad01e02f6",
+    "children": [
+     "5e6c519c-b180-53ec-b46a-b1c549411424"
+    ]
+   },
+   "5e6c519c-b180-53ec-b46a-b1c549411424": {
+    "id": "5e6c519c-b180-53ec-b46a-b1c549411424",
+    "message": {
+     "id": "5e6c519c-b180-53ec-b46a-b1c549411424",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795012820.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Add these to a review-of-areas section covering hair and scalp, nails, and mucous membranes. Writing them as brief negatives keeps the page tidy. Skin specialists often check these areas, so your notes will match what they typically ask."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "151ca760-c0b6-5d68-85ff-c6caddacdeb2",
+    "children": [
+     "0a5216e2-21c2-5291-a0ab-9ae14956a38d"
+    ]
+   },
+   "0a5216e2-21c2-5291-a0ab-9ae14956a38d": {
+    "id": "0a5216e2-21c2-5291-a0ab-9ae14956a38d",
+    "message": {
+     "id": "0a5216e2-21c2-5291-a0ab-9ae14956a38d",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795012980.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Nice. I have never used a tanning bed and have never had skin cancer. I have had no joint pain or other autoimmune symptoms. I have had no reaction to any medication."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "5e6c519c-b180-53ec-b46a-b1c549411424",
+    "children": [
+     "ecfee052-f726-5dc6-839b-249917aea437"
+    ]
+   },
+   "ecfee052-f726-5dc6-839b-249917aea437": {
+    "id": "ecfee052-f726-5dc6-839b-249917aea437",
+    "message": {
+     "id": "ecfee052-f726-5dc6-839b-249917aea437",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795013000.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Great. Sun exposure and skin cancer history go under sun and cancer history, joint or autoimmune symptoms under general health review, and medication reactions under allergies and reactions. Bringing a list of current products and medicines is also commonly helpful."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "0a5216e2-21c2-5291-a0ab-9ae14956a38d",
+    "children": [
+     "7d130f0d-68bc-5af4-a86a-9b8f6808f560"
+    ]
+   },
+   "7d130f0d-68bc-5af4-a86a-9b8f6808f560": {
+    "id": "7d130f0d-68bc-5af4-a86a-9b8f6808f560",
+    "message": {
+     "id": "7d130f0d-68bc-5af4-a86a-9b8f6808f560",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795013160.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Last part. My sleep and daily activities are not affected by the rash. I want to get rid of the ring for good."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "ecfee052-f726-5dc6-839b-249917aea437",
+    "children": [
+     "7fa2208d-d6ea-52d1-b34d-7b32792d4bad"
+    ]
+   },
+   "7fa2208d-d6ea-52d1-b34d-7b32792d4bad": {
+    "id": "7fa2208d-d6ea-52d1-b34d-7b32792d4bad",
+    "message": {
+     "id": "7fa2208d-d6ea-52d1-b34d-7b32792d4bad",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795013180.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Add an impact section noting that sleep and daily activities aren't affected, and a goals section stating that you want the ring gone for good. Then list a few questions to ask, such as treatment options, expected timeline, and follow-up. You're well prepared."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "7d130f0d-68bc-5af4-a86a-9b8f6808f560",
+    "children": []
+   }
+  },
+  "moderation_results": [],
+  "current_node": "7fa2208d-d6ea-52d1-b34d-7b32792d4bad",
+  "conversation_id": "89dbf1d2-10ea-5398-874b-5fd71c66d961",
+  "id": "89dbf1d2-10ea-5398-874b-5fd71c66d961",
+  "is_archived": false,
+  "default_model_slug": "auto"
  }
 ]
