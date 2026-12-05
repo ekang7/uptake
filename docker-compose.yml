@@ -50,6 +50,8 @@ services:
         COPY --chown=node:node lib ./lib
         COPY --chown=node:node next.config.ts tsconfig.json ./
     command: npm run dev
+    environment:
+      NEXT_PUBLIC_API_TOKEN: ${API_TOKEN}
     ports:
       - "127.0.0.1:${FRONTEND_PORT:-3100}:3000"
     develop:
