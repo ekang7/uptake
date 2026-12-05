@@ -2,9 +2,14 @@ import re
 from datetime import UTC, datetime
 
 from app import llm
-from app.agents.summarizer import HPI, SummarizationInput, run_summarization
+from app.agents.summarizer import (
+    FAMILY_HISTORY,
+    HPI,
+    SummarizationInput,
+    run_summarization,
+)
 from app.intake_form import IntakeForm, load_intake_form
-from app.models import ClinicalFact, FactEvidence, Gap, SourceMessage
+from app.models import ClinicalFact, FactEvidence, Gap, SafetyFlag, SourceMessage
 from app.outputs import IntakeOutput
 from app.outputs.render import render_json, render_pdf
 
@@ -32,19 +37,24 @@ def test_cited_output_and_exports(monkeypatch):
         observation("early", "My rash burns (4/10).", attributes={"severity_0_10": 4}),
         observation("late", "My rash burns (7/10).", day=3, attributes={"severity_0_10": 7}),
         observation("negative", "I have no fever.", negated=True),
-        observation("relative", "My sister has a rash.", subject="family:sister"),
+        observation("relative", "My sister has a rash.", subject="family:sister", category="family_history"),
         observation("hypothetical", "Imagine I had a rash.", subject="hypothetical"),
         observation("ai", "Possibly eczema.", category="condition", asserted_by="ai_suggestion",
                     role="assistant"),
         observation("assistant", "You mentioned a rash.", role="assistant"),
         observation("reading", "My scale said 160 lb.", category="self_reported_measurement"),
         observation("question", "What should I ask at the visit?", category="patient_question"),
+        observation("preference", "I would prefer a female dermatologist.", category="provider_preference"),
         observation("result", "They told me the test was normal.", category="reported_result"),
         observation("ambiguous", "My neck itches."),
     ))
     invalid, message = observation("invalid", "The quote I supplied.")
     facts.append(invalid)
     messages.extend([message.model_copy(update={"text": "The actual quote."}), messages[-1]])
+    supplemental, message = observation("other-quote", "The burning came back.")
+    facts[0].evidence.extend(supplemental.evidence)
+    messages.append(message)
+    facts[0].observed_at = messages[0].timestamp
     by_id = {fact.id: fact for fact in facts}
     form = load_intake_form()
 
@@ -54,6 +64,7 @@ def test_cited_output_and_exports(monkeypatch):
         valid = [(chief_field, "early"), (HPI, "early"), (HPI, "late"), (ros_field, "negative")]
         attacks = [(HPI, id) for id in ("relative", "hypothetical", "ai", "assistant", "reading",
                                         "invalid", "ambiguous")]
+        attacks.append((FAMILY_HISTORY, "early"))
         attacks.extend((field_id, "early") for field_id in form.leaf_fields if field_id not in form.target_fields)
         selections = [
             {"field_id": field_id, "fact_id": id, "evidence": by_id[id].evidence[0]}
@@ -69,6 +80,14 @@ def test_cited_output_and_exports(monkeypatch):
     output = run_summarization(SummarizationInput(
         facts=facts, messages=messages,
         open_gaps=[Gap(field_id=HPI, reason="vague", current_evidence=invalid.evidence)],
+        red_flags=[
+            SafetyFlag(category="chest_pain", status="escalated", evidence=invalid.evidence[0]),
+            SafetyFlag(category="stroke", status="escalated", evidence=FactEvidence(
+                chat_id="followup", message_id="new", quote="New screened message.",
+            )),
+            SafetyFlag(category="physical_emergency", status="escalated", evidence=by_id["ambiguous"].evidence[0]),
+            SafetyFlag(category="chest_pain", status="historical", evidence=by_id["early"].evidence[0]),
+        ],
         contradictions=[("early", "late"), ("late", "early"), ("early", "missing"), ("early", "ai")],
     ))
     fields = {field.field_id: field.content for field in output.summary.fields}
@@ -77,12 +96,19 @@ def test_cited_output_and_exports(monkeypatch):
     assert fields[chief_field][0].text == messages[0].text
     assert fields[ros_field][0].fact_ids == ["negative"]
     assert [item.fact_ids for item in fields[HPI]] == [["early"], ["late"]]
+    assert fields[FAMILY_HISTORY][0].fact_ids == ["relative"]
+    assert fields[FAMILY_HISTORY][0].text == 'Patient reports family history (sister): “My sister has a rash.”'
+    assert output.summary.ambiguous_evidence_fact_count == 1
+    assert [(flag.status, flag.evidence) for flag in output.summary.red_flags] == [
+        ("escalated", None), ("escalated", None), ("escalated", None),
+        ("historical", by_id["early"].evidence[0]),
+    ]
     sources = {fact.id: fact.evidence for fact in output.facts}
     transcript = {(message.chat_id, message.id): message.text for message in messages}
     for sentence in fields[HPI]:
         for fact_id in sentence.fact_ids:
+            assert any(evidence.quote in sentence.text for evidence in sources[fact_id])
             for evidence in sources[fact_id]:
-                assert evidence.quote in sentence.text
                 assert evidence.quote in transcript[evidence.chat_id, evidence.message_id]
     assert output.summary.contradictions[0].fact_ids == ["early", "late"]
     assert len(output.summary.contradictions) == 1
@@ -90,10 +116,12 @@ def test_cited_output_and_exports(monkeypatch):
     assert output.summary.provenance[0].last_message_at == messages[1].timestamp
     assert [row.value for row in output.timeline] == ["Reported present", "Absent", "Reported present"]
     assert [row.severity for row in output.timeline] == [4, None, 7]
+    assert [row.date_kind for row in output.timeline] == ["observed", "reported", "reported"]
     view = output.patient_view
     assert view.concerns == fields[HPI]
     assert view.ai_suggestions_and_researched_conditions[0].text.startswith("AI-suggested condition")
     assert view.questions_and_goals[0].text.startswith("Patient question or goal")
+    assert view.questions_and_goals[1].text.startswith("Provider preference")
     assert len(view.patient_reported_measurements_and_results) == 2
     assert all(item.text.startswith("Patient-reported") for item in view.patient_reported_measurements_and_results)
 
@@ -103,6 +131,11 @@ def test_cited_output_and_exports(monkeypatch):
     assert b"My rash burns \\(4/10\\)." in pdf
     assert b"Patient-reported measurement or result" in pdf
     assert b"Conversations used" in pdf
+    assert b"The burning came back." in pdf
+    assert b"Source could not be verified" in pdf
+    assert b"New screened message." not in pdf
+    assert b"Facts omitted due to ambiguous sources: 1" in pdf
+    assert br"2026-08-03 \(reported\)" in pdf
     assert b"Symptom timeline" in pdf
     xref = int(re.search(rb"startxref\n(\d+)", pdf)[1])
     assert pdf[xref:].startswith(b"xref\n")

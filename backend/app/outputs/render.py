@@ -42,6 +42,8 @@ def _lines(output: IntakeOutput) -> Iterator[str]:
         else:
             for item in field.content:
                 yield from statement(item)
+    if summary.ambiguous_evidence_fact_count:
+        yield f"Facts omitted due to ambiguous sources: {summary.ambiguous_evidence_fact_count}"
     for title, entries in (
         ("Open gaps", summary.open_gaps),
         ("Red flags", summary.red_flags),
@@ -60,7 +62,7 @@ def _lines(output: IntakeOutput) -> Iterator[str]:
         elif title == "Red flags":
             for flag in summary.red_flags:
                 yield f"{_label(flag.category)} ({flag.status})"
-                yield _source(flag.evidence)
+                yield _source(flag.evidence) if flag.evidence else "    Source could not be verified"
         elif title == "Differing reports":
             for item in summary.contradictions:
                 yield from statement(item)
@@ -72,7 +74,8 @@ def _lines(output: IntakeOutput) -> Iterator[str]:
         else:
             for row in output.timeline:
                 severity = f" | {row.severity:g}/10" if row.severity is not None else ""
-                yield f"{row.date} | {row.symptom} | {_label(row.attribute)} | {row.value}{severity}"
+                date = f"{row.date} (reported)" if row.date_kind == "reported" else str(row.date)
+                yield f"{date} | {row.symptom} | {_label(row.attribute)} | {row.value}{severity}"
                 yield _source(row.source)
 
 

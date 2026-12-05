@@ -253,16 +253,24 @@ class ChatProvenance(Contract):
     last_message_at: AwareDatetime | None
 
 
+class SummarySafetyFlag(Contract):
+    category: RedFlagCategory
+    status: Literal[SafetyStatus.HISTORICAL, SafetyStatus.ESCALATED]
+    evidence: FactEvidence | None
+
+
 class Summary(Contract):
     fields: list[SummaryField | ClinicianSlot]
     open_gaps: list[Gap]
     contradictions: list[CitedStatement]
-    red_flags: list[SafetyFlag]
+    red_flags: list[SummarySafetyFlag]
     provenance: list[ChatProvenance]
+    ambiguous_evidence_fact_count: Annotated[int, Field(ge=0)] = 0
 
 
 class TimelineRow(Contract):
     date: date
+    date_kind: Literal["observed", "reported"] | None = None
     symptom: NonBlank
     attribute: NonBlank
     value: str | float | bool

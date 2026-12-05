@@ -49,7 +49,7 @@ function Timeline({ rows }: { rows: TimelineRow[] }) {
                 {rated.map((row, index) => (
                   <li key={index}>
                     <div className="flex flex-wrap justify-between gap-x-3">
-                      <span>{row.date} · {row.symptom}</span>
+                      <span>{row.date}{row.date_kind === "reported" && " (reported)"} · {row.symptom}</span>
                       <span>{row.severity}/10</span>
                     </div>
                     <div aria-hidden="true" className="mt-1 h-2 w-full rounded bg-stone-200">
@@ -71,7 +71,7 @@ function Timeline({ rows }: { rows: TimelineRow[] }) {
               <tbody>
                 {sorted.map((row, index) => (
                   <tr key={index} className="border-b border-stone-200 align-top">
-                    <td className="whitespace-nowrap p-2">{row.date}</td>
+                    <td className="whitespace-nowrap p-2">{row.date}{row.date_kind === "reported" && " (reported)"}</td>
                     <td className="p-2">{row.symptom}</td>
                     <td className="p-2">{label(row.attribute)}</td>
                     <td className="p-2">{String(row.value)}</td>
@@ -137,11 +137,17 @@ export function IntakeResults({ output, titles }: { output: IntakeOutput; titles
             ))}
           </section>
         ))}
+        {!!summary.ambiguous_evidence_fact_count && (
+          <p>Facts omitted due to ambiguous sources: {summary.ambiguous_evidence_fact_count}</p>
+        )}
         {summary.red_flags.length > 0 && (
           <section>
             <h2>Red flags</h2>
             {summary.red_flags.map((flag, index) => (
-              <div key={index}>{label(flag.category)} ({flag.status})<Sources evidence={[flag.evidence]} /></div>
+              <div key={index}>
+                {label(flag.category)} ({flag.status})
+                {flag.evidence ? <Sources evidence={[flag.evidence]} /> : <p>Source could not be verified</p>}
+              </div>
             ))}
           </section>
         )}

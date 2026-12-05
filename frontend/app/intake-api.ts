@@ -10,10 +10,11 @@ type Summary = {
     current_evidence: FactEvidence[];
   }[];
   contradictions: CitedStatement[];
+  ambiguous_evidence_fact_count?: number;
   red_flags: {
-    category: "chest_pain" | "stroke" | "suicidal_ideation" | "severe_allergic_reaction";
+    category: "chest_pain" | "stroke" | "suicidal_ideation" | "severe_allergic_reaction" | "physical_emergency";
     status: "historical" | "escalated";
-    evidence: FactEvidence;
+    evidence: FactEvidence | null;
   }[];
   provenance: {
     chat_id: string;
@@ -24,6 +25,7 @@ type Summary = {
 
 export type TimelineRow = {
   date: string;
+  date_kind?: "observed" | "reported" | null;
   symptom: string;
   attribute: string;
   value: string | number | boolean;

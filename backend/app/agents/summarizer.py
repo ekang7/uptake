@@ -25,11 +25,13 @@ from app.models import (
     SourceMessage,
     Summary,
     SummaryField,
+    SummarySafetyFlag,
     TimelineRow,
 )
 from app.outputs import FactSource, IntakeOutput, PatientView
 
 CHIEF = "chief_complaint"
+FAMILY_HISTORY = "subjective.treatment_and_background.family_history"
 HPI = "subjective.presenting_concern.history_of_present_illness"
 ROS = "review_of_systems"
 SOAP_SUBJECTIVE = {CHIEF, "subjective", ROS}
@@ -90,7 +92,6 @@ def _timeline(facts: list[ClinicalFact]) -> list[TimelineRow]:
         when = fact.observed_at or fact.reported_at
         if fact.category != FactCategory.SYMPTOM or when is None:
             continue
-        # shortcut: reported dates stand in for unknown observation dates until rows carry both dates.
         attributes = fact.attributes.model_dump(exclude_none=True)
         severity = attributes.pop("severity_0_10", None)
         values = {"presence": "Absent" if fact.negated else "Reported present"}
@@ -101,7 +102,8 @@ def _timeline(facts: list[ClinicalFact]) -> list[TimelineRow]:
             })
         rows.extend(
             TimelineRow(
-                date=when.date(), symptom=fact.name, attribute=key, value=value,
+                date=when.date(), date_kind="observed" if fact.observed_at is not None else "reported",
+                symptom=fact.name, attribute=key, value=value,
                 severity=severity if key == "presence" and not fact.negated else None,
                 source=fact.evidence[0],
             )
@@ -139,21 +141,32 @@ def run_summarization(
         )
 
     ids = Counter(fact.id for fact in input.facts)
-    facts = {
-        fact.id: fact for fact in input.facts
-        if ids[fact.id] == 1 and fact.subject == "self"
-        and all(
-            verified(item, Role.ASSISTANT if fact.asserted_by == AssertedBy.AI_SUGGESTION else Role.USER)
-            for item in fact.evidence
+    facts = {}
+    ambiguous_evidence_fact_count = 0
+    for fact in input.facts:
+        family_history = (
+            fact.category == FactCategory.FAMILY_HISTORY
+            and fact.subject.startswith("family:")
+            and fact.asserted_by != AssertedBy.AI_SUGGESTION
+            and FAMILY_HISTORY in form.target_fields
         )
-    }
+        if ids[fact.id] != 1 or (not family_history and (
+            fact.subject != "self" or fact.category == FactCategory.FAMILY_HISTORY
+        )):
+            continue
+        if any(len(messages[item.chat_id, item.message_id]) > 1 for item in fact.evidence):
+            ambiguous_evidence_fact_count += 1
+            continue
+        role = Role.ASSISTANT if fact.asserted_by == AssertedBy.AI_SUGGESTION else Role.USER
+        if all(verified(item, role) for item in fact.evidence):
+            facts[fact.id] = fact
     clinical = {
         fact.id: fact for fact in facts.values()
-        if _note(fact) is None and fact.asserted_by != AssertedBy.AI_SUGGESTION
+        if fact.subject == "self" and _note(fact) is None and fact.asserted_by != AssertedBy.AI_SUGGESTION
     }
     model_fields = [
         field_id for field_id in form.target_fields
-        if field_id.split(".")[0] in SOAP_SUBJECTIVE
+        if field_id.split(".")[0] in SOAP_SUBJECTIVE and field_id != FAMILY_HISTORY
     ]
     content = defaultdict(list)
     seen = set()
@@ -192,9 +205,18 @@ def run_summarization(
             content[field_id].append(statement)
 
     for fact in facts.values():
+        if fact.subject.startswith("family:"):
+            relative = fact.subject.removeprefix("family:")
+            label = (
+                "Patient recalls a clinician describing"
+                if fact.asserted_by == AssertedBy.CLINICIAN_REPORTED else "Patient reports"
+            )
+            content[FAMILY_HISTORY].append(_statement(fact, fact.evidence[0], f"{label} family history ({relative})"))
+            continue
         note = _note(fact)
         if note and NOTES + note in form.target_fields:
-            content[NOTES + note].append(_statement(fact, fact.evidence[0], NOTE_LABELS[note]))
+            label = "Provider preference" if fact.category == FactCategory.PROVIDER_PREFERENCE else NOTE_LABELS[note]
+            content[NOTES + note].append(_statement(fact, fact.evidence[0], label))
 
     contradictions = []
     seen_pairs = set()
@@ -243,7 +265,14 @@ def run_summarization(
                 if gap.field_id in form.target_fields
                 and gap.field_id.split(".")[0].lower() not in SOAP_CLINICIAN
             ],
-            red_flags=[flag for flag in input.red_flags if verified(flag.evidence, Role.USER)],
+            red_flags=[
+                SummarySafetyFlag(
+                    category=flag.category, status=flag.status,
+                    evidence=flag.evidence if verified(flag.evidence, Role.USER) else None,
+                )
+                for flag in input.red_flags
+            ],
+            ambiguous_evidence_fact_count=ambiguous_evidence_fact_count,
             provenance=provenance,
         ),
         timeline=_timeline([fact for fact in clinical.values() if fact.asserted_by == AssertedBy.PATIENT]),
