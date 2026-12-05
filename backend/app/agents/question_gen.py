@@ -93,11 +93,6 @@ class CitationPair(Contract):
     passage_id: str
 
 
-class IndexedQuestion(FollowUpQuestion):
-    evidence_snippets: list[CitationPair]
-    sources: list[str] = Field(default_factory=list, max_length=0)
-
-
 class FormTarget(Contract):
     gap_index: StrictInt
 
@@ -112,7 +107,16 @@ class QuestionDraft(Contract):
     grounding: FormTarget | CitationPair
 
 
+class ContextQuestionDraft(QuestionDraft):
+    grounding: CitationPair
+
+
+class PlannedCandidates(QuestionCandidates):
+    context_question: Any = None
+
+
 class QuestionToolResult(Contract):
+    context_question: ContextQuestionDraft | None
     questions: list[QuestionDraft] = Field(max_length=ROUND_SIZE)
 
 
@@ -128,38 +132,31 @@ def _bound_question_schema(context: IndexedQuestionContext) -> dict | None:
         properties["patient_id"]["enum"] = list(context.patient_excerpts)
         properties["passage_id"]["enum"] = list(context.fetched_pages)
         branches.append({"$ref": "#/$defs/CitationPair"})
+    else:
+        schema["properties"]["context_question"] = {"type": "null"}
     if not branches:
         return None
     definitions["QuestionDraft"]["properties"]["grounding"] = {"anyOf": branches}
     return schema
 
 
-def _resolve_citations(raw: Any, context: IndexedQuestionContext, *, bound: bool) -> Any:
+def _resolve_citations(raw: Any, context: IndexedQuestionContext, *, context_slot: bool = False) -> Any:
     try:
-        if bound:
-            draft = QuestionDraft.model_validate(raw)
-            base = draft.model_dump(exclude={"grounding"})
-            if isinstance(draft.grounding, FormTarget):
-                index = draft.grounding.gap_index
-                if not 0 <= index < len(context.gaps):
-                    raise KeyError(index)
-                return base | {"kind": "form_filling", "target_field_ids": [context.gaps[index].field_id],
-                               "evidence_snippets": [], "sources": []}
-            question = IndexedQuestion(**base, kind="context_enriching", target_field_ids=[],
-                                       evidence_snippets=[draft.grounding])
-        else:
-            question = IndexedQuestion.model_validate(raw)
-        pairs = [
-            [context.patient_excerpts[pair.patient_id], context.fetched_pages[pair.passage_id]]
-            for pair in question.evidence_snippets
-        ]
+        draft = (ContextQuestionDraft if context_slot else QuestionDraft).model_validate(raw)
+        base = draft.model_dump(exclude={"grounding"})
+        if isinstance(draft.grounding, FormTarget):
+            index = draft.grounding.gap_index
+            if not 0 <= index < len(context.gaps):
+                raise KeyError(index)
+            return base | {"kind": "form_filling", "target_field_ids": [context.gaps[index].field_id],
+                           "evidence_snippets": [], "sources": []}
+        patient = context.patient_excerpts[draft.grounding.patient_id]
+        source = context.fetched_pages[draft.grounding.passage_id]
+        return base | {"kind": "context_enriching", "target_field_ids": [],
+                       "evidence_snippets": [[patient, source]], "sources": [source.source_url]}
     except (ValidationError, KeyError):
-        # Preserve the raw ID so malformed duplicates still invalidate each other.
+        # Keep malformed IDs so the validator detects collisions across the entire batch.
         return {"id": raw.get("id")} if isinstance(raw, dict) else raw
-    return question.model_dump(exclude={"evidence_snippets", "sources"}) | {
-        "evidence_snippets": pairs,
-        "sources": list(dict.fromkeys(source.source_url for _, source in pairs)),
-    }
 
 
 class QuestionRound(Contract):
@@ -298,52 +295,35 @@ def run_question_generation(
         gaps=gaps, facts=input.facts, chief_complaint=input.chief_complaint,
         patient_excerpts=excerpts, fetched_pages=pages, clinical_terms=terms,
     )
-    prompt = None
-    if replay is None or not llm.has_replay_fixture("question_generation", context, QuestionCandidates, replay):
-        prompt = "question_round"
-        context.fetched_pages = _page_excerpts(pages, input.research_topic or "")
-        if not gaps and not context.fetched_pages:
-            return QuestionRound(questions=[], raw_count=0)
-        if replay is None or not llm.has_replay_fixture(
-            "question_generation", context, QuestionCandidates, replay, prompt_name=prompt,
-        ):
-            prompt = "question_citations"
-            patient_options = [
-                PatientTranscriptSnippet(message_id=message_id, quote=quote)
-                for message_id, quotes in excerpts.items() for quote in quotes
-            ]
-            page_options = [
-                ExternalSourceSnippet(source_url=url, quote=line)
-                for url, passage in context.fetched_pages.items() for line in passage.splitlines() if line.strip()
-            ]
-            context = IndexedQuestionContext(
-                **context.model_dump(exclude={"patient_excerpts", "fetched_pages"}),
-                patient_excerpts={f"p{i}": item for i, item in enumerate(patient_options)},
-                fetched_pages={f"w{i}": item for i, item in enumerate(page_options)},
-            )
-    bound = isinstance(context, IndexedQuestionContext) and (
-        replay is None or not llm.has_replay_fixture(
-            "question_generation", context, QuestionCandidates, replay, prompt_name="question_citations",
+    legacy = replay is not None and llm.has_replay_fixture("question_generation", context, QuestionCandidates, replay)
+    options = dict(settings=settings, replay=replay, record=record, synthetic=synthetic, budget=budget,
+                   max_input_tokens=max_input_tokens, max_output_tokens=max_output_tokens)
+    if legacy:
+        candidates = llm.complete("question_generation", context, QuestionCandidates, **options)
+        records = candidates.questions
+    else:
+        patient_options = [
+            PatientTranscriptSnippet(message_id=message_id, quote=quote)
+            for message_id, quotes in excerpts.items() for quote in quotes
+        ]
+        page_options = [
+            ExternalSourceSnippet(source_url=url, quote=line)
+            for url, passage in _page_excerpts(pages, input.research_topic or "").items()
+            for line in passage.splitlines() if line.strip()
+        ]
+        indexed = IndexedQuestionContext(
+            gaps=gaps, facts=input.facts, chief_complaint=input.chief_complaint, clinical_terms=terms,
+            patient_excerpts={f"p{i}": item for i, item in enumerate(patient_options)},
+            fetched_pages={f"w{i}": item for i, item in enumerate(page_options)},
         )
-    )
-    tool_schema = _bound_question_schema(context) if bound else None
-    if bound:
-        if tool_schema is None:
+        schema = _bound_question_schema(indexed)
+        if schema is None:
             return QuestionRound(questions=[], raw_count=0)
-        prompt = "question_intake"
-        if replay is not None and llm.has_replay_fixture(
-            "question_generation", context, QuestionCandidates, replay, prompt_name="question_bound",
-        ):
-            prompt = "question_bound"
-    candidates = llm.complete(
-        "question_generation", context, QuestionCandidates,
-        strict_tool=bound, tool_schema=tool_schema,
-        prompt_name=prompt, settings=settings, replay=replay, record=record, synthetic=synthetic, budget=budget,
-        max_input_tokens=max_input_tokens, max_output_tokens=max_output_tokens,
-    )
-    records = candidates.questions
-    if isinstance(context, IndexedQuestionContext):
-        records = [_resolve_citations(record, context, bound=bound) for record in records]
+        candidates = llm.complete("question_generation", indexed, PlannedCandidates, **options,
+                                  prompt_name="question_intake", strict_tool=True, tool_schema=schema)
+        records = [_resolve_citations(record, indexed) for record in candidates.questions]
+        if candidates.context_question is not None:
+            records.append(_resolve_citations(candidates.context_question, indexed, context_slot=True))
     conditions = {
         _words(term) for term in [
             *terms, *(fact.name for fact in input.facts if fact.category == FactCategory.CONDITION),
@@ -356,4 +336,4 @@ def run_question_generation(
         messages=excerpts, fetched_pages=pages, is_allowed_url=web_search.is_allowed_url,
         is_allowed_patient_text=lambda text: unsafe_patient_text.search(_words(text)) is None,
     )
-    return QuestionRound(questions=questions, raw_count=len(candidates.questions))
+    return QuestionRound(questions=questions, raw_count=len(records))

@@ -6,7 +6,7 @@ import pytest
 
 from app import llm
 from app.agents.question_gen import (
-    IndexedQuestionContext, QuestionCandidates, QuestionContext, QuestionInput, ResearchReplay,
+    IndexedQuestionContext, PlannedCandidates, QuestionCandidates, QuestionContext, QuestionInput, ResearchReplay,
     _bound_question_schema, run_question_generation,
 )
 from app.config import Settings
@@ -84,10 +84,6 @@ def context_question():
     )
 
 
-def indexed_context(**changes):
-    return context_question() | {"evidence_snippets": [{"patient_id": "p0", "passage_id": "w0"}], "sources": []} | changes
-
-
 def draft_form(index=0, **changes):
     question = form_question()
     return {k: v for k, v in question.items() if k not in {"kind", "target_field_ids", "evidence_snippets", "sources"}} | {
@@ -101,9 +97,8 @@ def draft_context(**changes):
 
 
 @pytest.mark.parametrize("invalid", [False, True])
-@pytest.mark.parametrize("legacy_prompt", ["question_gen", "question_round", "question_citations"])
 def test_question_round_uses_offline_wrappers_and_scores_raw_records(
-    question_input, research_replay, tmp_path, monkeypatch, caplog, invalid, legacy_prompt,
+    question_input, research_replay, tmp_path, monkeypatch, caplog, invalid,
 ):
     records = [form_question(), context_question()]
     if invalid:
@@ -116,16 +111,7 @@ def test_question_round_uses_offline_wrappers_and_scores_raw_records(
     context = QuestionContext(gaps=[question_input.gaps[0]], facts=question_input.facts,
                               chief_complaint=question_input.chief_complaint, patient_excerpts={"m1": [QUOTE]},
                               fetched_pages={URL: PAGE}, clinical_terms=["Contact dermatitis"])
-    if legacy_prompt == "question_round":
-        context.fetched_pages = {URL: "A rash can blister where it touches an irritant."}
-    if legacy_prompt == "question_citations":
-        context = IndexedQuestionContext(
-            **context.model_dump(exclude={"patient_excerpts", "fetched_pages"}),
-            patient_excerpts={"p0": {"message_id": "m1", "quote": QUOTE}},
-            fetched_pages={"w0": {"source_url": URL, "quote": "A rash can blister where it touches an irritant."}},
-        )
-        records[1] = indexed_context()
-    prompt = (llm.ROOT / "prompts" / f"{legacy_prompt}.md").read_text()
+    prompt = (llm.ROOT / "prompts/question_gen.md").read_text()
     input_hash = llm._hash(llm._json(context.model_dump(mode="json")))
     key = llm._replay_key("question_generation", llm._hash(prompt), input_hash, QuestionCandidates.model_json_schema())
     (tmp_path / f"{key}.json").write_text(json.dumps({"model": "synthetic", "output": {"questions": records}}))
@@ -148,6 +134,7 @@ def test_question_round_uses_offline_wrappers_and_scores_raw_records(
     assert score_questions({"synthetic": result}) == {
         "question_grounding_rate": 2 / len(records),
         "question_raw_count": len(records),
+        "question_context_count": 1,
         "question_fixture_coverage": 1.0,
         "question_round_limit_passed": not invalid,
         "question_acceptance_passed": not invalid,
@@ -166,6 +153,7 @@ def test_terminal_only_round_does_not_complete_and_cannot_pass_metric(question_i
     assert score_questions({"empty": result}) == {
         "question_grounding_rate": 0.0,
         "question_raw_count": 0,
+        "question_context_count": 0,
         "question_fixture_coverage": 0.0,
         "question_round_limit_passed": True,
         "question_acceptance_passed": False,
@@ -253,7 +241,7 @@ def test_open_gap_can_be_answered_without_research(question_input, monkeypatch):
 
 def test_question_tool_schema_guides_provider_and_preserves_raw_replay(question_input, monkeypatch, tmp_path):
     (tmp_path / "prompts").mkdir()
-    for name in ("question_gen", "question_round", "question_citations", "question_bound", "question_intake"):
+    for name in ("question_gen", "question_intake"):
         (tmp_path / "prompts" / f"{name}.md").write_bytes((llm.ROOT / "prompts" / f"{name}.md").read_bytes())
     prompt = (tmp_path / "prompts/question_intake.md").read_text()
     monkeypatch.setattr(llm, "ROOT", tmp_path)
@@ -264,7 +252,7 @@ def test_question_tool_schema_guides_provider_and_preserves_raw_replay(question_
     client = constructor.return_value.__enter__.return_value.messages
     invalid = draft_form(id="invalid")
     del invalid["clinical_rationale"]
-    raw = {"questions": [draft_form(), invalid, None]}
+    raw = {"context_question": None, "questions": [draft_form(), invalid, None]}
     client.create.return_value = SimpleNamespace(
         usage=SimpleNamespace(input_tokens=100, output_tokens=20),
         stop_reason="tool_use",
@@ -288,7 +276,7 @@ def test_question_tool_schema_guides_provider_and_preserves_raw_replay(question_
 
     assert [item.id for item in result.questions] == ["form"]
     assert result.raw_count == 3 and result.rejected_count == 2
-    local_schema = QuestionCandidates.model_json_schema()
+    local_schema = PlannedCandidates.model_json_schema()
     assert local_schema["properties"]["questions"]["items"] == {}
     key = llm._replay_key("question_generation", llm._hash(prompt),
                           llm._hash(request["messages"][0]["content"]), local_schema)
@@ -323,11 +311,14 @@ def test_new_round_offers_bounded_literals_and_validates_the_pair(question_input
         assert "A rash can also have gaps" in excerpts
         assert all("<a" not in excerpt and "gaps & changes" not in excerpt for excerpt in excerpts)
         assert all("outside excerpts" not in excerpt for excerpt in excerpts)
-        return output(questions=[draft_form(), draft_context()])
+        assert "context_question" in options["tool_schema"]["required"]
+        return output(questions=[draft_form()], context_question=draft_context())
 
     monkeypatch.setattr(llm, "complete", complete)
     result = run_question_generation(question_input, research_replay=research_replay)
     assert len(result.questions) == result.raw_count == 2
+    assert [q.kind for q in result.questions] == ["form_filling", "context_enriching"]
+    assert score_questions({"mixed": result})["question_context_count"] == 1
     pair, = result.questions[1].evidence_snippets
     assert (pair[0].message_id, pair[0].quote, str(pair[1].source_url), pair[1].quote) == ("m1", QUOTE, URL, headline)
 
@@ -429,3 +420,24 @@ def test_research_history_question_uses_plain_language(question_input, monkeypat
     result = run_question_generation(question_input)
     assert [item.id for item in result.questions] == ["direct"]
     assert result.raw_count == 2
+
+
+@pytest.mark.parametrize("context_slot", [draft_form(id="wrong-slot"), False, {"id": "broken"}])
+def test_invalid_context_slot_counts_as_a_raw_failure(question_input, research_replay, monkeypatch, context_slot):
+    monkeypatch.setattr(llm, "complete", lambda agent, ctx, output, **kw: output(
+        questions=[draft_form()], context_question=context_slot,
+    ))
+    result = run_question_generation(question_input, research_replay=research_replay)
+    score = score_questions({"invalid": result})
+    assert score["question_raw_count"] == 2 and score["question_grounding_rate"] == 0.5
+    assert score["question_context_count"] == 0
+
+
+def test_null_context_slot_can_abstain_without_dropping_form_question(question_input, research_replay, monkeypatch):
+    monkeypatch.setattr(llm, "complete", lambda agent, ctx, output, **kw: output(
+        questions=[draft_form()], context_question=None,
+    ))
+    result = run_question_generation(question_input, research_replay=research_replay)
+    score = score_questions({"no-useful-link": result})
+    assert score["question_raw_count"] == 1 and score["question_grounding_rate"] == 1
+    assert score["question_context_count"] == 0
