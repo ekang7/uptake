@@ -282,6 +282,8 @@ class QuestionGenIn(Model):
     messages: list[SourceMessage] = []  # for patient quotes
     asked: list[FollowUpQuestion] = []
     answers: list[Answer] = []
+    form_slots: int = Field(default=2, ge=0)
+    extra_slots: int = Field(default=1, ge=0)
 
 
 class QuestionGenOut(Model):
@@ -356,10 +358,19 @@ class PatientQuestion(Model):
     priority: Priority
 
 
+class QuestionTurn(Model):
+    question: str
+    answer: AnswerSubmission
+
+
 class QuestionBatch(Model):
     session_id: str
     state: SessionState
     round: int
+    working: bool = False
+    remaining_in_batch: int = 0
+    history: list[QuestionTurn] = []
+    # Existing sessions can still have an open batch of five.
     questions: list[PatientQuestion] = Field(max_length=5)
 
 

@@ -154,9 +154,11 @@ Deterministic code, not an LLM. A question that fails any check is dropped and l
 Easy, factual questions first; sensitive ones (sexual health, substances, mood) later, with a one-line note that skipping is fine.
 
 ### [F] Question delivery
-- Ask in batches of **≤ 5 questions per round**, highest priority first, and use structured inputs (sliders, chips, date pickers) where possible. Patient fatigue is a real constraint.
-- **Global budget:** default max 4 rounds / 20 questions. Then finish with what we have, and list remaining gaps for the provider.
-- After each answer batch, go back to [B] → [C] (incremental extraction on the new messages only) → [D].
+- Prepare batches of up to **3 questions** and show them one at a time in chat. Use structured inputs and offer the same opt-outs on every question.
+- Ask about open SOAP gaps first. An intake can ask up to **20 form-filling questions** and **6 extra questions**. A field already targeted by a delivered question stays out of later batches. Any remaining gaps appear in the provider summary.
+- Save each answer immediately and extract its facts in the background. While a batch is open, a background job prepares the next one from the latest facts, answers, and gaps available to it.
+- At the end of a batch, check the prepared questions against newly committed facts and answers, previously targeted fields, and duplicate wording. Serve the surviving questions immediately. If they all became stale, prepare another batch from fresh state. The chat polls while it waits.
+- When the budgets are spent or the generator supplies no more eligible questions, tell the patient the intake is done. Finish extraction and render the summary in the background.
 
 ### [G] Outputs
 1. **Pre-visit summary (provider view)**, rendered in the order of the intake form:

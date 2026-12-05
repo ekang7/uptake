@@ -71,6 +71,16 @@ A milestone starts once every milestone in its `Depends on:` line meets its acce
 - [ ] Simulated-patient eval: full loop end to end on all fixtures
 **Accept:** simulated patients reach ≥ 90% target-field completeness (SPEC §3[D]) within budget; scorecard includes questions-to-completion.
 
+## M6a — One-question chat and background follow-ups
+**Depends on:** M6 orchestrator, portal ingest, and chat UI
+- [x] One answer per chat turn with structured inputs, opt-outs, and transcript restoration
+- [x] Batches of up to 3 with separate caps of 20 form questions and 6 extras
+- [x] Background extraction, speculative next batch, and a deterministic check before delivery
+- [x] Polling for the next question and final summary, with interrupted background work retried on request
+- [x] Simulated-patient loop uses one answer per request and reports each category's question count
+- [ ] Measure between-batch latency and verify the chat flow in Docker with a synthetic upload and in mock mode
+**Accept:** `make test` and `make eval SMOKE=1` pass. When the next batch is ready, serve its first question without waiting for an LLM call.
+
 ## M7 — Provider view, exports
 **Depends on:** M3, M4
 - [x] Provider view (summary, timeline, gaps, contradictions, red flags, provenance)

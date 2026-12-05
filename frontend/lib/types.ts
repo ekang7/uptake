@@ -122,6 +122,9 @@ export interface QuestionBatch {
   session_id: string;
   state: SessionState;
   round: number;
+  working: boolean;
+  remaining_in_batch: number;
+  history: { question: string; answer: AnswerSubmission }[];
   questions: PatientQuestion[];
 }
 export interface PostAnswersRequest { answers: AnswerSubmission[] }

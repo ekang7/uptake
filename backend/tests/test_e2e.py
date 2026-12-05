@@ -46,13 +46,15 @@ def _intake(client, stubs, data) -> str:
     assert {i for s, i in stubs.calls if s == "extract"} == expected
     assert [s for s, _ in stubs.calls] == ["extract"] * len(expected)
 
-    rounds = 0
+    sent = 0
     while state == "QUESTIONING":
-        rounds += 1
-        batch = client.get(f"{at}/questions").json()["questions"]
-        body = {"answers": [{"question_id": q["id"], "value": "ok"} for q in batch]}
+        sent += 1
+        batch = client.get(f"{at}/questions").json()
+        assert len(batch["history"]) == sent - 1
+        body = {"answers": [{"question_id": batch["questions"][0]["id"], "value": "ok"}]}
         state = client.post(f"{at}/answers", json=body).json()["state"]
-    assert (rounds, state) == (4, "RENDERED")
+    assert (sent, state) == (20, "COMPLETE")
+    assert client.get(f"{at}/questions").json()["state"] == "RENDERED"
     view = client.get(f"{at}/provider").json()
     assert len(view["questions"]) == len(view["answers"]) == 20
     texts = {m["id"]: m["text"] for m in view["messages"]}
