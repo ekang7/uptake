@@ -21,7 +21,7 @@ from app.models import (
 
 MAX_UPLOAD_BYTES = 50 * 1024 * 1024
 
-app = FastAPI(title="Uptake")
+app = FastAPI(title="Uptake", docs_url=None, redoc_url=None, openapi_url=None)
 app.add_middleware(
     CORSMiddleware,
     allow_origin_regex=r"http://(localhost|127\.0\.0\.1)(:\d+)?",
