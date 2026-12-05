@@ -262,3 +262,44 @@ def test_completeness_replays_exact_legacy_key(tmp_path, monkeypatch):
 
     assert HPI not in {gap.field_id for gap in gaps}
     assert evidence == {HPI: []}
+
+
+def test_indexed_verdict_cannot_borrow_another_fields_direct_answer(monkeypatch):
+    def complete(agent, request, output, **kwargs):
+        answer, = [item for item in request.evidence if item.quote == "My name is Jane."]
+        assert answer.role == "user"
+        return output(fields=[verdict(field.index, 1, [answer.index]) for field in request.fields])
+
+    monkeypatch.setattr(llm, "complete", complete)
+    evidence = {}
+    gaps = run_completeness(CompletenessInput(
+        facts=[fact("onset", onset="about a month ago")],
+        questions=[question("name", NAME)],
+        answers=[Answer(question_id="name", message_id="name-answer", value="Jane")],
+        messages=[message("name-answer", "My name is Jane.")],
+    ), sufficient_evidence=evidence)
+
+    assert list(evidence) == [NAME]
+    assert evidence[NAME][0].quote == "My name is Jane."
+    gap = next(item for item in gaps if item.field_id == HPI)
+    assert gap.reason == "missing"
+    assert [item.quote for item in gap.current_evidence] == ["Report onset"]
+
+
+@pytest.mark.parametrize(("ids", "reason"), [([0, 1], "contradictory"), ([0, 99], "missing")])
+def test_indexed_contradiction_requires_valid_references(monkeypatch, ids, reason):
+    def complete(agent, request, output, **kwargs):
+        return output(fields=[
+            verdict(field.index, 3, ids) if field.field_id == HPI else verdict(field.index, 0, [])
+            for field in request.fields
+        ])
+
+    monkeypatch.setattr(llm, "complete", complete)
+    transcript = [message("early", "This rash started last year."), message("late", "This same rash started today.")]
+    gap = next(item for item in run_completeness(CompletenessInput(
+        facts=[], transcript=transcript,
+    )) if item.field_id == HPI)
+
+    assert gap.reason == reason
+    expected = transcript if reason == "contradictory" else transcript[:1]
+    assert [item.quote for item in gap.current_evidence] == [item.text for item in expected]

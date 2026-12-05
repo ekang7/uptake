@@ -106,22 +106,36 @@ def _specificity_result(
         return llm.complete("completeness", request, SpecificityResult, replay=replay, **options)
 
     sources = {(msg.chat_id, msg.id): msg for msg in request.transcript}
-    offered = dict.fromkeys(
-        (msg.chat_id, msg.id, quote) for msg in request.transcript for quote in source_spans(msg.text)
-    )
+    offered: dict[tuple[str, str, str], Role | None] = {
+        (msg.chat_id, msg.id, quote): msg.role for msg in request.transcript for quote in source_spans(msg.text)
+    }
+    transcript_refs = set(offered)
+    per_field = []
     for field in request.fields:
-        offered.update(dict.fromkeys(
-            (item.chat_id, item.message_id, item.quote) for mapped in field.facts for item in mapped.fact.evidence
-        ))
-        offered.update(dict.fromkeys(
-            (answer.evidence.chat_id, answer.evidence.message_id, answer.evidence.quote) for answer in field.answers
-        ))
+        claims = [
+            (item, Role.ASSISTANT if mapped.fact.asserted_by == AssertedBy.AI_SUGGESTION else Role.USER)
+            for mapped in field.facts for item in mapped.fact.evidence
+        ]
+        claims.extend((answer.evidence, Role.USER) for answer in field.answers)
+        refs = set()
+        for item, role in claims:
+            ref = (item.chat_id, item.message_id, item.quote)
+            source = sources.get((item.chat_id, item.message_id))
+            if source is not None:
+                if item.quote not in source.text or source.role != role:
+                    continue
+                offered[ref] = source.role
+            elif offered.setdefault(ref, role) != role:
+                offered[ref] = None
+            refs.add(ref)
+        per_field.append(refs)
     refs = list(offered)
     evidence = []
     for index, (chat_id, message_id, quote) in enumerate(refs):
         source = sources.get((chat_id, message_id))
         evidence.append(IndexedEvidence(
-            index=index, quote=quote, role=source.role if source else None, timestamp=source.timestamp if source else None,
+            index=index, quote=quote, role=offered[chat_id, message_id, quote],
+            timestamp=source.timestamp if source else None,
         ))
     wire = IndexedSpecificityInput(
         fields=[IndexedField(index=index, **field.model_dump()) for index, field in enumerate(request.fields)],
@@ -139,8 +153,13 @@ def _specificity_result(
         valid_ids = [
             evidence_id for evidence_id in verdict.e
             if 0 <= evidence_id < len(refs)
-            and (evidence[evidence_id].role != Role.ASSISTANT or field_id == _AI_CONTEXT_FIELD)
+            and (refs[evidence_id] in transcript_refs or refs[evidence_id] in per_field[verdict.i])
+            and (
+                evidence[evidence_id].role == Role.USER
+                or (field_id == _AI_CONTEXT_FIELD and evidence[evidence_id].role == Role.ASSISTANT)
+            )
         ]
+        # Incomplete or invalid support cannot establish a non-missing verdict.
         status_name = statuses[verdict.s] if valid_ids and len(set(valid_ids)) == len(verdict.e) else "missing"
         verdicts.append(FieldVerdict(
             field_id=field_id, status=status_name, evidence=[

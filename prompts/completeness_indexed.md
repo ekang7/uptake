@@ -10,17 +10,40 @@ no mapped fact or direct answer.
 - sufficient: evidence answers the field specifically enough for intake. A
   clear, field-specific denial can answer a targeted review-of-systems item.
   An approximate patient-reported history can still answer the broader field.
-  A denial incidentally mentioned
-  in another context may only partly answer a more detailed history field.
+  A denial incidentally mentioned in another context may only partly answer a
+  more detailed history field.
 - missing: the topic has no relevant evidence, or the patient says they do not
   know or prefer not to answer. Silence does not establish a negative finding.
 - vague: evidence concerns the field but leaves a material detail unresolved.
   For example, "a while ago" gives no usable onset, while "about three weeks
-  ago" does. "My PCP referred me" identifies the relationship, not the provider.
+  ago" does.
 - contradictory: credible answers to this field conflict about the same
   episode or time. Changes over time and distinct episodes can coexist.
   A conflicting onset can affect the timeline without contradicting a
   consistent symptom description.
+
+Apply these distinctions to the field being judged:
+
+- Focal lesion history concerns a discrete mole, growth, nodule, ulcer, or similar
+  lesion. Diffuse rash or plaques, routine pimples, hair loss, residual pigmentation,
+  and bleeding from diffuse cracked skin do not establish a distinct focal lesion.
+- For a field covering several material domains, a partial or scoped answer is vague
+  and an unaddressed topic is missing. Concrete characteristic findings across the
+  material domains can suffice without naming every synonym. Keep denials within
+  their stated scope. A general review-of-systems finding, such as isolated unrelated
+  fever, or an occupation does not establish directed systemic autoimmune history.
+- For medication reactions, drug exposure or speculation alone is missing. A named
+  allergy without manifestations, topical-only irritation, or a reaction with an
+  uncertain link to the drug is vague. A focused explicit denial of medication
+  allergies is sufficient unless contrary evidence conflicts with it.
+- Primary care identity needs a named person or clinic. An unnamed "my PCP" is missing
+  for that field. For the referral field, an explicit referral or instruction to see
+  dermatology establishes the link. An unnamed referrer is vague, and a named PCP
+  linked to the referral or a clear self-referral is sufficient.
+- Incompatible accounts of onset for the same episode, treatment for the same
+  interval, and habitual sun protection versus inconsistent detailed practice
+  are contradictory unless the patient explicitly scopes them to distinct times
+  or episodes.
 
 For every non-missing verdict, cite the smallest relevant set of supplied evidence
 indexes. For a contradiction, cite both sides. Cite transcript evidence or evidence
