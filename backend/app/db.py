@@ -3,8 +3,10 @@
 import argparse
 from collections.abc import Callable
 from copy import deepcopy
+from datetime import UTC, datetime
 from pathlib import Path
 from threading import Lock
+from uuid import UUID
 
 import psycopg
 from psycopg.conninfo import conninfo_to_dict
@@ -16,7 +18,7 @@ from .models import ClinicalFact, SessionState, SourceMessage
 SCHEMA = "uptake_codex"
 TABLES = {
     "patients", "sessions", "source_messages", "facts", "fact_evidence",
-    "gaps", "questions", "answers", "outputs", "agent_runs",
+    "gaps", "questions", "answers", "outputs", "agent_runs", "provider_access", "access_audit",
 }
 
 
@@ -93,28 +95,60 @@ class Database:
                     (session_id, Jsonb(review)),
                 )
 
-    def intake_data(self, patient_id: str, session_id: str, kind: str) -> list[dict] | dict | None:
+    def claim_session(self, patient_id: str, session_id: str, legacy_owner: str) -> None:
+        with connect(self.settings) as conn:
+            legacy = conn.execute(
+                "SELECT id FROM uptake_codex.sessions WHERE id = %s AND patient_id = %s FOR UPDATE",
+                (session_id, legacy_owner),
+            ).fetchone()
+            if legacy:
+                conn.execute("INSERT INTO uptake_codex.patients (id) VALUES (%s) ON CONFLICT DO NOTHING", (patient_id,))
+                conn.execute("UPDATE uptake_codex.sessions SET patient_id = %s WHERE id = %s", (patient_id, session_id))
+
+    def audit_access(self, session_id: str, actor_id: str, action: str) -> None:
+        with connect(self.settings) as conn:
+            conn.execute(
+                "INSERT INTO uptake_codex.access_audit (session_id, actor_id, action) VALUES (%s, %s, %s)",
+                (session_id, UUID(actor_id), action),
+            )
+
+    def intake_data(
+        self, patient_id: str, session_id: str, kind: str, *, provider: bool = False,
+    ) -> list[dict] | dict | None:
         with connect(self.settings) as conn:
             row = conn.execute(
                 """
                 SELECT data FROM uptake_codex.outputs JOIN uptake_codex.sessions
                     ON session_id = sessions.id
-                WHERE session_id = %s AND patient_id = %s AND kind = %s
+                WHERE outputs.session_id = %s AND kind = %s AND (
+                    patient_id = %s OR (kind = 'intake' AND EXISTS (
+                        SELECT 1 FROM uptake_codex.provider_access
+                        WHERE provider_access.session_id = sessions.id AND provider_id = %s
+                    ))
+                )
                 """,
-                (session_id, patient_id, kind),
+                (session_id, kind, patient_id, UUID(patient_id) if provider else None),
             ).fetchone()
             return row[0] if row else None
 
     def update_intake(
         self, patient_id: str, session_id: str, transition: Callable[[dict | None], tuple[SessionState, dict] | None],
+        *, provider_only: bool = False,
     ) -> dict | None:
         # The session lock covers both the round check and the write.
         with connect(self.settings) as conn:
-            owner = conn.execute(
-                "SELECT id FROM uptake_codex.sessions WHERE id = %s AND patient_id = %s FOR UPDATE",
-                (session_id, patient_id),
+            if provider_only:
+                grant = conn.execute(
+                    "SELECT 1 FROM uptake_codex.provider_access WHERE session_id = %s AND provider_id = %s FOR KEY SHARE",
+                    (session_id, UUID(patient_id)),
+                ).fetchone()
+                if grant is None:
+                    return None
+            session = conn.execute(
+                "SELECT id FROM uptake_codex.sessions WHERE id = %s AND (%s OR patient_id = %s) FOR UPDATE",
+                (session_id, provider_only, patient_id),
             ).fetchone()
-            if owner is None:
+            if session is None:
                 return None
             existing = conn.execute(
                 "SELECT data FROM uptake_codex.outputs WHERE session_id = %s AND kind = 'intake'",
@@ -201,6 +235,8 @@ class MemoryDatabase:
         self._facts: dict[str, dict[str, tuple[ClinicalFact, str | None]]] = {}
         self._lock = Lock()
         self._intakes: dict[str, tuple[str, dict]] = {}
+        self.provider_access: set[tuple[str, str]] = set()
+        self.access_audit: list[tuple[str, str, str, datetime]] = []
 
     def create_session(self, patient_id: str, session_id: str, *, review: list[dict] | None = None) -> None:
         with self._lock:
@@ -212,17 +248,32 @@ class MemoryDatabase:
             if review is not None:
                 self._intakes[session_id] = (patient_id, {"review": deepcopy(review)})
 
-    def intake_data(self, patient_id: str, session_id: str, kind: str) -> list[dict] | dict | None:
+    def claim_session(self, patient_id: str, session_id: str, legacy_owner: str) -> None:
         with self._lock:
             owner, data = self._intakes.get(session_id, (None, {}))
-            return deepcopy(data.get(kind)) if patient_id == owner else None
+            if owner == legacy_owner:
+                self._intakes[session_id] = (patient_id, data)
+
+    def audit_access(self, session_id: str, actor_id: str, action: str) -> None:
+        with self._lock:
+            self.access_audit.append((session_id, actor_id, action, datetime.now(UTC)))
+
+    def intake_data(
+        self, patient_id: str, session_id: str, kind: str, *, provider: bool = False,
+    ) -> list[dict] | dict | None:
+        with self._lock:
+            owner, data = self._intakes.get(session_id, (None, {}))
+            allowed = patient_id == owner or (provider and kind == "intake" and (session_id, patient_id) in self.provider_access)
+            return deepcopy(data.get(kind)) if allowed else None
 
     def update_intake(
         self, patient_id: str, session_id: str, transition: Callable[[dict | None], tuple[SessionState, dict] | None],
+        *, provider_only: bool = False,
     ) -> dict | None:
         with self._lock:
             owner, data = self._intakes.get(session_id, (None, {}))
-            if patient_id != owner:
+            allowed = (session_id, patient_id) in self.provider_access if provider_only else patient_id == owner
+            if owner is None or not allowed:
                 return None
             updated = transition(deepcopy(data.get("intake")))
             if updated is not None:

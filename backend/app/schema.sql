@@ -89,4 +89,17 @@ CREATE TABLE IF NOT EXISTS uptake_codex.agent_runs (
     created_at timestamptz NOT NULL DEFAULT now()
 );
 
+CREATE TABLE IF NOT EXISTS uptake_codex.provider_access (
+    session_id text NOT NULL REFERENCES uptake_codex.sessions(id),
+    provider_id uuid NOT NULL,
+    PRIMARY KEY (session_id, provider_id)
+);
+
+CREATE TABLE IF NOT EXISTS uptake_codex.access_audit (
+    session_id text NOT NULL REFERENCES uptake_codex.sessions(id),
+    actor_id uuid NOT NULL,
+    action text NOT NULL CHECK (action IN ('read_output', 'read_approval', 'read_patient_summary', 'export_pdf', 'export_json')),
+    created_at timestamptz NOT NULL DEFAULT now()
+);
+
 REVOKE ALL ON ALL TABLES IN SCHEMA uptake_codex FROM PUBLIC, anon, authenticated, service_role;

@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
-  approveSummary, generateOutputs, readApproval, readOutputs, reviewIntake, sendAnswers, startChat,
+  approveSummary, claimIntake, currentAccount, generateOutputs, readApproval, readOutputs, reviewIntake,
+  sendAnswers, signIn, signOut, startChat,
   type Answer, type Escalated, type IntakeOutput, type PatientState, type Review,
 } from "./intake-api";
 import { IntakeChat, PatientSummary } from "./intake-chat";
@@ -10,6 +11,7 @@ import { IntakeResults } from "./intake-results";
 
 export default function Home() {
   const [mode, setMode] = useState<"upload" | "paste">("upload");
+  const [account, setAccount] = useState<Awaited<ReturnType<typeof currentAccount>> | null>();
   const [review, setReview] = useState<Review>();
   const [selected, setSelected] = useState<string[]>([]);
   const [output, setOutput] = useState<IntakeOutput | Escalated>();
@@ -20,12 +22,34 @@ export default function Home() {
   const heading = useRef<HTMLHeadingElement>(null);
   const escalation = output && "status" in output ? output.escalation : chat?.escalation;
   const escalated = output && "status" in output || chat?.state === "ESCALATED";
-  const step = escalated ? "escalation" : output ? "results" : chat?.state === "RENDERED"
+  const step = !account ? "sign-in" : escalated ? "escalation" : output ? "results" : chat?.state === "RENDERED"
     ? "patient" : chat ? `questions-${chat.round}` : review ? "review" : "input";
 
   useEffect(() => {
     heading.current?.focus();
-  }, [step]);
+  }, [step, account]);
+
+  useEffect(() => {
+    currentAccount().then(setAccount, () => setAccount(null));
+  }, []);
+
+  function resetIntake() {
+    setReview(undefined);
+    setSelected([]);
+    setOutput(undefined);
+    setChat(undefined);
+    setApprovedAt(null);
+  }
+
+  function showRequestError(failure: unknown, message: string) {
+    if (account && failure instanceof Error && failure.message === "401") {
+      resetIntake();
+      setAccount(null);
+      setError("Your session expired. Sign in again.");
+      return;
+    }
+    setError(message);
+  }
 
   async function intake(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -40,8 +64,8 @@ export default function Home() {
       const nextReview = await reviewIntake(data);
       setSelected(nextReview.conversations.filter((chat) => chat.relevant).map((chat) => chat.chat_id));
       setReview(nextReview);
-    } catch {
-      setError("The conversation review could not be loaded. Try again.");
+    } catch (failure) {
+      showRequestError(failure, "The conversation review could not be loaded. Try again.");
     } finally {
       setBusy(false);
     }
@@ -66,8 +90,8 @@ export default function Home() {
     setError("");
     try {
       await action();
-    } catch {
-      setError(`${message} Try again.`);
+    } catch (failure) {
+      showRequestError(failure, `${message} Try again.`);
     } finally {
       setBusy(false);
     }
@@ -92,6 +116,17 @@ export default function Home() {
     });
   }
 
+  async function openSummary(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const id = String(new FormData(event.currentTarget).get("sessionId")).trim();
+    if (!id) return;
+    await run("The saved summary could not be opened.", async () => {
+      await claimIntake(id);
+      await showOutput(await readOutputs(id), id);
+      setReview({ session_id: id, conversations: [] });
+    });
+  }
+
   async function approve() {
     if (!review) return;
     await run("Approval could not be confirmed.", async () => {
@@ -101,19 +136,39 @@ export default function Home() {
 
   return (
     <main className="mx-auto max-w-5xl px-4 py-8 sm:px-8 sm:py-12">
-      <header className="mb-8 border-b border-stone-300 pb-4 text-xl font-semibold text-teal-900">
+      <header className="mb-8 flex items-center justify-between border-b border-stone-300 pb-4 text-xl font-semibold text-teal-900">
         Uptake
+        {account && <button type="button" className="text-sm" disabled={busy} onClick={() =>
+          run("Sign-out failed.", async () => {
+            await signOut();
+            resetIntake();
+            setAccount(null);
+          })}>Sign out</button>}
       </header>
       <h1 ref={heading} tabIndex={-1} className="mb-5 text-3xl font-semibold tracking-tight sm:text-4xl">
-        {escalated ? "Urgent safety instruction" : output ? "Pre-visit summary" : chat?.state === "RENDERED"
+        {!account ? "Sign in" : escalated ? "Urgent safety instruction" : output ? "Pre-visit summary" : chat?.state === "RENDERED"
           ? "Patient summary" : chat ? "Follow-up questions" : review ? "Choose conversations" : "Add conversations"}
       </h1>
       {error && <p className="mb-4 font-medium text-red-800" role="alert">{error}</p>}
       <p className="mb-4 empty:mb-0" role="status">
-        {busy && (review ? "Working…" : "Checking conversation relevance…")}
+        {busy && "Working…"}
       </p>
 
-      {escalated ? (
+      {account === undefined ? <p role="status">Checking sign-in…</p> : !account ? (
+        <form className="workspace-panel max-w-md space-y-4" onSubmit={(event) => {
+          event.preventDefault();
+          const data = new FormData(event.currentTarget);
+          void run("Sign-in failed.", async () => setAccount(await signIn(data)));
+        }}>
+          <label className="block">Email
+            <input className="block w-full rounded border border-stone-500 p-2" type="email" name="email" autoComplete="username" required />
+          </label>
+          <label className="block">Password
+            <input className="block w-full rounded border border-stone-500 p-2" type="password" name="password" autoComplete="current-password" required />
+          </label>
+          <button className="primary" disabled={busy}>Sign in</button>
+        </form>
+      ) : escalated ? (
         <div role="alert" className="workspace-panel border-red-800 font-semibold text-red-900">
           {escalation?.map((instruction) => <p key={instruction}>{instruction}</p>)}
         </div>
@@ -121,10 +176,11 @@ export default function Home() {
         <>
           <section className="workspace-panel mb-5 flex flex-wrap items-center gap-3" aria-label="Provider approval">
             <p role="status" className="font-semibold">{approvedAt ? "Provider-approved summary" : "Draft · awaiting provider approval"}</p>
-            {approvedAt ? <time dateTime={approvedAt}>{new Date(approvedAt).toLocaleString()}</time> : (
+            {approvedAt ? <time dateTime={approvedAt}>{new Date(approvedAt).toLocaleString()}</time> : account.provider && (
               <button type="button" className="primary print:hidden" disabled={busy} onClick={approve}>Approve summary</button>
             )}
           </section>
+          <p className="mb-5 break-all text-sm">Session ID <code>{review.session_id}</code></p>
           <IntakeResults output={output} sessionId={review.session_id} titles={new Map(review.conversations.map((chat) => [chat.chat_id, chat.chat_title]))} />
         </>
       ) : chat?.state === "QUESTIONING" ? (
@@ -132,7 +188,8 @@ export default function Home() {
       ) : chat?.state === "RENDERED" ? (
         <div className="workspace-panel space-y-4">
           {chat.result && <PatientSummary result={chat.result} />}
-          <button type="button" className="primary" disabled={busy} onClick={providerReview}>Open provider review</button>
+          {review && <p className="break-all text-sm">Session ID <code>{review.session_id}</code></p>}
+          <button type="button" className="primary" disabled={busy} onClick={providerReview}>Open visit summary</button>
         </div>
       ) : review ? (
         <form onSubmit={generate} className="workspace-panel max-w-2xl">
@@ -169,6 +226,13 @@ export default function Home() {
           </div>
         </form>
       ) : (
+        <>
+        <form onSubmit={openSummary} className="workspace-panel mb-5 max-w-2xl space-y-3">
+          <label className="block font-medium">Saved session ID
+            <input name="sessionId" className="block w-full rounded border border-stone-500 p-2" required />
+          </label>
+          <button className="primary" disabled={busy}>Open saved summary</button>
+        </form>
         <form onSubmit={intake} className="workspace-panel max-w-2xl">
           <fieldset disabled={busy} className="space-y-4">
             <legend className="font-semibold">Input method</legend>
@@ -198,6 +262,7 @@ export default function Home() {
             <button className="primary">Review conversations</button>
           </fieldset>
         </form>
+        </>
       )}
     </main>
   );

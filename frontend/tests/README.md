@@ -30,6 +30,7 @@ D1 recordings, extended for the demo. It submits free text, a numeric zero,
 a choice, a boolean false, and a calendar date, then skips a follow-up. The
 script prints the exact submitted JSON and verifies that the provider review
 shows a draft until approval, that the API persists the approval timestamp,
-and that the JSON download matches the pre-approval export. The demo uses
-session ownership for access. Provider identity and role-based authorization
-are outside this demo.
+and that the JSON download matches the pre-approval export. The smoke injects
+distinct synthetic patient and provider cookies and switches accounts before
+opening the saved summary by ID. The offline ASGI app grants the synthetic
+provider access to its in-memory demo sessions and uses recorded responses.

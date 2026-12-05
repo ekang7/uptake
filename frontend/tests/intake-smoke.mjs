@@ -14,6 +14,17 @@ try {
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
 
+  async function setTestIdentity(token) {
+    await page.context().addCookies([{
+      name: "uptake_access", value: token, domain: new URL(origin).hostname, path: "/api",
+      httpOnly: true, sameSite: "Strict",
+    }]);
+  }
+
+  await page.goto(origin);
+  await page.getByRole("button", { name: "Sign in", exact: true }).waitFor();
+  await setTestIdentity("demo-patient");
+
   async function upload() {
     await page.goto(origin);
     await page.locator("h1:focus").filter({ hasText: "Add conversations" }).waitFor();
@@ -115,9 +126,18 @@ try {
   assert.deepEqual(secondRound, { round: 2, answers: [{ question_id: "q2-1", status: "prefer_not_to_say" }] });
 
   await page.locator("h1:focus").filter({ hasText: "Patient summary" }).waitFor();
-  await page.getByRole("button", { name: "Open provider review" }).click();
+  const sessionId = await page.locator("code").textContent();
+  await page.getByRole("button", { name: "Open visit summary" }).click();
   await page.getByText("Draft · awaiting provider approval", { exact: true }).waitFor();
+  assert.equal(await page.getByRole("button", { name: "Approve summary" }).count(), 0);
   const draft = await download("json");
+  await page.getByRole("button", { name: "Sign out" }).click();
+  await page.getByRole("button", { name: "Sign in", exact: true }).waitFor();
+  assert.equal((await page.request.get(`${origin}/api/intake/${sessionId}/outputs`)).status(), 401);
+  await setTestIdentity("demo-provider");
+  await page.goto(origin);
+  await page.getByLabel("Saved session ID").fill(sessionId);
+  await page.getByRole("button", { name: "Open saved summary" }).click();
   await page.getByText("Family history (Prefer not to say)", { exact: false }).waitFor();
   const approvalResponse = page.waitForResponse((response) =>
     response.url().endsWith("/approval") && response.request().method() === "POST");

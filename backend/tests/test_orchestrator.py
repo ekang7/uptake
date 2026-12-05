@@ -17,7 +17,7 @@ from app.llm import CompletionError
 from app.models import ClinicalFact, FactEvidence, FollowUpQuestion, Gap, SafetyResult
 from app.outputs import IntakeOutput, PatientView
 from app.pipeline import ProcessedSelection
-from intake_demo import RECORDINGS
+from intake_demo import IDENTITIES, PATIENT, PROVIDER, RECORDINGS, bearer
 
 NOW = datetime(2026, 1, 2, tzinfo=UTC)
 NAME = "patient_information.patient_details.name"
@@ -35,7 +35,7 @@ def test_recorded_interactive_intake(monkeypatch):
         return complete(agent, *args, **kwargs)
 
     monkeypatch.setattr(llm, "complete", check_budget)
-    app = create_app(test_repository=repo, replay=RECORDINGS, screened_at=NOW, budget=budget)
+    app = create_app(test_repository=repo, test_identities=IDENTITIES, replay=RECORDINGS, screened_at=NOW, budget=budget)
     safety = flow.run_safety
     attempts = []
 
@@ -50,8 +50,8 @@ def test_recorded_interactive_intake(monkeypatch):
     async def scenario():
         transport = httpx.ASGITransport(app=app)
         async with (
-            httpx.AsyncClient(transport=transport, base_url="http://test") as client,
-            httpx.AsyncClient(transport=transport, base_url="http://test") as stranger,
+            httpx.AsyncClient(transport=transport, base_url="http://test", headers=bearer("demo-patient")) as client,
+            httpx.AsyncClient(transport=transport, base_url="http://test", headers=bearer("demo-stranger")) as stranger,
         ):
             response = await client.post(
                 "/api/intake", content=(RECORDINGS / "conversations.json").read_bytes(),
@@ -60,6 +60,8 @@ def test_recorded_interactive_intake(monkeypatch):
             assert response.status_code == 201
             session_id = response.json()["session_id"]
             path = f"/api/intake/{session_id}"
+            repo.provider_access.add((session_id, PROVIDER.id))
+            provider = bearer("demo-provider")
             selection = {"chat_ids": ["itch"]}
             assert (await stranger.post(f"{path}/state", json=selection)).status_code == 404
             response = await client.post(f"{path}/state", json=selection)
@@ -73,7 +75,7 @@ def test_recorded_interactive_intake(monkeypatch):
             ]
             assert (await client.get(f"{path}/outputs")).status_code == 409
             assert (await client.post(f"{path}/outputs", json=selection)).status_code == 409
-            assert (await client.post(f"{path}/approval")).status_code == 409
+            assert (await client.post(f"{path}/approval", headers=provider)).status_code == 409
             body = {"round": 1, "answers": [
                 {"question_id": question["id"], "value": value}
                 for question, value in zip(initial["questions"], ["Synthetic Patient", 0, "Evening", False, "1990-01-02"])
@@ -102,14 +104,18 @@ def test_recorded_interactive_intake(monkeypatch):
             assert output["patient_view"] == final["result"]
             assert NAME not in {gap["field_id"] for gap in output["summary"]["open_gaps"]}
             assert (await client.get(f"{path}/approval")).json() == {"approved_at": None}
-            assert (await stranger.post(f"{path}/approval")).status_code == 404
-            approvals = await asyncio.gather(*[client.post(f"{path}/approval") for _ in range(2)])
+            assert (await stranger.post(f"{path}/approval")).status_code == 403
+            approvals = await asyncio.gather(*[client.post(f"{path}/approval", headers=provider) for _ in range(2)])
             assert all(reply.status_code == 200 for reply in approvals)
             approval = approvals[0].json()
             assert approval["approved_at"]
             assert approvals[1].json() == (await client.get(f"{path}/approval")).json() == approval
             assert (await client.get(f"{path}/state")).json() == final
             assert (await client.get(f"{path}/exports/json")).json() == output
+            assert [action for sid, actor, action, _ in repo.access_audit if (sid, actor) == (session_id, PATIENT.id)] == [
+                "read_patient_summary", "read_patient_summary", "read_patient_summary",
+                "read_output", "read_approval", "read_approval", "read_patient_summary", "export_json",
+            ]
 
     asyncio.run(scenario())
     assert {"classifier", "safety", "extraction", "completeness", "question_generation", "summarization"} <= calls

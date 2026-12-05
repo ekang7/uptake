@@ -10,7 +10,8 @@ from pydantic import BaseModel
 
 from . import llm
 from .agents.question_gen import ResearchReplay
-from .api import INTAKE_PATH, PatientState, Review, create_app, owner_key
+from .api import INTAKE_PATH, PatientState, Review, create_app
+from .auth import Identity
 from .config import Settings
 from .db import MemoryDatabase
 from .intake_form import load_intake_form
@@ -231,9 +232,11 @@ async def evaluate_loop(
         export = exports[fixture.patient_id]
         before = budget.spent_usd if budget else Decimal(0)
         repository = MemoryDatabase()
+        identity = Identity("00000000-0000-4000-8000-000000000001")
         app = create_app(
             test_repository=repository, settings=settings, budget=budget, replay=replay, record=record,
             research_replay=research_replay, screened_at=fixture.last_message_at,
+            test_identities={"synthetic-evaluation": identity},
         )
         answers = []
         credited_count = 0
@@ -244,21 +247,22 @@ async def evaluate_loop(
         intake = None
         error = None
         transport = httpx.ASGITransport(app=app, raise_app_exceptions=False)
-        async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
+        async with httpx.AsyncClient(
+            transport=transport, base_url="http://test", headers={"Authorization": "Bearer synthetic-evaluation"},
+        ) as client:
             response = await client.post(INTAKE_PATH, content=export.read_bytes(), headers={
                 "content-type": "application/octet-stream",
             })
             if response.is_success:
                 review = Review.model_validate(response.json())
                 endpoint = f"{INTAKE_PATH}/{review.session_id}"
-                token = response.cookies["uptake_owner"]
                 selection = [chat.chat_id for chat in review.conversations if chat.relevant]
                 response = await client.post(f"{endpoint}/state", json={"chat_ids": selection})
                 while response.is_success:
                     state = PatientState.model_validate(response.json())
                     prior = intake
                     intake = InteractiveIntake.model_validate(
-                        repository.intake_data(owner_key(token), review.session_id, "intake")
+                        repository.intake_data(identity.id, review.session_id, "intake")
                     )
                     if prior is None:
                         covered = initial_coverage(fixture, intake)

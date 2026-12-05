@@ -57,24 +57,44 @@ export type Review = {
   conversations: { chat_id: string; chat_title: string; relevant: boolean }[];
 };
 
-async function post<T>(path: string, options: RequestInit): Promise<T> {
-  const response = await fetch(path, { method: "POST", ...options, cache: "no-store" });
-  if (!response.ok) throw new Error("Intake request failed");
-  return response.json();
+async function request(path: string, options: RequestInit = {}) {
+  const headers = new Headers(options.headers);
+  if (options.method === "POST") headers.set("X-Uptake-Request", "1");
+  const response = await fetch(path, { ...options, headers, cache: "no-store" });
+  if (!response.ok) throw new Error(String(response.status));
+  return response;
 }
 
-export function reviewIntake(input: FormData) {
-  const file = input.get("file");
-  if (file instanceof File) {
-    return post<Review>("/api/intake", {
-      headers: { "Content-Type": "application/octet-stream" },
-      body: file,
-    });
-  }
-  return post<Review>("/api/intake", {
+export async function currentAccount(): Promise<{ provider: boolean }> {
+  return (await request("/api/auth/me")).json();
+}
+
+export async function signIn(data: FormData) {
+  await request("/api/auth/sign-in", {
+    method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ text: input.get("text"), date: input.get("date") || null }),
+    body: JSON.stringify({ email: data.get("email"), password: data.get("password") }),
   });
+  return currentAccount();
+}
+
+export async function signOut() {
+  await request("/api/auth/sign-out", { method: "POST" });
+}
+
+export async function claimIntake(id: string) {
+  await request(`/api/intake/${encodeURIComponent(id)}/claim`, { method: "POST" });
+}
+
+export async function reviewIntake(input: FormData): Promise<Review> {
+  const file = input.get("file");
+  const upload = file instanceof File;
+  const response = await request("/api/intake", {
+    method: "POST",
+    headers: { "Content-Type": upload ? "application/octet-stream" : "application/json" },
+    body: upload ? file : JSON.stringify({ text: input.get("text"), date: input.get("date") || null }),
+  });
+  return response.json();
 }
 
 export function generateOutputs(sessionId: string, chatIds: string[]) {
@@ -102,12 +122,10 @@ export type Answer = { question_id: string } & (
 type Approval = { approved_at: string | null };
 
 async function sessionRequest<T>(id: string, resource: string, method = "GET", data?: object): Promise<T> {
-  const response = await fetch(`/api/intake/${encodeURIComponent(id)}/${resource}`, {
+  const response = await request(`/api/intake/${encodeURIComponent(id)}/${resource}`, {
     method,
-    cache: "no-store",
     ...(data && { headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) }),
   });
-  if (!response.ok) throw new Error(String(response.status));
   return response.json();
 }
 
