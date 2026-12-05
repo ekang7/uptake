@@ -4,10 +4,10 @@ from pathlib import Path
 import pytest
 
 from app.agents import summarizer
-from app.agents.summarizer import AI_SUGGESTED, HPI, HPIOut, build_summary, run_summarizer
+from app.agents.summarizer import AI_SUGGESTED, HPI, HPIOut, HPIPick, build_summary, run_summarizer
 from app.intake_form import load_intake_form
 from app.models import (
-    CitedSentence, ClinicalFact, Evidence, GroundTruthFact, SourceMessage, SummarizerIn,
+    ClinicalFact, Evidence, GroundTruthFact, SourceMessage, SummarizerIn,
 )
 
 PATIENTS = Path(__file__).resolve().parents[2] / "fixtures" / "patients"
@@ -78,23 +78,34 @@ def test_code_side_checks(monkeypatch):
     def fake(agent, input, output_type):
         seen.extend(f.id for f in input.facts)
         return HPIOut(sentences=[
-            CitedSentence(text="ok", fact_ids=["own"]),
-            CitedSentence(text="bad id", fact_ids=["own", "nope"]),
-            CitedSentence(text="ai", fact_ids=["ai"]),
-            CitedSentence(text="family", fact_ids=["mum"]),
+            HPIPick(fact_ids=["own"]),
+            HPIPick(fact_ids=[]),
+            HPIPick.model_validate({}),
+            HPIPick(fact_ids=["own", "nope"]),
+            HPIPick(fact_ids=["ai"]),
+            HPIPick(fact_ids=["mum"]),
         ])
 
     monkeypatch.setattr(summarizer, "complete", fake)
     out = run_summarizer(SummarizerIn(facts=facts))
     assert seen == ["own", "bp", "plan"]
     s = {f.field_id: f.sentences for f in out.subjective}
-    assert [x.text for x in s[HPI]] == ["ok"]
+    assert [x.text for x in s[HPI]] == ['Patient: "quote own"']
     assert [x.text for x in s["chief_complaint.primary_dermatology_concern"]] == ['"quote own"']
     assert set(s) == {HPI, "chief_complaint.primary_dermatology_concern"}
     notes = {f.field_id: [x.text for x in f.sentences] for f in out.patient_notes}
     assert notes[AI_SUGGESTED] == ['AI-suggested, not diagnosed: ai: "quote ai"']
     assert notes[summarizer.MEASUREMENTS] == ['Patient-reported: bp: "quote bp"']
     assert notes[summarizer.QUESTIONS] == ['Patient question: "quote ask"']
+
+
+def test_hpi_cannot_say_more_than_its_facts(monkeypatch):
+    # The model once could attach "reports fever" to an itching fact; now it has nowhere to put text.
+    with pytest.raises(ValueError):
+        HPIOut.model_validate({"sentences": [{"text": "Patient reports fever", "fact_ids": ["itch"]}]})
+    monkeypatch.setattr(summarizer, "complete", lambda *a: HPIOut(sentences=[HPIPick(fact_ids=["itch"])]))
+    out = run_summarizer(SummarizerIn(facts=[fact("itch", field_ids=[], asserted_by="clinician_reported")]))
+    assert out.subjective[0].sentences[0].text == 'Patient, citing a clinician: "quote itch"'
 
 
 def test_relatives_only_in_family_history(monkeypatch):

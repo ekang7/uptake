@@ -81,7 +81,7 @@ def export_pdf(summary: Summary, facts: list[ClinicalFact], timeline: list[Timel
         ]
         story.append(Table(
             [[Paragraph(escape(c), styles["BodyText"]) for c in row] for row in cells],
-            colWidths=[62, 100, 70, 90, 48, 98], repeatRows=1, style=[("GRID", (0, 0), (-1, -1), 0.5, colors.grey), ("VALIGN", (0, 0), (-1, -1), "TOP")],
+            colWidths=[62, 100, 70, 90, 48, 98], repeatRows=1, splitInRow=1, style=[("GRID", (0, 0), (-1, -1), 0.5, colors.grey), ("VALIGN", (0, 0), (-1, -1), "TOP")],
         ))
 
     add("Data provenance", "Heading2")

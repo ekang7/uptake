@@ -1,4 +1,4 @@
-"""Provider pre-visit summary (SPEC §3[G]). The LLM writes only the HPI; every other line is built in code."""
+"""Provider pre-visit summary (SPEC §3[G]). Every line is built in code; for the HPI the LLM only selects, groups and orders facts."""
 from app.intake_form import load_intake_form
 from app.llm import complete
 from app.models import (
@@ -16,14 +16,28 @@ FAMILY_HISTORY = "subjective.treatment_and_background.family_history"
 NOTE_ONLY = ("patient_question", "goal", "provider_preference")
 
 
+class HPIPick(Model):
+    fact_ids: list[str] = []  # empty is dropped below, without failing the other sentences
+
+
 class HPIOut(Model):
-    sentences: list[CitedSentence]
+    sentences: list[HPIPick]
 
 
 def _cite(fact: ClinicalFact, label: str = "") -> CitedSentence:
     """The patient's own words, verbatim."""
     quotes = " / ".join(f'"{q}"' for q in dict.fromkeys(e.quote for e in fact.evidence))
     return CitedSentence(text=label + quotes, fact_ids=[fact.id])
+
+
+def _hpi(facts: list[ClinicalFact]) -> CitedSentence:
+    """Quotes only, so a sentence cannot say more than the facts it cites."""
+    parts = []
+    for f in facts:
+        who = "Patient, citing a clinician" if f.asserted_by == "clinician_reported" else "Patient"
+        quotes = " / ".join(f'"{q}"' for q in dict.fromkeys(e.quote for e in f.evidence))
+        parts.append(f"{who}: {quotes}")
+    return CitedSentence(text="; ".join(parts), fact_ids=[f.id for f in facts])
 
 
 def _note(fact: ClinicalFact) -> tuple[str, CitedSentence] | None:
@@ -52,9 +66,12 @@ def run_summarizer(input: SummarizerIn) -> SummarizerOut:
     ]
     hpi = []
     if own:
-        allowed = {f.id for f in own}
+        allowed = {f.id: f for f in own}
         out = complete("summarizer", SummarizerIn(facts=own), HPIOut)
-        hpi = [s for s in out.sentences if s.text.strip() and set(s.fact_ids) <= allowed]
+        hpi = [
+            _hpi([allowed[i] for i in dict.fromkeys(s.fact_ids)])
+            for s in out.sentences if s.fact_ids and set(s.fact_ids) <= allowed.keys()
+        ]
 
     relatives = [
         _cite(f, f"{f.subject.removeprefix('family:').capitalize()}, {'no ' if f.negated else ''}{f.name}: ")

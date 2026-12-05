@@ -1,0 +1,24 @@
+{
+  "sentences": [
+    {
+      "fact_ids": [
+        "p10-f0"
+      ]
+    },
+    {
+      "fact_ids": [
+        "p10-f5"
+      ]
+    },
+    {
+      "fact_ids": [
+        "p10-f2"
+      ]
+    },
+    {
+      "fact_ids": [
+        "p10-f3"
+      ]
+    }
+  ]
+}

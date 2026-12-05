@@ -24,5 +24,5 @@ def build_timeline(facts: list[ClinicalFact]) -> list[TimelineRow]:
                 chat_id=source.chat_id, message_id=source.message_id, fact_id=f.id,
             )
             # A merged or superseding fact can repeat a row.
-            rows.setdefault((when, f.name, attribute, row.value, severity, source.message_id), row)
+            rows.setdefault((when, f.name, attribute, row.value, severity, source.chat_id, source.message_id), row)
     return sorted(rows.values(), key=lambda r: (r.date is None, r.date or date.min))

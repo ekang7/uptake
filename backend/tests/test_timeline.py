@@ -10,6 +10,13 @@ def fact(id, **kw):
     return ClinicalFact(**base | kw)
 
 
+def test_same_message_id_in_two_chats_keeps_both():
+    rows = build_timeline([
+        fact("a", evidence=[Evidence(chat_id=c, message_id="m", quote="q")]) for c in ("c1", "c2")
+    ])
+    assert [r.chat_id for r in rows] == ["c1", "c2"]
+
+
 def test_rows():
     rows = build_timeline([
         fact("undated"),

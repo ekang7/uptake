@@ -22,3 +22,5 @@ def test_exports():
     assert data["summary"] == summary.model_dump(mode="json")
     assert len(data["timeline"]) == len(rows) > 0
     assert export_pdf(summary, facts, rows).startswith(b"%PDF")
+    tall = rows[0].model_copy(update={"value": "long value " * 600})  # taller than a page
+    assert export_pdf(summary, facts, [tall]).startswith(b"%PDF")
