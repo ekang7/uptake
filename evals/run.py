@@ -7,10 +7,11 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from evals.metrics_gaps import gap_metrics
+from evals.metrics_questions import question_metrics
 
 ROOT = Path(__file__).resolve().parents[1]
 # Each metric takes the patient fixture directories and returns {name: score}.
-METRICS: list[Callable[[list[Path]], dict]] = [gap_metrics]
+METRICS: list[Callable[[list[Path]], dict]] = [gap_metrics, question_metrics]
 
 
 def main(argv: list[str] | None = None) -> Path:
