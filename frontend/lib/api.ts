@@ -16,12 +16,23 @@ export class ApiError extends Error {
   }
 }
 
-async function send(path: string, init?: RequestInit): Promise<Response> {
-  const res = await fetch(BASE + path, {
-    cache: "no-store", ...init, headers: { ...init?.headers, Authorization: `Bearer ${TOKEN}` },
-  });
-  if (!res.ok) throw new ApiError(res.status);
-  return res;
+// fetch rejects, without a status, when the API cannot be reached: a dropped connection, a deploy, or the
+// dev server reloading. Every request but upload is safe to resend, so it retries for about 7 seconds.
+async function send(path: string, init?: RequestInit, retries = 4): Promise<Response> {
+  for (let attempt = 0; ; attempt++) {
+    let res: Response;
+    try {
+      res = await fetch(BASE + path, {
+        cache: "no-store", ...init, headers: { ...init?.headers, Authorization: `Bearer ${TOKEN}` },
+      });
+    } catch (e) {
+      if (attempt >= retries) throw new Error("Couldn’t reach Uptake", { cause: e });
+      await new Promise((r) => setTimeout(r, 500 * 2 ** attempt));
+      continue;
+    }
+    if (!res.ok) throw new ApiError(res.status);
+    return res;
+  }
 }
 const http = async <T>(path: string, init?: RequestInit) => (await send(path, init)).json() as Promise<T>;
 const post = <T>(path: string, body: unknown) =>
@@ -38,7 +49,8 @@ export async function upload(req: UploadRequest, file?: File): Promise<SessionSt
   const form = new FormData();
   for (const [key, value] of Object.entries(req)) if (value != null) form.append(key, value);
   if (file) form.append("file", file);
-  return http("/sessions", { method: "POST", body: form });
+  // Not retried: a resent upload would start a second intake.
+  return (await send("/sessions", { method: "POST", body: form }, 0)).json();
 }
 
 export async function getConversations(id: string): Promise<ConversationList> {
@@ -81,4 +93,18 @@ export async function exportSummary(id: string, kind: "pdf" | "json"): Promise<v
   const url = URL.createObjectURL(await (await send(`${at(id)}/export/${kind}`)).blob());
   Object.assign(document.createElement("a"), { href: url, download: `summary.${kind}` }).click();
   URL.revokeObjectURL(url);
+}
+
+/** Demo only: the provider PDF in a new tab. The tab opens during the click, so popup blockers allow it. */
+export async function openPdf(id: string): Promise<void> {
+  const tab = window.open("", "_blank");
+  try {
+    const url = URL.createObjectURL(await (await send(`${at(id)}/export/pdf`)).blob());
+    if (tab) tab.location.href = url;
+    else Object.assign(document.createElement("a"), { href: url, download: "summary.pdf" }).click();
+    setTimeout(() => URL.revokeObjectURL(url), 60_000);
+  } catch (e) {
+    tab?.close();
+    throw e;
+  }
 }

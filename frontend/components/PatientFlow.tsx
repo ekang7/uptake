@@ -5,7 +5,7 @@ import type {
   AnswerSubmission, ConversationInfo, QuestionBatch, SummaryResponse, UploadRequest,
 } from "@/lib/types";
 import {
-  AnswerBar, answerText, ArrowUp, Assistant, Composer, FileCard, Hint, Mark, NewChat, Reveal, Typing, User,
+  AnswerBar, answerText, ArrowUp, Assistant, Composer, FileCard, FileIcon, Hint, Mark, NewChat, Reveal, Typing, User,
 } from "./Chat";
 import { Picker } from "./Picker";
 import { PlainSummary } from "./PlainSummary";
@@ -47,6 +47,30 @@ function found(conversations: ConversationInfo[]): string {
   if (!health) return `${intro} None of them look health-related, so tick any you’d like me to read.`;
   return `${intro} ${health === conversations.length ? "They all look" : `${health} look`} health-related, so I’ve ticked ${
     health === 1 ? "it" : "those"}. Untick anything you’d rather keep private.`;
+}
+
+/** Demo only: the clinician's side of the same intake, reachable from the patient chat. */
+function ProviderLinks({ sessionId, onError }: { sessionId: string; onError: (message: string) => void }) {
+  const [opening, setOpening] = useState(false);
+  const link = "inline-flex items-center gap-1.5 rounded-full border border-stone-300 bg-white px-3.5 py-1.5 font-medium transition hover:border-teal-600 hover:text-teal-800 disabled:opacity-50 dark:border-stone-600 dark:bg-stone-800 dark:hover:text-teal-300";
+  return (
+    <div className="mt-3 flex flex-wrap items-center gap-2 rounded-2xl border border-dashed border-stone-300 px-4 py-3 text-sm dark:border-stone-600">
+      <span className="mr-auto text-stone-500">Demo: what your clinician receives</span>
+      <button type="button" className={link} disabled={api.MOCK || opening}
+        title={api.MOCK ? "Not available in mock mode" : undefined}
+        onClick={() => {
+          setOpening(true);
+          api.openPdf(sessionId)
+            .catch((e: Error) => onError(`${e.message}. The provider form could not be opened.`))
+            .finally(() => setOpening(false));
+        }}>
+        <FileIcon /> {opening ? "Opening…" : "Provider form (PDF)"}
+      </button>
+      <a className={link} href={`/provider/${encodeURIComponent(sessionId)}`} target="_blank" rel="noreferrer">
+        Provider view
+      </a>
+    </div>
+  );
 }
 
 export function PatientFlow() {
@@ -229,6 +253,7 @@ export function PatientFlow() {
       <Assistant key="summary">
         <p>Here’s what I’ll share with your clinician before your visit:</p>
         <PlainSummary {...step.data} />
+        <ProviderLinks sessionId={step.data.session_id} onError={setError} />
       </Assistant>,
     );
   }
