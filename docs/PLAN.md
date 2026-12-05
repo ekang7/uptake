@@ -45,8 +45,8 @@ A milestone starts once every milestone in its `Depends on:` line meets its acce
 
 ## M4 — Completeness checker
 **Depends on:** M2
-- [ ] Layer 1 deterministic field mapping, layer 2 LLM specificity check
-- [ ] Gap list shown on the provider view
+- [x] Layer 1 deterministic field mapping, layer 2 LLM specificity check
+- [x] Gap list shown on the provider view
 **Accept:** on fixtures, the gaps found match a hand-labeled expected gap list (≥ 90% agreement).
 
 ## M5 — Research, question generation
