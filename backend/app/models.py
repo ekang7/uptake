@@ -1,12 +1,15 @@
 """Shared contracts (SPEC §2-§5). Shapes only: grounding and evidence rules live in validators."""
 import hashlib
+import re
 import unicodedata
 import uuid
 from datetime import date, datetime
 from enum import StrEnum
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
+from pydantic import (
+    BaseModel, ConfigDict, Field, StrictBool, StrictInt, StringConstraints, model_validator,
+)
 
 
 class Model(BaseModel):
@@ -26,13 +29,13 @@ def portal_message_id() -> str:
 
 
 def _normalize(s: str) -> str:
-    return " ".join(unicodedata.normalize("NFC", s).split())
+    return re.sub(r"\s+", " ", unicodedata.normalize("NFC", s))
 
 
 def quote_in(text: str, quote: str) -> bool:
     """The one evidence check: exact substring after NFC and whitespace collapsing."""
     needle = _normalize(quote)
-    return bool(needle) and needle in _normalize(text)
+    return bool(needle.strip()) and needle in _normalize(text)
 
 
 # --- Shared vocabularies ---
@@ -108,7 +111,7 @@ class ClinicalFact(Model):
     name: str
     normalized_code: NormalizedCode | None = None
     attributes: Attributes = Field(default_factory=Attributes)
-    negated: bool = False
+    negated: bool  # required: an omission must not read as a positive finding
     subject: Subject
     asserted_by: AssertedBy
     certainty: Literal["confirmed", "suspected", "unsure"]
@@ -158,7 +161,7 @@ class FollowUpQuestion(Model):
 class AnswerSubmission(Model):
     """Exactly one of `value` or `terminal`."""
     question_id: str
-    value: bool | int | str | list[str] | None = None
+    value: StrictBool | StrictInt | str | list[str] | None = None
     terminal: TerminalAnswer | None = None
 
     @model_validator(mode="after")
@@ -260,7 +263,7 @@ SafetyOut = RedFlagResult
 
 
 class ExtractorIn(Model):
-    """Incremental mode: `messages` are only the new ones and `existing_facts` is non-empty."""
+    """Incremental mode: `messages` are only the new ones."""
     messages: list[SourceMessage]
     existing_facts: list[ClinicalFact] = []
 
@@ -299,8 +302,6 @@ class QuestionGenIn(Model):
 
 class QuestionGenOut(Model):
     questions: list[FollowUpQuestion]
-    pages: list[FetchedPage] = []  # set by code, not the model: this run's fetches, for quote checks
-
 
 class SummarizerIn(Model):
     facts: list[ClinicalFact]

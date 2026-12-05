@@ -23,6 +23,7 @@ def test_quote_in():
     decomposed = "cafe\N{COMBINING ACUTE ACCENT} au lait spot"
     assert m.quote_in(decomposed, "caf\N{LATIN SMALL LETTER E WITH ACUTE} au lait")
     assert not m.quote_in("an itchy rash", "An itchy rash")
+    assert not m.quote_in("brashness", " rash ")
     assert not m.quote_in("an itchy rash", "")
     assert not m.quote_in("an itchy rash", " \n")
 
@@ -35,7 +36,7 @@ def test_message_ids():
 def fact(**kw):
     base = dict(
         id="f1", category="symptom", name="rash", subject="self", asserted_by="patient",
-        certainty="confirmed", reported_at=NOW,
+        certainty="confirmed", reported_at=NOW, negated=False,
         evidence=[m.Evidence(chat_id="c", message_id="m", quote="itchy rash")],
     )
     return m.ClinicalFact(**base | kw)
@@ -79,6 +80,29 @@ def test_roundtrips():
 def test_bad_facts_rejected(bad):
     with pytest.raises(ValidationError):
         fact(**bad)
+
+
+def test_negated_is_required():
+    data = fact().model_dump()
+    del data["negated"]
+    with pytest.raises(ValidationError, match="negated"):
+        m.ClinicalFact.model_validate(data)
+
+
+def test_answer_value_types_from_json():
+    def parse(raw):
+        return m.AnswerSubmission.model_validate_json(f'{{"question_id":"q","value":{raw}}}').value
+
+    assert parse("true") is True
+    assert type(parse("1")) is int
+    with pytest.raises(ValidationError):
+        parse("1.0")
+
+
+def test_model_cannot_supply_pages():
+    page = {"url": "https://www.nhs.uk/x", "text": "invented", "fetched_at": NOW}
+    with pytest.raises(ValidationError, match="pages"):
+        m.QuestionGenOut.model_validate({"questions": [], "pages": [page]})
 
 
 @pytest.mark.parametrize("kw", [{}, {"value": "x", "terminal": "dont_know"}])
