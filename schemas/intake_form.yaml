@@ -1,3 +1,23 @@
+clinician_only:
+  - patient_information.patient_details.mrn_patient_id
+  - patient_information.patient_details.date_of_service
+  - patient_information.patient_details.provider
+  - patient_information.patient_details.credentials
+  - patient_information.patient_details.visit_type
+  - patient_information.patient_details.care_setting
+  - patient_information.patient_details.interpreter_used
+  - patient_information.patient_details.chaperone_present
+  - objective
+  - morphology_distribution_assessment
+  - procedures_performed
+  - screening_assessment_tools
+  - laboratory_and_diagnostic_results
+  - assessment
+  - plan
+  - follow_up
+  - time_documentation
+  - signature
+
 dermatology_soap_note:
   patient_information:
     patient_details:
@@ -119,28 +139,22 @@ dermatology_soap_note:
     referral_and_care_coordination_plan: str
     patient_education: str
 
+  patient_notes:
+    patient_questions_and_goals: str
+    conditions_researched_or_ai_suggested: str
+    patient_reported_measurements_and_results: str
+
   follow_up:
     reassessment_plan: str
 
-  time_documentation_and_billing:
-    time_documentation:
-      total_time_spent: str
-      counseling_education_time: str
-      procedure_time: str
-      skin_cancer_counseling_time: str
-      medication_monitoring_time: str
-      care_coordination_time: str
-      records_review_time: str
-    billing_considerations:
-      em_level: str
-      biopsy_codes: str
-      destruction_cryotherapy_codes: str
-      injection_codes: str
-      excision_repair_codes: str
-      pathology_test_interpretation_codes: str
-      basis_for_billing: str
-      icd10_primary_diagnosis_code: str
-      icd10_secondary_diagnosis_codes: str
+  time_documentation:
+    total_time_spent: str
+    counseling_education_time: str
+    procedure_time: str
+    skin_cancer_counseling_time: str
+    medication_monitoring_time: str
+    care_coordination_time: str
+    records_review_time: str
 
   signature:
     provider_name: str
