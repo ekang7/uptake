@@ -27,19 +27,37 @@ class RecordedAnswer(Model):
     question_id: str
     value: bool | int | str | list[str] | None = None
     terminal: TerminalAnswer | None = None
-    quote: str | None = None  # record text that supports `value`
+    quotes: list[str] = []  # record text that supports `value`
 
 
 class PromptOut(Model):
     answers: list[RecordedAnswer]
 
 
-def _leaves(node):
-    if isinstance(node, (dict, list)):
-        for child in node.values() if isinstance(node, dict) else node:
-            yield from _leaves(child)
+class Claim(Model):
+    question_id: str
+    question: str
+    answer: bool | int | str | list[str]
+    evidence: list[str]  # whole record values holding the quotes, as "path: value"
+
+
+class VerifyIn(Model):
+    claims: list[Claim]
+
+
+class VerifyOut(Model):
+    supported_question_ids: list[str]
+
+
+def _leaves(node, path=""):
+    if isinstance(node, dict):
+        for key, child in node.items():
+            yield from _leaves(child, f"{path}.{key}" if path else key)
+    elif isinstance(node, list):
+        for child in node:
+            yield from _leaves(child, path)
     else:
-        yield str(node)
+        yield path, str(node)
 
 
 def _fits(value, q: FollowUpQuestion) -> bool:
@@ -60,14 +78,27 @@ def _fits(value, q: FollowUpQuestion) -> bool:
             return isinstance(value, str) and bool(value.strip())
 
 
-def _check(a: RecordedAnswer | None, q: FollowUpQuestion, facts: list[str]) -> AnswerSubmission:
+def _opt_out(value) -> TerminalAnswer | None:
+    return OPT_OUTS.get(str(value).strip().lower().replace("’", "'"))
+
+
+def _evidence(quotes: list[str], facts: list[tuple[str, str]]) -> list[str]:
+    """Empty unless every quote is found in some record value."""
+    found = [[f"{path}: {v}" for path, v in facts if quote_in(v, quote)] for quote in quotes]
+    return list(dict.fromkeys(e for hits in found for e in hits)) if all(found) else []
+
+
+def _check(a: RecordedAnswer | None, q: FollowUpQuestion, facts: list[tuple[str, str]]) -> AnswerSubmission:
     """An answer without a quote from one record value, or of the wrong type, is "don't know"."""
     terminal: TerminalAnswer = "dont_know"
     if a:
-        opt_out = OPT_OUTS.get(str(a.value).strip().lower().replace("’", "'"))
-        if a.terminal or opt_out:
-            terminal = a.terminal or opt_out
-        elif a.quote and any(quote_in(f, a.quote) for f in facts) and _fits(a.value, q):
+        picked = a.value if isinstance(a.value, list) else [a.value]
+        opt_outs = [_opt_out(v) for v in picked]
+        if a.terminal:
+            terminal = a.terminal
+        elif any(opt_outs):  # alone it is an opt-out; mixed with real choices it is unusable
+            terminal = opt_outs[0] if len(picked) == 1 else "dont_know"
+        elif _evidence(a.quotes, facts) and _fits(a.value, q):
             return AnswerSubmission(question_id=q.id, value=a.value)
     return AnswerSubmission(question_id=q.id, terminal=terminal)
 
@@ -82,4 +113,20 @@ def run_simulated_patient(input: SimulatedPatientIn) -> SimulatedPatientOut:
     )
     out = llm.complete("simulated_patient", prompt_in, PromptOut)
     by_id = {a.question_id: a for a in out.answers}
-    return SimulatedPatientOut(answers=[_check(by_id.get(q.id), q, facts) for q in input.questions])
+    answers = [_check(by_id.get(q.id), q, facts) for q in input.questions]
+
+    # A real quote can still be about someone else or say the opposite: a second call judges that.
+    claims = [
+        Claim(question_id=q.id, question=q.text, answer=a.value,
+              evidence=_evidence(by_id[q.id].quotes, facts))
+        for q, a in zip(input.questions, answers)
+        if not a.terminal
+    ]
+    if claims:
+        ok = set(llm.complete("simulated_patient", VerifyIn(claims=claims), VerifyOut).supported_question_ids)
+        answers = [
+            a if a.terminal or a.question_id in ok
+            else AnswerSubmission(question_id=a.question_id, terminal="dont_know")
+            for a in answers
+        ]
+    return SimulatedPatientOut(answers=answers)

@@ -4,25 +4,30 @@
       "question_id": "q0",
       "value": "I use hydrocortisone 1% cream and cetirizine.",
       "terminal": null,
-      "quote": "hydrocortisone 1% cream"
+      "quotes": [
+        "hydrocortisone 1% cream",
+        "cetirizine"
+      ]
     },
     {
       "question_id": "q1",
       "value": true,
       "terminal": null,
-      "quote": "atopic dermatitis since childhood"
+      "quotes": [
+        "atopic dermatitis since childhood"
+      ]
     },
     {
       "question_id": "q2",
       "value": null,
       "terminal": "dont_know",
-      "quote": null
+      "quotes": []
     },
     {
       "question_id": "q3",
       "value": null,
       "terminal": "dont_know",
-      "quote": null
+      "quotes": []
     }
   ]
 }

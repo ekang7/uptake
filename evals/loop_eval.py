@@ -1,9 +1,4 @@
-"""Full intake loop with the simulated patient (SPEC §5), live: `python -m evals.loop_eval [--smoke]`.
-
-completeness: target fields with a fact or substantive answer and no open gap. closed: adds opt-outs.
-Substantive answers are checked against the record by run_simulated_patient, which turns any
-answer without a supporting record quote into "don't know".
-"""
+"""PYTHONPATH=backend uv run --project backend --locked python -m evals.loop_eval --smoke"""
 
 import json
 import sys
@@ -18,13 +13,13 @@ from evals import run
 
 
 def score(facts, answers, gaps, targets: set[str], asked: int, escalated: bool) -> dict:
+    # filled: a fact or substantive answer, no open gap, no opt-out. closed: filled or opted out.
     filled = {f for x in facts if x.superseded_by is None for f in x.field_ids}
     filled |= {f for a in answers if not a.terminal for f in a.field_ids}
     filled -= {g.field_id for g in gaps}  # still missing, vague or contradictory
     opted_out = {f for a in answers if a.terminal for f in a.field_ids}
-    completed = not escalated and not any(
-        g.field_id in targets and g.field_id not in opted_out for g in gaps
-    )
+    filled -= opted_out  # the checker drops an opted-out field's gap, even a vague one
+    completed = not escalated and targets <= filled | opted_out
     terminals = Counter(a.terminal for a in answers if a.terminal)
     return {
         "completeness": len(filled & targets) / len(targets),

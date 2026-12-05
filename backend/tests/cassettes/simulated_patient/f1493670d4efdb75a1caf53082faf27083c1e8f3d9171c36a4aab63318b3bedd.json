@@ -4,19 +4,21 @@
       "question_id": "q0",
       "value": null,
       "terminal": "dont_know",
-      "quote": null
+      "quotes": []
     },
     {
       "question_id": "q1",
       "value": true,
       "terminal": null,
-      "quote": "mother has thick yellow crumbling toenails"
+      "quotes": [
+        "mother has thick yellow crumbling toenails"
+      ]
     },
     {
       "question_id": "q2",
       "value": null,
       "terminal": "dont_know",
-      "quote": null
+      "quotes": []
     }
   ]
 }

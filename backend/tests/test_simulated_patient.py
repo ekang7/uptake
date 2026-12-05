@@ -1,11 +1,14 @@
 import json
 import sys
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
 from app import llm
-from app.agents.simulated_patient import PromptOut, RecordedAnswer, run_simulated_patient
+from app.agents.simulated_patient import (
+    PromptOut, RecordedAnswer, VerifyOut, run_simulated_patient,
+)
 from app.models import Answer, FollowUpQuestion, Gap, SimulatedPatientIn
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -61,25 +64,56 @@ def test_family_history_is_not_the_patients_own_and_opt_out_choice_is_terminal()
 @pytest.mark.parametrize(
     "kind, recorded, expected",
     [
-        ("free_text", {"value": "x", "quote": "loratadine"}, {"value": "x"}),
-        ("free_text", {"value": "x", "quote": "invented"}, {"terminal": "dont_know"}),
-        ("free_text", {"value": "x", "quote": "medications"}, {"terminal": "dont_know"}),  # a key
+        ("free_text", {"value": "x", "quotes": ["loratadine"]}, {"value": "x"}),
+        ("free_text", {"value": "x", "quotes": ["invented"]}, {"terminal": "dont_know"}),
+        ("free_text", {"value": "x", "quotes": ["medications"]}, {"terminal": "dont_know"}),  # a key
         ("free_text", {"value": "x"}, {"terminal": "dont_know"}),
-        ("yes_no", {"value": "yes", "quote": "loratadine"}, {"terminal": "dont_know"}),
-        ("scale", {"value": True, "quote": "loratadine"}, {"terminal": "dont_know"}),
-        ("scale", {"value": 11, "quote": "loratadine"}, {"terminal": "dont_know"}),
-        ("date", {"value": "July 2026", "quote": "loratadine"}, {"terminal": "dont_know"}),
-        ("date", {"value": "2026-07-01", "quote": "loratadine"}, {"value": "2026-07-01"}),
-        ("choice", {"value": "Other", "quote": "loratadine"}, {"terminal": "dont_know"}),
+        ("free_text", {"value": "x", "quotes": ["loratadine", "invented"]}, {"terminal": "dont_know"}),
+        ("yes_no", {"value": "yes", "quotes": ["loratadine"]}, {"terminal": "dont_know"}),
+        ("scale", {"value": True, "quotes": ["loratadine"]}, {"terminal": "dont_know"}),
+        ("scale", {"value": 11, "quotes": ["loratadine"]}, {"terminal": "dont_know"}),
+        ("date", {"value": "July 2026", "quotes": ["loratadine"]}, {"terminal": "dont_know"}),
+        ("date", {"value": "2026-07-01", "quotes": ["loratadine"]}, {"value": "2026-07-01"}),
+        ("choice", {"value": "Other", "quotes": ["loratadine"]}, {"terminal": "dont_know"}),
         ("choice", {"value": "Prefer not to say"}, {"terminal": "prefer_not_to_say"}),
         ("free_text", None, {"terminal": "dont_know"}),  # question skipped by the model
+        ("choice", {"value": ["Not sure"], "quotes": ["loratadine"]}, {"terminal": "dont_know"}),
+        ("choice", {"value": ["Prefer not to say"], "quotes": ["loratadine"]}, {"terminal": "prefer_not_to_say"}),
+        ("choice", {"value": ["A", "Prefer not to say"], "quotes": ["loratadine"]}, {"terminal": "dont_know"}),
     ],
 )
 def test_gate(monkeypatch, kind, recorded, expected):
     answers = [RecordedAnswer(question_id="q0", **recorded)] if recorded else []
-    monkeypatch.setattr(llm, "complete", lambda *a: PromptOut(answers=answers))
-    answer, = ask("p10", ("?", kind, ["A"] if kind == "choice" else None))
+    # The verifier approves everything, so only the code gate is under test.
+    monkeypatch.setattr(llm, "complete", lambda agent, i, out: (
+        PromptOut(answers=answers) if out is PromptOut else VerifyOut(supported_question_ids=["q0"])
+    ))
+    choices = ["A", "Not sure", "Prefer not to say"] if kind == "choice" else None
+    answer, = ask("p10", ("?", kind, choices))
     assert answer.model_dump(exclude_none=True) == {"question_id": "q0", **expected}
+
+
+def test_real_but_unrelated_quote_is_not_support(monkeypatch):
+    """The answering call is faked; the verification call replays a recorded model response."""
+    real, sent = llm.complete, []
+    wrong = RecordedAnswer(question_id="q0", value=True, quotes=["thick yellow crumbling toenails"])
+    right = RecordedAnswer(question_id="q1", value=True, quotes=["thick yellow crumbling toenails"])
+
+    def complete(agent, i, out):
+        if out is PromptOut:
+            return PromptOut(answers=[wrong, right])
+        sent.append(i)
+        return real(agent, i, out)
+
+    monkeypatch.setattr(llm, "complete", complete)
+    own, mother = ask(
+        "p10",
+        ("Are your own toenails thick or crumbling?", "yes_no", None),
+        ("Does your mother have thick or crumbling toenails?", "yes_no", None),
+    )
+    assert own.terminal == "dont_know" and mother.value is True
+    # The whole record value is checked, so a trimmed quote cannot hide whose it is.
+    assert sent[0].claims[0].evidence == ["derm.history: mother has thick yellow crumbling toenails"]
 
 
 def test_loop_score_counts_opt_outs_separately():
@@ -92,6 +126,12 @@ def test_loop_score_counts_opt_outs_separately():
     vague = [Gap(field_id="f1", reason="vague")]
     assert score([], answers[:1], vague, {"f1"}, 1, False)["completeness"] == 0
     assert score([], answers, gaps[:1], {"f1", "f2"}, 2, False)["questions_to_completion"] == 2
+    # An opt-out on a vague field (its gap is cleared) closes it without substantive credit.
+    fact = SimpleNamespace(superseded_by=None, field_ids=["f2"])
+    got = score([fact], answers[1:], [], {"f2"}, 1, False)
+    assert (got["completeness"], got["completeness_closed"], got["completed"]) == (0, 1, 1)
+    # No gaps listed but nothing covered is not completion.
+    assert score([], [], [], {"f1"}, 0, False)["completed"] == 0
 
 
 def test_prompt_input_has_no_provider_fields(monkeypatch):
