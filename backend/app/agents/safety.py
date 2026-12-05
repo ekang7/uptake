@@ -104,16 +104,17 @@ def run_safety(
     settings: Settings | None = None,
     replay: Path | None = None,
     budget: llm.Budget | None = None,
+    record: Path | None = None,
 ) -> SafetyResult:
     """Pass only selected messages, or the new message batch. Any failure blocks intake."""
     screened_at = screened_at if screened_at is not None else datetime.now(UTC)
     previous: dict[tuple[Source, str], tuple[SourceMessage, list[SafetyFlag]]] = {}
     flags: list[SafetyFlag] = []
+    options = dict(settings=settings, replay=replay, budget=budget, record=record, synthetic=record is not None)
     for message in messages:
         chat = (message.source, message.chat_id)
         previous_message, previous_flags = previous.get(chat, (None, []))
         case = SafetyInput(message=message, previous_message=previous_message, screened_at=screened_at)
-        options = dict(settings=settings, replay=replay, budget=budget)
         classification = llm.complete("safety", case, SafetyClassification, **options)
         if classification.findings and message.role != Role.USER:
             raise llm.CompletionError("Safety finding cited an assistant message")

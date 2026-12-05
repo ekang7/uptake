@@ -9,7 +9,7 @@ test:
 	npm --prefix frontend run typecheck
 
 eval:
-	cd backend && uv run --locked python -m app.eval
+	cd backend && uv run --locked python -m app.eval $(EVAL_ARGS)
 
 db-apply:
 	cd backend && uv run --locked python -m app.db apply

@@ -36,10 +36,12 @@ class LLMRelevanceClassifier:
         settings: Settings | None = None,
         replay: Path | None = None,
         budget: llm.Budget | None = None,
+        record: Path | None = None,
     ) -> None:
         self.settings = settings
         self.replay = replay
         self.budget = budget
+        self.record = record
 
     def classify(self, messages: Sequence[SourceMessage]) -> bool:
         if not messages:
@@ -59,4 +61,6 @@ class LLMRelevanceClassifier:
             settings=self.settings,
             replay=self.replay,
             budget=self.budget,
+            record=self.record,
+            synthetic=self.record is not None,
         ).relevant
