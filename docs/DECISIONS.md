@@ -14,4 +14,7 @@ One line per decision: what, and why.
 | 2026-12-05 | Red-flag screening skips deselected conversations. | The patient excluded them from processing. |
 | 2026-12-05 | Question grounding: context-enriching questions cite ≥ 1 (patient quote, external source) pair; form-filling questions target open gaps; a deterministic validator enforces both. | Form-filling questions often have nothing to cite; tying them to open gaps keeps the rule from being gamed. |
 | 2026-12-05 | 10 synthetic fixture patients, one with undiagnosed hidradenitis suppurativa, ChatGPT + Claude exports, tricky cases spread across the set. | Covers both export formats and every acceptance check that needs a tricky case. |
+| 2026-12-05 | A current emergency ends the intake (`ESCALATED`); historical mentions are flagged for the provider and the intake continues. | One unambiguous safety rule for the screener and the orchestrator. |
+| 2026-12-05 | ChatGPT parser keeps only the active branch (`current_node` → root). | Edited and regenerated branches would add stale facts and false contradictions. |
+| 2026-12-05 | Web search queries carry clinical terms only; the wrapper rejects patient identifiers. | Queries go to a third-party search provider. |
 | 2026-12-05 | RxNav dropped; normalization and research use NLM Clinical Tables and allowlisted web search. | Clinical Tables already covers RxTerms. |

@@ -26,13 +26,13 @@ More and more, people use consumer LLMs (ChatGPT, Claude, etc.) to talk about th
 ```
 The orchestrator is a **deterministic state machine** (plain Python), not an LLM. It owns the loop, the budgets, and termination. LLM agents are called as typed functions.
 
-States: `INGESTED → SCREENED → EXTRACTED → CHECKED → (QUESTIONING ⇄ ANSWERED)* → COMPLETE → RENDERED`, plus `ESCALATED` (red flag) as a terminal-for-intake state.
+States: `INGESTED → SCREENED → EXTRACTED → CHECKED → (QUESTIONING ⇄ ANSWERED)* → COMPLETE → RENDERED`, plus `ESCALATED` (red flag on a current emergency), which ends the intake.
 
 ## 3. Components
 
 ### [A] Ingestion
 Inputs:
-1. ChatGPT data export (zip containing `conversations.json`; messages form a tree under `mapping`, each with `create_time`).
+1. ChatGPT data export (zip containing `conversations.json`; messages form a tree under `mapping`, each with `create_time`). Keep only the active branch: walk from `current_node` up through `parent` to the root. Edited and regenerated branches are dropped.
 2. Claude data export (`conversations.json`; `chat_messages` with `created_at`).
 3. Pasted text (no timestamps; the user can optionally give a date).
 4. Native Uptake portal chat.
@@ -57,7 +57,7 @@ Triggers if either check hits (OR):
 1. A deterministic keyword/rule list (chest pain with exertion, stroke signs, suicidal ideation, severe allergic reaction, etc.), kept in `schemas/red_flags.yaml`.
 2. An LLM classifier with high recall.
 
-On a hit: show a fixed, pre-written escalation message (call 911 / 988 / go to the ER, as appropriate), flag the session for the provider, and do not continue the normal question flow for that symptom. Historical mentions in old transcripts ("I had chest pain in March") get flagged for the provider, not escalated as an emergency. Use the timestamp plus present-tense detection to tell them apart.
+On a hit: show a fixed, pre-written escalation message (call 911 / 988 / go to the ER, as appropriate), flag the session for the provider, and end the intake (state `ESCALATED`; no further questions). Historical mentions in old transcripts ("I had chest pain in March") get flagged for the provider, not escalated as an emergency, and the intake continues. Use the timestamp plus present-tense detection to tell them apart.
 
 ### [C] Extraction agent
 Input: health-relevant `SourceMessage`s. Output: `ClinicalFact[]`:
@@ -97,7 +97,7 @@ Reads `schemas/intake_form.yaml`.
 - "Prefer not to say", "don't know", and "not applicable" are valid terminal answers. Don't re-ask.
 
 ### [E] Research + question generator agent
-Input: gaps, facts so far, chief complaint. Tools (wrap each as a typed tool):
+Input: gaps, facts so far, chief complaint. Tools (wrap each as a typed tool). Search queries hold clinical terms only: the wrapper rejects any query containing a `patient_details` value (name, dob, etc.).
 - **Web search restricted to an allowlist** (nih.gov, cdc.gov, nhs.uk, mayoclinic.org, clevelandclinic.org, jamanetwork.com, specialty society sites)
 - **NLM Clinical Table Search Service:** conditions, ICD-10-CM, RxTerms autocomplete (also used for normalization in [C]).
 
