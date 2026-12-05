@@ -136,8 +136,8 @@ def _duplicates_clinician_condition(fact: ClinicalFact, diagnoses: list[Clinical
     name = fact.name.partition("(")[0].strip().casefold()
     subject = _family_subject(fact.subject)
     for diagnosis in diagnoses:
-        if (subject, fact.negated, fact.observed_at) != (
-            _family_subject(diagnosis.subject), diagnosis.negated, diagnosis.observed_at,
+        if (subject, fact.negated, fact.observed_at, fact.certainty) != (
+            _family_subject(diagnosis.subject), diagnosis.negated, diagnosis.observed_at, diagnosis.certainty,
         ):
             continue
         diagnosis_name = diagnosis.name.partition("(")[0].strip().casefold()
@@ -229,7 +229,11 @@ def run_extraction(
             for index, fact in enumerate(grounded):
                 subject = _family_subject(fact.subject)
                 category = fact.category
-                if category == FactCategory.CONDITION and subject.startswith("family:"):
+                if (
+                    category == FactCategory.CONDITION
+                    and subject.startswith("family:")
+                    and fact.asserted_by != AssertedBy.AI_SUGGESTION
+                ):
                     category = FactCategory.FAMILY_HISTORY
                 grounded[index] = fact.model_copy(update={"subject": subject, "category": category})
         order = {message.id: index for index, message in enumerate(messages)}

@@ -217,6 +217,7 @@ def test_legacy_exact_key_replays_raw_quotes_without_correction(monkeypatch, tmp
 
 def test_span_facts_normalize_kinship_and_keep_distinct_branches(monkeypatch):
     source = message("a", "My older sister, maternal aunt, and paternal aunt all have eczema.")
+    reply = message("b", "Your older sister's symptoms may be psoriasis.", role="assistant", day=2)
 
     def complete(agent, input, output_type, **kwargs):
         candidates = []
@@ -224,26 +225,34 @@ def test_span_facts_normalize_kinship_and_keep_distinct_branches(monkeypatch):
             candidate = fact("eczema", source, category="condition", subject=subject).model_dump()
             candidate["evidence"] = [{"chat_id": source.chat_id, "message_id": source.id, "span_id": "s1"}]
             candidates.append(candidate)
-        return output_type(facts=candidates)
+        suggestion = fact(
+            "psoriasis", reply, category="condition", subject="family:older sister",
+            asserted_by="ai_suggestion", certainty="suspected",
+        ).model_dump()
+        suggestion["evidence"] = [{"chat_id": reply.chat_id, "message_id": reply.id, "span_id": "s2"}]
+        return output_type(facts=[*candidates, suggestion])
 
     monkeypatch.setattr(extractor.llm, "complete", complete)
-    result = extractor.run_extraction(extractor.ExtractionInput(messages=[source]))
+    result = extractor.run_extraction(extractor.ExtractionInput(messages=[source, reply]))
 
     assert [(item.category, item.subject) for item in result.facts] == [
         ("family_history", "family:sister"), ("family_history", "family:maternal aunt"),
-        ("family_history", "family:paternal aunt"),
+        ("family_history", "family:paternal aunt"), ("condition", "family:sister"),
     ]
+    assert result.facts[-1].asserted_by == "ai_suggestion"
     assert [candidate["subject"] for candidate in result.raw_records] == [
-        "family:older sister", "family:aunt maternal", "family:paternal aunt",
+        "family:older sister", "family:aunt maternal", "family:paternal aunt", "family:older sister",
     ]
-    assert score_raw(result.raw_records, [source])["raw_facts_with_invalid_evidence"] == 0
-    assert all(item.evidence[0].quote == source.text for item in result.facts)
+    assert score_raw(result.raw_records, [source, reply])["raw_facts_with_invalid_evidence"] == 0
+    assert [item.evidence[0].quote for item in result.facts] == [source.text] * 3 + [reply.text]
 
 
 @pytest.mark.parametrize(("subject", "clinician_subject", "text"), [
-    ("self", "self", "My hands had a rash. My doctor called it eczema. I think I have eczema again."),
+    ("self", "self", "My hands had a rash. My doctor called it eczema, and I wonder if this is it again. "
+                     "I think I have eczema again."),
     ("family:older sister", "family:sister",
-     "My older sister's hands had a rash. Her doctor called it eczema. I think she has eczema again."),
+     "My older sister's hands had a rash. Her doctor called it eczema, and I wonder if this is it again. "
+     "I think she has eczema again."),
 ])
 def test_span_facts_keep_explicit_diagnosis_and_distinct_patient_statements(
     monkeypatch, subject, clinician_subject, text,
@@ -257,10 +266,12 @@ def test_span_facts_keep_explicit_diagnosis_and_distinct_patient_statements(
             ("eczema (clinician diagnosis)", "condition", "clinician_reported", ["s2"]),
             ("rash", "symptom", "patient", ["s1"]),
             ("eczema", "condition", "patient", ["s2", "s3"]),
+            ("eczema (suspected recurrence)", "condition", "patient", ["s2"]),
         ]:
             candidate = fact(
                 name, source, category=category, asserted_by=attribution,
                 subject=clinician_subject if attribution == "clinician_reported" else subject,
+                certainty="suspected" if name == "eczema (suspected recurrence)" else "confirmed",
             ).model_dump()
             candidate["evidence"] = [
                 {"chat_id": source.chat_id, "message_id": source.id, "span_id": span} for span in spans
@@ -272,7 +283,9 @@ def test_span_facts_keep_explicit_diagnosis_and_distinct_patient_statements(
     result = extractor.run_extraction(extractor.ExtractionInput(messages=[source]))
 
     assert [(item.name, item.asserted_by) for item in result.facts] == [
-        ("eczema (clinician diagnosis)", "clinician_reported"), ("rash", "patient"), ("eczema", "patient"),
+        ("eczema (clinician diagnosis)", "clinician_reported"), ("rash", "patient"),
+        ("eczema", "patient"), ("eczema (suspected recurrence)", "patient"),
     ]
-    assert len(result.raw_records) == 4
+    assert result.facts[-1].certainty == "suspected"
+    assert len(result.raw_records) == 5
     assert score_raw(result.raw_records, [source])["raw_facts_with_invalid_evidence"] == 0
