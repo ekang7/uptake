@@ -28,6 +28,9 @@ ResearchTopic = Literal[
     "headache", "cough", "dizziness", "fatigue", "abdominal pain", "back pain",
 ]
 
+# Clinical Tables also returns entries whose entire name is an ordinary symptom.
+_SYMPTOM_TERMS = {"rash", "itching", "skin lesions", "headache", "cough", "dizziness", "fatigue", "abdominal pain", "back pain"}
+
 # shortcut: block common unsafe phrasing and known condition names until clinician-reviewed language checks exist.
 _UNSAFE_WORDING = (
     r"diagnos(?:e|es|ed|ing|is|tic)|prescrib(?:e|es|ed|ing)|prescription|"
@@ -101,7 +104,7 @@ class _PagePassages(HTMLParser):
 
     def __init__(self):
         super().__init__(convert_charrefs=False)
-        self.in_passage = False
+        self.passage_depth = 0
         self.skipped = 0
         self.passages: list[str] = []
 
@@ -109,17 +112,17 @@ class _PagePassages(HTMLParser):
         if tag in ("script", "style", "nav", "header", "footer", "template"):
             self.skipped += 1
         elif tag in ("p", "li"):
-            self.in_passage = True
+            self.passage_depth += 1
 
     def handle_endtag(self, tag):
         if tag in ("script", "style", "nav", "header", "footer", "template"):
             self.skipped = max(0, self.skipped - 1)
         elif tag in ("p", "li"):
-            self.in_passage = False
+            self.passage_depth = max(0, self.passage_depth - 1)
 
     def handle_data(self, data):
         text = data.strip()
-        if self.in_passage and not self.skipped and len(text) >= 15:
+        if self.passage_depth and not self.skipped and len(text) >= 15:
             self.passages.append(text[:500])
 
 
@@ -229,19 +232,19 @@ def run_question_generation(
         settings=settings, replay=replay, record=record, synthetic=synthetic, budget=budget,
         max_input_tokens=max_input_tokens, max_output_tokens=max_output_tokens,
     )
-    if not legacy and len(candidates.questions) > ROUND_SIZE:
-        logger.warning("Rejected oversized question round with %d candidates", len(candidates.questions))
-        return QuestionRound(questions=[], raw_count=len(candidates.questions))
     conditions = {
         _words(term) for term in [
             *terms, *(fact.name for fact in input.facts if fact.category == FactCategory.CONDITION),
         ]
     }
-    blocked = [_UNSAFE_WORDING, *(re.escape(term) for term in sorted(conditions - {""}))]
+    blocked = [_UNSAFE_WORDING, *(re.escape(term) for term in sorted(conditions - _SYMPTOM_TERMS - {""}))]
     unsafe_patient_text = re.compile(r"\b(?:" + "|".join(blocked) + r")\b")
-    questions, rejected = validate_questions(
+    questions, _ = validate_questions(
         candidates.questions, open_gaps={gap.field_id for gap in gaps},
         messages=excerpts, fetched_pages=pages, is_allowed_url=web_search.is_allowed_url,
         is_allowed_patient_text=lambda text: unsafe_patient_text.search(_words(text)) is None,
     )
-    return QuestionRound(questions=questions, raw_count=len(questions) + len(rejected))
+    if len(questions) > ROUND_SIZE:
+        logger.warning("Question round exceeds the limit by %d valid candidates", len(questions) - ROUND_SIZE)
+        questions = sorted(questions, key=lambda question: question.priority)[:ROUND_SIZE]
+    return QuestionRound(questions=questions, raw_count=len(candidates.questions))

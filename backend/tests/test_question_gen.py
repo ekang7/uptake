@@ -273,15 +273,19 @@ def test_new_round_offers_bounded_literals_and_validates_the_pair(question_input
     research_replay.pages[URL] = (
         "<nav><li>Navigation words must stay outside excerpts.</li></nav>"
         "<script>Internal script words must stay outside excerpts.</script>"
-        + "<p>Other animal health material from an unrelated section.</p>" * 100
-        + f"<p>{headline}</p>"
+        + "".join(f"<p>Background material from unrelated section {i}.</p>" for i in range(20))
+        + f"<li><p>Nested paragraph.</p>{headline}<a href='#more'>Read more about rash history.</a>"
+          " A rash can also have gaps &amp; changes.</li>"
     )
 
     def complete(agent, context, output, **options):
         assert options["prompt_name"] == "question_round"
         excerpts = context.fetched_pages[URL].splitlines()
         assert excerpts[0] == headline
-        assert len(excerpts) <= 12 and all(excerpt in research_replay.pages[URL] for excerpt in excerpts)
+        assert len(excerpts) == 12 and all(excerpt in research_replay.pages[URL] for excerpt in excerpts)
+        assert "Read more about rash history." in excerpts
+        assert "A rash can also have gaps" in excerpts
+        assert all("<a" not in excerpt and "gaps & changes" not in excerpt for excerpt in excerpts)
         assert all("outside excerpts" not in excerpt for excerpt in excerpts)
         return output(questions=[form_question(), context_question()])
 
@@ -296,5 +300,52 @@ def test_oversized_round_counts_every_raw_record(question_input, monkeypatch):
         questions=[form_question(id=str(i)) for i in range(6)]
     ))
     result = run_question_generation(question_input)
-    assert result.raw_count == result.rejected_count == 6
+    assert result.raw_count == 6 and result.rejected_count == 5
+    assert [q.id for q in result.questions] == ["0"]
     assert not score_questions({"sample": result})["question_acceptance_passed"]
+
+
+def test_oversized_valid_round_retains_five_by_priority(question_input, monkeypatch):
+    question_input.research_topic = None
+    keys = [f"subjective.gap{i}" for i in range(6)]
+    question_input.gaps = [Gap(field_id=key, current_evidence=[], reason="missing") for key in keys]
+    candidates = [form_question(id=key, target_field_ids=[key], priority=(4 if i == 0 else 1))
+                  for i, key in enumerate(keys)]
+    monkeypatch.setattr(llm, "complete", lambda agent, ctx, output, **kw: output(questions=candidates))
+    result = run_question_generation(question_input)
+    assert [q.id for q in result.questions] == keys[1:]
+    assert result.raw_count == 6 and result.rejected_count == 1
+    assert not score_questions({"sample": result})["question_acceptance_passed"]
+
+
+def test_medication_timing_is_neutral_and_duplicate_targets_are_counted(question_input, monkeypatch):
+    question_input.research_topic = None
+    candidates = [
+        form_question(id="guess", text="Which medication may have caused the skin reaction?"),
+        form_question(id="neutral", text="When did you start taking the new medicine?"),
+        form_question(id="duplicate", text="On what date did you first take it?"),
+    ]
+    monkeypatch.setattr(llm, "complete", lambda agent, ctx, output, **kw: output(questions=candidates))
+    result = run_question_generation(question_input)
+    assert [q.id for q in result.questions] == ["neutral"]
+    assert result.raw_count == 3 and result.rejected_count == 2
+
+
+def test_missing_question_recording_fails_offline(question_input, tmp_path, monkeypatch):
+    question_input.research_topic = None
+    monkeypatch.setattr(llm, "Anthropic", lambda **kw: pytest.fail("replay contacted the provider"))
+    with pytest.raises(llm.CompletionError, match="No replay fixture for question_generation"):
+        run_question_generation(question_input, replay=tmp_path)
+
+
+def test_clinical_terms_allow_exact_symptoms_and_keep_disease_names_blocked(question_input, research_replay, monkeypatch):
+    research_replay.clinical_table_response = b'[3, ["1","2","3"], null, [["Rash"],["Contact dermatitis"],["Scarlet fever rash"]]]'
+    candidates = [
+        form_question(id="condition", text="When did your contact dermatitis start?"),
+        form_question(id="compound", text="When did your scarlet fever rash begin?"),
+        form_question(id="symptom", text="When did you first notice the rash?"),
+    ]
+    monkeypatch.setattr(llm, "complete", lambda agent, ctx, output, **kw: output(questions=candidates))
+    result = run_question_generation(question_input, research_replay=research_replay)
+    assert [q.id for q in result.questions] == ["symptom"]
+    assert result.raw_count == 3 and result.rejected_count == 2
