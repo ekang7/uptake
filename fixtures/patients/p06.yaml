@@ -291,7 +291,7 @@ fields:
     evidence: [[appt.3, "I haven't lost weight and I feel fine otherwise"]]
   medication_reaction_symptoms: {gap: missing, answer: "No reactions to any medicine."}
   sun_tanning_skin_cancer_immunosuppression:
-    known: Blistering sunburns and tanning bed use in the past; no personal skin cancer or biopsy; not on immune-suppressing medicines.
+    known: Blistering sunburns and tanning bed use in the past; no prior skin biopsy; not on immune-suppressing medicines.
     evidence:
       - [mole.5, "at least three blistering sunburns, and I used tanning beds for about two years in college"]
       - [photos.3, "I'm not on anything that affects my immune system"]

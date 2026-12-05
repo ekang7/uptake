@@ -135,15 +135,15 @@ def test_set_covers_every_tricky_case_once_or_more():
     assert len(ids) == len(set(ids))
 
 
-@pytest.mark.parametrize("stamp", ["2026-07-08T21:14:00.001Z", "2026-07-08T21:14:00.0000001Z"])
-def test_fixture_rejects_fractional_timestamps(stamp):
+@pytest.mark.parametrize("fraction", ["001", "0000001"])
+@pytest.mark.parametrize("stamp", [
+    'start: "2026-07-08T21:14:00Z"',
+    'at: "2026-08-22T08:30:00Z"',
+])
+def test_fixture_rejects_fractional_timestamps(fraction, stamp):
     generator = runpy.run_path(str(ROOT / "scripts/generate_fixtures.py"))
-    messages = [{"u": "First"}, {"a": "Second"}]
-    conversation = dict(key="chat", title="Chat", health=True, start=stamp, messages=messages)
+    source = (FIXTURES / "patients/p01.yaml").read_text(encoding="utf-8")
+    assert stamp in source
+    unquoted = stamp.replace('"', "").replace("Z", f".{fraction}Z")
     with pytest.raises(ValidationError, match="fixture timestamps must use whole seconds"):
-        generator["Conversation"].model_validate(conversation)
-
-    conversation["start"] = "2026-07-08T21:14:00Z"
-    messages[0]["at"] = stamp
-    with pytest.raises(ValidationError, match="fixture timestamps must use whole seconds"):
-        generator["Conversation"].model_validate(conversation)
+        generator["load_patient"](source.replace(stamp, unquoted))

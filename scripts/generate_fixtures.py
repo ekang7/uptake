@@ -76,6 +76,14 @@ Tricky = Literal[
 ]  # fmt: skip
 
 
+class FixtureLoader(FormLoader):
+    pass
+
+
+# Preserve timestamp precision until the fixture schema validates it.
+FixtureLoader.add_constructor("tag:yaml.org,2002:timestamp", FixtureLoader.construct_scalar)
+
+
 def reject_fraction(value: object) -> object:
     # Check the source before datetime parsing can discard sub-microsecond precision.
     if isinstance(value, str) and re.search(r"[.,][0-9]", value):
@@ -360,12 +368,16 @@ def build_patient(pid: str, patient: Patient, record: dict, targets: dict[str, s
     return out
 
 
+def load_patient(source: str) -> Patient:
+    return Patient.model_validate(yaml.load(source, Loader=FixtureLoader))
+
+
 def build(out: Path) -> None:
     targets = {field_id.rsplit(".", 1)[1]: field_id for field_id in load_intake_form().target_fields}
     records = json.loads((FIXTURES / "synthea/records.json").read_text(encoding="utf-8"))
     for pid in SELECTED:
         source = (FIXTURES / f"patients/{pid}.yaml").read_text(encoding="utf-8")
-        patient = Patient.model_validate(yaml.load(source, Loader=FormLoader))
+        patient = load_patient(source)
         for name, data in build_patient(pid, patient, records[pid], targets).items():
             (out / name).parent.mkdir(parents=True, exist_ok=True)
             (out / name).write_bytes(data)

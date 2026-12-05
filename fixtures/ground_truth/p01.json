@@ -587,7 +587,7 @@
   {
    "id": "drainage",
    "category": "symptom",
-   "name": "lumps burst and drain pus and blood",
+   "name": "one earlier lump burst and drained pus and a little blood",
    "negated": false,
    "subject": "self",
    "asserted_by": "patient",
@@ -1018,7 +1018,7 @@
    "expected": "known",
    "reason": null,
    "answer_status": "answered",
-   "answer": "Four or five painful lumps since October 2025 in the left armpit and right groin crease. The last lump burst after about a week, drained pus and a little blood, and left a dark scar. They tend to appear the week before her period.",
+   "answer": "In July 2026 she reported four or five painful lumps since October 2025, occurring in the left armpit and right groin crease. One earlier lump burst after about a week, drained pus and a little blood, and left a dark scar. She reported another flare in August and said the lumps tend to appear the week before her period.",
    "source": "transcript",
    "evidence": [
     {

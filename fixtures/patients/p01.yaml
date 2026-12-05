@@ -130,7 +130,7 @@ facts:
       - [flare.1, "they tend to show up the week before my period"]
   - key: drainage
     category: symptom
-    name: lumps burst and drain pus and blood
+    name: one earlier lump burst and drained pus and a little blood
     attributes: {duration: about a week}
     evidence:
       - [lump.3, "The last one burst on its own after about a week and leaked pus and a little blood"]
@@ -253,7 +253,7 @@ fields:
     known: The lumps keep returning despite home care and an antibiotic course; she wants to prevent them and treat the scars.
     evidence: [[appt.1, "I finally booked a dermatology appointment for November 12 because these lumps keep coming back no matter what I do"]]
   history_of_present_illness:
-    known: Four or five painful lumps since October 2025 in the left armpit and right groin crease. The last lump burst after about a week, drained pus and a little blood, and left a dark scar. They tend to appear the week before her period.
+    known: In July 2026 she reported four or five painful lumps since October 2025, occurring in the left armpit and right groin crease. One earlier lump burst after about a week, drained pus and a little blood, and left a dark scar. She reported another flare in August and said the lumps tend to appear the week before her period.
     evidence:
       - [lump.1, "This is the fourth or fifth one I've had since last October"]
       - [lump.3, "The last one burst on its own after about a week and leaked pus and a little blood, then left a dark scar"]
