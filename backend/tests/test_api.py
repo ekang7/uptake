@@ -1,0 +1,95 @@
+import io
+import zipfile
+
+import pytest
+from fastapi.testclient import TestClient
+
+from app import api, auth
+from app.db import InMemoryRepo
+from app.models import SourceMessage
+from test_orchestrator import Stubs
+
+AUTH = {"Authorization": "Bearer secret"}
+ROUTES = [
+    ("post", "/sessions"), ("get", "/sessions/x/conversations"), ("post", "/sessions/x/selection"),
+    ("get", "/sessions/x/questions"), ("post", "/sessions/x/answers"), ("get", "/sessions/x/summary"),
+    ("get", "/sessions/x/timeline"), ("get", "/sessions/x/provider"),
+    ("get", "/sessions/x/export/pdf"), ("get", "/sessions/x/export/json"),
+]
+
+
+@pytest.fixture
+def repo(monkeypatch):
+    repo = InMemoryRepo()
+    monkeypatch.setattr(auth, "_settings", lambda: type("S", (), {"api_token": "secret"}))
+    monkeypatch.setitem(api.app.dependency_overrides, api.get_repo, lambda: repo)
+    return repo
+
+
+@pytest.fixture
+def client(repo):
+    return TestClient(api.app, headers=AUTH)
+
+
+def test_every_route_is_listed():
+    served = {(m, p.replace("{sid}", "x")) for p, ops in api.app.openapi()["paths"].items() for m in ops}
+    listed = {(m, p.replace("/pdf", "/{kind}").replace("/json", "/{kind}")) for m, p in ROUTES}
+    assert served - {("get", "/health")} == listed
+
+
+@pytest.mark.parametrize("method, path", ROUTES)
+def test_401_without_token(repo, method, path):
+    assert getattr(TestClient(api.app), method)(path).status_code == 401
+
+
+def test_binary_upload_arrives_unchanged(client, monkeypatch):
+    seen = []
+
+    def parse(data):
+        seen.append(data)
+        return [SourceMessage(id="m", source="chatgpt", chat_id="c", chat_title="skin",
+                              role="user", timestamp=None, text="rash")]
+
+    Stubs(monkeypatch)
+    monkeypatch.setitem(__import__("sys").modules, "app.ingest.chatgpt", type("M", (), {"parse": parse}))
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w") as z:
+        z.writestr("conversations.json", bytes(range(256)) * 20 + b"\r\n\n\r--end\r\n")
+    data = buffer.getvalue()
+    res = client.post("/sessions", data={"source": "chatgpt"}, files={"file": ("e.zip", data)})
+    assert res.status_code == 200 and seen == [data]
+
+
+def test_flow_errors_and_audit(client, repo, monkeypatch):
+    Stubs(monkeypatch)
+    assert client.post("/sessions", data={"source": "nope"}).status_code == 422
+    assert client.post("/sessions", json={}).status_code == 422
+    assert client.get("/sessions/none/questions").status_code == 404
+
+    form = {"source": (None, "paste"), "pasted_text": (None, "skin|rash\r\nrecipes|soup")}
+    sid = client.post("/sessions", files=form).json()["session_id"]
+    at = f"/sessions/{sid}"
+    chats = client.get(f"{at}/conversations").json()["conversations"]
+    assert [(c["chat_id"], c["selected"]) for c in chats] == [("skin", True), ("recipes", False)]
+    assert client.get(f"{at}/provider").json()["messages"] == []
+    assert client.get(f"{at}/summary").status_code == 409
+    assert client.post(f"{at}/answers", json={"answers": []}).status_code == 409
+    assert client.post(f"{at}/selection", json={"chat_ids": ["zzz"]}).status_code == 422
+    assert client.post(f"{at}/selection", json={"chat_ids": ["skin"]}).json()["state"] == "QUESTIONING"
+    assert client.post(f"{at}/selection", json={"chat_ids": ["recipes"]}).status_code == 409
+
+    while batch := client.get(f"{at}/questions").json()["questions"]:
+        assert len(batch) <= 5 and "clinical_rationale" not in batch[0]
+        bad = [{"question_id": q["id"], "value": True} for q in batch]
+        assert client.post(f"{at}/answers", json={"answers": bad}).status_code == 422
+        assert client.post(f"{at}/answers", json={"answers": bad[:1]}).status_code == 422
+        good = [{"question_id": q["id"], "value": "ok"} for q in batch]
+        assert client.post(f"{at}/answers", json={"answers": good}).status_code == 200
+
+    repo._tables["audit_log"].clear()
+    for path in ("summary", "timeline", "provider", "export/pdf", "export/json"):
+        assert client.get(f"{at}/{path}").status_code == 200
+    assert client.get(f"{at}/export/xml").status_code == 404
+    actions = [e.action for e in repo.query("audit_log", auth.AuditEntry, session_id=sid)]
+    assert actions == ["read_summary", "read_timeline", "read_provider_view", "export_pdf", "export_json"]
+    assert [m["chat_id"] for m in client.get(f"{at}/provider").json()["messages"]][0] == "skin"
