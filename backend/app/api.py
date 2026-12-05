@@ -1,10 +1,10 @@
 """HTTP API for the frontend (frontend/lib/api.ts). Everything but /health needs the bearer token."""
 
-from email import policy
-from email.parser import BytesParser
 from functools import cache
 
-from fastapi import APIRouter, Depends, FastAPI, HTTPException, Request, Response
+from fastapi import (
+    APIRouter, Depends, FastAPI, Form, HTTPException, Request, Response, UploadFile,
+)
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import ValidationError
@@ -18,6 +18,8 @@ from app.models import (
     ConversationList, PostAnswersRequest, ProviderSessionView, QuestionBatch, SessionStatus,
     SetSelectionRequest, SummaryResponse, TimelineResponse, UploadRequest,
 )
+
+MAX_UPLOAD_BYTES = 50 * 1024 * 1024
 
 app = FastAPI(title="Uptake")
 app.add_middleware(
@@ -52,30 +54,25 @@ def health() -> dict[str, str]:
 router = APIRouter(prefix="/sessions", dependencies=[Depends(require_user)])
 
 
-async def _multipart(request: Request) -> dict[str, bytes]:
-    """Form parts by name. stdlib parser: python-multipart is not a dependency."""
-    content_type = request.headers.get("content-type", "")
-    if not content_type.startswith("multipart/form-data"):
-        raise HTTPException(422, "expected multipart/form-data")
-    # shortcut: the whole upload is held in memory with no size cap; add one before exposing this.
-    head = b"Content-Type: " + content_type.encode("latin-1") + b"\r\n\r\n"
-    form = BytesParser(policy=policy.HTTP).parsebytes(head + await request.body())
-    return {
-        part.get_param("name", header="content-disposition"): part.get_payload(decode=True)
-        for part in form.iter_parts()
-    }
-
-
 @router.post("")
-def upload(parts: dict = Depends(_multipart), repo: Repo = Depends(get_repo)) -> SessionStatus:
-    data = parts.pop("file", None)
+def upload(
+    source: str = Form(),
+    pasted_text: str | None = Form(None),
+    pasted_date: str | None = Form(None),
+    file: UploadFile | None = None,
+    repo: Repo = Depends(get_repo),
+) -> SessionStatus:
+    # shortcut: the cap applies after Starlette has spooled the request to disk; limit the body
+    # size at the proxy before exposing this.
+    data = file.file.read(MAX_UPLOAD_BYTES + 1) if file else None
+    if data and len(data) > MAX_UPLOAD_BYTES:
+        raise HTTPException(413, "upload too large")
+    if pasted_text is not None:  # browsers send form text with CRLF
+        pasted_text = pasted_text.replace("\r\n", "\n")
     try:
-        fields = {k: v.decode() for k, v in parts.items()}
-        if "pasted_text" in fields:  # browsers send form text with CRLF
-            fields["pasted_text"] = fields["pasted_text"].replace("\r\n", "\n")
-        req = UploadRequest.model_validate(fields)
+        req = UploadRequest(source=source, pasted_text=pasted_text, pasted_date=pasted_date)
         return orchestrator.create(repo, req, data)
-    except (pipeline.InvalidInput, UnicodeDecodeError, ValidationError) as e:
+    except (pipeline.InvalidInput, ValidationError) as e:
         if isinstance(e, ValidationError) and e.title != UploadRequest.__name__:
             raise  # an agent's output failed validation: a server fault
         # Not str(e): validation errors echo the uploaded text.

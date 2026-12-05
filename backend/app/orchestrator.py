@@ -294,7 +294,8 @@ def _ask(repo: Repo, s: Session) -> None:
     seen = {_words(q.text) for q in asked}
     targeted: set[str] = set()
     fresh = []
-    for q in out.questions:
+    # Highest priority first, so it wins when two questions overlap.
+    for q in sorted(out.questions, key=lambda q: q.priority):
         fields = set(q.target_field_ids)
         not_open = q.kind == "form_filling" and not fields <= {g.field_id for g in gaps}
         if not_open or _words(q.text) in seen or fields & (closed | targeted):
@@ -302,10 +303,9 @@ def _ask(repo: Repo, s: Session) -> None:
         seen.add(_words(q.text))
         targeted |= fields
         fresh.append(q)
-    # Keep the highest priority ones, in the generator's order (it puts sensitive topics last).
-    keep = sorted(range(len(fresh)), key=lambda i: fresh[i].priority)[:room]
+    order_batch = pipeline.module("validators").order_batch  # sensitive topics last
     # Own ids: the generator's may repeat across rounds.
-    picked = [fresh[i].model_copy(update={"id": uuid.uuid4().hex}) for i in sorted(keep)]
+    picked = [q.model_copy(update={"id": uuid.uuid4().hex}) for q in order_batch(fresh[:room])]
     if not picked:
         s.state = State.COMPLETE
         return

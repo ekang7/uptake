@@ -3,6 +3,7 @@
 Agents are looked up at call time, so each can be replaced or stubbed on its own.
 """
 
+import logging
 from datetime import UTC, date, datetime
 from importlib import import_module
 
@@ -10,6 +11,9 @@ from app.models import (
     ClinicalFact, Contradiction, ConversationInfo, ExtractorIn, ReconcilerIn, RedFlagResult,
     RelevanceIn, SafetyIn, SourceMessage,
 )
+
+
+log = logging.getLogger(__name__)
 
 
 class InvalidInput(ValueError):
@@ -31,7 +35,12 @@ def parse(source: str, data: bytes | None, text: str | None, day: date | None) -
         raise InvalidInput(f"malformed {source} export") from e
     if not messages:
         raise InvalidInput("no messages found")
-    return messages
+    # Offset-free timestamps are read as UTC: mixed with offset-aware ones they cannot be sorted.
+    return [
+        m.model_copy(update={"timestamp": m.timestamp.replace(tzinfo=UTC)})
+        if m.timestamp and m.timestamp.tzinfo is None else m
+        for m in messages
+    ]
 
 
 def by_chat(messages: list[SourceMessage]) -> list[list[SourceMessage]]:
@@ -65,16 +74,22 @@ def classify(messages: list[SourceMessage]) -> list[ConversationInfo]:
 
 
 def screen(messages: list[SourceMessage]) -> list[RedFlagResult]:
-    """Flags only. Stops at the first emergency, so a later failure cannot lose it."""
+    """Flags only. Every message is screened. A failure propagates unless an emergency is already
+    found: that must be saved, not lost to a retry."""
     run_safety = module("agents.safety").run_safety
     now = datetime.now(UTC)
-    flags = []
+    flags, emergency = [], False
     for m in messages:
-        result = run_safety(SafetyIn(message=m, reference_time=now))
+        try:
+            result = run_safety(SafetyIn(message=m, reference_time=now))
+        except Exception as e:
+            if not emergency:
+                raise
+            log.warning("screen failed after an emergency: %s", type(e).__name__)
+            continue
         if result.flag_class != "none":
             flags.append(result)
-        if result.flag_class == "emergency":
-            break
+            emergency |= result.flag_class == "emergency"
     return flags
 
 

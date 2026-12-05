@@ -60,6 +60,22 @@ def test_binary_upload_arrives_unchanged(client, monkeypatch):
     assert res.status_code == 200 and seen == [data]
 
 
+def test_upload_cap_and_malformed_parts(client, monkeypatch):
+    Stubs(monkeypatch)
+    monkeypatch.setattr(api, "MAX_UPLOAD_BYTES", 4)
+    big = client.post("/sessions", data={"source": "claude"}, files={"file": ("c.json", b"12345")})
+    assert big.status_code == 413
+    for parts in (
+        {"source": (None, "claude"), "file": (None, "not a file")},
+        {"source": ("s.txt", b"paste")},
+        {"source": (None, "paste"), "pasted_text": ("p.txt", b"skin|rash")},
+    ):
+        assert client.post("/sessions", files=parts).status_code == 422
+    nested = b'--b\r\nContent-Type: multipart/mixed; boundary=c\r\n\r\n--c--\r\n--b--\r\n'
+    headers = {"Content-Type": "multipart/form-data; boundary=b"}
+    assert client.post("/sessions", content=nested, headers=headers).status_code in (400, 422)
+
+
 def test_flow_errors_and_audit(client, repo, monkeypatch):
     Stubs(monkeypatch)
     assert client.post("/sessions", data={"source": "nope"}).status_code == 422

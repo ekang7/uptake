@@ -1,6 +1,7 @@
 """The state machine against stubbed agents. Other test modules reuse Stubs."""
 
 import sys
+from datetime import datetime
 from types import SimpleNamespace as NS
 
 import pytest
@@ -38,6 +39,8 @@ class Stubs:
                     **dict(out), open_gaps=gaps, contradictions=contradictions, red_flags=flags,
                     provenance={"chats": []})),
             "timeline": NS(build_timeline=lambda facts: []),
+            "validators": NS(order_batch=lambda qs: sorted(
+                qs, key=lambda q: ("smoke" in q.text, q.priority))),
             "export": NS(export_pdf=lambda *a: b"%PDF-stub", export_json=lambda *a: "{}"),
         }
         if parsers:  # "title|text" per line
@@ -129,6 +132,7 @@ def test_emergency_at_ingest_ends_intake(stubs):
     repo = InMemoryRepo()
     sid, out = start(repo, "skin|I have chest pain right now\nskin|rash")
     assert out.state == State.ESCALATED and out.escalation.escalated
+    assert [i for s, i in stubs.calls if s == "screen"] == ["m0", "m1"]  # all, despite the hit
     assert "911" in out.escalation.message and "<!--" not in out.escalation.message
     assert "extract" not in [s for s, _ in stubs.calls]
     assert orch.batch(repo, sid).questions == [] and orch.summary(repo, sid) is None
@@ -142,6 +146,47 @@ def test_emergency_in_answer_ends_intake(stubs):
     assert out.state == State.ESCALATED
     assert "extract" not in [s for s, _ in stubs.calls]
     assert orch.batch(repo, sid).questions == [] and len(orch.answers(repo, sid)) == 5
+
+
+def test_screen_failure_after_an_emergency_keeps_it(stubs, monkeypatch):
+    def safety(i):
+        if i.message.id == "m1":
+            raise RuntimeError("down")
+        return stubs.safety(i)
+
+    monkeypatch.setattr(sys.modules["app.agents.safety"], "run_safety", safety)
+    _, out = start(InMemoryRepo(), "skin|I have chest pain right now\nskin|rash\nskin|itch")
+    assert out.state == State.ESCALATED
+    assert stubs.calls == [("screen", "m0"), ("screen", "m2")]
+
+
+def test_priority_wins_overlaps_then_batch_order(stubs, monkeypatch):
+    def question(text, field, priority):
+        return FollowUpQuestion(id="q", kind="form_filling", text=text, answer_type="free_text",
+                                target_field_ids=[FIELDS[field]], clinical_rationale="r",
+                                priority=priority)
+
+    out = QuestionGenOut(questions=[
+        question("low?", 0, 5), question("smoke?", 1, 1), question("high?", 0, 1),
+        question("mid?", 2, 3),
+    ])
+    monkeypatch.setattr(sys.modules["app.agents.question_gen"], "run_question_gen", lambda i: out)
+    repo = InMemoryRepo()
+    sid, _ = start(repo, "skin|rash")
+    assert [q.text for q in orch.batch(repo, sid).questions] == ["high?", "mid?", "smoke?"]
+
+
+def test_mixed_timestamps_are_normalized(stubs, monkeypatch):
+    def parse(text, day=None):
+        stamps = ["2026-01-02T00:00:00", "2026-01-01T00:00:00Z"]
+        return [m.model_copy(update={"timestamp": datetime.fromisoformat(t)})
+                for m, t in zip(stubs.parse(text), stamps)]
+
+    monkeypatch.setattr(sys.modules["app.ingest.paste"], "parse", parse)
+    repo = InMemoryRepo()
+    sid, out = start(repo, "a|rash\na|itch", ["a"])
+    assert out.state == State.QUESTIONING
+    assert all(m.timestamp.tzinfo for m in orch.messages(repo, orch.load(repo, sid)))
 
 
 def test_historical_is_flagged_only(stubs):
