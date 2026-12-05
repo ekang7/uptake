@@ -6,9 +6,17 @@ from typing import Literal
 import yaml
 from pydantic import BaseModel, model_validator
 
+from app.models import FieldInput
+
 FORM_PATH = Path(__file__).resolve().parents[2] / "schemas" / "intake_form.yaml"
 
-type Node = Literal["str"] | dict[str, Node]
+# A leaf is a field's input (SPEC §3[D]): a narrative, one text answer, a date, or a checklist of options.
+type Node = Literal["str", "text", "date"] | list[str] | dict[str, Node]
+INPUTS = {
+    "str": FieldInput(answer_types=["free_text", "date", "scale"]),
+    "text": FieldInput(answer_types=["free_text"]),
+    "date": FieldInput(answer_types=["date"]),
+}
 
 
 def _leaves(node: dict, prefix: str = ""):
@@ -18,6 +26,14 @@ def _leaves(node: dict, prefix: str = ""):
             yield from _leaves(child, path + ".")
         else:
             yield path
+
+
+def _leaf(node: dict, field_id: str):
+    for key in field_id.split("."):
+        if not isinstance(node, dict):
+            return None
+        node = node.get(key)
+    return node
 
 
 def _under(path: str, parent: str) -> bool:
@@ -47,6 +63,13 @@ class IntakeForm(BaseModel):
     def is_target(self, field_id: str) -> bool:
         return field_id in self.target_field_ids()
 
+    def field_input(self, field_id: str) -> FieldInput | None:
+        """None for a path that is not a field of this form."""
+        leaf = _leaf(self.sections, field_id)
+        if isinstance(leaf, list):
+            return FieldInput(answer_types=["choice"], choices=leaf)
+        return INPUTS.get(leaf) if isinstance(leaf, str) else None
+
 
 def load_intake_form(path: Path = FORM_PATH) -> IntakeForm:
     data = yaml.safe_load(path.read_text(encoding="utf-8"))
@@ -66,3 +89,7 @@ def target_field_ids() -> list[str]:
 
 def is_target(field_id: str) -> bool:
     return _default_form().is_target(field_id)
+
+
+def field_input(field_id: str) -> FieldInput | None:
+    return _default_form().field_input(field_id)

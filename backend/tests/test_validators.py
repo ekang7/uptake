@@ -202,3 +202,28 @@ def test_order_batch_puts_sensitive_last():
     sensitive = ctx_question(id="sens", text="Do you smoke or vape?", priority=1)
     urgent = ctx_question(id="urgent", text="Any fever?", priority=1)
     assert [q.id for q in v.order_batch([sensitive, easy, urgent])] == ["urgent", "easy", "sens"]
+
+
+def test_form_fields_set_the_answer_input():
+    from app.models import FieldInput
+    narrative = FieldInput(answer_types=["free_text", "date", "scale"])
+    inputs = {"n": narrative, "d": FieldInput(answer_types=["date"]),
+              "c1": FieldInput(answer_types=["choice"], choices=["Itching", "Pain"]),
+              "c2": FieldInput(answer_types=["choice"], choices=["Pain", "Fever"])}
+
+    def q(targets, answer_type="free_text", kind="form_filling", **kw):
+        return FollowUpQuestion(id="q", kind=kind, text="t", answer_type=answer_type, target_field_ids=targets,
+                                clinical_rationale="r", priority=1, **kw)
+
+    assert v.fit_to_form(q(["n"], "scale"), inputs).answer_type == "scale"
+    assert v.fit_to_form(q(["n"], "yes_no"), inputs) is None
+    assert v.fit_to_form(q(["n", "d"]), inputs) is None  # free text does not fit the date field
+    checklist = v.fit_to_form(q(["c1", "c2"], "yes_no"), inputs)
+    assert (checklist.answer_type, checklist.multiple) == ("choice", True)
+    assert checklist.choices == ["Itching", "Pain", "Fever", "None of these", "Not sure", "Prefer not to say"]
+    assert not v.check_question(checklist, {"c1", "c2"}, {}, [])
+    assert v.fit_to_form(q(["c1", "n"]), inputs) is None
+    unknown = q(["x"], "choice", choices=["a"])
+    assert v.fit_to_form(unknown, inputs) is unknown
+    extra = q([], "yes_no", kind="history_update")
+    assert v.fit_to_form(extra, inputs) is extra

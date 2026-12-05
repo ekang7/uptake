@@ -87,7 +87,11 @@ Reads `schemas/intake_form.yaml`.
 
 **Intake form format**
 - One root key per form. The current form is `dermatology_soap_note`, a demo form.
-- Under the root: a nested tree of sections. Leaves are fields of type `str`.
+- Under the root: a nested tree of sections. Each leaf is a field, and its value says how the patient answers it:
+  - `str`: a narrative. A question may use free text, a date, or a 0–10 scale, whichever fits it.
+  - `text`: one free-text answer. `date`: one date.
+  - A list of options: a checklist. The patient ticks any that apply; code adds "None of these" and the opt-outs.
+- A form-filling question takes its input from the fields it targets. Checklist questions get the form's options; a question whose answer type a target field does not allow is discarded.
 - Field id = dotted path from the root, e.g. `subjective.presenting_concern.rash_history`.
 - Top-level `clinician_only`: list of dotted paths (whole sections or single fields). These are filled by the provider or scribe, are excluded from completeness checks, and render blank in outputs.
 - Target fields: every leaf not covered by `clinician_only`.

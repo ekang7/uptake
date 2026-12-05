@@ -52,6 +52,7 @@ GapReason = Literal["missing", "vague", "contradictory"]
 TerminalAnswer = Literal["prefer_not_to_say", "dont_know", "not_applicable"]
 QuestionKind = Literal["form_filling", "history_update", "context_enriching"]
 AnswerType = Literal["scale", "yes_no", "choice", "date", "free_text"]
+NONE_OF_THESE = "None of these"
 Priority = Annotated[int, Field(ge=1, le=5)]
 
 
@@ -144,12 +145,20 @@ class ExternalSourceSnippet(Model):
     source_url: str
 
 
+class FieldInput(Model):
+    """How the patient answers one intake form field (SPEC §3[D])."""
+    answer_types: list[AnswerType]
+    choices: list[str] = []  # a checklist: the patient ticks any that apply
+
+
 class FollowUpQuestion(Model):
     id: str
     kind: QuestionKind
     text: str
     answer_type: AnswerType
     choices: list[str] | None = None
+    # Left out when false, so recorded inputs that carry questions keep their replay keys.
+    multiple: bool = Field(default=False, exclude_if=lambda multiple: not multiple)
     target_field_ids: list[str] = []
     clinical_rationale: str  # provider-only
     evidence_snippets: list[tuple[PatientTranscriptSnippet, ExternalSourceSnippet]] = []
@@ -286,6 +295,7 @@ class QuestionGenIn(Model):
     answers: list[Answer] = []
     form_slots: int = Field(default=2, ge=0)
     extra_slots: int = Field(default=1, ge=0)
+    field_inputs: dict[str, FieldInput] = {}  # per open gap, from the intake form
 
 
 class QuestionGenOut(Model):
@@ -357,6 +367,7 @@ class PatientQuestion(Model):
     text: str
     answer_type: AnswerType
     choices: list[str] | None = None
+    multiple: bool = Field(default=False, exclude_if=lambda multiple: not multiple)  # as in FollowUpQuestion
     priority: Priority
 
 

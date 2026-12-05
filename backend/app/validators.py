@@ -4,8 +4,10 @@ from urllib.parse import urlsplit
 
 from app.models import (
     ALLOWLIST,
+    NONE_OF_THESE,
     ClinicalFact,
     FetchedPage,
+    FieldInput,
     FollowUpQuestion,
     SourceMessage,
     quote_in,
@@ -94,6 +96,24 @@ def check_question(
     if DIAGNOSIS.search(" ".join([q.text, *(q.choices or [])]).lower()):
         err("names a diagnosis")
     return errors
+
+
+def fit_to_form(q: FollowUpQuestion, inputs: dict[str, FieldInput]) -> FollowUpQuestion | None:
+    """A form-filling question answers the way its target fields say (SPEC §3[D]), or is dropped (None).
+    Checklist fields get the form's options; fields the form does not describe impose nothing."""
+    specs = [inputs[f] for f in q.target_field_ids if f in inputs]
+    if q.kind != "form_filling" or not specs:
+        return q
+    if any(s.choices for s in specs):
+        if not all(s.choices for s in specs):
+            return None  # a checklist and a narrative cannot share one input
+        options = dict.fromkeys(c for s in specs for c in s.choices)
+        return q.model_copy(update={
+            "answer_type": "choice", "multiple": True,
+            "choices": [*options, NONE_OF_THESE, NOT_SURE, PREFER_NOT],
+        })
+    allowed = set.intersection(*(set(s.answer_types) for s in specs))
+    return q.model_copy(update={"choices": None}) if q.answer_type in allowed else None
 
 
 def _sensitive(q: FollowUpQuestion) -> bool:

@@ -73,9 +73,13 @@ def generate(
 ) -> tuple[QuestionGenOut, int, int]:
     """(batch, candidates that passed every check, candidates proposed)."""
     from app import validators
+    from app.intake_form import field_input
 
+    inputs = {g.field_id: i for g in input.gaps if (i := field_input(g.field_id))}
     # Only the patient's own words may be quoted as the patient, so the rest is not sent.
-    input = input.model_copy(update={"messages": [m for m in input.messages if m.role == "user"]})
+    input = input.model_copy(update={
+        "messages": [m for m in input.messages if m.role == "user"], "field_inputs": inputs,
+    })
     candidates, pages = _ask_model(input, patient_details)
     messages = {m.id: m for m in input.messages}
     open_gaps = {g.field_id for g in input.gaps}
@@ -88,8 +92,11 @@ def generate(
             "sources": list(dict.fromkeys(ext.source_url for _, ext in q.evidence_snippets)),
         })
         fields = set(q.target_field_ids)
+        fitted = validators.fit_to_form(q, inputs)
         # Reasons are fixed strings: validator errors quote model output, which must not reach logs.
-        if validators.check_question(q, open_gaps, messages, pages):
+        if fitted is None:
+            reason = "answer type does not fit its form fields"
+        elif validators.check_question(fitted, open_gaps, messages, pages):
             reason = "failed grounding or wording checks"
         elif not fields <= open_gaps:
             reason = "target is not an open gap"
@@ -102,6 +109,7 @@ def generate(
         if reason:
             log.warning("dropped %s (%s): %s", q.id, q.kind, reason)
             continue
+        q = fitted
         targeted |= fields
         seen.add(_words(q.text))
         valid.append(q)
