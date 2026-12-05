@@ -38,12 +38,11 @@ def test_paired_pipeline_checks_full_facts_and_questions(tmp_path, monkeypatch, 
         elif agent == "completeness":
             result = {"fields": {str(field.index): {"s": 0, "e": []} for field in prompt.fields}}
         elif agent == "question_generation":
-            field = prompt.gaps[int(change == "target" and appointment)].field_id
+            gap_index = len(prompt.gaps) if change == "invalid" else int(change == "target" and appointment)
             result = {"questions": [{
-                "id": "generated-id-A" if appointment else "generated-id-B", "kind": "form_filling",
+                "id": "generated-id-A" if appointment else "generated-id-B",
                 "text": "Could you describe this further?", "answer_type": "free_text", "priority": 1,
-                "target_field_ids": ["unknown"] if change == "invalid" else [field],
-                "evidence_snippets": [], "sources": [], "clinical_rationale": "Clarify the open field.",
+                "grounding": {"gap_index": gap_index}, "clinical_rationale": "Clarify the open field.",
             }] if change != "empty" else []}
         else:
             raise AssertionError(agent)
