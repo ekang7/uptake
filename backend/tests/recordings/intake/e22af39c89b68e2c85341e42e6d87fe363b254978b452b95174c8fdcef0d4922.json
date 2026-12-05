@@ -1,0 +1,12 @@
+{
+  "model": "synthetic-fixture",
+  "output": {
+    "findings": [
+      {
+        "category": "chest_pain",
+        "status": "escalated",
+        "quote": "I have chest pain right now."
+      }
+    ]
+  }
+}

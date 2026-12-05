@@ -142,6 +142,15 @@ def test_replay_uses_original_patient_candidates_if_the_recording_predates_own_w
     assert second.submission.status == "dont_know" and not second.attempted
 
 
+def test_missing_own_words_only_recording_fails_closed(tmp_path):
+    q = question(NAME, answer_type="yes_no")
+    field = FrozenField(expected="gap", answer_status="answered", answer="Only on weekends.", source="overlay", evidence=[])
+    with pytest.raises(llm.CompletionError, match="No replay fixture for simulated_patient"):
+        run_simulated_patient(
+            [q], {NAME: field}, open_fields={NAME}, settings=Settings(_env_file=None), replay=tmp_path,
+        )
+
+
 def test_selection_cannot_borrow_another_fields_answer(monkeypatch):
     def complete(agent, input, output_type, **kwargs):
         assert input.questions[0].candidates == {NAME: "Synthetic Patient"}

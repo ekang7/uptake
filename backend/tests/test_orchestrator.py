@@ -80,6 +80,9 @@ def test_recorded_interactive_intake(monkeypatch):
                 {"question_id": question["id"], "value": value}
                 for question, value in zip(initial["questions"], ["Synthetic Patient", 0, "Evening", False, "1990-01-02"])
             ]}
+            invalid_skip = [dict(answer) for answer in body["answers"]]
+            invalid_skip[3] = {"question_id": invalid_skip[3]["question_id"], "status": "dont_know", "own_words": True}
+            assert (await client.post(f"{path}/answers", json={"round": 1, "answers": invalid_skip})).status_code == 400
             assert (await stranger.post(f"{path}/answers", json=body)).status_code == 404
             assert (await client.post(f"{path}/answers", json=body)).status_code == 503
             assert (await client.get(f"{path}/state")).json() == initial

@@ -92,28 +92,34 @@ try {
   await page.keyboard.press("Enter");
   await page.locator("h1:focus").filter({ hasText: "Choose conversations" }).waitFor();
   assert.equal(await page.getByRole("checkbox", { name: "Pasted text" }).isChecked(), true);
-  await upload();
-  await page.getByRole("checkbox", { name: "Simulated urgent chat" }).uncheck();
-  await page.getByRole("button", { name: "Start follow-up chat" }).click();
-  await page.locator("h1:focus").filter({ hasText: "Follow-up questions" }).waitFor();
   const group = (name) => page.getByRole("group", { name, exact: true });
-  const name = group("What name do you go by?");
-  await name.getByLabel("Your answer").fill("Synthetic Patient");
-  await group("How intense is the itch today, from 0 to 10?").getByRole("spinbutton").fill("0");
-  await group("When is the itch most noticeable?").getByRole("radio", { name: "Evening" }).check();
   const sleep = group("Has the itch kept you awake?");
+  async function startInteractive() {
+    await upload();
+    await page.getByRole("checkbox", { name: "Simulated urgent chat" }).uncheck();
+    await page.getByRole("button", { name: "Start follow-up chat" }).click();
+    await page.locator("h1:focus").filter({ hasText: "Follow-up questions" }).waitFor();
+    await group("What name do you go by?").getByLabel("Your answer").fill("Synthetic Patient");
+    await group("How intense is the itch today, from 0 to 10?").getByRole("spinbutton").fill("0");
+    await group("When is the itch most noticeable?").getByRole("radio", { name: "Evening" }).check();
+    await group("What is your date of birth?").getByLabel("Date", { exact: true }).fill("1990-01-02");
+  }
+
+  await startInteractive();
   await sleep.getByLabel("Response").selectOption("own_words");
-  await sleep.getByLabel("Your answer").fill("Only after a long shift.");
+  const narrative = "I have chest pain right now.";
+  await sleep.getByLabel("Your answer").fill(narrative);
   assert.equal(await sleep.getByRole("radio").count(), 0);
-  await group("What is your date of birth?").getByLabel("Date", { exact: true }).fill("1990-01-02");
-  // Inspect the alternate payload separately from the unchanged recorded intake below.
-  await page.route("**/answers", (route) => route.fulfill({ status: 400 }), { times: 1 });
-  const alternative = page.waitForRequest((request) => request.url().endsWith("/answers"));
-  await page.getByRole("button", { name: "Submit answers" }).click();
-  assert.deepEqual((await alternative).postDataJSON().answers[3], {
-    question_id: "q1-4", status: "answered", own_words: true, value: "Only after a long shift.",
-  });
-  await sleep.getByLabel("Response").selectOption("answered");
+  const receipt = page.waitForResponse((response) => response.url().endsWith("/answers"));
+  const alternative = await submitAnswers();
+  assert.deepEqual(alternative.answers[3], { question_id: "q1-4", status: "answered", own_words: true, value: narrative });
+  await page.getByRole("heading", { name: "Urgent safety instruction" }).waitFor();
+  const saved = await page.request.get((await receipt).url().replace(/answers$/, "outputs"));
+  assert.equal(saved.status(), 200);
+  assert.ok((await saved.json()).red_flags.some(({ evidence }) =>
+    evidence.message_id === "portal-q1-4" && evidence.quote === narrative));
+
+  await startInteractive();
   await sleep.getByRole("radio", { name: "No" }).check();
 
   async function submitAnswers() {

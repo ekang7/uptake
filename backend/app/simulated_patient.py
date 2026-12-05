@@ -132,7 +132,7 @@ def run_simulated_patient(
             if candidates:
                 legacy.append(item.model_copy(update={"candidates": candidates}))
         previous = PatientInput(questions=legacy)
-        if not legacy or llm.has_replay_fixture("simulated_patient", previous, PatientResponse, replay):
+        if legacy and llm.has_replay_fixture("simulated_patient", previous, PatientResponse, replay):
             request = previous
     eligible = {q.question_id: q.candidates for q in request.questions}
     selections = {}
