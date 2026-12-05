@@ -17,7 +17,7 @@ class Settings(BaseSettings):
     supabase_secret_key: str = ""
     supabase_db_url: str = ""
     db_schema: str = "claude"
-    api_token: str = "dev-token"
+    api_token: str = ""  # empty: auth must reject every request
 
     budget_usd: float = 100
     # Outside the repo so all worktrees share one budget.

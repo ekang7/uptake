@@ -15,11 +15,18 @@ services:
       - .:/repo
       - ${HOME}/.local/state/uptake-claude:/state
     working_dir: /repo/backend
-    user: "1000:1000"
     environment:
       PYTHONDONTWRITEBYTECODE: "1"
       SPEND_LEDGER_PATH: /state/spend.json
-    command: /venv/bin/uvicorn app.api:app --host 0.0.0.0 --port 8000 --reload --reload-dir app
+    # Starts as root to hand /state (root-owned if Docker made it) to the repo's owner, then drops to that uid.
+    command:
+      - sh
+      - -c
+      - |
+        uid=$$(stat -c %u /repo) gid=$$(stat -c %g /repo)
+        chown "$$uid:$$gid" /state &&
+        exec setpriv --reuid="$$uid" --regid="$$gid" --clear-groups \
+          /venv/bin/uvicorn app.api:app --host 0.0.0.0 --port 8000 --reload --reload-dir app
     ports:
       - "127.0.0.1:${BACKEND_PORT:-8100}:8000"
     healthcheck:

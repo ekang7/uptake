@@ -1,7 +1,7 @@
 .PHONY: dev test eval db-apply
 
 dev:
-	mkdir -p ~/.local/state/uptake-claude  # else Docker creates it root-owned
+	mkdir -p ~/.local/state/uptake-claude  # else Docker creates missing parents root-owned
 	docker compose up --build --watch
 
 test:
