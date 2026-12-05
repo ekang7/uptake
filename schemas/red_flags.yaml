@@ -1,0 +1,28 @@
+# Starter literals for M2. A match needs context before it can drive escalation.
+- category: chest_pain
+  triggers:
+    - chest pain with exertion
+    - chest pain that won't go away
+  references:
+    - https://medlineplus.gov/ency/article/001927.htm
+    - https://medlineplus.gov/ency/article/003079.htm
+- category: stroke
+  triggers:
+    - face drooping
+    - sudden arm weakness
+    - slurred speech
+  references:
+    - https://www.cdc.gov/stroke/signs-symptoms/
+- category: suicidal_ideation
+  triggers:
+    - want to kill myself
+    - thinking about suicide
+  references:
+    - https://medlineplus.gov/ency/article/001927.htm
+- category: severe_allergic_reaction
+  triggers:
+    - anaphylaxis
+    - severe allergic reaction
+  references:
+    - https://medlineplus.gov/ency/article/001927.htm
+    - https://medlineplus.gov/anaphylaxis.html

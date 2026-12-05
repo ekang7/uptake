@@ -1,0 +1,16 @@
+# Candidate fields by fact category or category.attribute. Completeness still depends on subject,
+# attribution, and how specifically the fact answers the field.
+family_history:
+  - subjective.treatment_and_background.family_history
+social_history:
+  - subjective.treatment_and_background.social_occupational_history
+patient_question:
+  - patient_notes.patient_questions_and_goals
+goal:
+  - patient_notes.patient_questions_and_goals
+self_reported_measurement:
+  - patient_notes.patient_reported_measurements_and_results
+reported_result:
+  - patient_notes.patient_reported_measurements_and_results
+symptom.onset:
+  - subjective.presenting_concern.history_of_present_illness
