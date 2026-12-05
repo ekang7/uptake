@@ -9,12 +9,12 @@ from pathlib import Path
 from typing import Any, Literal
 
 import httpx2 as httpx
-from pydantic import Field, ValidationError
+from pydantic import Field, StrictInt, ValidationError
 
 from .. import llm
 from ..config import Settings
 from ..models import (
-    AnswerStatus, ClinicalFact, Contract, ExternalSourceSnippet, FactCategory, FollowUpQuestion, Gap,
+    AnswerStatus, AnswerType, ClinicalFact, Contract, ExternalSourceSnippet, FactCategory, FollowUpQuestion, Gap,
     PatientTranscriptSnippet, Role, SourceMessage,
 )
 from ..tools import clinical_tables, web_search
@@ -98,13 +98,55 @@ class IndexedQuestion(FollowUpQuestion):
     sources: list[str] = Field(default_factory=list, max_length=0)
 
 
+class FormTarget(Contract):
+    gap_index: StrictInt
+
+
+class QuestionDraft(Contract):
+    id: str
+    text: str
+    answer_type: AnswerType
+    choices: list[str] | None = None
+    clinical_rationale: str
+    priority: StrictInt = Field(ge=1, le=5)
+    grounding: FormTarget | CitationPair
+
+
 class QuestionToolResult(Contract):
-    questions: list[IndexedQuestion] = Field(max_length=ROUND_SIZE)
+    questions: list[QuestionDraft] = Field(max_length=ROUND_SIZE)
 
 
-def _resolve_citations(raw: Any, context: IndexedQuestionContext) -> Any:
+def _bound_question_schema(context: IndexedQuestionContext) -> dict:
+    schema = QuestionToolResult.model_json_schema()
+    definitions = schema["$defs"]
+    branches = []
+    if context.gaps:
+        definitions["FormTarget"]["properties"]["gap_index"]["enum"] = list(range(len(context.gaps)))
+        branches.append({"$ref": "#/$defs/FormTarget"})
+    if context.patient_excerpts and context.fetched_pages:
+        properties = definitions["CitationPair"]["properties"]
+        properties["patient_id"]["enum"] = list(context.patient_excerpts)
+        properties["passage_id"]["enum"] = list(context.fetched_pages)
+        branches.append({"$ref": "#/$defs/CitationPair"})
+    definitions["QuestionDraft"]["properties"]["grounding"] = {"anyOf": branches}
+    return schema
+
+
+def _resolve_citations(raw: Any, context: IndexedQuestionContext, *, bound: bool) -> Any:
     try:
-        question = IndexedQuestion.model_validate(raw)
+        if bound:
+            draft = QuestionDraft.model_validate(raw)
+            base = draft.model_dump(exclude={"grounding"})
+            if isinstance(draft.grounding, FormTarget):
+                index = draft.grounding.gap_index
+                if not 0 <= index < len(context.gaps):
+                    raise KeyError(index)
+                return base | {"kind": "form_filling", "target_field_ids": [context.gaps[index].field_id],
+                               "evidence_snippets": [], "sources": []}
+            question = IndexedQuestion(**base, kind="context_enriching", target_field_ids=[],
+                                       evidence_snippets=[draft.grounding])
+        else:
+            question = IndexedQuestion.model_validate(raw)
         pairs = [
             [context.patient_excerpts[pair.patient_id], context.fetched_pages[pair.passage_id]]
             for pair in question.evidence_snippets
@@ -276,14 +318,22 @@ def run_question_generation(
                 patient_excerpts={f"p{i}": item for i, item in enumerate(patient_options)},
                 fetched_pages={f"w{i}": item for i, item in enumerate(page_options)},
             )
+    bound = isinstance(context, IndexedQuestionContext) and (
+        replay is None or not llm.has_replay_fixture(
+            "question_generation", context, QuestionCandidates, replay, prompt_name="question_citations",
+        )
+    )
+    if bound:
+        prompt = "question_bound"
     candidates = llm.complete(
-        "question_generation", context, QuestionCandidates, tool_schema=QuestionToolResult.model_json_schema(),
+        "question_generation", context, QuestionCandidates,
+        strict_tool=bound, tool_schema=_bound_question_schema(context) if bound else None,
         prompt_name=prompt, settings=settings, replay=replay, record=record, synthetic=synthetic, budget=budget,
         max_input_tokens=max_input_tokens, max_output_tokens=max_output_tokens,
     )
     records = candidates.questions
     if isinstance(context, IndexedQuestionContext):
-        records = [_resolve_citations(record, context) for record in records]
+        records = [_resolve_citations(record, context, bound=bound) for record in records]
     conditions = {
         _words(term) for term in [
             *terms, *(fact.name for fact in input.facts if fact.category == FactCategory.CONDITION),

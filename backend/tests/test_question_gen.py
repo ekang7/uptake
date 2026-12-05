@@ -5,7 +5,9 @@ from unittest.mock import MagicMock
 import pytest
 
 from app import llm
-from app.agents.question_gen import QuestionCandidates, QuestionContext, QuestionInput, ResearchReplay, run_question_generation
+from app.agents.question_gen import (
+    IndexedQuestionContext, QuestionCandidates, QuestionContext, QuestionInput, ResearchReplay, run_question_generation,
+)
 from app.config import Settings
 from app.eval_questions import score_questions
 from app.models import ClinicalFact, Gap, SourceMessage
@@ -85,8 +87,20 @@ def indexed_context(**changes):
     return context_question() | {"evidence_snippets": [{"patient_id": "p0", "passage_id": "w0"}], "sources": []} | changes
 
 
+def draft_form(index=0, **changes):
+    question = form_question()
+    return {k: v for k, v in question.items() if k not in {"kind", "target_field_ids", "evidence_snippets", "sources"}} | {
+        "grounding": {"gap_index": index}, **changes,
+    }
+
+
+def draft_context(**changes):
+    return draft_form(id="context", text="Have you noticed any blisters since the rash appeared?",
+                      answer_type="yes_no", grounding={"patient_id": "p0", "passage_id": "w0"}) | changes
+
+
 @pytest.mark.parametrize("invalid", [False, True])
-@pytest.mark.parametrize("legacy_prompt", ["question_gen", "question_round"])
+@pytest.mark.parametrize("legacy_prompt", ["question_gen", "question_round", "question_citations"])
 def test_question_round_uses_offline_wrappers_and_scores_raw_records(
     question_input, research_replay, tmp_path, monkeypatch, caplog, invalid, legacy_prompt,
 ):
@@ -103,6 +117,13 @@ def test_question_round_uses_offline_wrappers_and_scores_raw_records(
                               fetched_pages={URL: PAGE}, clinical_terms=["Contact dermatitis"])
     if legacy_prompt == "question_round":
         context.fetched_pages = {URL: "A rash can blister where it touches an irritant."}
+    if legacy_prompt == "question_citations":
+        context = IndexedQuestionContext(
+            **context.model_dump(exclude={"patient_excerpts", "fetched_pages"}),
+            patient_excerpts={"p0": {"message_id": "m1", "quote": QUOTE}},
+            fetched_pages={"w0": {"source_url": URL, "quote": "A rash can blister where it touches an irritant."}},
+        )
+        records[1] = indexed_context()
     prompt = (llm.ROOT / "prompts" / f"{legacy_prompt}.md").read_text()
     input_hash = llm._hash(llm._json(context.model_dump(mode="json")))
     key = llm._replay_key("question_generation", llm._hash(prompt), input_hash, QuestionCandidates.model_json_schema())
@@ -171,7 +192,7 @@ def test_synthetic_live_research_accepts_explicit_budget(question_input, monkeyp
         return {}, []
 
     monkeypatch.setattr("app.agents.question_gen._research", research)
-    monkeypatch.setattr(llm, "complete", lambda agent, ctx, output, **kw: output(questions=[form_question()]))
+    monkeypatch.setattr(llm, "complete", lambda agent, ctx, output, **kw: output(questions=[draft_form()]))
     assert run_question_generation(question_input, synthetic=True, budget=budget).raw_count == 1
 
 
@@ -184,7 +205,7 @@ def test_synthetic_live_research_accepts_explicit_budget(question_input, monkeyp
 def test_rejects_unsafe_patient_language_without_reserving_the_gap(
     question_input, research_replay, monkeypatch, changes
 ):
-    records = [form_question(id="unsafe", **changes), form_question()]
+    records = [draft_form(id="unsafe", **changes), draft_form()]
     monkeypatch.setattr(llm, "complete", lambda agent, ctx, output, **kw: output(questions=records))
     result = run_question_generation(question_input, research_replay=research_replay)
     assert [question.id for question in result.questions] == ["form"]
@@ -194,15 +215,15 @@ def test_rejects_unsafe_patient_language_without_reserving_the_gap(
 def test_context_cannot_reserve_open_gap_or_cite_unsupplied_excerpt(
     question_input, research_replay, monkeypatch
 ):
-    claims_gap = indexed_context()
+    claims_gap = draft_context()
     claims_gap.update(id="claims-gap", target_field_ids=[ONSET])
-    unsupplied = indexed_context()
+    unsupplied = draft_context()
     unsupplied.update(id="unsupplied")
-    unsupplied["evidence_snippets"][0]["patient_id"] = "unknown"
-    flat = indexed_context(id="flat", evidence_snippets=[
+    unsupplied["grounding"]["patient_id"] = "unknown"
+    flat = draft_context(id="flat", evidence_snippets=[
         {"message_id": "m1", "quote": QUOTE}, {"source_url": URL, "quote": "can blister"},
     ])
-    records = [claims_gap, unsupplied, flat, form_question(), indexed_context()]
+    records = [claims_gap, unsupplied, flat, draft_form(), draft_context()]
     monkeypatch.setattr(llm, "complete", lambda agent, ctx, output, **kw: output(questions=records))
     result = run_question_generation(question_input, research_replay=research_replay)
     assert [question.id for question in result.questions] == ["form", "context"]
@@ -216,7 +237,7 @@ def test_open_gap_can_be_answered_without_research(question_input, monkeypatch):
     def complete(agent, context, output, **options):
         assert context.fetched_pages == {}
         assert context.clinical_terms == []
-        return output(questions=[form_question(
+        return output(questions=[draft_form(
             answer_type="choice", choices=["Within the past week", "More than a week ago"],
         )])
 
@@ -231,18 +252,18 @@ def test_open_gap_can_be_answered_without_research(question_input, monkeypatch):
 
 def test_question_tool_schema_guides_provider_and_preserves_raw_replay(question_input, monkeypatch, tmp_path):
     (tmp_path / "prompts").mkdir()
-    for name in ("question_gen", "question_round", "question_citations"):
+    for name in ("question_gen", "question_round", "question_citations", "question_bound"):
         (tmp_path / "prompts" / f"{name}.md").write_bytes((llm.ROOT / "prompts" / f"{name}.md").read_bytes())
-    prompt = (tmp_path / "prompts/question_citations.md").read_text()
+    prompt = (tmp_path / "prompts/question_bound.md").read_text()
     monkeypatch.setattr(llm, "ROOT", tmp_path)
     question_input.research_topic = None
     settings = Settings(_env_file=None, anthropic_api_key="fake-key", question_generation_model="test-model")
     constructor = MagicMock()
     monkeypatch.setattr(llm, "Anthropic", constructor)
     client = constructor.return_value.__enter__.return_value.messages
-    invalid = form_question(id="invalid")
+    invalid = draft_form(id="invalid")
     del invalid["clinical_rationale"]
-    raw = {"questions": [form_question(), invalid, None]}
+    raw = {"questions": [draft_form(), invalid, None]}
     client.create.return_value = SimpleNamespace(
         usage=SimpleNamespace(input_tokens=100, output_tokens=20),
         stop_reason="tool_use",
@@ -253,17 +274,16 @@ def test_question_tool_schema_guides_provider_and_preserves_raw_replay(question_
     result = run_question_generation(question_input, settings=settings, record=recording, synthetic=True)
     request = client.create.call_args.kwargs
     tool, = request["tools"]
-    assert "strict" not in tool
+    assert tool["strict"] is True
     schema = tool["input_schema"]
-    assert schema["properties"]["questions"]["maxItems"] == 5
-    assert schema["properties"]["questions"]["items"] == {"$ref": "#/$defs/IndexedQuestion"}
+    assert schema["properties"]["questions"]["items"] == {"$ref": "#/$defs/QuestionDraft"}
     definitions = schema["$defs"]
-    question = definitions["IndexedQuestion"]
-    assert {"answer_type", "target_field_ids", "clinical_rationale", "evidence_snippets"} <= set(question["required"])
-    assert set(definitions["QuestionKind"]["enum"]) == {"form_filling", "context_enriching"}
+    question = definitions["QuestionDraft"]
+    assert {"answer_type", "clinical_rationale", "grounding"} <= set(question["required"])
+    assert "evidence_snippets" not in question["properties"] and "sources" not in question["properties"]
     assert "yes_no" in definitions["AnswerType"]["enum"]
-    assert question["properties"]["evidence_snippets"]["items"] == {"$ref": "#/$defs/CitationPair"}
-    assert definitions["CitationPair"]["required"] == ["patient_id", "passage_id"]
+    assert question["properties"]["grounding"]["anyOf"] == [{"$ref": "#/$defs/FormTarget"}]
+    assert definitions["FormTarget"]["properties"]["gap_index"]["enum"] == [0]
 
     assert [item.id for item in result.questions] == ["form"]
     assert result.raw_count == 3 and result.rejected_count == 2
@@ -287,8 +307,14 @@ def test_new_round_offers_bounded_literals_and_validates_the_pair(question_input
     )
 
     def complete(agent, context, output, **options):
-        assert options["prompt_name"] == "question_citations"
+        assert options["prompt_name"] == "question_bound"
         assert {page.source_url.unicode_string() for page in context.fetched_pages.values()} == {URL}
+        schema = options["tool_schema"]["$defs"]
+        assert schema["CitationPair"]["properties"]["patient_id"]["enum"] == ["p0"]
+        assert schema["CitationPair"]["properties"]["passage_id"]["enum"] == list(context.fetched_pages)
+        assert schema["QuestionDraft"]["properties"]["grounding"]["anyOf"] == [
+            {"$ref": "#/$defs/FormTarget"}, {"$ref": "#/$defs/CitationPair"},
+        ]
         excerpts = [page.quote for page in context.fetched_pages.values()]
         assert excerpts[0] == headline
         assert len(excerpts) == 12 and all(excerpt in research_replay.pages[URL] for excerpt in excerpts)
@@ -296,7 +322,7 @@ def test_new_round_offers_bounded_literals_and_validates_the_pair(question_input
         assert "A rash can also have gaps" in excerpts
         assert all("<a" not in excerpt and "gaps & changes" not in excerpt for excerpt in excerpts)
         assert all("outside excerpts" not in excerpt for excerpt in excerpts)
-        return output(questions=[form_question(), indexed_context()])
+        return output(questions=[draft_form(), draft_context()])
 
     monkeypatch.setattr(llm, "complete", complete)
     result = run_question_generation(question_input, research_replay=research_replay)
@@ -308,7 +334,7 @@ def test_new_round_offers_bounded_literals_and_validates_the_pair(question_input
 def test_oversized_round_counts_every_raw_record(question_input, monkeypatch):
     question_input.research_topic = None
     monkeypatch.setattr(llm, "complete", lambda agent, ctx, output, **kw: output(
-        questions=[form_question(id=str(i)) for i in range(6)]
+        questions=[draft_form(id=str(i)) for i in range(6)]
     ))
     result = run_question_generation(question_input)
     assert result.raw_count == 6 and result.rejected_count == 5
@@ -320,7 +346,7 @@ def test_oversized_valid_round_scores_grounding_and_capacity_independently(quest
     question_input.research_topic = None
     keys = [f"subjective.gap{i}" for i in range(6)]
     question_input.gaps = [Gap(field_id=key, current_evidence=[], reason="missing") for key in keys]
-    candidates = [form_question(id=key, target_field_ids=[key], priority=(4 if i == 0 else 1))
+    candidates = [draft_form(index=i, id=key, priority=(4 if i == 0 else 1))
                   for i, key in enumerate(keys)]
     monkeypatch.setattr(llm, "complete", lambda agent, ctx, output, **kw: output(questions=candidates))
     result = run_question_generation(question_input)
@@ -334,9 +360,9 @@ def test_oversized_valid_round_scores_grounding_and_capacity_independently(quest
 def test_medication_timing_is_neutral_and_duplicate_targets_are_counted(question_input, monkeypatch):
     question_input.research_topic = None
     candidates = [
-        form_question(id="guess", text="Which medication may have caused the skin reaction?"),
-        form_question(id="neutral", text="When did you start taking the new medicine?"),
-        form_question(id="duplicate", text="On what date did you first take it?"),
+        draft_form(id="guess", text="Which medication may have caused the skin reaction?"),
+        draft_form(id="neutral", text="When did you start taking the new medicine?"),
+        draft_form(id="duplicate", text="On what date did you first take it?"),
     ]
     monkeypatch.setattr(llm, "complete", lambda agent, ctx, output, **kw: output(questions=candidates))
     result = run_question_generation(question_input)
@@ -354,9 +380,9 @@ def test_missing_question_recording_fails_offline(question_input, tmp_path, monk
 def test_clinical_terms_allow_exact_symptoms_and_keep_disease_names_blocked(question_input, research_replay, monkeypatch):
     research_replay.clinical_table_response = b'[3, ["1","2","3"], null, [["Rash"],["Contact dermatitis"],["Scarlet fever rash"]]]'
     candidates = [
-        form_question(id="condition", text="When did your contact dermatitis start?"),
-        form_question(id="compound", text="When did your scarlet fever rash begin?"),
-        form_question(id="symptom", text="When did you first notice the rash?"),
+        draft_form(id="condition", text="When did your contact dermatitis start?"),
+        draft_form(id="compound", text="When did your scarlet fever rash begin?"),
+        draft_form(id="symptom", text="When did you first notice the rash?"),
     ]
     monkeypatch.setattr(llm, "complete", lambda agent, ctx, output, **kw: output(questions=candidates))
     result = run_question_generation(question_input, research_replay=research_replay)
@@ -370,3 +396,15 @@ def test_closed_round_without_quotable_page_skips_completion(question_input, res
     monkeypatch.setattr(llm, "complete", lambda *a, **kw: pytest.fail("No open question or usable passage"))
     result = run_question_generation(question_input, research_replay=research_replay)
     assert result.questions == [] and result.raw_count == 0
+
+def test_mixed_grounding_and_past_diagnostic_wording_remain_raw_failures(question_input, research_replay, monkeypatch):
+    records = [
+        draft_form(id="mixed", grounding={"gap_index": 0, "patient_id": "p0", "passage_id": ""}),
+        draft_form(id="closed", index=-1),
+        draft_form(id="invalid-history", text="Have you ever been diagnosed with a skin condition?"),
+        draft_form(id="plain-history", text="What has a doctor told you about the skin changes?"),
+    ]
+    monkeypatch.setattr(llm, "complete", lambda agent, ctx, output, **kw: output(questions=records))
+    result = run_question_generation(question_input, research_replay=research_replay)
+    assert [question.id for question in result.questions] == ["plain-history"]
+    assert result.raw_count == 4 and result.rejected_count == 3

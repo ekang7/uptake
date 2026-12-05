@@ -66,10 +66,11 @@ def test_score_recorded_loop_with_frozen_patient(tmp_path, monkeypatch):
                 for field in payload["fields"]
             }}
         elif model == "question_generation":
-            asked = NAME in {gap["field_id"] for gap in payload["gaps"]}
-            output = {"questions": [
-                question(NAME, text="What name do you go by?").model_dump(mode="json")
-            ] if asked else []}
+            fields = [gap["field_id"] for gap in payload["gaps"]]
+            template = question(NAME, text="What name do you go by?").model_dump(
+                mode="json", exclude={"kind", "evidence_snippets", "sources", "target_field_ids"},
+            )
+            output = {"questions": [template | {"grounding": {"gap_index": fields.index(NAME)}}] if NAME in fields else []}
         else:
             output = {
                 "classifier": {"relevant": True},
