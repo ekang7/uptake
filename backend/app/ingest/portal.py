@@ -45,7 +45,7 @@ def normalize(answer: AnswerSubmission) -> AnswerSubmission:
 def answer_message(
     session_id: str, question: FollowUpQuestion, answer: AnswerSubmission
 ) -> SourceMessage:
-    """The question is kept in the text: a bare "yes" can be neither screened nor extracted."""
+    """The question is kept in the text: a bare "yes" cannot be extracted."""
     return SourceMessage(
         id=portal_message_id(),
         source="portal",

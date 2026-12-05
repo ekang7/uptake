@@ -1,8 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import * as api from "@/lib/api";
-import type { ConversationInfo, EscalationState, QuestionBatch, SummaryResponse } from "@/lib/types";
-import { Escalation } from "./Escalation";
+import type { ConversationInfo, QuestionBatch, SummaryResponse } from "@/lib/types";
 import { Picker } from "./Picker";
 import { PlainSummary } from "./PlainSummary";
 import { Questions } from "./Questions";
@@ -17,8 +16,7 @@ type Step =
   | { name: "restore"; sessionId: string }
   | { name: "pick"; sessionId: string; conversations: ConversationInfo[] }
   | { name: "questions"; batch: QuestionBatch }
-  | { name: "summary"; data: SummaryResponse }
-  | { name: "escalated"; escalation: EscalationState };
+  | { name: "summary"; data: SummaryResponse };
 
 export function PatientFlow() {
   const [step, setStep] = useState<Step>({ name: "upload" });
@@ -57,7 +55,6 @@ export function PatientFlow() {
   // Where the session stands, read from the API. Used after every transition and after a reload.
   const next = async (sessionId: string, resume = true): Promise<Step> => {
     const batch = await api.getQuestions(sessionId);
-    if (batch.escalation.escalated) return { name: "escalated", escalation: batch.escalation };
     if (batch.questions.length) return { name: "questions", batch };
     if (batch.state === "RENDERED") return { name: "summary", data: await api.getSummary(sessionId) };
     const { conversations } = await api.getConversations(sessionId);
@@ -93,15 +90,6 @@ export function PatientFlow() {
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once per page load
   }, []);
 
-  if (step.name === "escalated") {
-    return (
-      <div className="space-y-4">
-        <Escalation message={step.escalation.message} />
-        {startOver}
-      </div>
-    );
-  }
-
   return (
     <div className="space-y-4">
       {error && <p role="alert" className="text-red-700">{error}. Please try again.</p>}
@@ -112,9 +100,8 @@ export function PatientFlow() {
         <Upload
           busy={busy}
           onUpload={(req, file) => run(async () => {
-            const { session_id, escalation } = await api.upload(req, file);
+            const { session_id } = await api.upload(req, file);
             sessionStorage.setItem(SESSION_KEY, session_id);
-            if (escalation.escalated) return { name: "escalated", escalation };
             const { conversations } = await api.getConversations(session_id);
             return { name: "pick", sessionId: session_id, conversations };
           })}
@@ -125,8 +112,8 @@ export function PatientFlow() {
           conversations={step.conversations}
           busy={busy}
           onSubmit={(chat_ids) => run(async () => {
-            const { escalation } = await api.setSelection(step.sessionId, { chat_ids });
-            return escalation.escalated ? { name: "escalated", escalation } : next(step.sessionId);
+            await api.setSelection(step.sessionId, { chat_ids });
+            return next(step.sessionId);
           })}
         />
       )}
@@ -137,8 +124,8 @@ export function PatientFlow() {
           busy={busy}
           onSubmit={(answers) => run(async () => {
             const id = step.batch.session_id;
-            const { escalation } = await api.postAnswers(id, { answers });
-            return escalation.escalated ? { name: "escalated", escalation } : next(id);
+            await api.postAnswers(id, { answers });
+            return next(id);
           })}
         />
       )}

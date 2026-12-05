@@ -12,14 +12,14 @@ from app.models import SimulatedPatientIn, UploadRequest
 from evals import run
 
 
-def score(facts, answers, gaps, targets: set[str], asked: int, escalated: bool) -> dict:
+def score(facts, answers, gaps, targets: set[str], asked: int) -> dict:
     # filled: a fact or substantive answer, no open gap, no opt-out. closed: filled or opted out.
     filled = {f for x in facts if x.superseded_by is None for f in x.field_ids}
     filled |= {f for a in answers if not a.terminal for f in a.field_ids}
     filled -= {g.field_id for g in gaps}  # still missing, vague or contradictory
     opted_out = {f for a in answers if a.terminal for f in a.field_ids}
     filled -= opted_out  # the checker drops an opted-out field's gap, even a vague one
-    completed = not escalated and targets <= filled | opted_out
+    completed = targets <= filled | opted_out
     terminals = Counter(a.terminal for a in answers if a.terminal)
     return {
         "completeness": len(filled & targets) / len(targets),
@@ -27,7 +27,6 @@ def score(facts, answers, gaps, targets: set[str], asked: int, escalated: bool) 
         "questions": asked,
         "questions_to_completion": asked if completed else None,
         "completed": int(completed),
-        "escalated": int(escalated),
         "answered": sum(not a.terminal for a in answers),
         **{t: terminals[t] for t in ("dont_know", "prefer_not_to_say", "not_applicable")},
     }
@@ -65,7 +64,7 @@ def run_patient(patient: Path) -> dict:
         orchestrator.answer(repo, sid, out.answers)
 
     session = orchestrator.load(repo, sid)
-    if session.state not in ("RENDERED", "ESCALATED"):
+    if session.state != "RENDERED":
         raise RuntimeError(f"loop stopped in state {session.state}")
     return score(
         orchestrator.facts(repo, sid),
@@ -73,7 +72,6 @@ def run_patient(patient: Path) -> dict:
         session.gaps,
         set(target_field_ids()) - PROFILE_FIELDS,
         len(orchestrator.questions(repo, sid)),
-        session.state == "ESCALATED",
     )
 
 

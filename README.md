@@ -12,9 +12,8 @@ It collects and organizes. It never diagnoses or recommends treatment.
 ## How it works
 
 ```
-Ingest → Safety screen → Extract → Completeness check ─┬─ gaps → Generate questions → Patient answers → (re-screen) …
-                                                       └─ done → Render summary + timeline
-           red flag on a current emergency → ESCALATED (intake stops)
+Ingest → Extract → Completeness check ─┬─ gaps → Generate questions → Patient answers → (re-extract) …
+                                       └─ done → Render summary + timeline
 ```
 
 A deterministic state machine ([backend/app/orchestrator.py](backend/app/orchestrator.py)) owns the loop, budgets and termination. Each LLM step is a plain typed function, `run_<agent>(In) -> Out`, with Pydantic models on both sides.
@@ -24,9 +23,9 @@ A deterministic state machine ([backend/app/orchestrator.py](backend/app/orchest
 | Data models | [backend/app/models.py](backend/app/models.py) |
 | Ingestion (ChatGPT, Claude, pasted text, portal chat) | [backend/app/ingest/](backend/app/ingest/) |
 | Health-relevance classifier | [backend/app/classifiers/](backend/app/classifiers/) |
-| Agents (safety, extractor, reconciler, completeness, question_gen, summarizer) | [backend/app/agents/](backend/app/agents/) |
+| Agents (extractor, reconciler, completeness, question_gen, summarizer) | [backend/app/agents/](backend/app/agents/) |
 | Prompts, one per agent | [prompts/](prompts/) |
-| Intake form, red-flag rules, escalation text | [schemas/](schemas/) |
+| Intake form | [schemas/](schemas/) |
 | Quote and grounding validators | [backend/app/validators.py](backend/app/validators.py) |
 | Clinical Tables and web search tools | [backend/app/tools/](backend/app/tools/) |
 | API (FastAPI) | [backend/app/api.py](backend/app/api.py) |
@@ -41,8 +40,8 @@ A deterministic state machine ([backend/app/orchestrator.py](backend/app/orchest
 | Route | Orchestrator | Effect |
 |---|---|---|
 | `POST /sessions` | `create` | Ingest an upload or pasted text, run the relevance filter |
-| `POST /sessions/{sid}/selection` | `select` | Screen, extract, check completeness, generate questions |
-| `POST /sessions/{sid}/answers` | `answer` | Re-screen, re-extract, then ask more or render |
+| `POST /sessions/{sid}/selection` | `select` | Extract, check completeness, generate questions |
+| `POST /sessions/{sid}/answers` | `answer` | Re-extract, then ask more or render |
 | `GET /sessions/{sid}/{conversations,questions,summary,timeline,provider}` | | Read session state |
 | `GET /sessions/{sid}/export/{kind}` | | PDF or JSON export |
 

@@ -61,10 +61,6 @@ def export_pdf(summary: Summary, facts: list[ClinicalFact], timeline: list[Timel
     section(notes, "patient_notes.", 2)
 
     for heading, lines in (
-        ("Red flags", [
-            f"{r.flag_class}: {r.matched_rule or 'classifier'} (message {r.message_id})"
-            for r in summary.red_flags
-        ]),
         ("Contradictions", [f"{c.description} [{', '.join(c.fact_ids)}]" for c in summary.contradictions]),
         ("Open gaps", [f"{g.field_id}: {g.reason}" for g in summary.open_gaps]),
     ):

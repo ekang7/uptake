@@ -1,6 +1,6 @@
 // Synthetic data only: quotes from fixtures/patients/p01, plus two invented portal answers.
 import type {
-  ClinicalFact, ConversationInfo, EscalationState, FollowUpQuestion, ProviderSessionView,
+  ClinicalFact, ConversationInfo, FollowUpQuestion, ProviderSessionView,
   SourceMessage, Summary, TimelineRow,
 } from "./types";
 
@@ -374,7 +374,6 @@ export const summary: Summary = {
   contradictions: [
     { fact_ids: ["f1", "f7"], field_ids: [HPI], description: "Onset: “about two weeks ago” (July) vs. “since early spring” (November)." },
   ],
-  red_flags: [],
   provenance: {
     chats: [{"source":"chatgpt","chat_id":"df3b32bf-9560-5d8b-bec2-c384350fa635","chat_title":"Itchy elbows"},{"source":"claude","chat_id":"fb498d4f-dd9d-5243-9f1b-f4e5337d8667","chat_title":"Itchy rash and poor sleep"},{"source":"chatgpt","chat_id":"99453fd2-d0b1-5994-9919-2464f97cff45","chat_title":"Preparing for a dermatology visit"},{"source":"portal","chat_id":"portal-s1","chat_title":"Uptake intake answers"}],
     date_from: "2026-07-14T14:00:00Z",
@@ -425,24 +424,7 @@ export const rounds: FollowUpQuestion[][] = [
   ],
 ];
 
-export const emergency: EscalationState = {
-  escalated: true,
-  // Copy of schemas/escalation_message.md; the live API sends the file's text.
-  message: "**This may be an emergency. Please get help now.**\n\n- **Call 911** or go to the nearest emergency room if you have chest pain, trouble breathing, signs of a stroke, a severe allergic reaction, heavy bleeding, or any symptom that feels life-threatening.\n- **Call or text 988** (Suicide & Crisis Lifeline) if you are thinking about suicide or hurting yourself. If you are in immediate danger, call 911.\n\nDo not wait for your appointment or for a reply here. Uptake is not monitored for emergencies and cannot give medical advice. Your intake has stopped.\n",
-  red_flags: [{ flag_class: "emergency", matched_rule: "mock", message_id: "portal-3" }],
-};
-export const calm: EscalationState = { escalated: false, red_flags: [] };
-
 export const providerView: ProviderSessionView = {
   session_id: "demo", state: "RENDERED", summary, facts, timeline, messages,
-  questions: rounds.flat(), answers: [], escalation: calm,
-};
-
-export const escalatedView: ProviderSessionView = {
-  session_id: "escalated", state: "ESCALATED", summary: null, facts: [], timeline: [],
-  messages: [...messages, {
-    id: "portal-3", source: "portal", chat_id: "portal-s1", chat_title: "Uptake intake answers",
-    role: "user", timestamp: "2026-12-02T09:00:00Z", text: "I have crushing chest pain right now.",
-  }],
-  questions: [], answers: [], escalation: emergency,
+  questions: rounds.flat(), answers: [],
 };

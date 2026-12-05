@@ -13,7 +13,6 @@ Read this every session. Then read `docs/SPEC.md` (what we're building) and `doc
 - **Patient-asserted vs. AI-suggested.** Something a chatbot *suggested* ("this could be migraine") is not something the patient *has*. Keep `asserted_by` correct.
 - **Subject attribution.** Symptoms discussed for a parent, child, or hypothetical are not the patient's own. Keep `subject` correct.
 - **Never diagnose or recommend treatment.** The system collects and organizes. Assessment and Plan stay empty for the clinician. Patient questions, goals, and AI-suggested conditions go in the Patient notes section (SPEC §3[G]).
-- **Red-flag screening runs on every patient message** in selected conversations and on every new message, before any agent. Deselected conversations are not screened. See SPEC §3[B].
 - **All LLM inputs and outputs go through typed schemas** (Pydantic). No free-text parsing of model output.
 - **Prompts live in `prompts/*.md`**, one file per agent or LLM-backed classifier, versioned in git. They are never inlined in code.
 - **The intake form is data, not code.** `schemas/intake_form.yaml` is the single source of truth for intake fields and which ones are `clinician_only`. The completeness checker reads it.

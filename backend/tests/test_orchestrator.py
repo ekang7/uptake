@@ -11,7 +11,7 @@ from app.db import InMemoryRepo
 from app.ingest import pipeline, portal
 from app.models import (
     AnswerSubmission, ClinicalFact, CompletenessOut, ExtractorOut, FollowUpQuestion, Gap,
-    QuestionGenOut, ReconcilerOut, RedFlagResult, RelevanceOut, SessionState as State,
+    QuestionGenOut, ReconcilerOut, RelevanceOut, SessionState as State,
     SourceMessage, SummarizerOut, Summary, UploadRequest,
 )
 
@@ -28,15 +28,14 @@ class Stubs:
         modules = {
             "classifiers.relevance": NS(LLMRelevanceClassifier=lambda: NS(
                 classify=lambda i: RelevanceOut(health_relevant=i.chat_title != "recipes"))),
-            "agents.safety": NS(run_safety=self.safety),
             "agents.extractor": NS(run_extractor=self.extractor),
             "agents.reconciler": NS(run_reconciler=lambda i: ReconcilerOut(facts=i.facts, contradictions=[])),
             "agents.completeness": NS(run_completeness=self.completeness),
             "agents.question_gen": NS(run_question_gen=self.question_gen),
             "agents.summarizer": NS(
                 run_summarizer=lambda i: SummarizerOut(subjective=[], patient_notes=[]),
-                build_summary=lambda out, messages, gaps, contradictions, flags: Summary(
-                    **dict(out), open_gaps=gaps, contradictions=contradictions, red_flags=flags,
+                build_summary=lambda out, messages, gaps, contradictions: Summary(
+                    **dict(out), open_gaps=gaps, contradictions=contradictions,
                     provenance={"chats": []})),
             "timeline": NS(build_timeline=lambda facts: []),
             "validators": NS(order_batch=lambda qs: sorted(
@@ -55,13 +54,6 @@ class Stubs:
             out.append(SourceMessage(id=f"m{i}", source="paste", chat_id=chat, chat_title=chat,
                                      role="user", timestamp=None, text=body))
         return out
-
-    def safety(self, i):
-        self.calls.append(("screen", i.message.id))
-        text = i.message.text
-        flag = ("emergency" if "chest pain right now" in text
-                else "historical" if "had chest pain" in text else "none")
-        return RedFlagResult(flag_class=flag, message_id=i.message.id)
 
     def extractor(self, i):
         self.calls += [("extract", m.id) for m in i.messages]
@@ -105,77 +97,25 @@ def reply(repo, sid, value="fine", terminal=None):
     ])
 
 
-TEXT = "skin|itchy rash\nskin|on my elbow\nrecipes|I have chest pain right now"
+TEXT = "skin|itchy rash\nskin|on my elbow\nrecipes|pancakes"
 
 
-@pytest.mark.skip(reason="red-flag screening is disabled (2026-12-05)")
-def test_screen_precedes_extraction_and_skips_deselected(stubs):
+def test_extraction_skips_deselected_and_takes_only_new_messages(stubs):
     repo = InMemoryRepo()
     sid, out = start(repo, TEXT)
     assert out.state == State.QUESTIONING
-    # Screens run in parallel, so only their set is fixed; all finish before extraction.
-    assert sorted(stubs.calls[:2]) == [("screen", "m0"), ("screen", "m1")]
-    assert stubs.calls[2:] == [("extract", "m0"), ("extract", "m1")]
+    assert stubs.calls == [("extract", "m0"), ("extract", "m1")]
     assert [m.id for m in orch.messages(repo, orch.load(repo, sid))] == ["m0", "m1"]
 
     stubs.calls.clear()
     reply(repo, sid)
-    steps = [step for step, _ in stubs.calls]
-    assert steps == ["screen"] * 5 + ["extract"] * 5  # only the new messages
-    assert {i for s, i in stubs.calls if s == "screen"} == {i for s, i in stubs.calls if s == "extract"}
+    assert [step for step, _ in stubs.calls] == ["extract"] * 5  # only the new messages
 
 
 def test_same_upload_twice(stubs):
     repo = InMemoryRepo()
     first, second = start(repo, TEXT)[0], start(repo, TEXT)[0]
     assert len(orch.facts(repo, first)) == len(orch.facts(repo, second)) == 2
-
-
-@pytest.mark.skip(reason="red-flag screening is disabled (2026-12-05)")
-def test_emergency_at_ingest_ends_intake(stubs):
-    repo = InMemoryRepo()
-    sid, out = start(repo, "skin|I have chest pain right now\nskin|rash")
-    assert out.state == State.ESCALATED and out.escalation.escalated
-    assert sorted(i for s, i in stubs.calls if s == "screen") == ["m0", "m1"]  # all, despite the hit
-    assert "911" in out.escalation.message and "<!--" not in out.escalation.message
-    assert "extract" not in [s for s, _ in stubs.calls]
-    assert orch.batch(repo, sid).questions == [] and orch.summary(repo, sid) is None
-
-
-@pytest.mark.skip(reason="red-flag screening is disabled (2026-12-05)")
-def test_emergency_in_answer_ends_intake(stubs):
-    repo = InMemoryRepo()
-    sid, _ = start(repo, "skin|rash")
-    stubs.calls.clear()
-    out = reply(repo, sid, "I have chest pain right now")
-    assert out.state == State.ESCALATED
-    assert "extract" not in [s for s, _ in stubs.calls]
-    assert orch.batch(repo, sid).questions == [] and len(orch.answers(repo, sid)) == 5
-
-
-@pytest.mark.skip(reason="red-flag screening is disabled (2026-12-05)")
-def test_screen_failure_after_an_emergency_keeps_it(stubs, monkeypatch):
-    def safety(i):
-        if i.message.id == "m1":
-            raise RuntimeError("down")
-        return stubs.safety(i)
-
-    monkeypatch.setattr(sys.modules["app.agents.safety"], "run_safety", safety)
-    _, out = start(InMemoryRepo(), "skin|I have chest pain right now\nskin|rash\nskin|itch")
-    assert out.state == State.ESCALATED
-    assert sorted(stubs.calls) == [("screen", "m0"), ("screen", "m2")]
-
-
-@pytest.mark.skip(reason="red-flag screening is disabled (2026-12-05)")
-def test_screen_failure_without_an_emergency_raises(stubs, monkeypatch):
-    def safety(i):
-        if i.message.id == "m1":
-            raise RuntimeError("down")
-        return stubs.safety(i)
-
-    monkeypatch.setattr(sys.modules["app.agents.safety"], "run_safety", safety)
-    with pytest.raises(RuntimeError, match="down"):
-        start(InMemoryRepo(), "skin|rash\nskin|itch\nskin|dry")
 
 
 def test_priority_wins_overlaps_then_batch_order(stubs, monkeypatch):
@@ -205,13 +145,6 @@ def test_mixed_timestamps_are_normalized(stubs, monkeypatch):
     sid, out = start(repo, "a|rash\na|itch", ["a"])
     assert out.state == State.QUESTIONING
     assert all(m.timestamp.tzinfo for m in orch.messages(repo, orch.load(repo, sid)))
-
-
-@pytest.mark.skip(reason="red-flag screening is disabled (2026-12-05)")
-def test_historical_is_flagged_only(stubs):
-    _, out = start(InMemoryRepo(), "skin|I had chest pain in March")
-    assert out.state == State.QUESTIONING and not out.escalation.escalated
-    assert [f.flag_class for f in out.escalation.red_flags] == ["historical"]
 
 
 @pytest.mark.parametrize("terminal", [None, "dont_know"])
@@ -270,25 +203,18 @@ def test_answer_values_match_the_question(kind, good, text, bad):
         portal.answer_message("s", q, AnswerSubmission(question_id="q", value=bad))
 
 
-@pytest.mark.skip(reason="red-flag screening is disabled (2026-12-05)")
-def test_screen_failure_saves_nothing_and_failed_extraction_resumes(stubs, monkeypatch):
+def test_failed_extraction_resumes(stubs, monkeypatch):
     def boom(_):
         raise RuntimeError("down")
 
     repo = InMemoryRepo()
     sid = orch.create(repo, UploadRequest(source="paste", pasted_text="skin|rash"), None).session_id
-    agents = sys.modules["app.agents.safety"], sys.modules["app.agents.extractor"]
-    monkeypatch.setattr(agents[0], "run_safety", boom)
+    extractor = sys.modules["app.agents.extractor"]
+    monkeypatch.setattr(extractor, "run_extractor", boom)
     with pytest.raises(RuntimeError):
         orch.select(repo, sid, ["skin"])
-    assert orch.load(repo, sid).state == State.INGESTED and not stubs.calls
-
-    monkeypatch.setattr(agents[0], "run_safety", stubs.safety)
-    monkeypatch.setattr(agents[1], "run_extractor", boom)
-    with pytest.raises(RuntimeError):
-        orch.select(repo, sid, ["skin"])
-    assert orch.load(repo, sid).state == State.SCREENED
-    monkeypatch.setattr(agents[1], "run_extractor", stubs.extractor)
+    assert orch.load(repo, sid).state == State.SELECTED
+    monkeypatch.setattr(extractor, "run_extractor", stubs.extractor)
     assert orch.select(repo, sid, ["skin"]).state == State.QUESTIONING
 
 

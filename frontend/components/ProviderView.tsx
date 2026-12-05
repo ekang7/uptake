@@ -33,28 +33,16 @@ function Fields({ fields, facts }: { fields: SummaryField[]; facts: Map<string, 
 }
 
 export function ProviderView({ view }: { view: ProviderSessionView }) {
-  const { summary, escalation } = view;
+  const { summary } = view;
   const [exportError, setExportError] = useState("");
   const download = (kind: "pdf" | "json") => {
     setExportError("");
     exportSummary(view.session_id, kind).catch((e: Error) => setExportError(e.message));
   };
   const facts = new Map(view.facts.map((f) => [f.id, f]));
-  // One flag per message; emergencies are written last so they win over historical.
-  const redFlags = [...new Map(
-    [...(summary?.red_flags ?? []), ...escalation.red_flags]
-      .filter((f) => f.flag_class !== "none")
-      .sort((a, b) => Number(a.flag_class === "emergency") - Number(b.flag_class === "emergency"))
-      .map((f) => [f.message_id, f]),
-  ).values()];
 
   return (
     <div className="space-y-8">
-      {escalation.escalated && (
-        <p role="alert" className="rounded-md border-4 border-red-700 p-3 font-semibold">
-          Escalated: possible current emergency. The patient was shown the emergency message and intake ended.
-        </p>
-      )}
       <div className="flex gap-2">
         {(["pdf", "json"] as const).map((kind) => (
           <button key={kind} type="button" className={button} disabled={MOCK || !summary} onClick={() => download(kind)}>
@@ -63,19 +51,6 @@ export function ProviderView({ view }: { view: ProviderSessionView }) {
         ))}
       </div>
       {exportError && <p role="alert" className="text-red-700">{exportError}</p>}
-
-      <Section title="Red flags">
-        {redFlags.length ? (
-          <ul className="list-disc pl-5">
-            {redFlags.map((f) => (
-              <li key={f.message_id}>
-                <strong>{f.flag_class}</strong>{f.matched_rule && ` · ${f.matched_rule}`} ·{" "}
-                <a className="underline" href={`#m-${f.message_id}`}>message</a>
-              </li>
-            ))}
-          </ul>
-        ) : <p>None flagged.</p>}
-      </Section>
 
       {summary ? (
         <>

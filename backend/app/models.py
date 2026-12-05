@@ -57,14 +57,13 @@ Priority = Annotated[int, Field(ge=1, le=5)]
 
 class SessionState(StrEnum):
     INGESTED = "INGESTED"
-    SCREENED = "SCREENED"
+    SELECTED = "SELECTED"
     EXTRACTED = "EXTRACTED"
     CHECKED = "CHECKED"
     QUESTIONING = "QUESTIONING"
     ANSWERED = "ANSWERED"
     COMPLETE = "COMPLETE"
     RENDERED = "RENDERED"
-    ESCALATED = "ESCALATED"
 
 
 # --- SPEC §3 types ---
@@ -176,12 +175,6 @@ class Answer(AnswerSubmission):
     message_id: str  # portal SourceMessage carrying the answer
 
 
-class RedFlagResult(Model):
-    flag_class: Literal["emergency", "historical", "none"]
-    matched_rule: str | None = None  # rule id in schemas/red_flags.yaml
-    message_id: str
-
-
 class CitedSentence(Model):
     text: str
     fact_ids: list[str] = Field(min_length=1)
@@ -213,7 +206,6 @@ class SummarizerOut(Model):
 class Summary(SummarizerOut):
     open_gaps: list[Gap]
     contradictions: list[Contradiction]
-    red_flags: list[RedFlagResult]
     provenance: Provenance
 
 
@@ -252,14 +244,6 @@ class RelevanceIn(Model):
 
 class RelevanceOut(Model):
     health_relevant: bool
-
-
-class SafetyIn(Model):
-    message: SourceMessage
-    reference_time: datetime  # "now", to tell historical from current
-
-
-SafetyOut = RedFlagResult
 
 
 class ExtractorIn(Model):
@@ -325,17 +309,10 @@ class UploadRequest(Model):
     pasted_date: date | None = None
 
 
-class EscalationState(Model):
-    escalated: bool
-    message: str | None = None  # text of schemas/escalation_message.md
-    red_flags: list[RedFlagResult] = []
-
-
 class SessionStatus(Model):
     """Response to upload, set selection and post answers."""
     session_id: str
     state: SessionState
-    escalation: EscalationState
 
 
 class ConversationInfo(Model):
@@ -384,7 +361,6 @@ class QuestionBatch(Model):
     state: SessionState
     round: int
     questions: list[PatientQuestion] = Field(max_length=5)
-    escalation: EscalationState
 
 
 class PostAnswersRequest(Model):
@@ -394,13 +370,12 @@ class PostAnswersRequest(Model):
 class ProviderSessionView(Model):
     session_id: str
     state: SessionState
-    summary: Summary | None = None  # None until rendered, e.g. ESCALATED
+    summary: Summary | None = None  # None until rendered
     facts: list[ClinicalFact]
     timeline: list[TimelineRow]
     messages: list[SourceMessage]
     questions: list[FollowUpQuestion]
     answers: list[Answer]
-    escalation: EscalationState
 
 
 # --- Evaluation ---

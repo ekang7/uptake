@@ -11,8 +11,8 @@ export type TerminalAnswer = "prefer_not_to_say" | "dont_know" | "not_applicable
 export type QuestionKind = "form_filling" | "context_enriching";
 export type AnswerType = "scale" | "yes_no" | "choice" | "date" | "free_text";
 export type SessionState =
-  | "INGESTED" | "SCREENED" | "EXTRACTED" | "CHECKED" | "QUESTIONING"
-  | "ANSWERED" | "COMPLETE" | "RENDERED" | "ESCALATED";
+  | "INGESTED" | "SELECTED" | "EXTRACTED" | "CHECKED" | "QUESTIONING"
+  | "ANSWERED" | "COMPLETE" | "RENDERED";
 
 export interface SourceMessage {
   id: string;
@@ -74,11 +74,6 @@ export type AnswerSubmission =
   | { question_id: string; value: AnswerValue; terminal?: null }
   | { question_id: string; terminal: TerminalAnswer; value?: null };
 export type Answer = AnswerSubmission & { field_ids: string[]; message_id: string };
-export interface RedFlagResult {
-  flag_class: "emergency" | "historical" | "none";
-  matched_rule?: string | null;
-  message_id: string;
-}
 export interface CitedSentence { text: string; fact_ids: string[] }
 export interface SummaryField { field_id: string; sentences: CitedSentence[] }
 export interface ChatRef { source: Source; chat_id: string; chat_title: string }
@@ -88,7 +83,6 @@ export interface Summary {
   patient_notes: SummaryField[];
   open_gaps: Gap[];
   contradictions: Contradiction[];
-  red_flags: RedFlagResult[];
   provenance: Provenance;
 }
 export interface TimelineRow {
@@ -109,8 +103,7 @@ export interface UploadRequest {
   pasted_text?: string | null;
   pasted_date?: string | null;
 }
-export interface EscalationState { escalated: boolean; message?: string | null; red_flags: RedFlagResult[] }
-export interface SessionStatus { session_id: string; state: SessionState; escalation: EscalationState }
+export interface SessionStatus { session_id: string; state: SessionState }
 export interface ConversationInfo {
   chat_id: string;
   chat_title: string;
@@ -130,7 +123,6 @@ export interface QuestionBatch {
   state: SessionState;
   round: number;
   questions: PatientQuestion[];
-  escalation: EscalationState;
 }
 export interface PostAnswersRequest { answers: AnswerSubmission[] }
 export interface ProviderSessionView {
@@ -142,5 +134,4 @@ export interface ProviderSessionView {
   messages: SourceMessage[];
   questions: FollowUpQuestion[];
   answers: Answer[];
-  escalation: EscalationState;
 }

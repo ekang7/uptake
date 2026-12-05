@@ -137,7 +137,7 @@ def test_provenance():
 
     out = run_summarizer(SummarizerIn(facts=[]))
     summary = build_summary(
-        out, [message("1", "2026-03-01T00:00:00"), message("2", None)], [], [], []
+        out, [message("1", "2026-03-01T00:00:00"), message("2", None)], [], []
     )
     assert [c.chat_id for c in summary.provenance.chats] == ["c"]
     assert summary.provenance.date_from == summary.provenance.date_to

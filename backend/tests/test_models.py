@@ -4,7 +4,6 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
-import yaml
 from pydantic import ValidationError
 
 from app import models as m
@@ -43,7 +42,6 @@ def fact(**kw):
 
 
 def test_roundtrips():
-    flag = m.RedFlagResult(flag_class="none", message_id="m")
     gap = m.Gap(field_id="subjective.presenting_concern.rash_history", reason="vague")
     question = m.FollowUpQuestion(
         id="q1", kind="context_enriching", text="Is it worse at night?", answer_type="yes_no",
@@ -59,7 +57,7 @@ def test_roundtrips():
     answers.append(m.Answer(question_id="q1", terminal="dont_know", field_ids=[], message_id="m"))
     summary = m.Summary(
         subjective=[m.SummaryField(field_id="x", sentences=[m.CitedSentence(text="t", fact_ids=["f1"])])],
-        patient_notes=[], open_gaps=[gap], contradictions=[], red_flags=[flag],
+        patient_notes=[], open_gaps=[gap], contradictions=[],
         provenance=m.Provenance(chats=[m.ChatRef(source="claude", chat_id="c", chat_title="t")]),
     )
     view = m.ProviderSessionView(
@@ -70,7 +68,6 @@ def test_roundtrips():
         messages=[m.SourceMessage(id="m", source="paste", chat_id="c", chat_title="t",
                                   role="user", timestamp=None, text="itchy rash")],
         questions=[question], answers=answers,
-        escalation=m.EscalationState(escalated=False),
     )
     for obj in (view, *answers):
         roundtrip(obj)
@@ -130,13 +127,3 @@ def test_golden_chatgpt_has_one_abandoned_branch():
         node = conv["mapping"][node]["parent"]
     assert branch == ["cg-a2", "cg-u1", "cg-root"]
     assert set(conv["mapping"]) - set(branch) == {"cg-u1-old", "cg-a1-old"}
-
-
-def test_red_flag_rules():
-    rules = yaml.safe_load((ROOT / "schemas" / "red_flags.yaml").read_text())["rules"]
-    cases = (ROOT / "evals" / "red_flags" / "cases.jsonl").read_text().splitlines()
-    topics = {c["topic"] for c in map(json.loads, cases) if c["class"] == "emergency"}
-    assert {r["id"] for r in rules} >= topics
-    for rule in rules:
-        for pattern in rule["patterns"]:
-            re.compile(pattern, re.IGNORECASE)

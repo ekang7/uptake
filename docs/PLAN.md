@@ -23,6 +23,9 @@ A milestone starts once every milestone in its `Depends on:` line meets its acce
 **Accept:** parsers produce correct message counts and timestamps on all fixtures (unit tests); the classifier excludes every non-health conversation in the fixtures.
 
 ## M2 — Safety screen + extraction (with evidence)
+
+> Safety screen: Removed 2026-12-05 (user decision): there is no red-flag screening or escalation. See DECISIONS.md.
+
 **Depends on:** M1
 - [x] Red-flag adversarial set in `evals/red_flags/`:
   - emergency cases (must escalate)

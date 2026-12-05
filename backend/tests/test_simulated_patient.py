@@ -120,18 +120,18 @@ def test_loop_score_counts_opt_outs_separately():
     answers = [Answer(question_id="a", value="x", field_ids=["f1"], message_id="m"),
                Answer(question_id="b", terminal="dont_know", field_ids=["f2"], message_id="m")]
     gaps = [Gap(field_id="f2", reason="missing"), Gap(field_id="f3", reason="missing")]
-    got = score([], answers, gaps, {"f1", "f2", "f3", "f4"}, asked=2, escalated=False)
+    got = score([], answers, gaps, {"f1", "f2", "f3", "f4"}, asked=2)
     assert (got["completeness"], got["completeness_closed"]) == (0.25, 0.5)
     assert (got["answered"], got["dont_know"], got["questions_to_completion"]) == (1, 1, None)
     vague = [Gap(field_id="f1", reason="vague")]
-    assert score([], answers[:1], vague, {"f1"}, 1, False)["completeness"] == 0
-    assert score([], answers, gaps[:1], {"f1", "f2"}, 2, False)["questions_to_completion"] == 2
+    assert score([], answers[:1], vague, {"f1"}, 1)["completeness"] == 0
+    assert score([], answers, gaps[:1], {"f1", "f2"}, 2)["questions_to_completion"] == 2
     # An opt-out on a vague field (its gap is cleared) closes it without substantive credit.
     fact = SimpleNamespace(superseded_by=None, field_ids=["f2"])
-    got = score([fact], answers[1:], [], {"f2"}, 1, False)
+    got = score([fact], answers[1:], [], {"f2"}, 1)
     assert (got["completeness"], got["completeness_closed"], got["completed"]) == (0, 1, 1)
     # No gaps listed but nothing covered is not completion.
-    assert score([], [], [], {"f1"}, 0, False)["completed"] == 0
+    assert score([], [], [], {"f1"}, 0)["completed"] == 0
 
 
 def test_prompt_input_has_no_provider_fields(monkeypatch):

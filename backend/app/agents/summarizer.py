@@ -2,7 +2,7 @@
 from app.intake_form import load_intake_form
 from app.llm import complete
 from app.models import (
-    ChatRef, CitedSentence, ClinicalFact, Contradiction, Gap, Model, Provenance, RedFlagResult,
+    ChatRef, CitedSentence, ClinicalFact, Contradiction, Gap, Model, Provenance,
     SourceMessage, SummarizerIn, SummarizerOut, Summary, SummaryField,
 )
 
@@ -105,7 +105,6 @@ def build_summary(
     messages: list[SourceMessage],
     open_gaps: list[Gap],
     contradictions: list[Contradiction],
-    red_flags: list[RedFlagResult],
 ) -> Summary:
     """`messages` are the processed ones; they give the data provenance."""
     chats = {
@@ -117,7 +116,6 @@ def build_summary(
         **dict(out),
         open_gaps=open_gaps,
         contradictions=contradictions,
-        red_flags=[r for r in red_flags if r.flag_class != "none"],
         provenance=Provenance(
             chats=list(chats.values()),
             date_from=min(times, default=None),

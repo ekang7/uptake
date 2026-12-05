@@ -1,7 +1,7 @@
 """The deterministic intake state machine (SPEC §2): owns the loop, the budgets and termination.
 
-INGESTED → SCREENED → EXTRACTED → CHECKED → (QUESTIONING ⇄ ANSWERED)* → COMPLETE → RENDERED,
-or ESCALATED. The state is saved after every step, so a repeated request resumes a failed one.
+INGESTED → SELECTED → EXTRACTED → CHECKED → (QUESTIONING ⇄ ANSWERED)* → COMPLETE → RENDERED.
+The state is saved after every step, so a repeated request resumes a failed one.
 """
 
 import re
@@ -10,12 +10,11 @@ import uuid
 from collections import defaultdict
 from pydantic import BaseModel
 
-from app import llm
 from app.db import Repo
 from app.ingest import pipeline, portal
 from app.models import (
     Answer, AnswerSubmission, ClinicalFact, CompletenessIn, Contradiction, ConversationInfo,
-    EscalationState, FollowUpQuestion, Gap, QuestionBatch, QuestionGenIn, RedFlagResult,
+    FollowUpQuestion, Gap, QuestionBatch, QuestionGenIn,
     SessionState as State, SessionStatus, SourceMessage, SummarizerIn, Summary, TimelineRow,
     PatientQuestion, UploadRequest,
 )
@@ -23,7 +22,7 @@ from app.models import (
 MAX_BATCH, MAX_ROUNDS, MAX_QUESTIONS = 5, 4, 20
 CHIEF_COMPLAINT = "chief_complaint.primary_dermatology_concern"
 # Failed mid-pipeline: the same request again picks up from here.
-RESUMABLE = (State.SCREENED, State.ANSWERED, State.EXTRACTED, State.CHECKED, State.COMPLETE)
+RESUMABLE = (State.SELECTED, State.ANSWERED, State.EXTRACTED, State.CHECKED, State.COMPLETE)
 
 
 class NotFound(Exception):
@@ -39,7 +38,6 @@ class Session(BaseModel):
     session_id: str
     state: State = State.INGESTED
     chats: list[ConversationInfo]
-    red_flags: list[RedFlagResult] = []
     contradictions: list[Contradiction] = []
     gaps: list[Gap] = []
     round: int = 0
@@ -131,17 +129,8 @@ def timeline(repo: Repo, sid: str) -> list[TimelineRow]:
 
 # --- Views ---
 
-def escalation(s: Session) -> EscalationState:
-    escalated = s.state == State.ESCALATED
-    message = None
-    if escalated:
-        text = (llm.ROOT / "schemas" / "escalation_message.md").read_text(encoding="utf-8")
-        message = re.sub(r"<!--.*?-->", "", text, flags=re.DOTALL).strip()
-    return EscalationState(escalated=escalated, message=message, red_flags=s.red_flags)
-
-
 def status(s: Session) -> SessionStatus:
-    return SessionStatus(session_id=s.id, state=s.state, escalation=escalation(s))
+    return SessionStatus(session_id=s.id, state=s.state)
 
 
 def batch(repo: Repo, sid: str) -> QuestionBatch:
@@ -149,7 +138,7 @@ def batch(repo: Repo, sid: str) -> QuestionBatch:
     s = load(repo, sid)
     asked = {q.id: q for q in questions(repo, sid)}
     return QuestionBatch(
-        session_id=sid, state=s.state, round=s.round, escalation=escalation(s),
+        session_id=sid, state=s.state, round=s.round,
         questions=[
             PatientQuestion(**asked[i].model_dump(include=set(PatientQuestion.model_fields)))
             for i in s.batch
@@ -179,12 +168,10 @@ def select(repo: Repo, sid: str, chat_ids: list[str]) -> SessionStatus:
                 raise pipeline.InvalidInput(f"unknown chat ids: {sorted(unknown)}")
             for c in s.chats:
                 c.selected = c.chat_id in chosen
-            # Red-flag screening disabled (user decision, 2026-12-05): no flags, no escalation.
-            # s.red_flags = pipeline.screen(messages(repo, s))
-            _screened(repo, s, State.SCREENED)
-        elif s.state != State.ESCALATED:
-            if s.state not in RESUMABLE or chosen != {c.chat_id for c in s.chats if c.selected}:
-                raise Conflict("conversations are already selected")
+            s.state = State.SELECTED
+            _save(repo, s)
+        elif s.state not in RESUMABLE or chosen != {c.chat_id for c in s.chats if c.selected}:
+            raise Conflict("conversations are already selected")
         _advance(repo, s)
         return status(s)
 
@@ -194,20 +181,12 @@ def answer(repo: Repo, sid: str, submitted: list[AnswerSubmission]) -> SessionSt
         s = load(repo, sid)
         if s.state == State.QUESTIONING:
             _record(repo, s, submitted)
-        elif s.state not in (*RESUMABLE, State.ESCALATED) or not s.round:
+        elif s.state not in RESUMABLE or not s.round:
             raise Conflict("no open questions")
         elif {a.question_id for a in submitted} - {a.question_id for a in answers(repo, sid)}:
             raise Conflict("no open questions")
         _advance(repo, s)
         return status(s)
-
-
-def _screened(repo: Repo, s: Session, otherwise: State) -> None:
-    emergency = any(f.flag_class == "emergency" for f in s.red_flags)
-    s.state = State.ESCALATED if emergency else otherwise
-    if emergency:
-        s.batch = []
-    _save(repo, s)
 
 
 def _record(repo: Repo, s: Session, submitted: list[AnswerSubmission]) -> None:
@@ -220,26 +199,23 @@ def _record(repo: Repo, s: Session, submitted: list[AnswerSubmission]) -> None:
         new = [(a, portal.answer_message(s.id, asked[a.question_id], a)) for a in submitted]
     except ValueError as e:
         raise pipeline.InvalidInput(str(e)) from e
-    # Red-flag screening disabled (user decision, 2026-12-05): no flags, no escalation.
-    # flags = pipeline.screen([m for _, m in new])
-    flags = []
     for a, m in new:
         _add(repo, "source_messages", s.id, m.id, m)
         record = Answer(
             **a.model_dump(), field_ids=asked[a.question_id].target_field_ids, message_id=m.id
         )
         _add(repo, "answers", s.id, a.question_id, record)
-    s.red_flags += flags
     s.batch = []
     # An opt-out states nothing, so there is nothing to extract from it.
     s.unextracted = [m.id for a, m in new if not a.terminal]
-    _screened(repo, s, State.ANSWERED)
+    s.state = State.ANSWERED
+    _save(repo, s)
 
 
 def _advance(repo: Repo, s: Session) -> None:
     """Run until the patient has questions to answer or the intake has ended."""
     steps = {
-        State.SCREENED: _extract,
+        State.SELECTED: _extract,
         State.ANSWERED: _extract,
         State.EXTRACTED: _check,
         State.CHECKED: _ask,
@@ -321,7 +297,7 @@ def _render(repo: Repo, s: Session) -> None:
     summarizer = pipeline.module("agents.summarizer")
     out = summarizer.run_summarizer(SummarizerIn(facts=facts(repo, s.id)))
     result = summarizer.build_summary(
-        out, messages(repo, s), s.gaps, s.contradictions, s.red_flags
+        out, messages(repo, s), s.gaps, s.contradictions
     )
     _add(repo, "outputs", s.id, "summary", result, version=len(_load(repo, "outputs", s.id, Summary)))
     s.state = State.RENDERED

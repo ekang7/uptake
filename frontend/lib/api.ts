@@ -28,23 +28,13 @@ const post = <T>(path: string, body: unknown) =>
   http<T>(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
 const at = (id: string) => `/sessions/${encodeURIComponent(id)}`;
 
-// Mock state. In mock mode any upload text or answer containing "chest pain" escalates.
+// Mock state.
 let round = 0;
-let escalated = false;
-const status = (state: SessionStatus["state"]): SessionStatus => ({
-  session_id: "demo",
-  state: escalated ? "ESCALATED" : state,
-  escalation: escalated ? mock.emergency : mock.calm,
-});
-const screen = (text: string) => {
-  escalated ||= /chest pain/i.test(text);
-};
+const status = (state: SessionStatus["state"]): SessionStatus => ({ session_id: "demo", state });
 
 export async function upload(req: UploadRequest, file?: File): Promise<SessionStatus> {
   if (MOCK) {
     round = 0;
-    escalated = false;
-    screen(req.pasted_text ?? "");
     return status("INGESTED");
   }
   const form = new FormData();
@@ -65,7 +55,7 @@ export async function setSelection(id: string, req: SetSelectionRequest): Promis
 
 export async function getQuestions(id: string): Promise<QuestionBatch> {
   if (MOCK) {
-    const questions = escalated ? [] : (mock.rounds[round] ?? []);
+    const questions = mock.rounds[round] ?? [];
     return {
       ...status(questions.length ? "QUESTIONING" : "RENDERED"),
       round: round + 1,
@@ -80,7 +70,6 @@ export async function getQuestions(id: string): Promise<QuestionBatch> {
 
 export async function postAnswers(id: string, req: PostAnswersRequest): Promise<SessionStatus> {
   if (MOCK) {
-    screen(req.answers.map((a) => String(a.value ?? "")).join(" "));
     round += 1;
     return status(round < mock.rounds.length ? "QUESTIONING" : "RENDERED");
   }
@@ -93,7 +82,7 @@ export async function getSummary(id: string): Promise<SummaryResponse> {
 }
 
 export async function getProviderView(id: string): Promise<ProviderSessionView> {
-  if (MOCK) return id === "escalated" ? mock.escalatedView : { ...mock.providerView, session_id: id };
+  if (MOCK) return { ...mock.providerView, session_id: id };
   return http(`${at(id)}/provider`);
 }
 

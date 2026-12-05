@@ -151,14 +151,13 @@ def provider(
 ) -> ProviderSessionView:
     s = orchestrator.load(repo, sid)
     audit(repo, user, "read_provider_view", sid)
-    # Before selection is screened nothing is shown: which chats the patient shares is not settled.
+    # Before selection nothing is shown: which chats the patient shares is not settled.
     shared = s.state != "INGESTED"
     return ProviderSessionView(
         session_id=sid, state=s.state, summary=orchestrator.summary(repo, sid),
         facts=orchestrator.facts(repo, sid), timeline=orchestrator.timeline(repo, sid),
         messages=orchestrator.messages(repo, s) if shared else [],
         questions=orchestrator.questions(repo, sid), answers=orchestrator.answers(repo, sid),
-        escalation=orchestrator.escalation(s),
     )
 
 

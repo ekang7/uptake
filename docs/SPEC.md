@@ -26,7 +26,7 @@ More and more, people use consumer LLMs (ChatGPT, Claude, etc.) to talk about th
 ```
 The orchestrator is a **deterministic state machine** (plain Python), not an LLM. It owns the loop, the budgets, and termination. LLM agents are called as typed functions.
 
-States: `INGESTED → SCREENED → EXTRACTED → CHECKED → (QUESTIONING ⇄ ANSWERED)* → COMPLETE → RENDERED`, plus `ESCALATED` (red flag on a current emergency), which ends the intake.
+States: `INGESTED → SELECTED → EXTRACTED → CHECKED → (QUESTIONING ⇄ ANSWERED)* → COMPLETE → RENDERED`.
 
 ## 3. Components
 
@@ -48,6 +48,9 @@ Pre-filter (health relevance):
 - The patient reviews the result and deselects conversations before processing.
 
 ### [B] Red-flag safety screen
+
+> **Removed 2026-12-05 (user decision): there is no red-flag screening or escalation. See DECISIONS.md.** The text below is kept as history.
+
 Order and scope:
 - Runs after the health-relevance pre-filter and the patient's conversation selection, and before every agent.
 - Screens every message in the selected conversations at ingestion, and every new patient message.

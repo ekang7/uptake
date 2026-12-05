@@ -14,7 +14,7 @@ def test_exports():
             # Transcript text must not be read as reportlab markup.
             sentences=[CitedSentence(text="<b>itch & <rash", fact_ids=[facts[0].id])],
         )],
-        patient_notes=[], open_gaps=[], contradictions=[], red_flags=[],
+        patient_notes=[], open_gaps=[], contradictions=[],
         provenance=Provenance(chats=[]),
     )
     rows = build_timeline(facts)
