@@ -1,4 +1,5 @@
-"""Provider pre-visit summary (SPEC §3[G]). Every line is built in code; for the HPI the LLM only selects, groups and orders facts."""
+"""Provider pre-visit summary (SPEC §3[G]). Every line is built in code from fact names and attributes, never
+quotes (quotes stay on the facts, for the provider view); for the HPI the LLM only selects, groups and orders facts."""
 from app.intake_form import load_intake_form
 from app.llm import complete
 from app.models import (
@@ -24,20 +25,34 @@ class HPIOut(Model):
     sentences: list[HPIPick]
 
 
-def _cite(fact: ClinicalFact, label: str = "") -> CitedSentence:
-    """The patient's own words, verbatim."""
-    quotes = " / ".join(f'"{q}"' for q in dict.fromkeys(e.quote for e in fact.evidence))
-    return CitedSentence(text=label + quotes, fact_ids=[fact.id])
+def _phrase(fact: ClinicalFact) -> str:
+    """The fact's name and attributes, so a line cannot say more than the fact."""
+    a = fact.attributes
+    details = [d for d in (
+        a.onset and f"onset {a.onset}", a.location, a.character, a.duration, a.timing,
+        a.aggravating and f"worse with {a.aggravating}", a.relieving and f"relief: {a.relieving}",
+        a.severity_0_10 is not None and f"severity {a.severity_0_10}/10", a.value,
+    ) if d]
+    return fact.name + (f" ({', '.join(details)})" if details else "")
+
+
+def _cap(text: str) -> str:
+    return text[:1].upper() + text[1:]
+
+
+def _cite(fact: ClinicalFact, label: str | None = None) -> CitedSentence:
+    """`label` replaces the default "No " prefix of a negated fact."""
+    label = ("no " if fact.negated else "") if label is None else label
+    return CitedSentence(text=_cap(label + _phrase(fact)), fact_ids=[fact.id])
 
 
 def _hpi(facts: list[ClinicalFact]) -> CitedSentence:
-    """Quotes only, so a sentence cannot say more than the facts it cites."""
-    parts = []
-    for f in facts:
-        who = "Patient, citing a clinician" if f.asserted_by == "clinician_reported" else "Patient"
-        quotes = " / ".join(f'"{q}"' for q in dict.fromkeys(e.quote for e in f.evidence))
-        parts.append(f"{who}: {quotes}")
-    return CitedSentence(text="; ".join(parts), fact_ids=[f.id for f in facts])
+    parts = [
+        ("per clinician, " if f.asserted_by == "clinician_reported" else "")
+        + ("no " if f.negated else "") + _phrase(f)
+        for f in facts
+    ]
+    return CitedSentence(text=_cap("; ".join(dict.fromkeys(parts))), fact_ids=[f.id for f in facts])
 
 
 def _note(fact: ClinicalFact) -> tuple[str, CitedSentence] | None:
@@ -46,14 +61,13 @@ def _note(fact: ClinicalFact) -> tuple[str, CitedSentence] | None:
     if fact.asserted_by == "ai_suggestion":
         if fact.category != "condition":
             return None
-        return AI_SUGGESTED, _cite(fact, f"AI-suggested, not diagnosed{who}: {no}{fact.name}: ")
+        return AI_SUGGESTED, _cite(fact, f"AI-suggested, not diagnosed{who}: {no}")
     if fact.category == "condition" and fact.subject == "hypothetical":
-        return AI_SUGGESTED, _cite(fact, f"Researched by patient, not diagnosed: {fact.name}: ")
+        return AI_SUGGESTED, _cite(fact, "Researched by patient, not diagnosed: ")
     if fact.category in NOTE_ONLY:
         return QUESTIONS, _cite(fact, f"{fact.category.replace('_', ' ').capitalize()}{who}: ")
     if fact.category in ("self_reported_measurement", "reported_result") and fact.subject == "self":
-        value = f" {fact.attributes.value}" if fact.attributes.value else ""
-        return MEASUREMENTS, _cite(fact, f"Patient-reported: {no}{fact.name}{value}: ")
+        return MEASUREMENTS, _cite(fact, f"Patient-reported: {no}")
     return None
 
 
@@ -74,7 +88,7 @@ def run_summarizer(input: SummarizerIn) -> SummarizerOut:
         ]
 
     relatives = [
-        _cite(f, f"{f.subject.removeprefix('family:').capitalize()}, {'no ' if f.negated else ''}{f.name}: ")
+        _cite(f, f"{f.subject.removeprefix('family:').capitalize()}: {'no ' if f.negated else ''}")
         for f in current
         if f.subject.startswith("family:") and f.asserted_by != "ai_suggestion"
         and f.category not in NOTE_ONLY and FAMILY_HISTORY in f.field_ids
@@ -87,13 +101,15 @@ def run_summarizer(input: SummarizerIn) -> SummarizerOut:
         elif field_id.startswith(S_SECTIONS):
             ros = field_id.startswith("review_of_systems.")
             sentences = [
-                _cite(f, f"{'Negative' if f.negated else 'Positive'}: {f.name}: " if ros else "")
+                _cite(f, f"{'Negative' if f.negated else 'Positive'}: " if ros else None)
                 for f in own if field_id in f.field_ids
             ]
             if field_id == FAMILY_HISTORY:
                 sentences += relatives
         else:
             sentences = [s for target, s in notes if target == field_id]
+        # Facts that repeat each other read the same once quotes are gone.
+        sentences = list({s.text: s for s in sentences}.values())
         if sentences:
             bucket = subjective if field_id.startswith(S_SECTIONS) else patient_notes
             bucket.append(SummaryField(field_id=field_id, sentences=sentences))
