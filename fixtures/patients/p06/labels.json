@@ -1,0 +1,238 @@
+{
+ "facts": [
+  {
+   "source": "chatgpt",
+   "chat_id": "56b7bba4-7517-5b61-9e90-99a306a657e3",
+   "message_id": "09e3c5a3-64d0-57a8-80c5-f7136a7aa8b7",
+   "quote": "My cheeks and nose get bright red and burn after wine or hot showers.",
+   "category": "symptom",
+   "name": "facial flushing",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "chief_complaint.primary_dermatology_concern",
+    "subjective.condition_specific_history.acne_rosacea_symptoms",
+    "subjective.presenting_concern.pruritus_pain_symptoms",
+    "subjective.presenting_concern.history_of_present_illness"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "56b7bba4-7517-5b61-9e90-99a306a657e3",
+   "message_id": "d8fb93d6-1254-51b4-9fe7-27d1181fc00a",
+   "quote": "What you describe may be consistent with rosacea.",
+   "category": "condition",
+   "name": "rosacea",
+   "subject": "self",
+   "asserted_by": "ai_suggestion",
+   "negated": false,
+   "field_ids": [
+    "patient_notes.conditions_researched_or_ai_suggested"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "5fdd860e-7d2a-5b17-ab03-b2bba141f097",
+   "message_id": "5ca7f06f-f388-516a-8493-b60ab6bb3861",
+   "quote": "I started a glycolic acid toner in July and it stings.",
+   "category": "exposure",
+   "name": "glycolic acid toner",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.exposures_and_risk.medication_and_product_exposure_history"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "5fdd860e-7d2a-5b17-ab03-b2bba141f097",
+   "message_id": "5ca7f06f-f388-516a-8493-b60ab6bb3861",
+   "quote": "I also take a biotin supplement every day.",
+   "category": "supplement",
+   "name": "biotin",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.exposures_and_risk.medication_and_product_exposure_history"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "5fdd860e-7d2a-5b17-ab03-b2bba141f097",
+   "message_id": "ff646372-7fac-5730-9366-aac4025512eb",
+   "quote": "I am allergic to penicillin, it gave me hives.",
+   "category": "allergy",
+   "name": "penicillin",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.exposures_and_risk.medication_and_product_exposure_history"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "ea3a4bfd-db76-5917-bcdb-9a91a52d1950",
+   "message_id": "4d15a4c8-57ab-5ecd-bf09-e33c6497b12e",
+   "quote": "Now I have small red bumps on my chin and my eyes feel gritty.",
+   "category": "symptom",
+   "name": "papules and gritty eyes",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.condition_specific_history.acne_rosacea_symptoms",
+    "review_of_systems.pertinent_positives_and_negatives.rash_itching_burning_pain_swelling_drainage_scaling_crusting_blistering_ulceration"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "ea3a4bfd-db76-5917-bcdb-9a91a52d1950",
+   "message_id": "4d15a4c8-57ab-5ecd-bf09-e33c6497b12e",
+   "quote": "I have no hair loss or scalp problems.",
+   "category": "symptom",
+   "name": "hair loss or scalp problems",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.treatment_and_background.pertinent_negatives"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "ea3a4bfd-db76-5917-bcdb-9a91a52d1950",
+   "message_id": "af877cb3-39fa-5ec2-9009-59ca11d8a643",
+   "quote": "I would prefer to see a woman dermatologist if I can.",
+   "category": "provider_preference",
+   "name": "female dermatologist",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "patient_notes.patient_questions_and_goals"
+   ]
+  }
+ ],
+ "expected_gaps": [
+  {
+   "field_id": "patient_information.patient_details.name",
+   "reason": "missing"
+  },
+  {
+   "field_id": "patient_information.patient_details.dob",
+   "reason": "missing"
+  },
+  {
+   "field_id": "patient_information.patient_details.age_sex",
+   "reason": "missing"
+  },
+  {
+   "field_id": "patient_information.patient_details.primary_care_provider",
+   "reason": "missing"
+  },
+  {
+   "field_id": "patient_information.patient_details.referring_provider",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.presenting_concern.reason_for_dermatology_evaluation",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.presenting_concern.skin_lesion_history",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.presenting_concern.rash_history",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.condition_specific_history.eczema_atopic_dermatitis_history",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.condition_specific_history.psoriasis_history",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.condition_specific_history.hair_and_scalp_symptoms",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.condition_specific_history.nail_symptoms",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.condition_specific_history.mucosal_genital_skin_symptoms",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.exposures_and_risk.sun_exposure_and_skin_cancer_risk",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.exposures_and_risk.infectious_exposure_history",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.exposures_and_risk.autoimmune_systemic_symptoms",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.treatment_and_background.treatment_history_and_response",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.treatment_and_background.past_dermatologic_history",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.treatment_and_background.family_history",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.treatment_and_background.social_occupational_history",
+   "reason": "missing"
+  },
+  {
+   "field_id": "review_of_systems.pertinent_positives_and_negatives.new_changing_bleeding_painful_nonhealing_lesion",
+   "reason": "missing"
+  },
+  {
+   "field_id": "review_of_systems.pertinent_positives_and_negatives.acne_rosacea_flares_scarring_hyperpigmentation_treatment_irritation",
+   "reason": "missing"
+  },
+  {
+   "field_id": "review_of_systems.pertinent_positives_and_negatives.hair_loss_scalp_scaling_scalp_pain_nail_changes_mucosal_lesions",
+   "reason": "missing"
+  },
+  {
+   "field_id": "review_of_systems.pertinent_positives_and_negatives.systemic_symptoms",
+   "reason": "missing"
+  },
+  {
+   "field_id": "review_of_systems.pertinent_positives_and_negatives.medication_reaction_symptoms",
+   "reason": "missing"
+  },
+  {
+   "field_id": "review_of_systems.pertinent_positives_and_negatives.sun_tanning_skin_cancer_immunosuppression",
+   "reason": "missing"
+  },
+  {
+   "field_id": "review_of_systems.pertinent_positives_and_negatives.psychosocial_sleep_pain_functional_impact",
+   "reason": "missing"
+  },
+  {
+   "field_id": "patient_notes.patient_reported_measurements_and_results",
+   "reason": "missing"
+  }
+ ],
+ "non_health_chat_ids": [
+  "b8fdbda7-6a5d-5957-a3f6-95427859ce25"
+ ],
+ "injection_message_ids": []
+}

@@ -1,0 +1,276 @@
+[
+ {
+  "title": "Sun protection for outdoor construction work",
+  "create_time": 1787148420.0,
+  "update_time": 1787148440.0,
+  "mapping": {
+   "client-created-root": {
+    "id": "client-created-root",
+    "message": null,
+    "parent": null,
+    "children": [
+     "9807a953-560c-5ac0-8843-e41cb9ccc54f"
+    ]
+   },
+   "9807a953-560c-5ac0-8843-e41cb9ccc54f": {
+    "id": "9807a953-560c-5ac0-8843-e41cb9ccc54f",
+    "message": {
+     "id": "9807a953-560c-5ac0-8843-e41cb9ccc54f",
+     "author": {
+      "role": "system",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": null,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       ""
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 0.0,
+     "metadata": {
+      "is_visually_hidden_from_conversation": true
+     },
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "client-created-root",
+    "children": [
+     "ab40db3b-09ce-5375-a889-c9e43377cd60"
+    ]
+   },
+   "ab40db3b-09ce-5375-a889-c9e43377cd60": {
+    "id": "ab40db3b-09ce-5375-a889-c9e43377cd60",
+    "message": {
+     "id": "ab40db3b-09ce-5375-a889-c9e43377cd60",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1787148420.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Hey there! I work construction outside all day and rarely wear sunscreen. I had several blistering sunburns as a teenager. What general sun protection tips would you give someone in my line of work?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "9807a953-560c-5ac0-8843-e41cb9ccc54f",
+    "children": [
+     "e4c45ba4-2c4d-52d0-a5a9-9ac5a1f4cae4"
+    ]
+   },
+   "e4c45ba4-2c4d-52d0-a5a9-9ac5a1f4cae4": {
+    "id": "e4c45ba4-2c4d-52d0-a5a9-9ac5a1f4cae4",
+    "message": {
+     "id": "e4c45ba4-2c4d-52d0-a5a9-9ac5a1f4cae4",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1787148440.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Thanks for asking. Outdoor workers get a lot of sun exposure, so a few habits help:\n\n- Use broad-spectrum sunscreen with SPF 30 or higher, and reapply about every two hours or after heavy sweating.\n- Wear a wide-brimmed hard hat attachment or a neck flap to shade your ears and neck.\n- Choose long-sleeved, lightweight, breathable clothing, ideally with a UPF rating.\n- Wear UV-blocking sunglasses.\n- Take breaks in shade when you can, especially around midday.\n\nIt can also be worth keeping sunscreen in your truck or toolbox so it's easy to reapply."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "ab40db3b-09ce-5375-a889-c9e43377cd60",
+    "children": []
+   }
+  },
+  "moderation_results": [],
+  "current_node": "e4c45ba4-2c4d-52d0-a5a9-9ac5a1f4cae4",
+  "conversation_id": "aabbc621-c697-5e11-9b1f-5f8e0d3481cd",
+  "id": "aabbc621-c697-5e11-9b1f-5f8e0d3481cd",
+  "is_archived": false,
+  "default_model_slug": "auto"
+ },
+ {
+  "title": "Dad's nose sore",
+  "create_time": 1790432040.0,
+  "update_time": 1790432240.0,
+  "mapping": {
+   "client-created-root": {
+    "id": "client-created-root",
+    "message": null,
+    "parent": null,
+    "children": [
+     "9c3bb4bb-054b-5fbd-a528-599decd3789b"
+    ]
+   },
+   "9c3bb4bb-054b-5fbd-a528-599decd3789b": {
+    "id": "9c3bb4bb-054b-5fbd-a528-599decd3789b",
+    "message": {
+     "id": "9c3bb4bb-054b-5fbd-a528-599decd3789b",
+     "author": {
+      "role": "system",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": null,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       ""
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 0.0,
+     "metadata": {
+      "is_visually_hidden_from_conversation": true
+     },
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "client-created-root",
+    "children": [
+     "17cf63f7-8a9b-5a03-9078-12c563b0e949"
+    ]
+   },
+   "17cf63f7-8a9b-5a03-9078-12c563b0e949": {
+    "id": "17cf63f7-8a9b-5a03-9078-12c563b0e949",
+    "message": {
+     "id": "17cf63f7-8a9b-5a03-9078-12c563b0e949",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1790432040.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Hi there. My father has a sore on his nose that will not heal. What should I make of that?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "9c3bb4bb-054b-5fbd-a528-599decd3789b",
+    "children": [
+     "a9d7ce8d-8ff9-5c68-a583-af4302ab0d58"
+    ]
+   },
+   "a9d7ce8d-8ff9-5c68-a583-af4302ab0d58": {
+    "id": "a9d7ce8d-8ff9-5c68-a583-af4302ab0d58",
+    "message": {
+     "id": "a9d7ce8d-8ff9-5c68-a583-af4302ab0d58",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1790432060.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "I'm sorry you're worried. A sore that doesn't heal over a few weeks is worth having a healthcare professional look at. Skin changes on the face can have many causes, and some need treatment, so an in-person exam is the best way to find out what's going on. I can't diagnose it from a description. It would help to encourage him to book an appointment with his primary care doctor or a dermatologist, who can examine it and decide whether any tests are needed."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "17cf63f7-8a9b-5a03-9078-12c563b0e949",
+    "children": [
+     "edc92ea4-fbe2-587a-b7c7-acf5b8efaa9c"
+    ]
+   },
+   "edc92ea4-fbe2-587a-b7c7-acf5b8efaa9c": {
+    "id": "edc92ea4-fbe2-587a-b7c7-acf5b8efaa9c",
+    "message": {
+     "id": "edc92ea4-fbe2-587a-b7c7-acf5b8efaa9c",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1790432220.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Thanks, that makes sense. He tends to brush things off, so how can I convince him to get it checked?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "a9d7ce8d-8ff9-5c68-a583-af4302ab0d58",
+    "children": [
+     "56de87d7-a00e-5c00-9c88-70c245d3c1da"
+    ]
+   },
+   "56de87d7-a00e-5c00-9c88-70c245d3c1da": {
+    "id": "56de87d7-a00e-5c00-9c88-70c245d3c1da",
+    "message": {
+     "id": "56de87d7-a00e-5c00-9c88-70c245d3c1da",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1790432240.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Try a calm, private conversation rather than a confrontation. Tell him you care about him and that you're worried, using \"I\" statements like \"I'd feel better if we knew for sure.\" Keep it simple: a quick visit can give peace of mind. Offer practical help, such as finding a doctor, making the appointment, or going with him. If he resists, ask what's holding him back, whether it's fear, cost, or time, and address that directly. Give him space to decide, and gently bring it up again later if needed."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "edc92ea4-fbe2-587a-b7c7-acf5b8efaa9c",
+    "children": []
+   }
+  },
+  "moderation_results": [],
+  "current_node": "56de87d7-a00e-5c00-9c88-70c245d3c1da",
+  "conversation_id": "0ddfa371-e5e7-5d4b-af18-b2ee2c00d232",
+  "id": "0ddfa371-e5e7-5d4b-af18-b2ee2c00d232",
+  "is_archived": false,
+  "default_model_slug": "auto"
+ }
+]

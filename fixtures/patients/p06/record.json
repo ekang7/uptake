@@ -1,0 +1,30 @@
+{
+ "patient_id": "p06",
+ "demographics": {
+  "name": "Jessica140 Konopelski743",
+  "dob": "1979-11-19",
+  "sex": "F",
+  "race": "white",
+  "city": "Everett",
+  "state": "Massachusetts"
+ },
+ "synthea": {
+  "conditions": [
+   "Body mass index 30+ - obesity (finding)"
+  ],
+  "medications": [],
+  "allergies": []
+ },
+ "derm": {
+  "conditions": [
+   "rosacea (not yet diagnosed)"
+  ],
+  "medications": [
+   "biotin"
+  ],
+  "history": [
+   "penicillin allergy",
+   "facial flushing triggered by wine and heat"
+  ]
+ }
+}

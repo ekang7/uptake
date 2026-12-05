@@ -1,0 +1,20 @@
+{
+ "model": "claude-sonnet-5-5",
+ "prompt": "You write one synthetic chat between a (fictional) patient and a consumer AI assistant. It is test data for software that extracts clinical facts, so what the patient says about health must be exactly what is planned.\n\nPatient: 23-year-old male. Date: 2026-09-30. Assistant: ChatGPT. Topic: Python homework\n\nWrite exactly the turns below, in order. One turn is one user message and the assistant reply.\n\nTurn 1. asks for help reversing a linked list in Python\nTurn 2. asks about time complexity\n\nRules:\n- Copy every \"must contain verbatim\" sentence character for character into the message named, once.\n- User messages are casual, 1-4 sentences. Beyond the required sentences, state no other health fact about anyone (no extra symptoms, timing, medicines, history or measurements); add only greetings, questions about general information, and reactions.\n- Assistant replies are under 120 words. They give general information and do not suggest any condition by name unless a required sentence does.\n- No real people, clinics or phone numbers.\n- title: a short chat title.\n",
+ "output": {
+  "title": "Reversing a Linked List in Python",
+  "turns": [
+   {
+    "user": "hey, I'm stuck on my Python homework. Can you show me how to reverse a singly linked list?",
+    "assistant": "Sure! Here's an iterative approach:\n\n```python\nclass Node:\n    def __init__(self, val, next=None):\n        self.val = val\n        self.next = next\n\ndef reverse(head):\n    prev = None\n    curr = head\n    while curr:\n        nxt = curr.next\n        curr.next = prev\n        prev = curr\n        curr = nxt\n    return prev\n```\n\nYou walk through the list, pointing each node back at the previous one. When you finish, prev is the new head."
+   },
+   {
+    "user": "that makes sense, thanks! what's the time complexity of that?",
+    "assistant": "The time complexity is O(n), since you visit each node exactly once. The space complexity is O(1) because you only use a few pointers (prev, curr, nxt) no matter how long the list is. A recursive version is also O(n) time, but it uses O(n) space for the call stack."
+   }
+  ]
+ },
+ "latency_s": 3.8,
+ "input_tokens": 758,
+ "output_tokens": 366
+}

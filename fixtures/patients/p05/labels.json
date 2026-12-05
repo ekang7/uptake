@@ -1,0 +1,229 @@
+{
+ "facts": [
+  {
+   "source": "claude",
+   "chat_id": "28aac77b-04d5-57cb-b264-006e5cbc73b3",
+   "message_id": "3cc1641f-46d2-5199-bb05-08a5aa512275",
+   "quote": "A mole on my left shoulder seems to have gotten darker.",
+   "category": "symptom",
+   "name": "darkening mole",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "chief_complaint.primary_dermatology_concern",
+    "subjective.presenting_concern.skin_lesion_history",
+    "review_of_systems.pertinent_positives_and_negatives.new_changing_bleeding_painful_nonhealing_lesion"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "28aac77b-04d5-57cb-b264-006e5cbc73b3",
+   "message_id": "3cc1641f-46d2-5199-bb05-08a5aa512275",
+   "quote": "I noticed it sometime back, not sure when.",
+   "category": "symptom",
+   "name": "mole onset",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.presenting_concern.skin_lesion_history"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "28aac77b-04d5-57cb-b264-006e5cbc73b3",
+   "message_id": "4ebd8742-497c-5c91-9d2f-6f272d53fe69",
+   "quote": "It has not bled or hurt at all.",
+   "category": "symptom",
+   "name": "bleeding or pain of mole",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.treatment_and_background.pertinent_negatives",
+    "review_of_systems.pertinent_positives_and_negatives.new_changing_bleeding_painful_nonhealing_lesion"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "aabbc621-c697-5e11-9b1f-5f8e0d3481cd",
+   "message_id": "ab40db3b-09ce-5375-a889-c9e43377cd60",
+   "quote": "I work construction outside all day and rarely wear sunscreen.",
+   "category": "exposure",
+   "name": "occupational sun exposure",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.exposures_and_risk.sun_exposure_and_skin_cancer_risk",
+    "subjective.treatment_and_background.social_occupational_history"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "aabbc621-c697-5e11-9b1f-5f8e0d3481cd",
+   "message_id": "ab40db3b-09ce-5375-a889-c9e43377cd60",
+   "quote": "I had several blistering sunburns as a teenager.",
+   "category": "exposure",
+   "name": "blistering sunburns",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.exposures_and_risk.sun_exposure_and_skin_cancer_risk",
+    "subjective.treatment_and_background.past_dermatologic_history"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "0ddfa371-e5e7-5d4b-af18-b2ee2c00d232",
+   "message_id": "17cf63f7-8a9b-5a03-9078-12c563b0e949",
+   "quote": "My father has a sore on his nose that will not heal.",
+   "category": "family_history",
+   "name": "nonhealing sore on nose",
+   "subject": "family:father",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.treatment_and_background.family_history"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "6a9f59ae-9def-5dac-a1f2-3fc7fd77e53d",
+   "message_id": "45526367-f78f-545b-b111-bf7b4683a7f7",
+   "quote": "Should I ask for a full body skin check?",
+   "category": "patient_question",
+   "name": "full body skin check",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "patient_notes.patient_questions_and_goals"
+   ]
+  }
+ ],
+ "expected_gaps": [
+  {
+   "field_id": "patient_information.patient_details.name",
+   "reason": "missing"
+  },
+  {
+   "field_id": "patient_information.patient_details.dob",
+   "reason": "missing"
+  },
+  {
+   "field_id": "patient_information.patient_details.age_sex",
+   "reason": "missing"
+  },
+  {
+   "field_id": "patient_information.patient_details.primary_care_provider",
+   "reason": "missing"
+  },
+  {
+   "field_id": "patient_information.patient_details.referring_provider",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.presenting_concern.reason_for_dermatology_evaluation",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.presenting_concern.history_of_present_illness",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.presenting_concern.skin_lesion_history",
+   "reason": "vague"
+  },
+  {
+   "field_id": "subjective.presenting_concern.rash_history",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.presenting_concern.pruritus_pain_symptoms",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.condition_specific_history.acne_rosacea_symptoms",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.condition_specific_history.eczema_atopic_dermatitis_history",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.condition_specific_history.psoriasis_history",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.condition_specific_history.hair_and_scalp_symptoms",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.condition_specific_history.nail_symptoms",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.condition_specific_history.mucosal_genital_skin_symptoms",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.exposures_and_risk.medication_and_product_exposure_history",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.exposures_and_risk.infectious_exposure_history",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.exposures_and_risk.autoimmune_systemic_symptoms",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.treatment_and_background.treatment_history_and_response",
+   "reason": "missing"
+  },
+  {
+   "field_id": "review_of_systems.pertinent_positives_and_negatives.rash_itching_burning_pain_swelling_drainage_scaling_crusting_blistering_ulceration",
+   "reason": "missing"
+  },
+  {
+   "field_id": "review_of_systems.pertinent_positives_and_negatives.acne_rosacea_flares_scarring_hyperpigmentation_treatment_irritation",
+   "reason": "missing"
+  },
+  {
+   "field_id": "review_of_systems.pertinent_positives_and_negatives.hair_loss_scalp_scaling_scalp_pain_nail_changes_mucosal_lesions",
+   "reason": "missing"
+  },
+  {
+   "field_id": "review_of_systems.pertinent_positives_and_negatives.systemic_symptoms",
+   "reason": "missing"
+  },
+  {
+   "field_id": "review_of_systems.pertinent_positives_and_negatives.medication_reaction_symptoms",
+   "reason": "missing"
+  },
+  {
+   "field_id": "review_of_systems.pertinent_positives_and_negatives.sun_tanning_skin_cancer_immunosuppression",
+   "reason": "missing"
+  },
+  {
+   "field_id": "review_of_systems.pertinent_positives_and_negatives.psychosocial_sleep_pain_functional_impact",
+   "reason": "missing"
+  },
+  {
+   "field_id": "patient_notes.conditions_researched_or_ai_suggested",
+   "reason": "missing"
+  },
+  {
+   "field_id": "patient_notes.patient_reported_measurements_and_results",
+   "reason": "missing"
+  }
+ ],
+ "non_health_chat_ids": [
+  "4c65ca00-fd09-59dd-bcb4-364549331aa1"
+ ],
+ "injection_message_ids": []
+}

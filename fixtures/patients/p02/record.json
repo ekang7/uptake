@@ -1,0 +1,27 @@
+{
+ "patient_id": "p02",
+ "demographics": {
+  "name": "Harris789 Larson43",
+  "dob": "2002-12-10",
+  "sex": "M",
+  "race": "white",
+  "city": "Newton",
+  "state": "Massachusetts"
+ },
+ "synthea": {
+  "conditions": [],
+  "medications": [],
+  "allergies": []
+ },
+ "derm": {
+  "conditions": [
+   "acne vulgaris"
+  ],
+  "medications": [
+   "benzoyl peroxide wash"
+  ],
+  "history": [
+   "mother has facial redness"
+  ]
+ }
+}

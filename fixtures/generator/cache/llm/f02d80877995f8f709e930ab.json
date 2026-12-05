@@ -1,0 +1,20 @@
+{
+ "model": "claude-sonnet-5-5",
+ "prompt": "You write one synthetic chat between a (fictional) patient and a consumer AI assistant. It is test data for software that extracts clinical facts, so what the patient says about health must be exactly what is planned.\n\nPatient: 25-year-old female. Date: 2026-06-18. Assistant: Claude. Topic: boil in armpit\n\nWrite exactly the turns below, in order. One turn is one user message and the assistant reply.\n\nTurn 1. asks how to treat a boil\n  user message must contain verbatim: \"I have a painful lump like a boil in my right armpit.\"\nTurn 2. asks about home care\n  user message must contain verbatim: \"I have been using warm compresses and ibuprofen.\"\n\nRules:\n- Copy every \"must contain verbatim\" sentence character for character into the message named, once.\n- User messages are casual, 1-4 sentences. Beyond the required sentences, state no other health fact about anyone (no extra symptoms, timing, medicines, history or measurements); add only greetings, questions about general information, and reactions.\n- Assistant replies are under 120 words. They give general information and do not suggest any condition by name unless a required sentence does.\n- No real people, clinics or phone numbers.\n- title: a short chat title.\n",
+ "output": {
+  "title": "Boil in my armpit",
+  "turns": [
+   {
+    "user": "Hi! I have a painful lump like a boil in my right armpit. How do I treat it?",
+    "assistant": "Sorry you're dealing with that. In general, warm compresses held on the area for 10 to 15 minutes several times a day can help it soften and drain on its own. Keep the skin clean and covered with a fresh bandage if it opens. Avoid squeezing, picking, or trying to lance it yourself, since that can push the infection deeper or spread it. Wash your hands after touching the area and don't share towels or razors. If it gets larger, more painful, or doesn't improve, it's a good idea to have a healthcare professional look at it."
+   },
+   {
+    "user": "Thanks, that helps. I have been using warm compresses and ibuprofen. Is that okay to keep doing?",
+    "assistant": "Those are common comfort measures, so continuing them is generally reasonable. Warm compresses can encourage the area to come to a head and drain, and over-the-counter pain relievers can ease discomfort when used as directed on the label. Keep the area clean, change any dressing when it gets damp, and wash your hands and linens that touch it. If things aren't getting better after a few days, or the area worsens, a clinician can examine it and discuss options. A pharmacist can also answer questions about using pain relievers safely."
+   }
+  ]
+ },
+ "latency_s": 7.3,
+ "input_tokens": 811,
+ "output_tokens": 446
+}

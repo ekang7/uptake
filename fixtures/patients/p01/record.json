@@ -1,0 +1,28 @@
+{
+ "patient_id": "p01",
+ "demographics": {
+  "name": "Jenna662 Price929",
+  "dob": "2000-07-07",
+  "sex": "F",
+  "race": "white",
+  "city": "Mansfield",
+  "state": "Massachusetts"
+ },
+ "synthea": {
+  "conditions": [],
+  "medications": [],
+  "allergies": []
+ },
+ "derm": {
+  "conditions": [
+   "atopic dermatitis since childhood"
+  ],
+  "medications": [
+   "hydrocortisone 1% cream",
+   "cetirizine"
+  ],
+  "history": [
+   "flare on both elbow creases since July 2026"
+  ]
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "patient_id": "p03",
+ "demographics": {
+  "name": "Zina602 Parisian75",
+  "dob": "2001-06-09",
+  "sex": "F",
+  "race": "black",
+  "city": "Springfield",
+  "state": "Massachusetts"
+ },
+ "synthea": {
+  "conditions": [
+   "Perennial allergic rhinitis (disorder)"
+  ],
+  "medications": [],
+  "allergies": [
+   "Allergic disposition (finding)"
+  ]
+ },
+ "derm": {
+  "conditions": [
+   "hidradenitis suppurativa (undiagnosed; patient believes these are boils)"
+  ],
+  "medications": [
+   "ibuprofen"
+  ],
+  "history": [
+   "recurrent draining nodules in armpits and groin for about a year",
+   "smokes"
+  ]
+ }
+}

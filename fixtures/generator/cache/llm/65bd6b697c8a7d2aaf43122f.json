@@ -1,0 +1,20 @@
+{
+ "model": "claude-sonnet-5-5",
+ "prompt": "You write one synthetic chat between a (fictional) patient and a consumer AI assistant. It is test data for software that extracts clinical facts, so what the patient says about health must be exactly what is planned.\n\nPatient: 23-year-old male. Date: 2026-07-20. Assistant: ChatGPT. Topic: breakouts\n\nWrite exactly the turns below, in order. One turn is one user message and the assistant reply.\n\nTurn 1. describes breakouts\n  user message must contain verbatim: \"I keep getting deep painful pimples along my jawline and back.\"\n  user message must contain verbatim: \"It got bad a while ago.\"\nTurn 2. says what was tried\n  user message must contain verbatim: \"I use a benzoyl peroxide wash every morning.\"\n\nRules:\n- Copy every \"must contain verbatim\" sentence character for character into the message named, once.\n- User messages are casual, 1-4 sentences. Beyond the required sentences, state no other health fact about anyone (no extra symptoms, timing, medicines, history or measurements); add only greetings, questions about general information, and reactions.\n- Assistant replies are under 120 words. They give general information and do not suggest any condition by name unless a required sentence does.\n- No real people, clinics or phone numbers.\n- title: a short chat title.\n",
+ "output": {
+  "title": "Jawline and back breakouts",
+  "turns": [
+   {
+    "user": "Hi! I keep getting deep painful pimples along my jawline and back. It got bad a while ago. Any general info on why this happens?",
+    "assistant": "Hi! Deep, tender bumps often form when pores get clogged with oil and dead skin cells, and the area around them becomes inflamed. Hormones, friction from clothing or gear, sweat left on the skin, and some hair or skin products can all play a role. Gentle cleansing, avoiding picking or squeezing, and using non-greasy products labeled non-comedogenic may help. Deep, painful breakouts can be harder to manage with store-bought products, so a dermatologist or doctor can talk through options with you."
+   },
+   {
+    "user": "Thanks, that helps. I use a benzoyl peroxide wash every morning. Is there anything else I should know about using it?",
+    "assistant": "Benzoyl peroxide works by reducing acne-causing bacteria and helping clear pores. Some general tips: leave the wash on the skin for a minute or so before rinsing, use a gentle moisturizer, and wear sunscreen since skin can get more irritated. It can bleach towels, sheets, and clothing, so use white ones if possible. Dryness or mild stinging is common. If you notice significant irritation, a clinician or pharmacist can advise on adjusting how you use it."
+   }
+  ]
+ },
+ "latency_s": 5.4,
+ "input_tokens": 834,
+ "output_tokens": 460
+}

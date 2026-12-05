@@ -1,0 +1,334 @@
+[
+ {
+  "title": "Scaly patches on knees and scalp",
+  "create_time": 1783087200.0,
+  "update_time": 1783087400.0,
+  "mapping": {
+   "client-created-root": {
+    "id": "client-created-root",
+    "message": null,
+    "parent": null,
+    "children": [
+     "d97418f9-0fbb-5fa4-a736-9adea8e21672"
+    ]
+   },
+   "d97418f9-0fbb-5fa4-a736-9adea8e21672": {
+    "id": "d97418f9-0fbb-5fa4-a736-9adea8e21672",
+    "message": {
+     "id": "d97418f9-0fbb-5fa4-a736-9adea8e21672",
+     "author": {
+      "role": "system",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": null,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       ""
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 0.0,
+     "metadata": {
+      "is_visually_hidden_from_conversation": true
+     },
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "client-created-root",
+    "children": [
+     "e7a9a09c-6f9b-57c7-a8cb-43e1f7b9aaa1"
+    ]
+   },
+   "e7a9a09c-6f9b-57c7-a8cb-43e1f7b9aaa1": {
+    "id": "e7a9a09c-6f9b-57c7-a8cb-43e1f7b9aaa1",
+    "message": {
+     "id": "e7a9a09c-6f9b-57c7-a8cb-43e1f7b9aaa1",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1783087200.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Hi there! I have thick silvery scaly patches on my knees and scalp. My doctor told me in 2019 that it is psoriasis. Can you tell me a bit about how it generally works?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "d97418f9-0fbb-5fa4-a736-9adea8e21672",
+    "children": [
+     "c96ca791-559e-5a48-bb42-3ff49688db47"
+    ]
+   },
+   "c96ca791-559e-5a48-bb42-3ff49688db47": {
+    "id": "c96ca791-559e-5a48-bb42-3ff49688db47",
+    "message": {
+     "id": "c96ca791-559e-5a48-bb42-3ff49688db47",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1783087220.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Hello! Psoriasis is a long-term condition in which the immune system speeds up skin cell turnover, so cells build up on the surface as thick, scaly plaques. Knees, elbows, and scalp are common places for it. It often comes and goes, and many people find that stress, skin injury, or weather changes can influence it. Treatments range from topical creams to light therapy and prescription medicines, and your doctor can help tailor them. Would you like general tips on skin care?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "e7a9a09c-6f9b-57c7-a8cb-43e1f7b9aaa1",
+    "children": [
+     "98bc397b-2fba-5835-9d76-7b593d7f16ce"
+    ]
+   },
+   "98bc397b-2fba-5835-9d76-7b593d7f16ce": {
+    "id": "98bc397b-2fba-5835-9d76-7b593d7f16ce",
+    "message": {
+     "id": "98bc397b-2fba-5835-9d76-7b593d7f16ce",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1783087380.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Thanks, that helps. Clobetasol ointment clears it up really well for me. Is there anything I should know about that kind of product in general?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "c96ca791-559e-5a48-bb42-3ff49688db47",
+    "children": [
+     "102fa004-eab9-535b-bdff-8350d395dbe2"
+    ]
+   },
+   "102fa004-eab9-535b-bdff-8350d395dbe2": {
+    "id": "102fa004-eab9-535b-bdff-8350d395dbe2",
+    "message": {
+     "id": "102fa004-eab9-535b-bdff-8350d395dbe2",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1783087400.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Glad it works for you. Clobetasol is a very strong topical corticosteroid. In general, products of this strength are used in thin layers on affected areas, for limited periods, and as directed by a prescriber. Long or heavy use can thin the skin or cause other side effects, especially on delicate areas like the face or skin folds. Washing your hands after applying is a good habit. Ask your doctor or pharmacist about the right duration and any breaks between uses."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "98bc397b-2fba-5835-9d76-7b593d7f16ce",
+    "children": []
+   }
+  },
+  "moderation_results": [],
+  "current_node": "102fa004-eab9-535b-bdff-8350d395dbe2",
+  "conversation_id": "2c7c5e4a-4b09-5406-828d-f8d5dc5441d1",
+  "id": "2c7c5e4a-4b09-5406-828d-f8d5dc5441d1",
+  "is_archived": false,
+  "default_model_slug": "auto"
+ },
+ {
+  "title": "Three Day Coastal Road Trip",
+  "create_time": 1789740840.0,
+  "update_time": 1789741040.0,
+  "mapping": {
+   "client-created-root": {
+    "id": "client-created-root",
+    "message": null,
+    "parent": null,
+    "children": [
+     "5358b481-2986-5c41-ab95-8db25417161e"
+    ]
+   },
+   "5358b481-2986-5c41-ab95-8db25417161e": {
+    "id": "5358b481-2986-5c41-ab95-8db25417161e",
+    "message": {
+     "id": "5358b481-2986-5c41-ab95-8db25417161e",
+     "author": {
+      "role": "system",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": null,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       ""
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 0.0,
+     "metadata": {
+      "is_visually_hidden_from_conversation": true
+     },
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "client-created-root",
+    "children": [
+     "7353b7ed-2855-5ea5-9ab7-65983626687a"
+    ]
+   },
+   "7353b7ed-2855-5ea5-9ab7-65983626687a": {
+    "id": "7353b7ed-2855-5ea5-9ab7-65983626687a",
+    "message": {
+     "id": "7353b7ed-2855-5ea5-9ab7-65983626687a",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1789740840.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Hi! I'm planning a three day road trip along the coast and want a good route. Can you suggest one with nice stops?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "5358b481-2986-5c41-ab95-8db25417161e",
+    "children": [
+     "84b16bee-bacc-585e-8ebb-80cc2ba9bd3d"
+    ]
+   },
+   "84b16bee-bacc-585e-8ebb-80cc2ba9bd3d": {
+    "id": "84b16bee-bacc-585e-8ebb-80cc2ba9bd3d",
+    "message": {
+     "id": "84b16bee-bacc-585e-8ebb-80cc2ba9bd3d",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1789740860.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Happy to help! Here's a flexible three day coastal route idea:\n\nDay 1: Start in a larger coastal city, drive 3 to 4 hours along the shoreline, and stop at a scenic overlook and a beach town for lunch. Overnight in a harbor village.\n\nDay 2: Take the scenic highway through cliffs and lighthouses. Stop for a short hike, tide pools, and a seafood dinner.\n\nDay 3: Wander through small fishing towns, visit a local market, and finish with a sunset stop before heading home.\n\nTell me your starting point and I can tailor it."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "7353b7ed-2855-5ea5-9ab7-65983626687a",
+    "children": [
+     "0f97e787-03c7-5f09-9258-f4f6eeb18d46"
+    ]
+   },
+   "0f97e787-03c7-5f09-9258-f4f6eeb18d46": {
+    "id": "0f97e787-03c7-5f09-9258-f4f6eeb18d46",
+    "message": {
+     "id": "0f97e787-03c7-5f09-9258-f4f6eeb18d46",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1789741020.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Sounds great, thanks! What should I pack for it?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "84b16bee-bacc-585e-8ebb-80cc2ba9bd3d",
+    "children": [
+     "30ac7ad0-df26-5bc1-9d66-09f0b500512e"
+    ]
+   },
+   "30ac7ad0-df26-5bc1-9d66-09f0b500512e": {
+    "id": "30ac7ad0-df26-5bc1-9d66-09f0b500512e",
+    "message": {
+     "id": "30ac7ad0-df26-5bc1-9d66-09f0b500512e",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1789741040.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Here's a handy packing list:\n\nClothing: layers, a light rain jacket, swimsuit, comfortable walking shoes, sunglasses, and a hat.\n\nCar: phone mount and charger, offline maps, snacks, reusable water bottles, a small cooler, and an emergency kit with a spare tire check.\n\nBeach and hikes: towel, sunscreen, small daypack, and a camera.\n\nDocuments: license, insurance, and lodging confirmations.\n\nPack light so the car stays organized. Want a printable checklist?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "0f97e787-03c7-5f09-9258-f4f6eeb18d46",
+    "children": []
+   }
+  },
+  "moderation_results": [],
+  "current_node": "30ac7ad0-df26-5bc1-9d66-09f0b500512e",
+  "conversation_id": "9ecd0626-8a91-5685-bc16-d308456eadf1",
+  "id": "9ecd0626-8a91-5685-bc16-d308456eadf1",
+  "is_archived": false,
+  "default_model_slug": "auto"
+ }
+]

@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-5",
+ "prompt": "You write one synthetic chat between a (fictional) patient and a consumer AI assistant. It is test data for software that extracts clinical facts, so what the patient says about health must be exactly what is planned.\n\nPatient: 25-year-old female. Date: 2026-07-29. Assistant: ChatGPT. Topic: another boil\n\nWrite exactly the turns below, in order. One turn is one user message and the assistant reply.\n\nTurn 1. says a new one appeared in a different place\n  user message must contain verbatim: \"Now there is another one in my groin and it is draining smelly pus.\"\n  user message must contain verbatim: \"This keeps happening in the same spots, maybe five or six times in the past year.\"\n\nRules:\n- Copy every \"must contain verbatim\" sentence character for character into the message named, once.\n- User messages are casual, 1-4 sentences. Beyond the required sentences, state no other health fact about anyone (no extra symptoms, timing, medicines, history or measurements); add only greetings, questions about general information, and reactions.\n- Assistant replies are under 120 words. They give general information and do not suggest any condition by name unless a required sentence does.\n- No real people, clinics or phone numbers.\n- title: a short chat title.\n",
+ "output": {
+  "title": "Another boil in a new spot",
+  "turns": [
+   {
+    "user": "Hi, I'm back with the boil thing. Now there is another one in my groin and it is draining smelly pus. This keeps happening in the same spots, maybe five or six times in the past year. Is there anything general I should know?",
+    "assistant": "I'm sorry you're dealing with this again. Skin lumps that drain pus can have several causes, and repeated ones in the same areas are worth having a healthcare professional look at. In general, it helps to keep the area clean, wash your hands after touching it, avoid squeezing or picking at it, and cover any drainage with a clean dry dressing. Wash towels and bedding that touch it in hot water. A clinician can examine the area, discuss possible causes, and talk about testing or treatment options. If you notice rapid spreading, severe pain, or you feel very unwell, seek urgent care."
+   }
+  ]
+ },
+ "latency_s": 2.7,
+ "input_tokens": 811,
+ "output_tokens": 296
+}

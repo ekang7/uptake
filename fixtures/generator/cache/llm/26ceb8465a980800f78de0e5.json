@@ -1,0 +1,20 @@
+{
+ "model": "claude-sonnet-5-5",
+ "prompt": "You write one synthetic chat between a (fictional) patient and a consumer AI assistant. It is test data for software that extracts clinical facts, so what the patient says about health must be exactly what is planned.\n\nPatient: 26-year-old female. Date: 2026-11-05. Assistant: ChatGPT. Topic: preparing for a dermatology visit\n\nWrite exactly the turns below, in order. One turn is one user message and the assistant reply.\n\nTurn 1. summarizes timing for the visit\n  user message must contain verbatim: \"This elbow rash has been going on since early spring.\"\nTurn 2. states a goal\n  user message must contain verbatim: \"My main goal is to sleep through the night without scratching.\"\n\nRules:\n- Copy every \"must contain verbatim\" sentence character for character into the message named, once.\n- User messages are casual, 1-4 sentences. Beyond the required sentences, state no other health fact about anyone (no extra symptoms, timing, medicines, history or measurements); add only greetings, questions about general information, and reactions.\n- Assistant replies are under 120 words. They give general information and do not suggest any condition by name unless a required sentence does.\n- No real people, clinics or phone numbers.\n- title: a short chat title.\n",
+ "output": {
+  "title": "Preparing for a dermatology visit",
+  "turns": [
+   {
+    "user": "Hi! I have a dermatology appointment coming up and want to be ready. This elbow rash has been going on since early spring. What should I bring or write down beforehand?",
+    "assistant": "Happy to help you prepare. Consider bringing: 1) A short timeline of when things started and how they have changed. 2) A list of products you use on your skin, including soaps, lotions, and detergents. 3) A list of any medicines and supplements. 4) Photos showing how the area looks on different days. 5) Questions you want answered. Writing these down helps you cover everything in a short appointment."
+   },
+   {
+    "user": "That's helpful, thanks. My main goal is to sleep through the night without scratching. How should I bring that up with the doctor?",
+    "assistant": "It's great to name a clear goal. You can open by saying it directly, such as: \"My main goal is better sleep.\" Then ask what options exist to reduce nighttime discomfort, how long they usually take to work, and what to do if they don't help. You might also ask about follow-up timing and what to track at home. Bringing a written list keeps you on track."
+   }
+  ]
+ },
+ "latency_s": 4.8,
+ "input_tokens": 816,
+ "output_tokens": 379
+}

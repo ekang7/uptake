@@ -1,0 +1,20 @@
+{
+ "model": "claude-sonnet-5-5",
+ "prompt": "You write one synthetic chat between a (fictional) patient and a consumer AI assistant. It is test data for software that extracts clinical facts, so what the patient says about health must be exactly what is planned.\n\nPatient: 30-year-old female. Date: 2026-06-30. Assistant: ChatGPT. Topic: welts\n\nWrite exactly the turns below, in order. One turn is one user message and the assistant reply.\n\nTurn 1. describes welts\n  user message must contain verbatim: \"I get raised itchy welts that move around and fade within a day.\"\nTurn 2. asks what it might be\n  assistant message must contain verbatim: \"These features can be typical of hives, also called urticaria.\"\n\nRules:\n- Copy every \"must contain verbatim\" sentence character for character into the message named, once.\n- User messages are casual, 1-4 sentences. Beyond the required sentences, state no other health fact about anyone (no extra symptoms, timing, medicines, history or measurements); add only greetings, questions about general information, and reactions.\n- Assistant replies are under 120 words. They give general information and do not suggest any condition by name unless a required sentence does.\n- No real people, clinics or phone numbers.\n- title: a short chat title.\n",
+ "output": {
+  "title": "Itchy welts that move around",
+  "turns": [
+   {
+    "user": "Hi! I get raised itchy welts that move around and fade within a day.",
+    "assistant": "Hello! Thanks for describing that. Welts that appear, shift to different areas, and fade fairly quickly are a pattern worth paying attention to. Noting when they show up, how long each one lasts, and anything that seems to come before them can be helpful to track. If you'd like, tell me what you're hoping to understand and I can share general information."
+   },
+   {
+    "user": "Thanks. What do you think it might be?",
+    "assistant": "I can't diagnose you, but I can share general information. These features can be typical of hives, also called urticaria. Hives are raised, itchy areas of skin that can change location and often fade within hours to a day. Many things can be linked to them, and sometimes no cause is found. A healthcare professional can examine you, ask about your history, and advise on next steps. Seek urgent care if you ever have trouble breathing or swelling of the face or throat."
+   }
+  ]
+ },
+ "latency_s": 3.2,
+ "input_tokens": 809,
+ "output_tokens": 330
+}

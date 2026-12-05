@@ -1,0 +1,20 @@
+{
+ "model": "claude-sonnet-5-5",
+ "prompt": "You write one synthetic chat between a (fictional) patient and a consumer AI assistant. It is test data for software that extracts clinical facts, so what the patient says about health must be exactly what is planned.\n\nPatient: 58-year-old female. Date: 2026-10-24. Assistant: Claude. Topic: patch\n\nWrite exactly the turns below, in order. One turn is one user message and the assistant reply.\n\nTurn 1. describes the scalp now\n  user message must contain verbatim: \"There is one smooth round bald patch above my ear that is the only place I lose hair.\"\n  user message must contain verbatim: \"My scalp does not itch or hurt.\"\nTurn 2. mentions stress\n  user message must contain verbatim: \"I went through a very stressful divorce this spring.\"\n\nRules:\n- Copy every \"must contain verbatim\" sentence character for character into the message named, once.\n- User messages are casual, 1-4 sentences. Beyond the required sentences, state no other health fact about anyone (no extra symptoms, timing, medicines, history or measurements); add only greetings, questions about general information, and reactions.\n- Assistant replies are under 120 words. They give general information and do not suggest any condition by name unless a required sentence does.\n- No real people, clinics or phone numbers.\n- title: a short chat title.\n",
+ "output": {
+  "title": "Bald patch above my ear",
+  "turns": [
+   {
+    "user": "Hi Claude, I wanted to ask about my hair. There is one smooth round bald patch above my ear that is the only place I lose hair. My scalp does not itch or hurt.",
+    "assistant": "Hello! Thanks for sharing that. Hair loss can have many different causes, and the way it looks on the scalp is one of the things a clinician considers. A smooth, well-defined area with no itching or pain is useful to describe. A primary care provider or dermatologist can examine the area directly and decide whether any tests are needed. In the meantime, it can help to take dated photos so you can track any change. Would you like some questions to bring to an appointment?"
+   },
+   {
+    "user": "That would be great. I went through a very stressful divorce this spring. Can stress affect hair in general?",
+    "assistant": "Yes, in general, major stress can influence the hair growth cycle, and some people notice changes in shedding afterward. Many other factors can also affect hair, so it's hard to know what's behind any one change without an exam. Questions for your visit might include: What could be causing this? Do I need any tests? What are my options? How long should I watch it? It may also help to mention the stressful period to your clinician, along with how you're coping."
+   }
+  ]
+ },
+ "latency_s": 4.1,
+ "input_tokens": 837,
+ "output_tokens": 411
+}

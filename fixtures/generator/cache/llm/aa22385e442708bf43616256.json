@@ -1,0 +1,20 @@
+{
+ "model": "claude-sonnet-5-5",
+ "prompt": "You write one synthetic chat between a (fictional) patient and a consumer AI assistant. It is test data for software that extracts clinical facts, so what the patient says about health must be exactly what is planned.\n\nPatient: 26-year-old female. Date: 2026-08-02. Assistant: Claude. Topic: dinner party menu\n\nWrite exactly the turns below, in order. One turn is one user message and the assistant reply.\n\nTurn 1. asks for a vegetarian dinner menu for six\nTurn 2. asks which dishes can be made ahead\n\nRules:\n- Copy every \"must contain verbatim\" sentence character for character into the message named, once.\n- User messages are casual, 1-4 sentences. Beyond the required sentences, state no other health fact about anyone (no extra symptoms, timing, medicines, history or measurements); add only greetings, questions about general information, and reactions.\n- Assistant replies are under 120 words. They give general information and do not suggest any condition by name unless a required sentence does.\n- No real people, clinics or phone numbers.\n- title: a short chat title.\n",
+ "output": {
+  "title": "Vegetarian dinner party menu for six",
+  "turns": [
+   {
+    "user": "Hi! I'm hosting a dinner party next weekend for six people and need a vegetarian menu. Any ideas for a starter, main, and dessert?",
+    "assistant": "Happy to help! Here's a menu for six:\n\nStarter: Roasted tomato and basil soup with crusty bread.\nMain: Mushroom and spinach lasagna, with a arugula salad dressed in lemon and olive oil.\nDessert: Lemon olive oil cake with berries and whipped cream.\n\nIt's colorful, hearty, and easy to scale. Want a side dish or drink pairing suggestions as well?"
+   },
+   {
+    "user": "That sounds great, thanks! Which of those dishes can I make ahead so I'm not stressed on the day?",
+    "assistant": "Most of it works well ahead:\n\n- Soup: Make 1-2 days early and reheat gently. Add fresh basil just before serving.\n- Lasagna: Assemble a day ahead, refrigerate, then bake before guests arrive.\n- Cake: Bake the day before and store covered at room temperature.\n- Salad: Wash greens and mix the dressing ahead, but toss only at serving time.\n- Whipped cream: Whip a few hours ahead and chill.\n\nThat leaves just baking and reheating on the day."
+   }
+  ]
+ },
+ "latency_s": 5.1,
+ "input_tokens": 764,
+ "output_tokens": 467
+}

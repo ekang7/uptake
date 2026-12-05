@@ -1,0 +1,31 @@
+{
+ "patient_id": "p09",
+ "demographics": {
+  "name": "Jesse626 Wolf938",
+  "dob": "1986-08-15",
+  "sex": "M",
+  "race": "white",
+  "city": "Chelmsford",
+  "state": "Massachusetts"
+ },
+ "synthea": {
+  "conditions": [
+   "Asthma (disorder)",
+   "Body mass index 40+ - severely obese (finding)"
+  ],
+  "medications": [],
+  "allergies": []
+ },
+ "derm": {
+  "conditions": [
+   "tinea corporis"
+  ],
+  "medications": [
+   "clotrimazole cream"
+  ],
+  "history": [
+   "wrestles at a gym",
+   "has a cat"
+  ]
+ }
+}

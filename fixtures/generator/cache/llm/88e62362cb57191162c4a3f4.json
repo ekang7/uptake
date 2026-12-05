@@ -1,0 +1,20 @@
+{
+ "model": "claude-sonnet-5-5",
+ "prompt": "You write one synthetic chat between a (fictional) patient and a consumer AI assistant. It is test data for software that extracts clinical facts, so what the patient says about health must be exactly what is planned.\n\nPatient: 30-year-old female. Date: 2026-10-30. Assistant: ChatGPT. Topic: garden planning\n\nWrite exactly the turns below, in order. One turn is one user message and the assistant reply.\n\nTurn 1. asks which vegetables to plant in a shady bed\nTurn 2. asks about spacing\n\nRules:\n- Copy every \"must contain verbatim\" sentence character for character into the message named, once.\n- User messages are casual, 1-4 sentences. Beyond the required sentences, state no other health fact about anyone (no extra symptoms, timing, medicines, history or measurements); add only greetings, questions about general information, and reactions.\n- Assistant replies are under 120 words. They give general information and do not suggest any condition by name unless a required sentence does.\n- No real people, clinics or phone numbers.\n- title: a short chat title.\n",
+ "output": {
+  "title": "Shady Garden Bed Vegetables",
+  "turns": [
+   {
+    "user": "Hi! I have a garden bed on the north side of my house that only gets a few hours of sun. Which vegetables should I plant there?",
+    "assistant": "Plenty of vegetables tolerate shade. Leafy crops do best: lettuce, spinach, kale, arugula, and Swiss chard. Root vegetables like beets, radishes, and carrots can grow too, though a bit more slowly. Peas and bush beans can manage with 4 to 5 hours of light. Herbs such as parsley, cilantro, chives, and mint also tolerate partial shade. Avoid sun lovers like tomatoes, peppers, and squash, which will struggle with limited light. Amend the soil with compost, since shady beds often stay damp."
+   },
+   {
+    "user": "Thanks, that's helpful! How far apart should I space them?",
+    "assistant": "Here are general spacing guidelines. Lettuce and arugula: 4 to 6 inches apart. Spinach: 3 to 4 inches. Kale and Swiss chard: 8 to 12 inches. Beets: 3 to 4 inches. Radishes: 1 to 2 inches. Carrots: 2 to 3 inches. Peas: 2 inches along a trellis. Parsley and cilantro: 6 to 8 inches. In shade, give plants slightly more room than usual to improve airflow and reduce dampness-related problems like mildew. Check your seed packets for exact recommendations."
+   }
+  ]
+ },
+ "latency_s": 4.2,
+ "input_tokens": 759,
+ "output_tokens": 506
+}

@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-5",
+ "prompt": "You write one synthetic chat between a (fictional) patient and a consumer AI assistant. It is test data for software that extracts clinical facts, so what the patient says about health must be exactly what is planned.\n\nPatient: 58-year-old female. Date: 2026-07-11. Assistant: Claude. Topic: hair shedding\n\nWrite exactly the turns below, in order. One turn is one user message and the assistant reply.\n\nTurn 1. describes shedding\n  user message must contain verbatim: \"I am losing handfuls of hair in the shower.\"\n  user message must contain verbatim: \"It is spread evenly all over my scalp with no bald patches.\"\n\nRules:\n- Copy every \"must contain verbatim\" sentence character for character into the message named, once.\n- User messages are casual, 1-4 sentences. Beyond the required sentences, state no other health fact about anyone (no extra symptoms, timing, medicines, history or measurements); add only greetings, questions about general information, and reactions.\n- Assistant replies are under 120 words. They give general information and do not suggest any condition by name unless a required sentence does.\n- No real people, clinics or phone numbers.\n- title: a short chat title.\n",
+ "output": {
+  "title": "Hair shedding in the shower",
+  "turns": [
+   {
+    "user": "Hi Claude, quick question. I am losing handfuls of hair in the shower. It is spread evenly all over my scalp with no bald patches. Is there general information on why hair might shed like this?",
+    "assistant": "Hello! Happy to share some general information. Hair naturally goes through growth and resting cycles, and many everyday factors can change how much hair sheds, including stress, nutrition, hormone shifts, illness, and some medications. Shedding that is spread evenly is something clinicians often look at when sorting through possible causes. A doctor or dermatologist can ask questions, examine your scalp, and order tests if needed. In the meantime, gentle handling, avoiding tight hairstyles, and keeping a balanced diet are generally sensible. Would you like tips on what to ask at an appointment?"
+   }
+  ]
+ },
+ "latency_s": 3.0,
+ "input_tokens": 795,
+ "output_tokens": 290
+}

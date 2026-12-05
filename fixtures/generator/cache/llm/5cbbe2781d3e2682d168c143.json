@@ -1,0 +1,20 @@
+{
+ "model": "claude-sonnet-5-5",
+ "prompt": "You write one synthetic chat between a (fictional) patient and a consumer AI assistant. It is test data for software that extracts clinical facts, so what the patient says about health must be exactly what is planned.\n\nPatient: 36-year-old male. Date: 2026-07-03. Assistant: ChatGPT. Topic: scaly patches\n\nWrite exactly the turns below, in order. One turn is one user message and the assistant reply.\n\nTurn 1. describes plaques\n  user message must contain verbatim: \"I have thick silvery scaly patches on my knees and scalp.\"\n  user message must contain verbatim: \"My doctor told me in 2019 that it is psoriasis.\"\nTurn 2. mentions treatment\n  user message must contain verbatim: \"Clobetasol ointment clears it up really well for me.\"\n\nRules:\n- Copy every \"must contain verbatim\" sentence character for character into the message named, once.\n- User messages are casual, 1-4 sentences. Beyond the required sentences, state no other health fact about anyone (no extra symptoms, timing, medicines, history or measurements); add only greetings, questions about general information, and reactions.\n- Assistant replies are under 120 words. They give general information and do not suggest any condition by name unless a required sentence does.\n- No real people, clinics or phone numbers.\n- title: a short chat title.\n",
+ "output": {
+  "title": "Scaly patches on knees and scalp",
+  "turns": [
+   {
+    "user": "Hi there! I have thick silvery scaly patches on my knees and scalp. My doctor told me in 2019 that it is psoriasis. Can you tell me a bit about how it generally works?",
+    "assistant": "Hello! Psoriasis is a long-term condition in which the immune system speeds up skin cell turnover, so cells build up on the surface as thick, scaly plaques. Knees, elbows, and scalp are common places for it. It often comes and goes, and many people find that stress, skin injury, or weather changes can influence it. Treatments range from topical creams to light therapy and prescription medicines, and your doctor can help tailor them. Would you like general tips on skin care?"
+   },
+   {
+    "user": "Thanks, that helps. Clobetasol ointment clears it up really well for me. Is there anything I should know about that kind of product in general?",
+    "assistant": "Glad it works for you. Clobetasol is a very strong topical corticosteroid. In general, products of this strength are used in thin layers on affected areas, for limited periods, and as directed by a prescriber. Long or heavy use can thin the skin or cause other side effects, especially on delicate areas like the face or skin folds. Washing your hands after applying is a good habit. Ask your doctor or pharmacist about the right duration and any breaks between uses."
+   }
+  ]
+ },
+ "latency_s": 7.3,
+ "input_tokens": 847,
+ "output_tokens": 455
+}

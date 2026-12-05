@@ -1,0 +1,276 @@
+[
+ {
+  "title": "Low ferritin result question",
+  "create_time": 1787494020.0,
+  "update_time": 1787494040.0,
+  "mapping": {
+   "client-created-root": {
+    "id": "client-created-root",
+    "message": null,
+    "parent": null,
+    "children": [
+     "901a5149-8f73-55ae-9557-c947644a7527"
+    ]
+   },
+   "901a5149-8f73-55ae-9557-c947644a7527": {
+    "id": "901a5149-8f73-55ae-9557-c947644a7527",
+    "message": {
+     "id": "901a5149-8f73-55ae-9557-c947644a7527",
+     "author": {
+      "role": "system",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": null,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       ""
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 0.0,
+     "metadata": {
+      "is_visually_hidden_from_conversation": true
+     },
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "client-created-root",
+    "children": [
+     "218c4211-2fc0-586b-ba81-a88902cc2112"
+    ]
+   },
+   "218c4211-2fc0-586b-ba81-a88902cc2112": {
+    "id": "218c4211-2fc0-586b-ba81-a88902cc2112",
+    "message": {
+     "id": "218c4211-2fc0-586b-ba81-a88902cc2112",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1787494020.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Hi! My ferritin came back at 11 on a blood test. I started an iron supplement last week. Can you explain what ferritin actually measures?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "901a5149-8f73-55ae-9557-c947644a7527",
+    "children": [
+     "5902b6ac-c110-57c3-a2c4-ebc06a803605"
+    ]
+   },
+   "5902b6ac-c110-57c3-a2c4-ebc06a803605": {
+    "id": "5902b6ac-c110-57c3-a2c4-ebc06a803605",
+    "message": {
+     "id": "5902b6ac-c110-57c3-a2c4-ebc06a803605",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1787494040.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Hello! Ferritin is a protein that stores iron in your body, so the blood level of ferritin is commonly used as an indicator of your iron stores. Lab reference ranges differ, but a value of 11 is typically considered low, which usually means iron stores are depleted. It's good that you're already discussing this with your own testing in mind. Your healthcare provider can interpret the number alongside your other results and tell you how long to take a supplement and when to recheck. If you have the lab's reference range on your report, that can help you see how your result compares."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "218c4211-2fc0-586b-ba81-a88902cc2112",
+    "children": []
+   }
+  },
+  "moderation_results": [],
+  "current_node": "5902b6ac-c110-57c3-a2c4-ebc06a803605",
+  "conversation_id": "2ba21797-8ce6-5fa8-9c4a-5fe86af18049",
+  "id": "2ba21797-8ce6-5fa8-9c4a-5fe86af18049",
+  "is_archived": false,
+  "default_model_slug": "auto"
+ },
+ {
+  "title": "Birthday Poem for a Coworker",
+  "create_time": 1789395240.0,
+  "update_time": 1789395440.0,
+  "mapping": {
+   "client-created-root": {
+    "id": "client-created-root",
+    "message": null,
+    "parent": null,
+    "children": [
+     "705dfb74-62b6-51b2-bcaf-0b174ab52519"
+    ]
+   },
+   "705dfb74-62b6-51b2-bcaf-0b174ab52519": {
+    "id": "705dfb74-62b6-51b2-bcaf-0b174ab52519",
+    "message": {
+     "id": "705dfb74-62b6-51b2-bcaf-0b174ab52519",
+     "author": {
+      "role": "system",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": null,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       ""
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 0.0,
+     "metadata": {
+      "is_visually_hidden_from_conversation": true
+     },
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "client-created-root",
+    "children": [
+     "3b361981-6a1a-53dc-bfec-abbe4df70787"
+    ]
+   },
+   "3b361981-6a1a-53dc-bfec-abbe4df70787": {
+    "id": "3b361981-6a1a-53dc-bfec-abbe4df70787",
+    "message": {
+     "id": "3b361981-6a1a-53dc-bfec-abbe4df70787",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1789395240.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Hi! Could you write a short birthday poem for my coworker? She's turning 40 next week and loves gardening."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "705dfb74-62b6-51b2-bcaf-0b174ab52519",
+    "children": [
+     "c08facdb-a59e-5cf3-a563-c2f9ab3c4cdf"
+    ]
+   },
+   "c08facdb-a59e-5cf3-a563-c2f9ab3c4cdf": {
+    "id": "c08facdb-a59e-5cf3-a563-c2f9ab3c4cdf",
+    "message": {
+     "id": "c08facdb-a59e-5cf3-a563-c2f9ab3c4cdf",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1789395260.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Happy birthday to you, a gardener so true,\nWhere kindness and laughter grow bright.\nForty years bloom, with joy in the room,\nMay your year be pure sunshine and light!"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "3b361981-6a1a-53dc-bfec-abbe4df70787",
+    "children": [
+     "1fbb020e-dbb2-5992-bc82-6a6c66614f80"
+    ]
+   },
+   "1fbb020e-dbb2-5992-bc82-6a6c66614f80": {
+    "id": "1fbb020e-dbb2-5992-bc82-6a6c66614f80",
+    "message": {
+     "id": "1fbb020e-dbb2-5992-bc82-6a6c66614f80",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1789395420.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Love it! Can you make a funnier version?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "c08facdb-a59e-5cf3-a563-c2f9ab3c4cdf",
+    "children": [
+     "da060abc-6b25-5fa8-9c03-0f6be94c5c47"
+    ]
+   },
+   "da060abc-6b25-5fa8-9c03-0f6be94c5c47": {
+    "id": "da060abc-6b25-5fa8-9c03-0f6be94c5c47",
+    "message": {
+     "id": "da060abc-6b25-5fa8-9c03-0f6be94c5c47",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1789395440.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Happy 40th, you're aging like fine mulch,\nStill growing strong without much fuss!\nYou've got more thyme than we do, it's true,\nSo let's celebrate with cake, no rush!\nMay your year be fertile, your weeds be few,\nAnd your coffee be strong as you!"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "1fbb020e-dbb2-5992-bc82-6a6c66614f80",
+    "children": []
+   }
+  },
+  "moderation_results": [],
+  "current_node": "da060abc-6b25-5fa8-9c03-0f6be94c5c47",
+  "conversation_id": "5c3822fa-4894-53b1-b075-6531f16c2910",
+  "id": "5c3822fa-4894-53b1-b075-6531f16c2910",
+  "is_archived": false,
+  "default_model_slug": "auto"
+ }
+]

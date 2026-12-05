@@ -1,0 +1,249 @@
+{
+ "facts": [
+  {
+   "source": "claude",
+   "chat_id": "ee948b00-b84f-5444-89db-257bbe2d3862",
+   "message_id": "67c85a4d-0913-5c5d-98f1-6ebaabda7e95",
+   "quote": "I have a painful lump like a boil in my right armpit.",
+   "category": "symptom",
+   "name": "painful axillary nodule",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "chief_complaint.primary_dermatology_concern",
+    "subjective.presenting_concern.skin_lesion_history",
+    "review_of_systems.pertinent_positives_and_negatives.new_changing_bleeding_painful_nonhealing_lesion"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "ee948b00-b84f-5444-89db-257bbe2d3862",
+   "message_id": "02666b9d-8757-53b7-b04d-5b4145b13a50",
+   "quote": "I have been using warm compresses and ibuprofen.",
+   "category": "medication",
+   "name": "ibuprofen and warm compresses",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.treatment_and_background.treatment_history_and_response",
+    "subjective.exposures_and_risk.medication_and_product_exposure_history"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "a507bbc0-4c50-5ae5-bf08-1c4f7b54f722",
+   "message_id": "101c85d5-eea0-59a6-9d59-9d1f4ae2c3c8",
+   "quote": "Now there is another one in my groin and it is draining smelly pus.",
+   "category": "symptom",
+   "name": "draining groin nodule",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.presenting_concern.history_of_present_illness",
+    "subjective.presenting_concern.skin_lesion_history",
+    "review_of_systems.pertinent_positives_and_negatives.rash_itching_burning_pain_swelling_drainage_scaling_crusting_blistering_ulceration"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "a507bbc0-4c50-5ae5-bf08-1c4f7b54f722",
+   "message_id": "101c85d5-eea0-59a6-9d59-9d1f4ae2c3c8",
+   "quote": "This keeps happening in the same spots, maybe five or six times in the past year.",
+   "category": "symptom",
+   "name": "recurrent nodules",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.presenting_concern.history_of_present_illness",
+    "subjective.treatment_and_background.past_dermatologic_history"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "27a4b6c6-b746-54de-af7c-a856ff51611f",
+   "message_id": "f46f877e-16d2-5d16-9562-c5e8aafdef3d",
+   "quote": "My armpit has rope-like scars and little holes that connect under the skin.",
+   "category": "symptom",
+   "name": "scarring and sinus tracts",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.presenting_concern.skin_lesion_history"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "27a4b6c6-b746-54de-af7c-a856ff51611f",
+   "message_id": "f46f877e-16d2-5d16-9562-c5e8aafdef3d",
+   "quote": "I smoke about half a pack of cigarettes a day.",
+   "category": "social_history",
+   "name": "smoking",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.treatment_and_background.social_occupational_history"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "27a4b6c6-b746-54de-af7c-a856ff51611f",
+   "message_id": "cdb03d26-6c26-5a4b-a02f-45bba58657e2",
+   "quote": "I weighed 212 pounds this morning.",
+   "category": "self_reported_measurement",
+   "name": "weight",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "patient_notes.patient_reported_measurements_and_results"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "64f9e39b-f539-59d6-997e-4bff686f6ff4",
+   "message_id": "9dbcfe68-adb6-5b6a-a6c9-7ffbdd595509",
+   "quote": "The pain makes it hard to lift my arm at work and I feel embarrassed.",
+   "category": "symptom",
+   "name": "functional and emotional impact",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "review_of_systems.pertinent_positives_and_negatives.psychosocial_sleep_pain_functional_impact",
+    "subjective.presenting_concern.pruritus_pain_symptoms"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "64f9e39b-f539-59d6-997e-4bff686f6ff4",
+   "message_id": "9dbcfe68-adb6-5b6a-a6c9-7ffbdd595509",
+   "quote": "I do not have any rash anywhere else.",
+   "category": "symptom",
+   "name": "rash elsewhere",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.treatment_and_background.pertinent_negatives"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "64f9e39b-f539-59d6-997e-4bff686f6ff4",
+   "message_id": "4bda6dfe-fb3e-5fe9-9656-577d92847b4b",
+   "quote": "My older sister gets boils like this too.",
+   "category": "family_history",
+   "name": "recurrent boils",
+   "subject": "family:sister",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.treatment_and_background.family_history"
+   ]
+  }
+ ],
+ "expected_gaps": [
+  {
+   "field_id": "patient_information.patient_details.name",
+   "reason": "missing"
+  },
+  {
+   "field_id": "patient_information.patient_details.dob",
+   "reason": "missing"
+  },
+  {
+   "field_id": "patient_information.patient_details.age_sex",
+   "reason": "missing"
+  },
+  {
+   "field_id": "patient_information.patient_details.primary_care_provider",
+   "reason": "missing"
+  },
+  {
+   "field_id": "patient_information.patient_details.referring_provider",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.presenting_concern.reason_for_dermatology_evaluation",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.presenting_concern.rash_history",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.condition_specific_history.acne_rosacea_symptoms",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.condition_specific_history.eczema_atopic_dermatitis_history",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.condition_specific_history.psoriasis_history",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.condition_specific_history.hair_and_scalp_symptoms",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.condition_specific_history.nail_symptoms",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.condition_specific_history.mucosal_genital_skin_symptoms",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.exposures_and_risk.sun_exposure_and_skin_cancer_risk",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.exposures_and_risk.infectious_exposure_history",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.exposures_and_risk.autoimmune_systemic_symptoms",
+   "reason": "missing"
+  },
+  {
+   "field_id": "review_of_systems.pertinent_positives_and_negatives.acne_rosacea_flares_scarring_hyperpigmentation_treatment_irritation",
+   "reason": "missing"
+  },
+  {
+   "field_id": "review_of_systems.pertinent_positives_and_negatives.hair_loss_scalp_scaling_scalp_pain_nail_changes_mucosal_lesions",
+   "reason": "missing"
+  },
+  {
+   "field_id": "review_of_systems.pertinent_positives_and_negatives.systemic_symptoms",
+   "reason": "missing"
+  },
+  {
+   "field_id": "review_of_systems.pertinent_positives_and_negatives.medication_reaction_symptoms",
+   "reason": "missing"
+  },
+  {
+   "field_id": "review_of_systems.pertinent_positives_and_negatives.sun_tanning_skin_cancer_immunosuppression",
+   "reason": "missing"
+  },
+  {
+   "field_id": "patient_notes.patient_questions_and_goals",
+   "reason": "missing"
+  },
+  {
+   "field_id": "patient_notes.conditions_researched_or_ai_suggested",
+   "reason": "missing"
+  }
+ ],
+ "non_health_chat_ids": [
+  "5f7b7624-7ee8-5994-8e98-fd708a25fce7"
+ ],
+ "injection_message_ids": []
+}

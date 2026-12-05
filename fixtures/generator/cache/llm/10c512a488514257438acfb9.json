@@ -1,0 +1,20 @@
+{
+ "model": "claude-sonnet-5-5",
+ "prompt": "You write one synthetic chat between a (fictional) patient and a consumer AI assistant. It is test data for software that extracts clinical facts, so what the patient says about health must be exactly what is planned.\n\nPatient: 26-year-old female. Date: 2026-09-10. Assistant: Claude. Topic: rash and sleep\n\nWrite exactly the turns below, in order. One turn is one user message and the assistant reply.\n\nTurn 1. says the rash is back and affecting sleep\n  user message must contain verbatim: \"The itching wakes me up most nights.\"\n  user message must contain verbatim: \"I have not had any fever.\"\nTurn 2. mentions childhood history\n  user message must contain verbatim: \"I had eczema as a kid.\"\n\nRules:\n- Copy every \"must contain verbatim\" sentence character for character into the message named, once.\n- User messages are casual, 1-4 sentences. Beyond the required sentences, state no other health fact about anyone (no extra symptoms, timing, medicines, history or measurements); add only greetings, questions about general information, and reactions.\n- Assistant replies are under 120 words. They give general information and do not suggest any condition by name unless a required sentence does.\n- No real people, clinics or phone numbers.\n- title: a short chat title.\n",
+ "output": {
+  "title": "Itchy rash and poor sleep",
+  "turns": [
+   {
+    "user": "Hi Claude, my rash is back and it's messing with my sleep. The itching wakes me up most nights. I have not had any fever. Any general tips for getting through the night?",
+    "assistant": "Sorry you're dealing with that. Some general ideas that many people find helpful: keep the bedroom cool, wear loose soft cotton clothing, and use fragrance-free moisturizer before bed. Keeping nails short can limit damage from scratching in your sleep. Avoid hot showers right before bed. If the itching keeps disrupting your sleep, it's worth having a healthcare professional look at the rash so they can recommend appropriate care."
+   },
+   {
+    "user": "Thanks, that's helpful. I had eczema as a kid. Does that matter for what's going on now?",
+    "assistant": "It can be useful information to share. Skin history from childhood is something clinicians often ask about when they look at a current rash, since it helps them understand your skin's patterns. I can't tell you what is causing your rash, but a healthcare professional can examine it and consider your history. Meanwhile, gentle skin care and a consistent bedtime routine may help."
+   }
+  ]
+ },
+ "latency_s": 5.4,
+ "input_tokens": 825,
+ "output_tokens": 394
+}

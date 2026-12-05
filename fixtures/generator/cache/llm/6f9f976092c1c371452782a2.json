@@ -1,0 +1,20 @@
+{
+ "model": "claude-sonnet-5-5",
+ "prompt": "You write one synthetic chat between a (fictional) patient and a consumer AI assistant. It is test data for software that extracts clinical facts, so what the patient says about health must be exactly what is planned.\n\nPatient: 52-year-old male. Date: 2026-07-08. Assistant: Claude. Topic: mole on shoulder\n\nWrite exactly the turns below, in order. One turn is one user message and the assistant reply.\n\nTurn 1. describes a mole\n  user message must contain verbatim: \"A mole on my left shoulder seems to have gotten darker.\"\n  user message must contain verbatim: \"I noticed it sometime back, not sure when.\"\nTurn 2. answers about bleeding\n  user message must contain verbatim: \"It has not bled or hurt at all.\"\n\nRules:\n- Copy every \"must contain verbatim\" sentence character for character into the message named, once.\n- User messages are casual, 1-4 sentences. Beyond the required sentences, state no other health fact about anyone (no extra symptoms, timing, medicines, history or measurements); add only greetings, questions about general information, and reactions.\n- Assistant replies are under 120 words. They give general information and do not suggest any condition by name unless a required sentence does.\n- No real people, clinics or phone numbers.\n- title: a short chat title.\n",
+ "output": {
+  "title": "Darker mole on shoulder",
+  "turns": [
+   {
+    "user": "Hi Claude. A mole on my left shoulder seems to have gotten darker. I noticed it sometime back, not sure when. What should I pay attention to with moles in general?",
+    "assistant": "Hello! Changes in a mole are worth taking seriously. Dermatologists often use the ABCDE guide: Asymmetry, irregular Borders, uneven Color, Diameter larger than a pencil eraser, and Evolving, meaning any change in size, shape, or color. Since you've seen a change, it's a good idea to have a doctor or dermatologist examine it in person. Photos taken now with a ruler beside the mole can help you track any further changes. Has it been bleeding or hurting?"
+   },
+   {
+    "user": "Okay, that's helpful. It has not bled or hurt at all. Is that a good sign?",
+    "assistant": "It's understandable to wonder, but the absence of bleeding or pain isn't a reliable sign either way. Many skin changes that need attention cause no discomfort, so visible changes like darkening matter more. I'd still recommend booking a skin check with a doctor or dermatologist, who can look at it closely and decide whether anything more is needed. In the meantime, avoid picking at it, and protect the area from sun with clothing or sunscreen."
+   }
+  ]
+ },
+ "latency_s": 3.6,
+ "input_tokens": 835,
+ "output_tokens": 440
+}

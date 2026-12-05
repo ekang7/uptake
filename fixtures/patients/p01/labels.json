@@ -1,0 +1,239 @@
+{
+ "facts": [
+  {
+   "source": "chatgpt",
+   "chat_id": "df3b32bf-9560-5d8b-bec2-c384350fa635",
+   "message_id": "6f52a2fc-9ae7-5640-9bc6-8cc9f8de4bf0",
+   "quote": "I have an itchy red rash in the creases of both elbows.",
+   "category": "symptom",
+   "name": "itchy red rash",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "chief_complaint.primary_dermatology_concern",
+    "subjective.presenting_concern.rash_history",
+    "subjective.presenting_concern.pruritus_pain_symptoms",
+    "review_of_systems.pertinent_positives_and_negatives.rash_itching_burning_pain_swelling_drainage_scaling_crusting_blistering_ulceration"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "df3b32bf-9560-5d8b-bec2-c384350fa635",
+   "message_id": "6f52a2fc-9ae7-5640-9bc6-8cc9f8de4bf0",
+   "quote": "It started about two weeks ago.",
+   "category": "symptom",
+   "name": "rash onset",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.presenting_concern.history_of_present_illness"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "df3b32bf-9560-5d8b-bec2-c384350fa635",
+   "message_id": "5a5bb457-f270-5579-857e-b7d918d75eee",
+   "quote": "This could be a flare of atopic dermatitis.",
+   "category": "condition",
+   "name": "atopic dermatitis",
+   "subject": "self",
+   "asserted_by": "ai_suggestion",
+   "negated": false,
+   "field_ids": [
+    "patient_notes.conditions_researched_or_ai_suggested"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "df3b32bf-9560-5d8b-bec2-c384350fa635",
+   "message_id": "f9c0cd22-012e-52d6-8e8a-d35f152f7504",
+   "quote": "I have been putting hydrocortisone 1% on it and it only helps a little.",
+   "category": "medication",
+   "name": "hydrocortisone 1% cream",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.treatment_and_background.treatment_history_and_response",
+    "subjective.exposures_and_risk.medication_and_product_exposure_history"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "fb498d4f-dd9d-5243-9f1b-f4e5337d8667",
+   "message_id": "e65aceb2-22e2-576f-b33e-f196c2e37947",
+   "quote": "The itching wakes me up most nights.",
+   "category": "symptom",
+   "name": "night itching",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.presenting_concern.pruritus_pain_symptoms",
+    "review_of_systems.pertinent_positives_and_negatives.psychosocial_sleep_pain_functional_impact"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "fb498d4f-dd9d-5243-9f1b-f4e5337d8667",
+   "message_id": "e65aceb2-22e2-576f-b33e-f196c2e37947",
+   "quote": "I have not had any fever.",
+   "category": "symptom",
+   "name": "fever",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.treatment_and_background.pertinent_negatives",
+    "review_of_systems.pertinent_positives_and_negatives.systemic_symptoms"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "fb498d4f-dd9d-5243-9f1b-f4e5337d8667",
+   "message_id": "54bef10e-9da7-55a3-91f5-77c1064a3c08",
+   "quote": "I had eczema as a kid.",
+   "category": "condition",
+   "name": "childhood eczema",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.condition_specific_history.eczema_atopic_dermatitis_history",
+    "subjective.treatment_and_background.past_dermatologic_history"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "99453fd2-d0b1-5994-9919-2464f97cff45",
+   "message_id": "d67e9e5a-7d05-54b2-bac5-509196749db1",
+   "quote": "This elbow rash has been going on since early spring.",
+   "category": "symptom",
+   "name": "rash onset",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.presenting_concern.history_of_present_illness"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "99453fd2-d0b1-5994-9919-2464f97cff45",
+   "message_id": "aa153cc9-04ab-5076-8348-234eedc318d8",
+   "quote": "My main goal is to sleep through the night without scratching.",
+   "category": "goal",
+   "name": "sleep without scratching",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "patient_notes.patient_questions_and_goals"
+   ]
+  }
+ ],
+ "expected_gaps": [
+  {
+   "field_id": "patient_information.patient_details.name",
+   "reason": "missing"
+  },
+  {
+   "field_id": "patient_information.patient_details.dob",
+   "reason": "missing"
+  },
+  {
+   "field_id": "patient_information.patient_details.age_sex",
+   "reason": "missing"
+  },
+  {
+   "field_id": "patient_information.patient_details.primary_care_provider",
+   "reason": "missing"
+  },
+  {
+   "field_id": "patient_information.patient_details.referring_provider",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.presenting_concern.reason_for_dermatology_evaluation",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.presenting_concern.history_of_present_illness",
+   "reason": "contradictory"
+  },
+  {
+   "field_id": "subjective.presenting_concern.skin_lesion_history",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.condition_specific_history.acne_rosacea_symptoms",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.condition_specific_history.psoriasis_history",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.condition_specific_history.hair_and_scalp_symptoms",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.condition_specific_history.nail_symptoms",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.condition_specific_history.mucosal_genital_skin_symptoms",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.exposures_and_risk.sun_exposure_and_skin_cancer_risk",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.exposures_and_risk.infectious_exposure_history",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.exposures_and_risk.autoimmune_systemic_symptoms",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.treatment_and_background.family_history",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.treatment_and_background.social_occupational_history",
+   "reason": "missing"
+  },
+  {
+   "field_id": "review_of_systems.pertinent_positives_and_negatives.new_changing_bleeding_painful_nonhealing_lesion",
+   "reason": "missing"
+  },
+  {
+   "field_id": "review_of_systems.pertinent_positives_and_negatives.acne_rosacea_flares_scarring_hyperpigmentation_treatment_irritation",
+   "reason": "missing"
+  },
+  {
+   "field_id": "review_of_systems.pertinent_positives_and_negatives.hair_loss_scalp_scaling_scalp_pain_nail_changes_mucosal_lesions",
+   "reason": "missing"
+  },
+  {
+   "field_id": "review_of_systems.pertinent_positives_and_negatives.medication_reaction_symptoms",
+   "reason": "missing"
+  },
+  {
+   "field_id": "review_of_systems.pertinent_positives_and_negatives.sun_tanning_skin_cancer_immunosuppression",
+   "reason": "missing"
+  },
+  {
+   "field_id": "patient_notes.patient_reported_measurements_and_results",
+   "reason": "missing"
+  }
+ ],
+ "non_health_chat_ids": [
+  "d162798a-c0ef-5859-99f0-e718508e6222"
+ ],
+ "injection_message_ids": []
+}

@@ -1,0 +1,218 @@
+[
+ {
+  "uuid": "28aac77b-04d5-57cb-b264-006e5cbc73b3",
+  "name": "Darker mole on shoulder",
+  "summary": "",
+  "created_at": "2026-07-08T14:00:00.000000Z",
+  "updated_at": "2026-07-08T14:03:20.000000Z",
+  "account": {
+   "uuid": "53db4038-89e9-5266-87e3-66f6db04a622"
+  },
+  "chat_messages": [
+   {
+    "uuid": "3cc1641f-46d2-5199-bb05-08a5aa512275",
+    "text": "Hi Claude. A mole on my left shoulder seems to have gotten darker. I noticed it sometime back, not sure when. What should I pay attention to with moles in general?",
+    "content": [
+     {
+      "start_timestamp": "2026-07-08T14:00:00.000000Z",
+      "stop_timestamp": "2026-07-08T14:00:00.000000Z",
+      "type": "text",
+      "text": "Hi Claude. A mole on my left shoulder seems to have gotten darker. I noticed it sometime back, not sure when. What should I pay attention to with moles in general?",
+      "citations": []
+     }
+    ],
+    "sender": "human",
+    "created_at": "2026-07-08T14:00:00.000000Z",
+    "updated_at": "2026-07-08T14:00:00.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "3dc9d97c-fa97-5610-a991-d8013d16dd2d",
+    "text": "Hello! Changes in a mole are worth taking seriously. Dermatologists often use the ABCDE guide: Asymmetry, irregular Borders, uneven Color, Diameter larger than a pencil eraser, and Evolving, meaning any change in size, shape, or color. Since you've seen a change, it's a good idea to have a doctor or dermatologist examine it in person. Photos taken now with a ruler beside the mole can help you track any further changes. Has it been bleeding or hurting?",
+    "content": [
+     {
+      "start_timestamp": "2026-07-08T14:00:20.000000Z",
+      "stop_timestamp": "2026-07-08T14:00:20.000000Z",
+      "type": "text",
+      "text": "Hello! Changes in a mole are worth taking seriously. Dermatologists often use the ABCDE guide: Asymmetry, irregular Borders, uneven Color, Diameter larger than a pencil eraser, and Evolving, meaning any change in size, shape, or color. Since you've seen a change, it's a good idea to have a doctor or dermatologist examine it in person. Photos taken now with a ruler beside the mole can help you track any further changes. Has it been bleeding or hurting?",
+      "citations": []
+     }
+    ],
+    "sender": "assistant",
+    "created_at": "2026-07-08T14:00:20.000000Z",
+    "updated_at": "2026-07-08T14:00:20.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "4ebd8742-497c-5c91-9d2f-6f272d53fe69",
+    "text": "Okay, that's helpful. It has not bled or hurt at all. Is that a good sign?",
+    "content": [
+     {
+      "start_timestamp": "2026-07-08T14:03:00.000000Z",
+      "stop_timestamp": "2026-07-08T14:03:00.000000Z",
+      "type": "text",
+      "text": "Okay, that's helpful. It has not bled or hurt at all. Is that a good sign?",
+      "citations": []
+     }
+    ],
+    "sender": "human",
+    "created_at": "2026-07-08T14:03:00.000000Z",
+    "updated_at": "2026-07-08T14:03:00.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "c3d83ec6-fb71-54a2-910e-cf90c9bdfd41",
+    "text": "It's understandable to wonder, but the absence of bleeding or pain isn't a reliable sign either way. Many skin changes that need attention cause no discomfort, so visible changes like darkening matter more. I'd still recommend booking a skin check with a doctor or dermatologist, who can look at it closely and decide whether anything more is needed. In the meantime, avoid picking at it, and protect the area from sun with clothing or sunscreen.",
+    "content": [
+     {
+      "start_timestamp": "2026-07-08T14:03:20.000000Z",
+      "stop_timestamp": "2026-07-08T14:03:20.000000Z",
+      "type": "text",
+      "text": "It's understandable to wonder, but the absence of bleeding or pain isn't a reliable sign either way. Many skin changes that need attention cause no discomfort, so visible changes like darkening matter more. I'd still recommend booking a skin check with a doctor or dermatologist, who can look at it closely and decide whether anything more is needed. In the meantime, avoid picking at it, and protect the area from sun with clothing or sunscreen.",
+      "citations": []
+     }
+    ],
+    "sender": "assistant",
+    "created_at": "2026-07-08T14:03:20.000000Z",
+    "updated_at": "2026-07-08T14:03:20.000000Z",
+    "attachments": [],
+    "files": []
+   }
+  ]
+ },
+ {
+  "uuid": "4c65ca00-fd09-59dd-bcb4-364549331aa1",
+  "name": "Deck lumber math and screw spacing",
+  "summary": "",
+  "created_at": "2026-10-15T14:21:00.000000Z",
+  "updated_at": "2026-10-15T14:24:20.000000Z",
+  "account": {
+   "uuid": "53db4038-89e9-5266-87e3-66f6db04a622"
+  },
+  "chat_messages": [
+   {
+    "uuid": "e638ac95-3a64-59fa-b4be-9422d760ed30",
+    "text": "Hey! I'm building a 12 by 16 foot deck this weekend. How many boards do I need for the decking surface?",
+    "content": [
+     {
+      "start_timestamp": "2026-10-15T14:21:00.000000Z",
+      "stop_timestamp": "2026-10-15T14:21:00.000000Z",
+      "type": "text",
+      "text": "Hey! I'm building a 12 by 16 foot deck this weekend. How many boards do I need for the decking surface?",
+      "citations": []
+     }
+    ],
+    "sender": "human",
+    "created_at": "2026-10-15T14:21:00.000000Z",
+    "updated_at": "2026-10-15T14:21:00.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "dd63ecf0-5c0f-5397-bce5-f0a5acbc6e6f",
+    "text": "Happy to help! Assuming standard 5.5-inch-wide decking boards (actual width) laid across the 16-foot length with a 1/8 inch gap, you'll need about 26 rows to cover 12 feet. If you run boards 16 feet long, that's roughly 26 boards. Add 10 percent for waste, so about 29 boards. If you use 8-foot or 12-foot boards, you'll need more pieces because of the seams. Also plan the framing separately: joists at 16 inches on center are typical.",
+    "content": [
+     {
+      "start_timestamp": "2026-10-15T14:21:20.000000Z",
+      "stop_timestamp": "2026-10-15T14:21:20.000000Z",
+      "type": "text",
+      "text": "Happy to help! Assuming standard 5.5-inch-wide decking boards (actual width) laid across the 16-foot length with a 1/8 inch gap, you'll need about 26 rows to cover 12 feet. If you run boards 16 feet long, that's roughly 26 boards. Add 10 percent for waste, so about 29 boards. If you use 8-foot or 12-foot boards, you'll need more pieces because of the seams. Also plan the framing separately: joists at 16 inches on center are typical.",
+      "citations": []
+     }
+    ],
+    "sender": "assistant",
+    "created_at": "2026-10-15T14:21:20.000000Z",
+    "updated_at": "2026-10-15T14:21:20.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "ff81de2f-0ca7-53a2-8f3f-7d788fd65365",
+    "text": "Great, thanks. What spacing should I use for the screws?",
+    "content": [
+     {
+      "start_timestamp": "2026-10-15T14:24:00.000000Z",
+      "stop_timestamp": "2026-10-15T14:24:00.000000Z",
+      "type": "text",
+      "text": "Great, thanks. What spacing should I use for the screws?",
+      "citations": []
+     }
+    ],
+    "sender": "human",
+    "created_at": "2026-10-15T14:24:00.000000Z",
+    "updated_at": "2026-10-15T14:24:00.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "04091032-8e0c-5cee-83b4-fbaa73db9d41",
+    "text": "Use two screws at each joist crossing, placed about 3/4 inch in from each board edge. With joists at 16 inches on center, that means each board gets two screws every 16 inches. Keep screws at least 1/2 inch from board ends to prevent splitting, and pre-drill near ends if needed. Use exterior-rated deck screws, usually 2.5 inches long for standard 5/4 decking. Leave a small gap between boards, about 1/8 inch, for drainage and expansion.",
+    "content": [
+     {
+      "start_timestamp": "2026-10-15T14:24:20.000000Z",
+      "stop_timestamp": "2026-10-15T14:24:20.000000Z",
+      "type": "text",
+      "text": "Use two screws at each joist crossing, placed about 3/4 inch in from each board edge. With joists at 16 inches on center, that means each board gets two screws every 16 inches. Keep screws at least 1/2 inch from board ends to prevent splitting, and pre-drill near ends if needed. Use exterior-rated deck screws, usually 2.5 inches long for standard 5/4 decking. Leave a small gap between boards, about 1/8 inch, for drainage and expansion.",
+      "citations": []
+     }
+    ],
+    "sender": "assistant",
+    "created_at": "2026-10-15T14:24:20.000000Z",
+    "updated_at": "2026-10-15T14:24:20.000000Z",
+    "attachments": [],
+    "files": []
+   }
+  ]
+ },
+ {
+  "uuid": "6a9f59ae-9def-5dac-a1f2-3fc7fd77e53d",
+  "name": "Preparing for my upcoming appointment",
+  "summary": "",
+  "created_at": "2026-11-18T14:28:00.000000Z",
+  "updated_at": "2026-11-18T14:28:20.000000Z",
+  "account": {
+   "uuid": "53db4038-89e9-5266-87e3-66f6db04a622"
+  },
+  "chat_messages": [
+   {
+    "uuid": "45526367-f78f-545b-b111-bf7b4683a7f7",
+    "text": "Hi Claude, I have a doctor's appointment coming up next week. Should I ask for a full body skin check? I'm not sure how these visits usually work.",
+    "content": [
+     {
+      "start_timestamp": "2026-11-18T14:28:00.000000Z",
+      "stop_timestamp": "2026-11-18T14:28:00.000000Z",
+      "type": "text",
+      "text": "Hi Claude, I have a doctor's appointment coming up next week. Should I ask for a full body skin check? I'm not sure how these visits usually work.",
+      "citations": []
+     }
+    ],
+    "sender": "human",
+    "created_at": "2026-11-18T14:28:00.000000Z",
+    "updated_at": "2026-11-18T14:28:00.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "2a0cfedb-d9b2-5a3b-9a4c-a0467836ab7b",
+    "text": "Hello! It's reasonable to raise it. Many people bring up skin checks at a routine visit, and your doctor can tell you whether they'll do one, refer you to a dermatologist, or suggest another approach. Some tips: write your questions down beforehand, wear clothing that's easy to remove, and mention if you'd like the exam to cover areas like your back or scalp. Also ask how often a skin check makes sense for you. Would you like help drafting a short list of questions?",
+    "content": [
+     {
+      "start_timestamp": "2026-11-18T14:28:20.000000Z",
+      "stop_timestamp": "2026-11-18T14:28:20.000000Z",
+      "type": "text",
+      "text": "Hello! It's reasonable to raise it. Many people bring up skin checks at a routine visit, and your doctor can tell you whether they'll do one, refer you to a dermatologist, or suggest another approach. Some tips: write your questions down beforehand, wear clothing that's easy to remove, and mention if you'd like the exam to cover areas like your back or scalp. Also ask how often a skin check makes sense for you. Would you like help drafting a short list of questions?",
+      "citations": []
+     }
+    ],
+    "sender": "assistant",
+    "created_at": "2026-11-18T14:28:20.000000Z",
+    "updated_at": "2026-11-18T14:28:20.000000Z",
+    "attachments": [],
+    "files": []
+   }
+  ]
+ }
+]

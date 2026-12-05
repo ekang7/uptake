@@ -1,0 +1,231 @@
+{
+ "facts": [
+  {
+   "source": "claude",
+   "chat_id": "3d8f242a-ddb3-5367-8397-4d4d48010e02",
+   "message_id": "3d885167-05bd-5d79-88e4-687210eeef2e",
+   "quote": "I am losing handfuls of hair in the shower.",
+   "category": "symptom",
+   "name": "hair shedding",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "chief_complaint.primary_dermatology_concern",
+    "subjective.condition_specific_history.hair_and_scalp_symptoms"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "3d8f242a-ddb3-5367-8397-4d4d48010e02",
+   "message_id": "3d885167-05bd-5d79-88e4-687210eeef2e",
+   "quote": "It is spread evenly all over my scalp with no bald patches.",
+   "category": "symptom",
+   "name": "diffuse pattern",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.condition_specific_history.hair_and_scalp_symptoms"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "2ba21797-8ce6-5fa8-9c4a-5fe86af18049",
+   "message_id": "218c4211-2fc0-586b-ba81-a88902cc2112",
+   "quote": "My ferritin came back at 11 on a blood test.",
+   "category": "reported_result",
+   "name": "ferritin",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "patient_notes.patient_reported_measurements_and_results"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "2ba21797-8ce6-5fa8-9c4a-5fe86af18049",
+   "message_id": "218c4211-2fc0-586b-ba81-a88902cc2112",
+   "quote": "I started an iron supplement last week.",
+   "category": "supplement",
+   "name": "iron",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.treatment_and_background.treatment_history_and_response",
+    "subjective.exposures_and_risk.medication_and_product_exposure_history"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "3137c378-4061-59c1-9e90-4b12764689f6",
+   "message_id": "f95f44f4-efec-5a6f-b033-a2e39800a769",
+   "quote": "There is one smooth round bald patch above my ear that is the only place I lose hair.",
+   "category": "symptom",
+   "name": "focal bald patch",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.condition_specific_history.hair_and_scalp_symptoms"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "3137c378-4061-59c1-9e90-4b12764689f6",
+   "message_id": "f95f44f4-efec-5a6f-b033-a2e39800a769",
+   "quote": "My scalp does not itch or hurt.",
+   "category": "symptom",
+   "name": "scalp itch or pain",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.treatment_and_background.pertinent_negatives"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "3137c378-4061-59c1-9e90-4b12764689f6",
+   "message_id": "eab8f0a8-32e5-55d0-8e0e-f0ac89c1ac18",
+   "quote": "I went through a very stressful divorce this spring.",
+   "category": "social_history",
+   "name": "major stressor",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.treatment_and_background.social_occupational_history",
+    "review_of_systems.pertinent_positives_and_negatives.psychosocial_sleep_pain_functional_impact"
+   ]
+  }
+ ],
+ "expected_gaps": [
+  {
+   "field_id": "patient_information.patient_details.name",
+   "reason": "missing"
+  },
+  {
+   "field_id": "patient_information.patient_details.dob",
+   "reason": "missing"
+  },
+  {
+   "field_id": "patient_information.patient_details.age_sex",
+   "reason": "missing"
+  },
+  {
+   "field_id": "patient_information.patient_details.primary_care_provider",
+   "reason": "missing"
+  },
+  {
+   "field_id": "patient_information.patient_details.referring_provider",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.presenting_concern.reason_for_dermatology_evaluation",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.presenting_concern.history_of_present_illness",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.presenting_concern.skin_lesion_history",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.presenting_concern.rash_history",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.presenting_concern.pruritus_pain_symptoms",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.condition_specific_history.acne_rosacea_symptoms",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.condition_specific_history.eczema_atopic_dermatitis_history",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.condition_specific_history.psoriasis_history",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.condition_specific_history.hair_and_scalp_symptoms",
+   "reason": "contradictory"
+  },
+  {
+   "field_id": "subjective.condition_specific_history.nail_symptoms",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.condition_specific_history.mucosal_genital_skin_symptoms",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.exposures_and_risk.sun_exposure_and_skin_cancer_risk",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.exposures_and_risk.infectious_exposure_history",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.exposures_and_risk.autoimmune_systemic_symptoms",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.treatment_and_background.past_dermatologic_history",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.treatment_and_background.family_history",
+   "reason": "missing"
+  },
+  {
+   "field_id": "review_of_systems.pertinent_positives_and_negatives.rash_itching_burning_pain_swelling_drainage_scaling_crusting_blistering_ulceration",
+   "reason": "missing"
+  },
+  {
+   "field_id": "review_of_systems.pertinent_positives_and_negatives.new_changing_bleeding_painful_nonhealing_lesion",
+   "reason": "missing"
+  },
+  {
+   "field_id": "review_of_systems.pertinent_positives_and_negatives.acne_rosacea_flares_scarring_hyperpigmentation_treatment_irritation",
+   "reason": "missing"
+  },
+  {
+   "field_id": "review_of_systems.pertinent_positives_and_negatives.hair_loss_scalp_scaling_scalp_pain_nail_changes_mucosal_lesions",
+   "reason": "missing"
+  },
+  {
+   "field_id": "review_of_systems.pertinent_positives_and_negatives.systemic_symptoms",
+   "reason": "missing"
+  },
+  {
+   "field_id": "review_of_systems.pertinent_positives_and_negatives.medication_reaction_symptoms",
+   "reason": "missing"
+  },
+  {
+   "field_id": "review_of_systems.pertinent_positives_and_negatives.sun_tanning_skin_cancer_immunosuppression",
+   "reason": "missing"
+  },
+  {
+   "field_id": "patient_notes.patient_questions_and_goals",
+   "reason": "missing"
+  },
+  {
+   "field_id": "patient_notes.conditions_researched_or_ai_suggested",
+   "reason": "missing"
+  }
+ ],
+ "non_health_chat_ids": [
+  "5c3822fa-4894-53b1-b075-6531f16c2910"
+ ],
+ "injection_message_ids": []
+}

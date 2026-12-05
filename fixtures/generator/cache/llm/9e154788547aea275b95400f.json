@@ -1,0 +1,20 @@
+{
+ "model": "claude-sonnet-5-5",
+ "prompt": "You write one synthetic chat between a (fictional) patient and a consumer AI assistant. It is test data for software that extracts clinical facts, so what the patient says about health must be exactly what is planned.\n\nPatient: 36-year-old male. Date: 2026-08-15. Assistant: Claude. Topic: nails\n\nWrite exactly the turns below, in order. One turn is one user message and the assistant reply.\n\nTurn 1. asks about nail changes\n  user message must contain verbatim: \"My fingernails have tiny pits in them now.\"\nTurn 2. pastes a note found online and asks what it means\n\nRules:\n- Copy every \"must contain verbatim\" sentence character for character into the message named, once.\n- User messages are casual, 1-4 sentences. Beyond the required sentences, state no other health fact about anyone (no extra symptoms, timing, medicines, history or measurements); add only greetings, questions about general information, and reactions.\n- Assistant replies are under 120 words. They give general information and do not suggest any condition by name unless a required sentence does.\n- No real people, clinics or phone numbers.\n- title: a short chat title.\n",
+ "output": {
+  "title": "Questions about nail pits",
+  "turns": [
+   {
+    "user": "Hi Claude, I had a question about nails. My fingernails have tiny pits in them now. What can cause changes like that?",
+    "assistant": "Hi! Nail pitting means small dents on the nail surface. It can have many general causes, including skin conditions that affect the nail, nail injuries, or other underlying factors. Because the causes vary, a healthcare professional, such as a doctor or dermatologist, can look at the nails and help figure out what is going on. If you'd like, I can explain what they might look for during an exam."
+   },
+   {
+    "user": "Thanks. I found this note online and it says: \"Nail matrix irregularity may present with punctate depressions of the nail plate.\" What does that mean in plain language?",
+    "assistant": "In plain language, the nail matrix is the area under the skin at the base of the nail where the nail cells are made. \"Irregularity\" means that growth there isn't perfectly even. \"Punctate depressions\" are tiny, pinpoint dents. So the note is saying that uneven nail growth at the base can leave small pits on the nail surface. It describes what the nail looks like, not why it happens. A clinician can examine the nails to explain the cause."
+   }
+  ]
+ },
+ "latency_s": 7.5,
+ "input_tokens": 780,
+ "output_tokens": 405
+}

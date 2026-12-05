@@ -1,0 +1,27 @@
+{
+ "patient_id": "p08",
+ "demographics": {
+  "name": "Lewis216 Nolan344",
+  "dob": "1980-06-13",
+  "sex": "M",
+  "race": "white",
+  "city": "Lunenburg",
+  "state": "Massachusetts"
+ },
+ "synthea": {
+  "conditions": [],
+  "medications": [],
+  "allergies": []
+ },
+ "derm": {
+  "conditions": [
+   "hand contact dermatitis"
+  ],
+  "medications": [
+   "fragrance-free moisturizer"
+  ],
+  "history": [
+   "works as a hairdresser"
+  ]
+ }
+}

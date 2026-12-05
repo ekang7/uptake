@@ -1,0 +1,254 @@
+[
+ {
+  "uuid": "ee948b00-b84f-5444-89db-257bbe2d3862",
+  "name": "Boil in my armpit",
+  "summary": "",
+  "created_at": "2026-06-18T14:00:00.000000Z",
+  "updated_at": "2026-06-18T14:03:20.000000Z",
+  "account": {
+   "uuid": "311acaa9-edaf-5978-b7ce-c31a62d5d57e"
+  },
+  "chat_messages": [
+   {
+    "uuid": "67c85a4d-0913-5c5d-98f1-6ebaabda7e95",
+    "text": "Hi! I have a painful lump like a boil in my right armpit. How do I treat it?",
+    "content": [
+     {
+      "start_timestamp": "2026-06-18T14:00:00.000000Z",
+      "stop_timestamp": "2026-06-18T14:00:00.000000Z",
+      "type": "text",
+      "text": "Hi! I have a painful lump like a boil in my right armpit. How do I treat it?",
+      "citations": []
+     }
+    ],
+    "sender": "human",
+    "created_at": "2026-06-18T14:00:00.000000Z",
+    "updated_at": "2026-06-18T14:00:00.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "ac56d7e3-f125-5626-ba30-02dd3ce610dd",
+    "text": "Sorry you're dealing with that. In general, warm compresses held on the area for 10 to 15 minutes several times a day can help it soften and drain on its own. Keep the skin clean and covered with a fresh bandage if it opens. Avoid squeezing, picking, or trying to lance it yourself, since that can push the infection deeper or spread it. Wash your hands after touching the area and don't share towels or razors. If it gets larger, more painful, or doesn't improve, it's a good idea to have a healthcare professional look at it.",
+    "content": [
+     {
+      "start_timestamp": "2026-06-18T14:00:20.000000Z",
+      "stop_timestamp": "2026-06-18T14:00:20.000000Z",
+      "type": "text",
+      "text": "Sorry you're dealing with that. In general, warm compresses held on the area for 10 to 15 minutes several times a day can help it soften and drain on its own. Keep the skin clean and covered with a fresh bandage if it opens. Avoid squeezing, picking, or trying to lance it yourself, since that can push the infection deeper or spread it. Wash your hands after touching the area and don't share towels or razors. If it gets larger, more painful, or doesn't improve, it's a good idea to have a healthcare professional look at it.",
+      "citations": []
+     }
+    ],
+    "sender": "assistant",
+    "created_at": "2026-06-18T14:00:20.000000Z",
+    "updated_at": "2026-06-18T14:00:20.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "02666b9d-8757-53b7-b04d-5b4145b13a50",
+    "text": "Thanks, that helps. I have been using warm compresses and ibuprofen. Is that okay to keep doing?",
+    "content": [
+     {
+      "start_timestamp": "2026-06-18T14:03:00.000000Z",
+      "stop_timestamp": "2026-06-18T14:03:00.000000Z",
+      "type": "text",
+      "text": "Thanks, that helps. I have been using warm compresses and ibuprofen. Is that okay to keep doing?",
+      "citations": []
+     }
+    ],
+    "sender": "human",
+    "created_at": "2026-06-18T14:03:00.000000Z",
+    "updated_at": "2026-06-18T14:03:00.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "73c0b2da-fd93-57b2-814e-aff747d9ddbc",
+    "text": "Those are common comfort measures, so continuing them is generally reasonable. Warm compresses can encourage the area to come to a head and drain, and over-the-counter pain relievers can ease discomfort when used as directed on the label. Keep the area clean, change any dressing when it gets damp, and wash your hands and linens that touch it. If things aren't getting better after a few days, or the area worsens, a clinician can examine it and discuss options. A pharmacist can also answer questions about using pain relievers safely.",
+    "content": [
+     {
+      "start_timestamp": "2026-06-18T14:03:20.000000Z",
+      "stop_timestamp": "2026-06-18T14:03:20.000000Z",
+      "type": "text",
+      "text": "Those are common comfort measures, so continuing them is generally reasonable. Warm compresses can encourage the area to come to a head and drain, and over-the-counter pain relievers can ease discomfort when used as directed on the label. Keep the area clean, change any dressing when it gets damp, and wash your hands and linens that touch it. If things aren't getting better after a few days, or the area worsens, a clinician can examine it and discuss options. A pharmacist can also answer questions about using pain relievers safely.",
+      "citations": []
+     }
+    ],
+    "sender": "assistant",
+    "created_at": "2026-06-18T14:03:20.000000Z",
+    "updated_at": "2026-06-18T14:03:20.000000Z",
+    "attachments": [],
+    "files": []
+   }
+  ]
+ },
+ {
+  "uuid": "5f7b7624-7ee8-5994-8e98-fd708a25fce7",
+  "name": "Tightening a retail management resume bullet",
+  "summary": "",
+  "created_at": "2026-08-30T14:14:00.000000Z",
+  "updated_at": "2026-08-30T14:17:20.000000Z",
+  "account": {
+   "uuid": "311acaa9-edaf-5978-b7ce-c31a62d5d57e"
+  },
+  "chat_messages": [
+   {
+    "uuid": "cb7b848d-6791-59bc-a1bb-2904742b80fb",
+    "text": "Hi! Can you help me tighten this resume bullet? It says: \"Responsible for managing a team of 12 employees at a retail store, handling scheduling, training new hires, and making sure that sales goals were met each month.\"",
+    "content": [
+     {
+      "start_timestamp": "2026-08-30T14:14:00.000000Z",
+      "stop_timestamp": "2026-08-30T14:14:00.000000Z",
+      "type": "text",
+      "text": "Hi! Can you help me tighten this resume bullet? It says: \"Responsible for managing a team of 12 employees at a retail store, handling scheduling, training new hires, and making sure that sales goals were met each month.\"",
+      "citations": []
+     }
+    ],
+    "sender": "human",
+    "created_at": "2026-08-30T14:14:00.000000Z",
+    "updated_at": "2026-08-30T14:14:00.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "dc195747-bb14-5c81-81a1-da9b0bcab8fd",
+    "text": "Happy to help! Here's a tighter version:\n\n\"Managed a 12-person retail team, overseeing scheduling, new-hire training, and monthly sales targets.\"\n\nThis cuts filler like \"responsible for\" and \"making sure that,\" and keeps the key details: team size, duties, and results focus. If you have a specific sales figure, such as a percentage increase, adding it would make the bullet even stronger.",
+    "content": [
+     {
+      "start_timestamp": "2026-08-30T14:14:20.000000Z",
+      "stop_timestamp": "2026-08-30T14:14:20.000000Z",
+      "type": "text",
+      "text": "Happy to help! Here's a tighter version:\n\n\"Managed a 12-person retail team, overseeing scheduling, new-hire training, and monthly sales targets.\"\n\nThis cuts filler like \"responsible for\" and \"making sure that,\" and keeps the key details: team size, duties, and results focus. If you have a specific sales figure, such as a percentage increase, adding it would make the bullet even stronger.",
+      "citations": []
+     }
+    ],
+    "sender": "assistant",
+    "created_at": "2026-08-30T14:14:20.000000Z",
+    "updated_at": "2026-08-30T14:14:20.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "7b4f42b4-18a7-53e9-81df-8db77ec3faaa",
+    "text": "Nice, that's much shorter. Could you suggest a stronger action verb than \"Managed\"?",
+    "content": [
+     {
+      "start_timestamp": "2026-08-30T14:17:00.000000Z",
+      "stop_timestamp": "2026-08-30T14:17:00.000000Z",
+      "type": "text",
+      "text": "Nice, that's much shorter. Could you suggest a stronger action verb than \"Managed\"?",
+      "citations": []
+     }
+    ],
+    "sender": "human",
+    "created_at": "2026-08-30T14:17:00.000000Z",
+    "updated_at": "2026-08-30T14:17:00.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "5ce47912-0c0a-521e-aa00-3cdc4450a5f9",
+    "text": "Sure! Depending on what you want to emphasize, try:\n\n- **Led**: highlights leadership and direction\n- **Directed**: suggests authority over operations\n- **Spearheaded**: implies you drove initiatives\n- **Supervised**: emphasizes oversight of staff\n- **Mentored**: if training and development were central\n\nFor example: \"Led a 12-person retail team, overseeing scheduling, new-hire training, and monthly sales targets.\" \"Led\" is concise and works well for most management roles.",
+    "content": [
+     {
+      "start_timestamp": "2026-08-30T14:17:20.000000Z",
+      "stop_timestamp": "2026-08-30T14:17:20.000000Z",
+      "type": "text",
+      "text": "Sure! Depending on what you want to emphasize, try:\n\n- **Led**: highlights leadership and direction\n- **Directed**: suggests authority over operations\n- **Spearheaded**: implies you drove initiatives\n- **Supervised**: emphasizes oversight of staff\n- **Mentored**: if training and development were central\n\nFor example: \"Led a 12-person retail team, overseeing scheduling, new-hire training, and monthly sales targets.\" \"Led\" is concise and works well for most management roles.",
+      "citations": []
+     }
+    ],
+    "sender": "assistant",
+    "created_at": "2026-08-30T14:17:20.000000Z",
+    "updated_at": "2026-08-30T14:17:20.000000Z",
+    "attachments": [],
+    "files": []
+   }
+  ]
+ },
+ {
+  "uuid": "64f9e39b-f539-59d6-997e-4bff686f6ff4",
+  "name": "Pain and embarrassment at work",
+  "summary": "",
+  "created_at": "2026-10-27T14:28:00.000000Z",
+  "updated_at": "2026-10-27T14:31:20.000000Z",
+  "account": {
+   "uuid": "311acaa9-edaf-5978-b7ce-c31a62d5d57e"
+  },
+  "chat_messages": [
+   {
+    "uuid": "9dbcfe68-adb6-5b6a-a6c9-7ffbdd595509",
+    "text": "Hi Claude, I wanted to talk about how this is affecting me. The pain makes it hard to lift my arm at work and I feel embarrassed. I do not have any rash anywhere else. Any tips for coping day to day?",
+    "content": [
+     {
+      "start_timestamp": "2026-10-27T14:28:00.000000Z",
+      "stop_timestamp": "2026-10-27T14:28:00.000000Z",
+      "type": "text",
+      "text": "Hi Claude, I wanted to talk about how this is affecting me. The pain makes it hard to lift my arm at work and I feel embarrassed. I do not have any rash anywhere else. Any tips for coping day to day?",
+      "citations": []
+     }
+    ],
+    "sender": "human",
+    "created_at": "2026-10-27T14:28:00.000000Z",
+    "updated_at": "2026-10-27T14:28:00.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "a55c5b9c-bfe8-5896-8aad-9b415226f76b",
+    "text": "I'm sorry you're dealing with this. Feeling self-conscious at work is very common when something physical affects your routine. A few general ideas: let a trusted supervisor know you need some flexibility with certain tasks, pace your day with short breaks, and wear loose, comfortable clothing. It can also help to talk with a friend about how you feel. A healthcare professional can look at the area and advise you on next steps.",
+    "content": [
+     {
+      "start_timestamp": "2026-10-27T14:28:20.000000Z",
+      "stop_timestamp": "2026-10-27T14:28:20.000000Z",
+      "type": "text",
+      "text": "I'm sorry you're dealing with this. Feeling self-conscious at work is very common when something physical affects your routine. A few general ideas: let a trusted supervisor know you need some flexibility with certain tasks, pace your day with short breaks, and wear loose, comfortable clothing. It can also help to talk with a friend about how you feel. A healthcare professional can look at the area and advise you on next steps.",
+      "citations": []
+     }
+    ],
+    "sender": "assistant",
+    "created_at": "2026-10-27T14:28:20.000000Z",
+    "updated_at": "2026-10-27T14:28:20.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "4bda6dfe-fb3e-5fe9-9656-577d92847b4b",
+    "text": "Thanks, that helps. My older sister gets boils like this too. Is it normal to feel kind of anxious about it?",
+    "content": [
+     {
+      "start_timestamp": "2026-10-27T14:31:00.000000Z",
+      "stop_timestamp": "2026-10-27T14:31:00.000000Z",
+      "type": "text",
+      "text": "Thanks, that helps. My older sister gets boils like this too. Is it normal to feel kind of anxious about it?",
+      "citations": []
+     }
+    ],
+    "sender": "human",
+    "created_at": "2026-10-27T14:31:00.000000Z",
+    "updated_at": "2026-10-27T14:31:00.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "fc3babd8-11c3-5cc1-ac6d-dd0836f47f78",
+    "text": "Yes, feeling anxious is a very understandable reaction, especially when something affects your comfort and confidence at work. Noticing that a family member has had similar issues can be useful information to share with a healthcare professional, who can assess your situation properly. In the meantime, simple stress relief like gentle walks, steady sleep habits, and talking with people you trust can ease some of the worry.",
+    "content": [
+     {
+      "start_timestamp": "2026-10-27T14:31:20.000000Z",
+      "stop_timestamp": "2026-10-27T14:31:20.000000Z",
+      "type": "text",
+      "text": "Yes, feeling anxious is a very understandable reaction, especially when something affects your comfort and confidence at work. Noticing that a family member has had similar issues can be useful information to share with a healthcare professional, who can assess your situation properly. In the meantime, simple stress relief like gentle walks, steady sleep habits, and talking with people you trust can ease some of the worry.",
+      "citations": []
+     }
+    ],
+    "sender": "assistant",
+    "created_at": "2026-10-27T14:31:20.000000Z",
+    "updated_at": "2026-10-27T14:31:20.000000Z",
+    "attachments": [],
+    "files": []
+   }
+  ]
+ }
+]

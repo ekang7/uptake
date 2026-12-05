@@ -1,0 +1,334 @@
+[
+ {
+  "title": "Red face after wine and hot showers",
+  "create_time": 1782396000.0,
+  "update_time": 1782396200.0,
+  "mapping": {
+   "client-created-root": {
+    "id": "client-created-root",
+    "message": null,
+    "parent": null,
+    "children": [
+     "49b725e2-b564-5ea3-baa2-90f65aac7bb6"
+    ]
+   },
+   "49b725e2-b564-5ea3-baa2-90f65aac7bb6": {
+    "id": "49b725e2-b564-5ea3-baa2-90f65aac7bb6",
+    "message": {
+     "id": "49b725e2-b564-5ea3-baa2-90f65aac7bb6",
+     "author": {
+      "role": "system",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": null,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       ""
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 0.0,
+     "metadata": {
+      "is_visually_hidden_from_conversation": true
+     },
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "client-created-root",
+    "children": [
+     "09e3c5a3-64d0-57a8-80c5-f7136a7aa8b7"
+    ]
+   },
+   "09e3c5a3-64d0-57a8-80c5-f7136a7aa8b7": {
+    "id": "09e3c5a3-64d0-57a8-80c5-f7136a7aa8b7",
+    "message": {
+     "id": "09e3c5a3-64d0-57a8-80c5-f7136a7aa8b7",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1782396000.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Hi there! My cheeks and nose get bright red and burn after wine or hot showers. Is that something people commonly deal with?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "49b725e2-b564-5ea3-baa2-90f65aac7bb6",
+    "children": [
+     "ccb202db-481e-5b12-b1da-4cab937f3bf5"
+    ]
+   },
+   "ccb202db-481e-5b12-b1da-4cab937f3bf5": {
+    "id": "ccb202db-481e-5b12-b1da-4cab937f3bf5",
+    "message": {
+     "id": "ccb202db-481e-5b12-b1da-4cab937f3bf5",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1782396020.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Hello! Facial flushing is quite common, and many things can trigger it, such as alcohol, heat, spicy food, stress, or temperature changes. Keeping a simple diary of what seems to bring it on can be helpful. A pharmacist or doctor can look at your skin and talk through options. If you ever notice sudden swelling or trouble breathing, seek urgent care."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "09e3c5a3-64d0-57a8-80c5-f7136a7aa8b7",
+    "children": [
+     "3fc37237-997a-541d-8023-17a626b2666e"
+    ]
+   },
+   "3fc37237-997a-541d-8023-17a626b2666e": {
+    "id": "3fc37237-997a-541d-8023-17a626b2666e",
+    "message": {
+     "id": "3fc37237-997a-541d-8023-17a626b2666e",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1782396180.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Thanks, that helps. So what could cause it?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "ccb202db-481e-5b12-b1da-4cab937f3bf5",
+    "children": [
+     "d8fb93d6-1254-51b4-9fe7-27d1181fc00a"
+    ]
+   },
+   "d8fb93d6-1254-51b4-9fe7-27d1181fc00a": {
+    "id": "d8fb93d6-1254-51b4-9fe7-27d1181fc00a",
+    "message": {
+     "id": "d8fb93d6-1254-51b4-9fe7-27d1181fc00a",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1782396200.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "What you describe may be consistent with rosacea. Many other things can also cause facial redness, including skin sensitivity, reactions to products, and other skin conditions. Only a healthcare professional can examine you and tell what is going on. A clinician or dermatologist can also suggest gentle skin care and ways to manage triggers."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "3fc37237-997a-541d-8023-17a626b2666e",
+    "children": []
+   }
+  },
+  "moderation_results": [],
+  "current_node": "d8fb93d6-1254-51b4-9fe7-27d1181fc00a",
+  "conversation_id": "56b7bba4-7517-5b61-9e90-99a306a657e3",
+  "id": "56b7bba4-7517-5b61-9e90-99a306a657e3",
+  "is_archived": false,
+  "default_model_slug": "auto"
+ },
+ {
+  "title": "Eye irritation and chin bumps",
+  "create_time": 1791642060.0,
+  "update_time": 1791642260.0,
+  "mapping": {
+   "client-created-root": {
+    "id": "client-created-root",
+    "message": null,
+    "parent": null,
+    "children": [
+     "0c79d71b-2835-57c2-8724-eb3ea4104d53"
+    ]
+   },
+   "0c79d71b-2835-57c2-8724-eb3ea4104d53": {
+    "id": "0c79d71b-2835-57c2-8724-eb3ea4104d53",
+    "message": {
+     "id": "0c79d71b-2835-57c2-8724-eb3ea4104d53",
+     "author": {
+      "role": "system",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": null,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       ""
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 0.0,
+     "metadata": {
+      "is_visually_hidden_from_conversation": true
+     },
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "client-created-root",
+    "children": [
+     "4d15a4c8-57ab-5ecd-bf09-e33c6497b12e"
+    ]
+   },
+   "4d15a4c8-57ab-5ecd-bf09-e33c6497b12e": {
+    "id": "4d15a4c8-57ab-5ecd-bf09-e33c6497b12e",
+    "message": {
+     "id": "4d15a4c8-57ab-5ecd-bf09-e33c6497b12e",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791642060.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Hi there! Now I have small red bumps on my chin and my eyes feel gritty. I have no hair loss or scalp problems. Any general ideas on what to look into?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "0c79d71b-2835-57c2-8724-eb3ea4104d53",
+    "children": [
+     "57fd1679-0dd9-5090-9f66-e251460cb095"
+    ]
+   },
+   "57fd1679-0dd9-5090-9f66-e251460cb095": {
+    "id": "57fd1679-0dd9-5090-9f66-e251460cb095",
+    "message": {
+     "id": "57fd1679-0dd9-5090-9f66-e251460cb095",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791642080.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Thanks for sharing that. Skin bumps and gritty eyes can have many different causes, so it's hard to say much from a description alone. In general, it can help to keep the area clean and gentle, avoid picking or squeezing the bumps, and skip new or heavy products on your face for now. Try not to rub your eyes. A doctor or eye care professional can examine both your skin and eyes and talk through options. Would you like tips on what to ask at an appointment?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "4d15a4c8-57ab-5ecd-bf09-e33c6497b12e",
+    "children": [
+     "af877cb3-39fa-5ec2-9009-59ca11d8a643"
+    ]
+   },
+   "af877cb3-39fa-5ec2-9009-59ca11d8a643": {
+    "id": "af877cb3-39fa-5ec2-9009-59ca11d8a643",
+    "message": {
+     "id": "af877cb3-39fa-5ec2-9009-59ca11d8a643",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791642240.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Thanks, that's helpful. I would prefer to see a woman dermatologist if I can. How do I go about asking for that?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "57fd1679-0dd9-5090-9f66-e251460cb095",
+    "children": [
+     "dbde6e6b-49d5-5899-b79e-485d5e7f4176"
+    ]
+   },
+   "dbde6e6b-49d5-5899-b79e-485d5e7f4176": {
+    "id": "dbde6e6b-49d5-5899-b79e-485d5e7f4176",
+    "message": {
+     "id": "dbde6e6b-49d5-5899-b79e-485d5e7f4176",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791642260.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "That's a reasonable request. When you call or book online, you can simply say you'd like to see a female provider and ask whether one is available. Many offices can note your preference, and some list provider profiles on their websites. You can also check your insurance directory, which may let you filter by provider gender. If the wait is long, ask about cancellation lists or other locations. It's fine to ask about availability before you commit to a visit."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "af877cb3-39fa-5ec2-9009-59ca11d8a643",
+    "children": []
+   }
+  },
+  "moderation_results": [],
+  "current_node": "dbde6e6b-49d5-5899-b79e-485d5e7f4176",
+  "conversation_id": "ea3a4bfd-db76-5917-bcdb-9a91a52d1950",
+  "id": "ea3a4bfd-db76-5917-bcdb-9a91a52d1950",
+  "is_archived": false,
+  "default_model_slug": "auto"
+ }
+]

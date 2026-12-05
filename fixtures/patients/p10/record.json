@@ -1,0 +1,27 @@
+{
+ "patient_id": "p10",
+ "demographics": {
+  "name": "Yuk263 Turner526",
+  "dob": "1996-09-17",
+  "sex": "F",
+  "race": "white",
+  "city": "Springfield",
+  "state": "Massachusetts"
+ },
+ "synthea": {
+  "conditions": [],
+  "medications": [],
+  "allergies": []
+ },
+ "derm": {
+  "conditions": [
+   "chronic hives"
+  ],
+  "medications": [
+   "loratadine"
+  ],
+  "history": [
+   "mother has thinning toenails"
+  ]
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "model": "claude-sonnet-5-5",
+ "prompt": "You write one synthetic chat between a (fictional) patient and a consumer AI assistant. It is test data for software that extracts clinical facts, so what the patient says about health must be exactly what is planned.\n\nPatient: 36-year-old male. Date: 2026-09-18. Assistant: ChatGPT. Topic: road trip\n\nWrite exactly the turns below, in order. One turn is one user message and the assistant reply.\n\nTurn 1. asks for a three day road trip route along the coast\nTurn 2. asks what to pack\n\nRules:\n- Copy every \"must contain verbatim\" sentence character for character into the message named, once.\n- User messages are casual, 1-4 sentences. Beyond the required sentences, state no other health fact about anyone (no extra symptoms, timing, medicines, history or measurements); add only greetings, questions about general information, and reactions.\n- Assistant replies are under 120 words. They give general information and do not suggest any condition by name unless a required sentence does.\n- No real people, clinics or phone numbers.\n- title: a short chat title.\n",
+ "output": {
+  "title": "Three Day Coastal Road Trip",
+  "turns": [
+   {
+    "user": "Hi! I'm planning a three day road trip along the coast and want a good route. Can you suggest one with nice stops?",
+    "assistant": "Happy to help! Here's a flexible three day coastal route idea:\n\nDay 1: Start in a larger coastal city, drive 3 to 4 hours along the shoreline, and stop at a scenic overlook and a beach town for lunch. Overnight in a harbor village.\n\nDay 2: Take the scenic highway through cliffs and lighthouses. Stop for a short hike, tide pools, and a seafood dinner.\n\nDay 3: Wander through small fishing towns, visit a local market, and finish with a sunset stop before heading home.\n\nTell me your starting point and I can tailor it."
+   },
+   {
+    "user": "Sounds great, thanks! What should I pack for it?",
+    "assistant": "Here's a handy packing list:\n\nClothing: layers, a light rain jacket, swimsuit, comfortable walking shoes, sunglasses, and a hat.\n\nCar: phone mount and charger, offline maps, snacks, reusable water bottles, a small cooler, and an emergency kit with a spare tire check.\n\nBeach and hikes: towel, sunscreen, small daypack, and a camera.\n\nDocuments: license, insurance, and lodging confirmations.\n\nPack light so the car stays organized. Want a printable checklist?"
+   }
+  ]
+ },
+ "latency_s": 8.1,
+ "input_tokens": 756,
+ "output_tokens": 500
+}

@@ -1,0 +1,30 @@
+{
+ "patient_id": "p05",
+ "demographics": {
+  "name": "Dong972 Borer986",
+  "dob": "1974-12-03",
+  "sex": "M",
+  "race": "white",
+  "city": "Northbridge",
+  "state": "Massachusetts"
+ },
+ "synthea": {
+  "conditions": [
+   "Body mass index 30+ - obesity (finding)",
+   "Prediabetes (finding)"
+  ],
+  "medications": [],
+  "allergies": []
+ },
+ "derm": {
+  "conditions": [
+   "changing mole on left shoulder"
+  ],
+  "medications": [],
+  "history": [
+   "outdoor construction work",
+   "blistering sunburns",
+   "father has a nonhealing spot on his nose"
+  ]
+ }
+}

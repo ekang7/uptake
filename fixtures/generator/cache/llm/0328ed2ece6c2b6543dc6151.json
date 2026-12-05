@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-5",
+ "prompt": "You write one synthetic chat between a (fictional) patient and a consumer AI assistant. It is test data for software that extracts clinical facts, so what the patient says about health must be exactly what is planned.\n\nPatient: 52-year-old male. Date: 2026-11-18. Assistant: Claude. Topic: before the appointment\n\nWrite exactly the turns below, in order. One turn is one user message and the assistant reply.\n\nTurn 1. asks a question for the visit\n  user message must contain verbatim: \"Should I ask for a full body skin check?\"\n\nRules:\n- Copy every \"must contain verbatim\" sentence character for character into the message named, once.\n- User messages are casual, 1-4 sentences. Beyond the required sentences, state no other health fact about anyone (no extra symptoms, timing, medicines, history or measurements); add only greetings, questions about general information, and reactions.\n- Assistant replies are under 120 words. They give general information and do not suggest any condition by name unless a required sentence does.\n- No real people, clinics or phone numbers.\n- title: a short chat title.\n",
+ "output": {
+  "title": "Preparing for my upcoming appointment",
+  "turns": [
+   {
+    "user": "Hi Claude, I have a doctor's appointment coming up next week. Should I ask for a full body skin check? I'm not sure how these visits usually work.",
+    "assistant": "Hello! It's reasonable to raise it. Many people bring up skin checks at a routine visit, and your doctor can tell you whether they'll do one, refer you to a dermatologist, or suggest another approach. Some tips: write your questions down beforehand, wear clothing that's easy to remove, and mention if you'd like the exam to cover areas like your back or scalp. Also ask how often a skin check makes sense for you. Would you like help drafting a short list of questions?"
+   }
+  ]
+ },
+ "latency_s": 3.7,
+ "input_tokens": 763,
+ "output_tokens": 242
+}

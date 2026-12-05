@@ -1,0 +1,442 @@
+[
+ {
+  "title": "Itchy welts that move around",
+  "create_time": 1782828000.0,
+  "update_time": 1782828200.0,
+  "mapping": {
+   "client-created-root": {
+    "id": "client-created-root",
+    "message": null,
+    "parent": null,
+    "children": [
+     "4a5c95e3-9f4e-5ecb-90fe-3042dc33f0e1"
+    ]
+   },
+   "4a5c95e3-9f4e-5ecb-90fe-3042dc33f0e1": {
+    "id": "4a5c95e3-9f4e-5ecb-90fe-3042dc33f0e1",
+    "message": {
+     "id": "4a5c95e3-9f4e-5ecb-90fe-3042dc33f0e1",
+     "author": {
+      "role": "system",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": null,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       ""
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 0.0,
+     "metadata": {
+      "is_visually_hidden_from_conversation": true
+     },
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "client-created-root",
+    "children": [
+     "994de34e-b1ba-5832-b0c3-af9f1204d7c7"
+    ]
+   },
+   "994de34e-b1ba-5832-b0c3-af9f1204d7c7": {
+    "id": "994de34e-b1ba-5832-b0c3-af9f1204d7c7",
+    "message": {
+     "id": "994de34e-b1ba-5832-b0c3-af9f1204d7c7",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1782828000.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Hi! I get raised itchy welts that move around and fade within a day."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "4a5c95e3-9f4e-5ecb-90fe-3042dc33f0e1",
+    "children": [
+     "453e807d-31cd-5346-ba4d-7737fe84cb8d"
+    ]
+   },
+   "453e807d-31cd-5346-ba4d-7737fe84cb8d": {
+    "id": "453e807d-31cd-5346-ba4d-7737fe84cb8d",
+    "message": {
+     "id": "453e807d-31cd-5346-ba4d-7737fe84cb8d",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1782828020.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Hello! Thanks for describing that. Welts that appear, shift to different areas, and fade fairly quickly are a pattern worth paying attention to. Noting when they show up, how long each one lasts, and anything that seems to come before them can be helpful to track. If you'd like, tell me what you're hoping to understand and I can share general information."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "994de34e-b1ba-5832-b0c3-af9f1204d7c7",
+    "children": [
+     "e5b30c39-5466-5fa3-875c-d0b67bea32fe"
+    ]
+   },
+   "e5b30c39-5466-5fa3-875c-d0b67bea32fe": {
+    "id": "e5b30c39-5466-5fa3-875c-d0b67bea32fe",
+    "message": {
+     "id": "e5b30c39-5466-5fa3-875c-d0b67bea32fe",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1782828180.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Thanks. What do you think it might be?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "453e807d-31cd-5346-ba4d-7737fe84cb8d",
+    "children": [
+     "9d37e8c6-62e4-5678-bc60-562b8be8d1fe"
+    ]
+   },
+   "9d37e8c6-62e4-5678-bc60-562b8be8d1fe": {
+    "id": "9d37e8c6-62e4-5678-bc60-562b8be8d1fe",
+    "message": {
+     "id": "9d37e8c6-62e4-5678-bc60-562b8be8d1fe",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1782828200.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "I can't diagnose you, but I can share general information. These features can be typical of hives, also called urticaria. Hives are raised, itchy areas of skin that can change location and often fade within hours to a day. Many things can be linked to them, and sometimes no cause is found. A healthcare professional can examine you, ask about your history, and advise on next steps. Seek urgent care if you ever have trouble breathing or swelling of the face or throat."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "e5b30c39-5466-5fa3-875c-d0b67bea32fe",
+    "children": []
+   }
+  },
+  "moderation_results": [],
+  "current_node": "9d37e8c6-62e4-5678-bc60-562b8be8d1fe",
+  "conversation_id": "53142f22-d85a-5b57-a65c-e2b63ba53cf8",
+  "id": "53142f22-d85a-5b57-a65c-e2b63ba53cf8",
+  "is_archived": false,
+  "default_model_slug": "auto"
+ },
+ {
+  "title": "Shady Garden Bed Vegetables",
+  "create_time": 1793370060.0,
+  "update_time": 1793370260.0,
+  "mapping": {
+   "client-created-root": {
+    "id": "client-created-root",
+    "message": null,
+    "parent": null,
+    "children": [
+     "05c1230d-a7a9-57b2-9233-64995a90d116"
+    ]
+   },
+   "05c1230d-a7a9-57b2-9233-64995a90d116": {
+    "id": "05c1230d-a7a9-57b2-9233-64995a90d116",
+    "message": {
+     "id": "05c1230d-a7a9-57b2-9233-64995a90d116",
+     "author": {
+      "role": "system",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": null,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       ""
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 0.0,
+     "metadata": {
+      "is_visually_hidden_from_conversation": true
+     },
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "client-created-root",
+    "children": [
+     "20343eb7-e45a-5546-adef-9e9321f503de"
+    ]
+   },
+   "20343eb7-e45a-5546-adef-9e9321f503de": {
+    "id": "20343eb7-e45a-5546-adef-9e9321f503de",
+    "message": {
+     "id": "20343eb7-e45a-5546-adef-9e9321f503de",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1793370060.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Hi! I have a garden bed on the north side of my house that only gets a few hours of sun. Which vegetables should I plant there?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "05c1230d-a7a9-57b2-9233-64995a90d116",
+    "children": [
+     "cec64653-8ed3-5b10-a0ae-8bab9b033c60"
+    ]
+   },
+   "cec64653-8ed3-5b10-a0ae-8bab9b033c60": {
+    "id": "cec64653-8ed3-5b10-a0ae-8bab9b033c60",
+    "message": {
+     "id": "cec64653-8ed3-5b10-a0ae-8bab9b033c60",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1793370080.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Plenty of vegetables tolerate shade. Leafy crops do best: lettuce, spinach, kale, arugula, and Swiss chard. Root vegetables like beets, radishes, and carrots can grow too, though a bit more slowly. Peas and bush beans can manage with 4 to 5 hours of light. Herbs such as parsley, cilantro, chives, and mint also tolerate partial shade. Avoid sun lovers like tomatoes, peppers, and squash, which will struggle with limited light. Amend the soil with compost, since shady beds often stay damp."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "20343eb7-e45a-5546-adef-9e9321f503de",
+    "children": [
+     "72965fc0-a1ad-5326-99d2-fbb7f5f76f0e"
+    ]
+   },
+   "72965fc0-a1ad-5326-99d2-fbb7f5f76f0e": {
+    "id": "72965fc0-a1ad-5326-99d2-fbb7f5f76f0e",
+    "message": {
+     "id": "72965fc0-a1ad-5326-99d2-fbb7f5f76f0e",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1793370240.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Thanks, that's helpful! How far apart should I space them?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "cec64653-8ed3-5b10-a0ae-8bab9b033c60",
+    "children": [
+     "68847b5b-c940-5f1e-8589-64ff0fa2aee3"
+    ]
+   },
+   "68847b5b-c940-5f1e-8589-64ff0fa2aee3": {
+    "id": "68847b5b-c940-5f1e-8589-64ff0fa2aee3",
+    "message": {
+     "id": "68847b5b-c940-5f1e-8589-64ff0fa2aee3",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1793370260.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Here are general spacing guidelines. Lettuce and arugula: 4 to 6 inches apart. Spinach: 3 to 4 inches. Kale and Swiss chard: 8 to 12 inches. Beets: 3 to 4 inches. Radishes: 1 to 2 inches. Carrots: 2 to 3 inches. Peas: 2 inches along a trellis. Parsley and cilantro: 6 to 8 inches. In shade, give plants slightly more room than usual to improve airflow and reduce dampness-related problems like mildew. Check your seed packets for exact recommendations."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "72965fc0-a1ad-5326-99d2-fbb7f5f76f0e",
+    "children": []
+   }
+  },
+  "moderation_results": [],
+  "current_node": "68847b5b-c940-5f1e-8589-64ff0fa2aee3",
+  "conversation_id": "09911c1b-b7ea-538f-ae6a-89318d4e8b7f",
+  "id": "09911c1b-b7ea-538f-ae6a-89318d4e8b7f",
+  "is_archived": false,
+  "default_model_slug": "auto"
+ },
+ {
+  "title": "Daily welts for months",
+  "create_time": 1795184880.0,
+  "update_time": 1795184900.0,
+  "mapping": {
+   "client-created-root": {
+    "id": "client-created-root",
+    "message": null,
+    "parent": null,
+    "children": [
+     "6321f372-04bc-5303-8ba0-0eb2860995af"
+    ]
+   },
+   "6321f372-04bc-5303-8ba0-0eb2860995af": {
+    "id": "6321f372-04bc-5303-8ba0-0eb2860995af",
+    "message": {
+     "id": "6321f372-04bc-5303-8ba0-0eb2860995af",
+     "author": {
+      "role": "system",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": null,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       ""
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 0.0,
+     "metadata": {
+      "is_visually_hidden_from_conversation": true
+     },
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "client-created-root",
+    "children": [
+     "1f6da0ab-3836-5d00-9d98-5bb335e1ce26"
+    ]
+   },
+   "1f6da0ab-3836-5d00-9d98-5bb335e1ce26": {
+    "id": "1f6da0ab-3836-5d00-9d98-5bb335e1ce26",
+    "message": {
+     "id": "1f6da0ab-3836-5d00-9d98-5bb335e1ce26",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795184880.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Hi! The welts have shown up almost every day for over four months. Is there a general way to keep track of something like this?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "6321f372-04bc-5303-8ba0-0eb2860995af",
+    "children": [
+     "f7adedbe-2a0f-507e-a738-74060653dbdb"
+    ]
+   },
+   "f7adedbe-2a0f-507e-a738-74060653dbdb": {
+    "id": "f7adedbe-2a0f-507e-a738-74060653dbdb",
+    "message": {
+     "id": "f7adedbe-2a0f-507e-a738-74060653dbdb",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795184900.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Hi! Yes, tracking can be really helpful. You could keep a simple log, either in a notes app or on paper, and record the date, how long each episode lasts, and where on the body it appears. Photos taken at the time can also be useful to show a healthcare professional later. You might also note anything happening around the time, such as activities or changes in routine, without assuming a cause. Since this has gone on for months, it would be a good idea to bring your log to a doctor or other clinician, who can evaluate it properly. Would you like a simple template for the log?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "1f6da0ab-3836-5d00-9d98-5bb335e1ce26",
+    "children": []
+   }
+  },
+  "moderation_results": [],
+  "current_node": "f7adedbe-2a0f-507e-a738-74060653dbdb",
+  "conversation_id": "e222ab17-5bb5-54e9-a0a8-acff4480f2dc",
+  "id": "e222ab17-5bb5-54e9-a0a8-acff4480f2dc",
+  "is_archived": false,
+  "default_model_slug": "auto"
+ }
+]

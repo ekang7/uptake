@@ -1,0 +1,170 @@
+[
+ {
+  "uuid": "7df1f2ca-2d79-561f-b67c-8fda2ca20b1e",
+  "name": "Ring-shaped patch on forearm",
+  "summary": "",
+  "created_at": "2026-07-30T14:00:00.000000Z",
+  "updated_at": "2026-07-30T14:03:20.000000Z",
+  "account": {
+   "uuid": "5332e12f-56a5-55a4-9897-6d96dd81d503"
+  },
+  "chat_messages": [
+   {
+    "uuid": "dd5bc00b-c42c-5b70-bd11-16d279069f64",
+    "text": "Hi there. I have a ring-shaped scaly patch on my forearm that is slowly getting bigger.",
+    "content": [
+     {
+      "start_timestamp": "2026-07-30T14:00:00.000000Z",
+      "stop_timestamp": "2026-07-30T14:00:00.000000Z",
+      "type": "text",
+      "text": "Hi there. I have a ring-shaped scaly patch on my forearm that is slowly getting bigger.",
+      "citations": []
+     }
+    ],
+    "sender": "human",
+    "created_at": "2026-07-30T14:00:00.000000Z",
+    "updated_at": "2026-07-30T14:00:00.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "83a78247-0eb6-5026-a7c4-a8611a1aec90",
+    "text": "Hello! Thanks for describing that. Skin changes with a ring-like shape can have several causes, and it's hard to say which from a description alone. A clinician who can see it in person is best placed to tell. In the meantime, try not to scratch it, and keep the area clean and dry. Would you like to know what kinds of things might cause a patch like this?",
+    "content": [
+     {
+      "start_timestamp": "2026-07-30T14:00:20.000000Z",
+      "stop_timestamp": "2026-07-30T14:00:20.000000Z",
+      "type": "text",
+      "text": "Hello! Thanks for describing that. Skin changes with a ring-like shape can have several causes, and it's hard to say which from a description alone. A clinician who can see it in person is best placed to tell. In the meantime, try not to scratch it, and keep the area clean and dry. Would you like to know what kinds of things might cause a patch like this?",
+      "citations": []
+     }
+    ],
+    "sender": "assistant",
+    "created_at": "2026-07-30T14:00:20.000000Z",
+    "updated_at": "2026-07-30T14:00:20.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "951c883d-0133-5015-9080-01911a679578",
+    "text": "Yes please, what could it be?",
+    "content": [
+     {
+      "start_timestamp": "2026-07-30T14:03:00.000000Z",
+      "stop_timestamp": "2026-07-30T14:03:00.000000Z",
+      "type": "text",
+      "text": "Yes please, what could it be?",
+      "citations": []
+     }
+    ],
+    "sender": "human",
+    "created_at": "2026-07-30T14:03:00.000000Z",
+    "updated_at": "2026-07-30T14:03:00.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "11dd9fb0-106a-5edd-91fa-e21eb54f3e74",
+    "text": "One possibility is ringworm, a fungal infection. Other skin conditions can also look ring-shaped, so appearance alone isn't enough to be sure. A healthcare professional can often tell by examining the skin, and sometimes by a simple skin scraping test. If it keeps spreading or bothers you, booking an appointment with a doctor or pharmacist is a sensible next step.",
+    "content": [
+     {
+      "start_timestamp": "2026-07-30T14:03:20.000000Z",
+      "stop_timestamp": "2026-07-30T14:03:20.000000Z",
+      "type": "text",
+      "text": "One possibility is ringworm, a fungal infection. Other skin conditions can also look ring-shaped, so appearance alone isn't enough to be sure. A healthcare professional can often tell by examining the skin, and sometimes by a simple skin scraping test. If it keeps spreading or bothers you, booking an appointment with a doctor or pharmacist is a sensible next step.",
+      "citations": []
+     }
+    ],
+    "sender": "assistant",
+    "created_at": "2026-07-30T14:03:20.000000Z",
+    "updated_at": "2026-07-30T14:03:20.000000Z",
+    "attachments": [],
+    "files": []
+   }
+  ]
+ },
+ {
+  "uuid": "430d581d-6b5a-5813-9bbb-8c5abe763b82",
+  "name": "Easy Guitar Chord Progression and Strumming",
+  "summary": "",
+  "created_at": "2026-11-08T14:21:00.000000Z",
+  "updated_at": "2026-11-08T14:24:20.000000Z",
+  "account": {
+   "uuid": "5332e12f-56a5-55a4-9897-6d96dd81d503"
+  },
+  "chat_messages": [
+   {
+    "uuid": "6366ab4d-6f76-5399-a8f5-bf94f3b7faa6",
+    "text": "Hey! I'm 40 and just picked up guitar. Can you suggest an easy chord progression to practice?",
+    "content": [
+     {
+      "start_timestamp": "2026-11-08T14:21:00.000000Z",
+      "stop_timestamp": "2026-11-08T14:21:00.000000Z",
+      "type": "text",
+      "text": "Hey! I'm 40 and just picked up guitar. Can you suggest an easy chord progression to practice?",
+      "citations": []
+     }
+    ],
+    "sender": "human",
+    "created_at": "2026-11-08T14:21:00.000000Z",
+    "updated_at": "2026-11-08T14:21:00.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "c302f13d-dd5f-5ba7-9212-ad6b212dccf1",
+    "text": "Welcome to guitar! A great starter is G – C – D – Em in the key of G. Those chords use open strings and show up in tons of songs. Try playing each chord for four beats, then switch. Go slowly at first and focus on clean changes, since smooth transitions matter more than speed early on. Once that feels comfortable, try Em – C – G – D for a different mood. Practice 10 to 15 minutes a day and you'll see progress quickly.",
+    "content": [
+     {
+      "start_timestamp": "2026-11-08T14:21:20.000000Z",
+      "stop_timestamp": "2026-11-08T14:21:20.000000Z",
+      "type": "text",
+      "text": "Welcome to guitar! A great starter is G – C – D – Em in the key of G. Those chords use open strings and show up in tons of songs. Try playing each chord for four beats, then switch. Go slowly at first and focus on clean changes, since smooth transitions matter more than speed early on. Once that feels comfortable, try Em – C – G – D for a different mood. Practice 10 to 15 minutes a day and you'll see progress quickly.",
+      "citations": []
+     }
+    ],
+    "sender": "assistant",
+    "created_at": "2026-11-08T14:21:20.000000Z",
+    "updated_at": "2026-11-08T14:21:20.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "89fd4bdf-f959-510d-bbe1-699478c35b98",
+    "text": "Nice, that sounds doable. What strumming patterns should I try with those chords?",
+    "content": [
+     {
+      "start_timestamp": "2026-11-08T14:24:00.000000Z",
+      "stop_timestamp": "2026-11-08T14:24:00.000000Z",
+      "type": "text",
+      "text": "Nice, that sounds doable. What strumming patterns should I try with those chords?",
+      "citations": []
+     }
+    ],
+    "sender": "human",
+    "created_at": "2026-11-08T14:24:00.000000Z",
+    "updated_at": "2026-11-08T14:24:00.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "238fcea9-afdb-53ad-bf75-a9422f732763",
+    "text": "Start simple. Pattern one: all down strums, one per beat (D D D D). Pattern two is the classic folk pattern: Down, Down-Up, Up-Down-Up (D, D U, U D U). Count it as 1, 2 &, & 4 &. Keep your strumming hand moving steadily in a down-up motion, even when you skip strumming certain beats. Use a metronome or a slow backing track at about 60 to 70 BPM, then speed up gradually as the pattern becomes automatic.",
+    "content": [
+     {
+      "start_timestamp": "2026-11-08T14:24:20.000000Z",
+      "stop_timestamp": "2026-11-08T14:24:20.000000Z",
+      "type": "text",
+      "text": "Start simple. Pattern one: all down strums, one per beat (D D D D). Pattern two is the classic folk pattern: Down, Down-Up, Up-Down-Up (D, D U, U D U). Count it as 1, 2 &, & 4 &. Keep your strumming hand moving steadily in a down-up motion, even when you skip strumming certain beats. Use a metronome or a slow backing track at about 60 to 70 BPM, then speed up gradually as the pattern becomes automatic.",
+      "citations": []
+     }
+    ],
+    "sender": "assistant",
+    "created_at": "2026-11-08T14:24:20.000000Z",
+    "updated_at": "2026-11-08T14:24:20.000000Z",
+    "attachments": [],
+    "files": []
+   }
+  ]
+ }
+]

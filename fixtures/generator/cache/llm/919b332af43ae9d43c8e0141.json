@@ -1,0 +1,20 @@
+{
+ "model": "claude-sonnet-5-5",
+ "prompt": "You write one synthetic chat between a (fictional) patient and a consumer AI assistant. It is test data for software that extracts clinical facts, so what the patient says about health must be exactly what is planned.\n\nPatient: 23-year-old male. Date: 2026-08-25. Assistant: Claude. Topic: question about mom\n\nWrite exactly the turns below, in order. One turn is one user message and the assistant reply.\n\nTurn 1. asks on behalf of their mother\n  user message must contain verbatim: \"My mom has been getting redness and flushing across her cheeks.\"\nTurn 2. asks whether the mother should see someone\n\nRules:\n- Copy every \"must contain verbatim\" sentence character for character into the message named, once.\n- User messages are casual, 1-4 sentences. Beyond the required sentences, state no other health fact about anyone (no extra symptoms, timing, medicines, history or measurements); add only greetings, questions about general information, and reactions.\n- Assistant replies are under 120 words. They give general information and do not suggest any condition by name unless a required sentence does.\n- No real people, clinics or phone numbers.\n- title: a short chat title.\n",
+ "output": {
+  "title": "Question about mom's cheek flushing",
+  "turns": [
+   {
+    "user": "Hey Claude! My mom has been getting redness and flushing across her cheeks. Do you know what kinds of things can cause that in general?",
+    "assistant": "Hi! Facial flushing can have many everyday causes, such as heat, exercise, emotions like embarrassment, spicy foods, alcohol, sun exposure, or irritation from skincare products. Sometimes it relates to hormonal changes or skin sensitivity. Because many different things can be behind it, it's hard to say what applies to your mom without more information. Noticing when it happens and what seems to bring it on can be helpful. Is there something specific you'd like to know more about?"
+   },
+   {
+    "user": "Thanks, that's helpful. Do you think she should see someone about it?",
+    "assistant": "Since the flushing keeps happening, it's reasonable for her to mention it to a doctor or a dermatologist. They can look at her skin, ask about her routine, and work out what's going on. It's a good idea to get seen sooner if it comes with other worrying changes or causes her distress. Keeping a simple note of when it occurs and what she was doing can help the visit go smoothly. Encouraging her gently to book an appointment is a kind step."
+   }
+  ]
+ },
+ "latency_s": 4.8,
+ "input_tokens": 788,
+ "output_tokens": 415
+}

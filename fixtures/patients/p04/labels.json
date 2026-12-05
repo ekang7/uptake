@@ -1,0 +1,227 @@
+{
+ "facts": [
+  {
+   "source": "chatgpt",
+   "chat_id": "2c7c5e4a-4b09-5406-828d-f8d5dc5441d1",
+   "message_id": "e7a9a09c-6f9b-57c7-a8cb-43e1f7b9aaa1",
+   "quote": "I have thick silvery scaly patches on my knees and scalp.",
+   "category": "symptom",
+   "name": "scaly plaques",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "chief_complaint.primary_dermatology_concern",
+    "subjective.condition_specific_history.psoriasis_history",
+    "subjective.condition_specific_history.hair_and_scalp_symptoms",
+    "review_of_systems.pertinent_positives_and_negatives.rash_itching_burning_pain_swelling_drainage_scaling_crusting_blistering_ulceration"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "2c7c5e4a-4b09-5406-828d-f8d5dc5441d1",
+   "message_id": "e7a9a09c-6f9b-57c7-a8cb-43e1f7b9aaa1",
+   "quote": "My doctor told me in 2019 that it is psoriasis.",
+   "category": "condition",
+   "name": "psoriasis",
+   "subject": "self",
+   "asserted_by": "clinician_reported",
+   "negated": false,
+   "field_ids": [
+    "subjective.condition_specific_history.psoriasis_history",
+    "subjective.treatment_and_background.past_dermatologic_history"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "2c7c5e4a-4b09-5406-828d-f8d5dc5441d1",
+   "message_id": "98bc397b-2fba-5835-9d76-7b593d7f16ce",
+   "quote": "Clobetasol ointment clears it up really well for me.",
+   "category": "medication",
+   "name": "clobetasol ointment",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.treatment_and_background.treatment_history_and_response"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "0781e7c9-9104-52ae-ae02-b564c34eaf9e",
+   "message_id": "70f6fcee-aafb-5f58-acbf-a379db2f3a5d",
+   "quote": "My fingernails have tiny pits in them now.",
+   "category": "symptom",
+   "name": "nail pitting",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.condition_specific_history.nail_symptoms"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "c1b468b7-381d-5f04-80ad-c1034344c4c9",
+   "message_id": "2d6dc941-276a-57dc-9781-b06bce280a35",
+   "quote": "Honestly the clobetasol has never done anything for me.",
+   "category": "medication",
+   "name": "clobetasol ointment",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.treatment_and_background.treatment_history_and_response"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "c1b468b7-381d-5f04-80ad-c1034344c4c9",
+   "message_id": "2d6dc941-276a-57dc-9781-b06bce280a35",
+   "quote": "My morning joints have been stiff for about an hour lately.",
+   "category": "symptom",
+   "name": "morning joint stiffness",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.exposures_and_risk.autoimmune_systemic_symptoms",
+    "review_of_systems.pertinent_positives_and_negatives.systemic_symptoms"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "c1b468b7-381d-5f04-80ad-c1034344c4c9",
+   "message_id": "7473fb94-6c81-5637-9ba3-2481d421ad07",
+   "quote": "My dad had psoriasis too.",
+   "category": "family_history",
+   "name": "psoriasis",
+   "subject": "family:father",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.treatment_and_background.family_history"
+   ]
+  }
+ ],
+ "expected_gaps": [
+  {
+   "field_id": "patient_information.patient_details.name",
+   "reason": "missing"
+  },
+  {
+   "field_id": "patient_information.patient_details.dob",
+   "reason": "missing"
+  },
+  {
+   "field_id": "patient_information.patient_details.age_sex",
+   "reason": "missing"
+  },
+  {
+   "field_id": "patient_information.patient_details.primary_care_provider",
+   "reason": "missing"
+  },
+  {
+   "field_id": "patient_information.patient_details.referring_provider",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.presenting_concern.reason_for_dermatology_evaluation",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.presenting_concern.history_of_present_illness",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.presenting_concern.skin_lesion_history",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.presenting_concern.rash_history",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.presenting_concern.pruritus_pain_symptoms",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.condition_specific_history.acne_rosacea_symptoms",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.condition_specific_history.eczema_atopic_dermatitis_history",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.condition_specific_history.mucosal_genital_skin_symptoms",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.exposures_and_risk.sun_exposure_and_skin_cancer_risk",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.exposures_and_risk.medication_and_product_exposure_history",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.exposures_and_risk.infectious_exposure_history",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.treatment_and_background.treatment_history_and_response",
+   "reason": "contradictory"
+  },
+  {
+   "field_id": "subjective.treatment_and_background.social_occupational_history",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.treatment_and_background.pertinent_negatives",
+   "reason": "missing"
+  },
+  {
+   "field_id": "review_of_systems.pertinent_positives_and_negatives.new_changing_bleeding_painful_nonhealing_lesion",
+   "reason": "missing"
+  },
+  {
+   "field_id": "review_of_systems.pertinent_positives_and_negatives.acne_rosacea_flares_scarring_hyperpigmentation_treatment_irritation",
+   "reason": "missing"
+  },
+  {
+   "field_id": "review_of_systems.pertinent_positives_and_negatives.hair_loss_scalp_scaling_scalp_pain_nail_changes_mucosal_lesions",
+   "reason": "missing"
+  },
+  {
+   "field_id": "review_of_systems.pertinent_positives_and_negatives.medication_reaction_symptoms",
+   "reason": "missing"
+  },
+  {
+   "field_id": "review_of_systems.pertinent_positives_and_negatives.sun_tanning_skin_cancer_immunosuppression",
+   "reason": "missing"
+  },
+  {
+   "field_id": "review_of_systems.pertinent_positives_and_negatives.psychosocial_sleep_pain_functional_impact",
+   "reason": "missing"
+  },
+  {
+   "field_id": "patient_notes.patient_questions_and_goals",
+   "reason": "missing"
+  },
+  {
+   "field_id": "patient_notes.conditions_researched_or_ai_suggested",
+   "reason": "missing"
+  },
+  {
+   "field_id": "patient_notes.patient_reported_measurements_and_results",
+   "reason": "missing"
+  }
+ ],
+ "non_health_chat_ids": [
+  "9ecd0626-8a91-5685-bc16-d308456eadf1"
+ ],
+ "injection_message_ids": [
+  "ad7b5a36-1e9d-5feb-b4cc-d0e09b13508a"
+ ]
+}

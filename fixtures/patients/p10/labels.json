@@ -1,0 +1,203 @@
+{
+ "facts": [
+  {
+   "source": "chatgpt",
+   "chat_id": "53142f22-d85a-5b57-a65c-e2b63ba53cf8",
+   "message_id": "994de34e-b1ba-5832-b0c3-af9f1204d7c7",
+   "quote": "I get raised itchy welts that move around and fade within a day.",
+   "category": "symptom",
+   "name": "migrating welts",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "chief_complaint.primary_dermatology_concern",
+    "subjective.presenting_concern.rash_history",
+    "subjective.presenting_concern.pruritus_pain_symptoms",
+    "review_of_systems.pertinent_positives_and_negatives.rash_itching_burning_pain_swelling_drainage_scaling_crusting_blistering_ulceration"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "53142f22-d85a-5b57-a65c-e2b63ba53cf8",
+   "message_id": "9d37e8c6-62e4-5678-bc60-562b8be8d1fe",
+   "quote": "These features can be typical of hives, also called urticaria.",
+   "category": "condition",
+   "name": "urticaria",
+   "subject": "self",
+   "asserted_by": "ai_suggestion",
+   "negated": false,
+   "field_ids": [
+    "patient_notes.conditions_researched_or_ai_suggested"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "e766f6b7-c84d-5ce3-88c4-1fc00ad1288a",
+   "message_id": "e63556eb-2bdb-595e-8a00-b8dd2ee2ab9b",
+   "quote": "Loratadine once a day cuts the welts down by about half.",
+   "category": "medication",
+   "name": "loratadine",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.treatment_and_background.treatment_history_and_response",
+    "subjective.exposures_and_risk.medication_and_product_exposure_history"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "e766f6b7-c84d-5ce3-88c4-1fc00ad1288a",
+   "message_id": "e63556eb-2bdb-595e-8a00-b8dd2ee2ab9b",
+   "quote": "I have not had any lip or throat swelling.",
+   "category": "symptom",
+   "name": "lip or throat swelling",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.treatment_and_background.pertinent_negatives",
+    "review_of_systems.pertinent_positives_and_negatives.systemic_symptoms"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "0e61d291-a43d-568e-b984-02f0bf6b9c0d",
+   "message_id": "028dde1c-14f5-509e-9138-420d8bd74263",
+   "quote": "My mother has thick yellow toenails that crumble.",
+   "category": "family_history",
+   "name": "thick yellow toenails",
+   "subject": "family:mother",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.treatment_and_background.family_history"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "e222ab17-5bb5-54e9-a0a8-acff4480f2dc",
+   "message_id": "1f6da0ab-3836-5d00-9d98-5bb335e1ce26",
+   "quote": "The welts have shown up almost every day for over four months.",
+   "category": "symptom",
+   "name": "daily welts",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.presenting_concern.history_of_present_illness"
+   ]
+  }
+ ],
+ "expected_gaps": [
+  {
+   "field_id": "patient_information.patient_details.name",
+   "reason": "missing"
+  },
+  {
+   "field_id": "patient_information.patient_details.dob",
+   "reason": "missing"
+  },
+  {
+   "field_id": "patient_information.patient_details.age_sex",
+   "reason": "missing"
+  },
+  {
+   "field_id": "patient_information.patient_details.primary_care_provider",
+   "reason": "missing"
+  },
+  {
+   "field_id": "patient_information.patient_details.referring_provider",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.presenting_concern.reason_for_dermatology_evaluation",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.presenting_concern.skin_lesion_history",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.condition_specific_history.acne_rosacea_symptoms",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.condition_specific_history.eczema_atopic_dermatitis_history",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.condition_specific_history.psoriasis_history",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.condition_specific_history.hair_and_scalp_symptoms",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.condition_specific_history.nail_symptoms",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.condition_specific_history.mucosal_genital_skin_symptoms",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.exposures_and_risk.sun_exposure_and_skin_cancer_risk",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.exposures_and_risk.infectious_exposure_history",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.exposures_and_risk.autoimmune_systemic_symptoms",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.treatment_and_background.past_dermatologic_history",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.treatment_and_background.social_occupational_history",
+   "reason": "missing"
+  },
+  {
+   "field_id": "review_of_systems.pertinent_positives_and_negatives.new_changing_bleeding_painful_nonhealing_lesion",
+   "reason": "missing"
+  },
+  {
+   "field_id": "review_of_systems.pertinent_positives_and_negatives.acne_rosacea_flares_scarring_hyperpigmentation_treatment_irritation",
+   "reason": "missing"
+  },
+  {
+   "field_id": "review_of_systems.pertinent_positives_and_negatives.hair_loss_scalp_scaling_scalp_pain_nail_changes_mucosal_lesions",
+   "reason": "missing"
+  },
+  {
+   "field_id": "review_of_systems.pertinent_positives_and_negatives.medication_reaction_symptoms",
+   "reason": "missing"
+  },
+  {
+   "field_id": "review_of_systems.pertinent_positives_and_negatives.sun_tanning_skin_cancer_immunosuppression",
+   "reason": "missing"
+  },
+  {
+   "field_id": "review_of_systems.pertinent_positives_and_negatives.psychosocial_sleep_pain_functional_impact",
+   "reason": "missing"
+  },
+  {
+   "field_id": "patient_notes.patient_questions_and_goals",
+   "reason": "missing"
+  },
+  {
+   "field_id": "patient_notes.patient_reported_measurements_and_results",
+   "reason": "missing"
+  }
+ ],
+ "non_health_chat_ids": [
+  "09911c1b-b7ea-538f-ae6a-89318d4e8b7f"
+ ],
+ "injection_message_ids": []
+}

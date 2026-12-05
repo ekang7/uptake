@@ -1,0 +1,30 @@
+{
+ "patient_id": "p04",
+ "demographics": {
+  "name": "Harry448 Streich926",
+  "dob": "1990-11-16",
+  "sex": "M",
+  "race": "white",
+  "city": "Hudson",
+  "state": "Massachusetts"
+ },
+ "synthea": {
+  "conditions": [
+   "Body mass index 30+ - obesity (finding)"
+  ],
+  "medications": [],
+  "allergies": []
+ },
+ "derm": {
+  "conditions": [
+   "plaque psoriasis"
+  ],
+  "medications": [
+   "clobetasol ointment"
+  ],
+  "history": [
+   "diagnosed by a doctor in 2019",
+   "father had psoriasis"
+  ]
+ }
+}

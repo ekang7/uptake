@@ -1,0 +1,392 @@
+[
+ {
+  "title": "Itchy elbows",
+  "create_time": 1784037600.0,
+  "update_time": 1784037980.0,
+  "mapping": {
+   "client-created-root": {
+    "id": "client-created-root",
+    "message": null,
+    "parent": null,
+    "children": [
+     "ec571e44-03fe-5312-8d19-3e167d0cc9d1"
+    ]
+   },
+   "ec571e44-03fe-5312-8d19-3e167d0cc9d1": {
+    "id": "ec571e44-03fe-5312-8d19-3e167d0cc9d1",
+    "message": {
+     "id": "ec571e44-03fe-5312-8d19-3e167d0cc9d1",
+     "author": {
+      "role": "system",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": null,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       ""
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 0.0,
+     "metadata": {
+      "is_visually_hidden_from_conversation": true
+     },
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "client-created-root",
+    "children": [
+     "6f52a2fc-9ae7-5640-9bc6-8cc9f8de4bf0"
+    ]
+   },
+   "6f52a2fc-9ae7-5640-9bc6-8cc9f8de4bf0": {
+    "id": "6f52a2fc-9ae7-5640-9bc6-8cc9f8de4bf0",
+    "message": {
+     "id": "6f52a2fc-9ae7-5640-9bc6-8cc9f8de4bf0",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1784037600.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Hi! I have an itchy red rash in the creases of both elbows. It started about two weeks ago. What usually helps with this kind of itch?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "ec571e44-03fe-5312-8d19-3e167d0cc9d1",
+    "children": [
+     "42096424-cad4-5777-a2a9-a809f87507ef"
+    ]
+   },
+   "42096424-cad4-5777-a2a9-a809f87507ef": {
+    "id": "42096424-cad4-5777-a2a9-a809f87507ef",
+    "message": {
+     "id": "42096424-cad4-5777-a2a9-a809f87507ef",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1784037620.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Hi! For general itch relief, you can try gentle measures: keep the skin moisturized with a fragrance-free cream or ointment, use lukewarm rather than hot showers, wear soft breathable fabrics, and try to avoid scratching. A cool compress can also calm the itch. If it persists or worsens, a healthcare professional can take a look and advise you."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "6f52a2fc-9ae7-5640-9bc6-8cc9f8de4bf0",
+    "children": [
+     "4d7c59fe-bdb3-52b6-9037-588a637a7136"
+    ]
+   },
+   "4d7c59fe-bdb3-52b6-9037-588a637a7136": {
+    "id": "4d7c59fe-bdb3-52b6-9037-588a637a7136",
+    "message": {
+     "id": "4d7c59fe-bdb3-52b6-9037-588a637a7136",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1784037780.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Thanks, that's helpful. Do you have any idea what it might be?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "42096424-cad4-5777-a2a9-a809f87507ef",
+    "children": [
+     "5a5bb457-f270-5579-857e-b7d918d75eee"
+    ]
+   },
+   "5a5bb457-f270-5579-857e-b7d918d75eee": {
+    "id": "5a5bb457-f270-5579-857e-b7d918d75eee",
+    "message": {
+     "id": "5a5bb457-f270-5579-857e-b7d918d75eee",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1784037800.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "I can't diagnose this, but I can share general information. This could be a flare of atopic dermatitis. Rashes in the elbow creases are commonly seen with it, though other skin conditions can look similar. A clinician can examine the skin and tell you for sure, and they can suggest treatments suited to you."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "4d7c59fe-bdb3-52b6-9037-588a637a7136",
+    "children": [
+     "f9c0cd22-012e-52d6-8e8a-d35f152f7504"
+    ]
+   },
+   "f9c0cd22-012e-52d6-8e8a-d35f152f7504": {
+    "id": "f9c0cd22-012e-52d6-8e8a-d35f152f7504",
+    "message": {
+     "id": "f9c0cd22-012e-52d6-8e8a-d35f152f7504",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1784037960.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Okay, good to know. I have been putting hydrocortisone 1% on it and it only helps a little. Is there anything else I should know?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "5a5bb457-f270-5579-857e-b7d918d75eee",
+    "children": [
+     "8f399517-83c2-55ed-84a4-36986004c473"
+    ]
+   },
+   "8f399517-83c2-55ed-84a4-36986004c473": {
+    "id": "8f399517-83c2-55ed-84a4-36986004c473",
+    "message": {
+     "id": "8f399517-83c2-55ed-84a4-36986004c473",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1784037980.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Over-the-counter hydrocortisone is usually meant for short-term use, so it's reasonable to check in with a pharmacist or clinician if it's not helping enough. They can discuss other options, such as stronger prescription treatments. Keep moisturizing regularly, and avoid known irritants like harsh soaps or fragranced products."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "f9c0cd22-012e-52d6-8e8a-d35f152f7504",
+    "children": []
+   }
+  },
+  "moderation_results": [],
+  "current_node": "8f399517-83c2-55ed-84a4-36986004c473",
+  "conversation_id": "df3b32bf-9560-5d8b-bec2-c384350fa635",
+  "id": "df3b32bf-9560-5d8b-bec2-c384350fa635",
+  "is_archived": false,
+  "default_model_slug": "auto"
+ },
+ {
+  "title": "Preparing for a dermatology visit",
+  "create_time": 1793888460.0,
+  "update_time": 1793888660.0,
+  "mapping": {
+   "client-created-root": {
+    "id": "client-created-root",
+    "message": null,
+    "parent": null,
+    "children": [
+     "f7c34a01-4525-5042-a985-ca019635d0e9"
+    ]
+   },
+   "f7c34a01-4525-5042-a985-ca019635d0e9": {
+    "id": "f7c34a01-4525-5042-a985-ca019635d0e9",
+    "message": {
+     "id": "f7c34a01-4525-5042-a985-ca019635d0e9",
+     "author": {
+      "role": "system",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": null,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       ""
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 0.0,
+     "metadata": {
+      "is_visually_hidden_from_conversation": true
+     },
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "client-created-root",
+    "children": [
+     "d67e9e5a-7d05-54b2-bac5-509196749db1"
+    ]
+   },
+   "d67e9e5a-7d05-54b2-bac5-509196749db1": {
+    "id": "d67e9e5a-7d05-54b2-bac5-509196749db1",
+    "message": {
+     "id": "d67e9e5a-7d05-54b2-bac5-509196749db1",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1793888460.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Hi! I have a dermatology appointment coming up and want to be ready. This elbow rash has been going on since early spring. What should I bring or write down beforehand?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "f7c34a01-4525-5042-a985-ca019635d0e9",
+    "children": [
+     "e2b578b4-aef2-505a-8f7c-9ced5f3daa0d"
+    ]
+   },
+   "e2b578b4-aef2-505a-8f7c-9ced5f3daa0d": {
+    "id": "e2b578b4-aef2-505a-8f7c-9ced5f3daa0d",
+    "message": {
+     "id": "e2b578b4-aef2-505a-8f7c-9ced5f3daa0d",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1793888480.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Happy to help you prepare. Consider bringing: 1) A short timeline of when things started and how they have changed. 2) A list of products you use on your skin, including soaps, lotions, and detergents. 3) A list of any medicines and supplements. 4) Photos showing how the area looks on different days. 5) Questions you want answered. Writing these down helps you cover everything in a short appointment."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "d67e9e5a-7d05-54b2-bac5-509196749db1",
+    "children": [
+     "aa153cc9-04ab-5076-8348-234eedc318d8"
+    ]
+   },
+   "aa153cc9-04ab-5076-8348-234eedc318d8": {
+    "id": "aa153cc9-04ab-5076-8348-234eedc318d8",
+    "message": {
+     "id": "aa153cc9-04ab-5076-8348-234eedc318d8",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1793888640.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "That's helpful, thanks. My main goal is to sleep through the night without scratching. How should I bring that up with the doctor?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "e2b578b4-aef2-505a-8f7c-9ced5f3daa0d",
+    "children": [
+     "7ba2e811-3db1-5dde-a774-e368e7014726"
+    ]
+   },
+   "7ba2e811-3db1-5dde-a774-e368e7014726": {
+    "id": "7ba2e811-3db1-5dde-a774-e368e7014726",
+    "message": {
+     "id": "7ba2e811-3db1-5dde-a774-e368e7014726",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1793888660.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "It's great to name a clear goal. You can open by saying it directly, such as: \"My main goal is better sleep.\" Then ask what options exist to reduce nighttime discomfort, how long they usually take to work, and what to do if they don't help. You might also ask about follow-up timing and what to track at home. Bringing a written list keeps you on track."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "aa153cc9-04ab-5076-8348-234eedc318d8",
+    "children": []
+   }
+  },
+  "moderation_results": [],
+  "current_node": "7ba2e811-3db1-5dde-a774-e368e7014726",
+  "conversation_id": "99453fd2-d0b1-5994-9919-2464f97cff45",
+  "id": "99453fd2-d0b1-5994-9919-2464f97cff45",
+  "is_archived": false,
+  "default_model_slug": "auto"
+ }
+]

@@ -1,0 +1,20 @@
+{
+ "model": "claude-sonnet-5-5",
+ "prompt": "You write one synthetic chat between a (fictional) patient and a consumer AI assistant. It is test data for software that extracts clinical facts, so what the patient says about health must be exactly what is planned.\n\nPatient: 25-year-old female. Date: 2026-10-27. Assistant: Claude. Topic: impact on daily life\n\nWrite exactly the turns below, in order. One turn is one user message and the assistant reply.\n\nTurn 1. talks about work and mood\n  user message must contain verbatim: \"The pain makes it hard to lift my arm at work and I feel embarrassed.\"\n  user message must contain verbatim: \"I do not have any rash anywhere else.\"\nTurn 2. mentions a relative\n  user message must contain verbatim: \"My older sister gets boils like this too.\"\n\nRules:\n- Copy every \"must contain verbatim\" sentence character for character into the message named, once.\n- User messages are casual, 1-4 sentences. Beyond the required sentences, state no other health fact about anyone (no extra symptoms, timing, medicines, history or measurements); add only greetings, questions about general information, and reactions.\n- Assistant replies are under 120 words. They give general information and do not suggest any condition by name unless a required sentence does.\n- No real people, clinics or phone numbers.\n- title: a short chat title.\n",
+ "output": {
+  "title": "Pain and embarrassment at work",
+  "turns": [
+   {
+    "user": "Hi Claude, I wanted to talk about how this is affecting me. The pain makes it hard to lift my arm at work and I feel embarrassed. I do not have any rash anywhere else. Any tips for coping day to day?",
+    "assistant": "I'm sorry you're dealing with this. Feeling self-conscious at work is very common when something physical affects your routine. A few general ideas: let a trusted supervisor know you need some flexibility with certain tasks, pace your day with short breaks, and wear loose, comfortable clothing. It can also help to talk with a friend about how you feel. A healthcare professional can look at the area and advise you on next steps."
+   },
+   {
+    "user": "Thanks, that helps. My older sister gets boils like this too. Is it normal to feel kind of anxious about it?",
+    "assistant": "Yes, feeling anxious is a very understandable reaction, especially when something affects your comfort and confidence at work. Noticing that a family member has had similar issues can be useful information to share with a healthcare professional, who can assess your situation properly. In the meantime, simple stress relief like gentle walks, steady sleep habits, and talking with people you trust can ease some of the worry."
+   }
+  ]
+ },
+ "latency_s": 7.5,
+ "input_tokens": 839,
+ "output_tokens": 412
+}

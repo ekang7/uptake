@@ -1,0 +1,20 @@
+{
+ "model": "claude-sonnet-5-5",
+ "prompt": "You write one synthetic chat between a (fictional) patient and a consumer AI assistant. It is test data for software that extracts clinical facts, so what the patient says about health must be exactly what is planned.\n\nPatient: 46-year-old male. Date: 2026-09-12. Assistant: Claude. Topic: vacation improvement\n\nWrite exactly the turns below, in order. One turn is one user message and the assistant reply.\n\nTurn 1. describes time off\n  user message must contain verbatim: \"The rash almost went away during my week off.\"\n  user message must contain verbatim: \"Nobody at home or work has a similar rash.\"\nTurn 2. pastes text from a forum and asks about it\n\nRules:\n- Copy every \"must contain verbatim\" sentence character for character into the message named, once.\n- User messages are casual, 1-4 sentences. Beyond the required sentences, state no other health fact about anyone (no extra symptoms, timing, medicines, history or measurements); add only greetings, questions about general information, and reactions.\n- Assistant replies are under 120 words. They give general information and do not suggest any condition by name unless a required sentence does.\n- No real people, clinics or phone numbers.\n- title: a short chat title.\n",
+ "output": {
+  "title": "Rash improving after a week off",
+  "turns": [
+   {
+    "user": "Hi Claude, I just got back from vacation. The rash almost went away during my week off. Nobody at home or work has a similar rash. Why would time away make a difference?",
+    "assistant": "Glad you got a break! Time away can change many things at once, such as stress levels, sleep, routines, environment, and exposure to products or materials you use daily. Because so many factors shift on vacation, it's hard to pinpoint one cause from general information alone. It may help to note what was different, like surroundings, products, and schedule, and share those details with a healthcare professional, who can help interpret the pattern."
+   },
+   {
+    "user": "Thanks. I found this on a forum: \"Had the same thing, it always clears up when I'm away from my usual routine, so it must be something in my daily surroundings. Try changing everything and see what sticks.\" Is that good advice?",
+    "assistant": "That comment reflects one person's experience, so it can't be applied to you directly. Observing patterns is useful, but changing everything at once makes it hard to learn what matters. A more careful approach is to track details over time and discuss them with a clinician, who can examine the skin and suggest sensible next steps. Forum posts can offer ideas, but they're not a substitute for personal medical advice."
+   }
+  ]
+ },
+ "latency_s": 4.1,
+ "input_tokens": 806,
+ "output_tokens": 424
+}

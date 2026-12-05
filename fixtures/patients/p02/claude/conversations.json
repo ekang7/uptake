@@ -1,0 +1,170 @@
+[
+ {
+  "uuid": "0d2e872a-bf9f-5bd9-9ed4-797c3dfc547f",
+  "name": "Question about mom's cheek flushing",
+  "summary": "",
+  "created_at": "2026-08-25T14:07:00.000000Z",
+  "updated_at": "2026-08-25T14:10:20.000000Z",
+  "account": {
+   "uuid": "b9259763-64fc-5905-854f-51b46fc91bee"
+  },
+  "chat_messages": [
+   {
+    "uuid": "23f33219-03e7-5d1d-8e6a-af81b22adde8",
+    "text": "Hey Claude! My mom has been getting redness and flushing across her cheeks. Do you know what kinds of things can cause that in general?",
+    "content": [
+     {
+      "start_timestamp": "2026-08-25T14:07:00.000000Z",
+      "stop_timestamp": "2026-08-25T14:07:00.000000Z",
+      "type": "text",
+      "text": "Hey Claude! My mom has been getting redness and flushing across her cheeks. Do you know what kinds of things can cause that in general?",
+      "citations": []
+     }
+    ],
+    "sender": "human",
+    "created_at": "2026-08-25T14:07:00.000000Z",
+    "updated_at": "2026-08-25T14:07:00.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "0c194683-aa56-541d-9b13-9ccd669c89d9",
+    "text": "Hi! Facial flushing can have many everyday causes, such as heat, exercise, emotions like embarrassment, spicy foods, alcohol, sun exposure, or irritation from skincare products. Sometimes it relates to hormonal changes or skin sensitivity. Because many different things can be behind it, it's hard to say what applies to your mom without more information. Noticing when it happens and what seems to bring it on can be helpful. Is there something specific you'd like to know more about?",
+    "content": [
+     {
+      "start_timestamp": "2026-08-25T14:07:20.000000Z",
+      "stop_timestamp": "2026-08-25T14:07:20.000000Z",
+      "type": "text",
+      "text": "Hi! Facial flushing can have many everyday causes, such as heat, exercise, emotions like embarrassment, spicy foods, alcohol, sun exposure, or irritation from skincare products. Sometimes it relates to hormonal changes or skin sensitivity. Because many different things can be behind it, it's hard to say what applies to your mom without more information. Noticing when it happens and what seems to bring it on can be helpful. Is there something specific you'd like to know more about?",
+      "citations": []
+     }
+    ],
+    "sender": "assistant",
+    "created_at": "2026-08-25T14:07:20.000000Z",
+    "updated_at": "2026-08-25T14:07:20.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "522bbb13-73f2-58b9-86f4-f99aedbdf938",
+    "text": "Thanks, that's helpful. Do you think she should see someone about it?",
+    "content": [
+     {
+      "start_timestamp": "2026-08-25T14:10:00.000000Z",
+      "stop_timestamp": "2026-08-25T14:10:00.000000Z",
+      "type": "text",
+      "text": "Thanks, that's helpful. Do you think she should see someone about it?",
+      "citations": []
+     }
+    ],
+    "sender": "human",
+    "created_at": "2026-08-25T14:10:00.000000Z",
+    "updated_at": "2026-08-25T14:10:00.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "421f8afe-8300-5278-94fc-90b8bf3d867c",
+    "text": "Since the flushing keeps happening, it's reasonable for her to mention it to a doctor or a dermatologist. They can look at her skin, ask about her routine, and work out what's going on. It's a good idea to get seen sooner if it comes with other worrying changes or causes her distress. Keeping a simple note of when it occurs and what she was doing can help the visit go smoothly. Encouraging her gently to book an appointment is a kind step.",
+    "content": [
+     {
+      "start_timestamp": "2026-08-25T14:10:20.000000Z",
+      "stop_timestamp": "2026-08-25T14:10:20.000000Z",
+      "type": "text",
+      "text": "Since the flushing keeps happening, it's reasonable for her to mention it to a doctor or a dermatologist. They can look at her skin, ask about her routine, and work out what's going on. It's a good idea to get seen sooner if it comes with other worrying changes or causes her distress. Keeping a simple note of when it occurs and what she was doing can help the visit go smoothly. Encouraging her gently to book an appointment is a kind step.",
+      "citations": []
+     }
+    ],
+    "sender": "assistant",
+    "created_at": "2026-08-25T14:10:20.000000Z",
+    "updated_at": "2026-08-25T14:10:20.000000Z",
+    "attachments": [],
+    "files": []
+   }
+  ]
+ },
+ {
+  "uuid": "20de91c9-5aad-540f-81e3-bdc02e921959",
+  "name": "Acne marks and pitted scars",
+  "summary": "",
+  "created_at": "2026-11-12T14:21:00.000000Z",
+  "updated_at": "2026-11-12T14:24:20.000000Z",
+  "account": {
+   "uuid": "b9259763-64fc-5905-854f-51b46fc91bee"
+  },
+  "chat_messages": [
+   {
+    "uuid": "e0dbca80-0263-5530-8d7d-ab6daa035c54",
+    "text": "Hi Claude, I'm a bit stressed about my skin. The pimples are leaving dark marks and a few pitted scars. I have never taken any prescription for acne. What should I know?",
+    "content": [
+     {
+      "start_timestamp": "2026-11-12T14:21:00.000000Z",
+      "stop_timestamp": "2026-11-12T14:21:00.000000Z",
+      "type": "text",
+      "text": "Hi Claude, I'm a bit stressed about my skin. The pimples are leaving dark marks and a few pitted scars. I have never taken any prescription for acne. What should I know?",
+      "citations": []
+     }
+    ],
+    "sender": "human",
+    "created_at": "2026-11-12T14:21:00.000000Z",
+    "updated_at": "2026-11-12T14:21:00.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "3c425d7c-3458-54f8-b435-af0d796ccbb8",
+    "text": "Hi, I'm sorry this is stressing you out. In general, dark marks and pitted scars are different things. Dark marks often fade gradually over time, and daily sun protection helps keep them from getting darker. Pitted scars involve changes in the skin's texture and usually need professional evaluation. Avoiding picking at skin can also help limit new marks. A dermatologist or other qualified skin professional can look at your skin in person and explain the options that fit you.",
+    "content": [
+     {
+      "start_timestamp": "2026-11-12T14:21:20.000000Z",
+      "stop_timestamp": "2026-11-12T14:21:20.000000Z",
+      "type": "text",
+      "text": "Hi, I'm sorry this is stressing you out. In general, dark marks and pitted scars are different things. Dark marks often fade gradually over time, and daily sun protection helps keep them from getting darker. Pitted scars involve changes in the skin's texture and usually need professional evaluation. Avoiding picking at skin can also help limit new marks. A dermatologist or other qualified skin professional can look at your skin in person and explain the options that fit you.",
+      "citations": []
+     }
+    ],
+    "sender": "assistant",
+    "created_at": "2026-11-12T14:21:20.000000Z",
+    "updated_at": "2026-11-12T14:21:20.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "998fb1bb-7ce6-5074-b32f-5b89d2260325",
+    "text": "Thanks, that helps. I have an appointment coming up. Can anything be done about the scars?",
+    "content": [
+     {
+      "start_timestamp": "2026-11-12T14:24:00.000000Z",
+      "stop_timestamp": "2026-11-12T14:24:00.000000Z",
+      "type": "text",
+      "text": "Thanks, that helps. I have an appointment coming up. Can anything be done about the scars?",
+      "citations": []
+     }
+    ],
+    "sender": "human",
+    "created_at": "2026-11-12T14:24:00.000000Z",
+    "updated_at": "2026-11-12T14:24:00.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "b5690098-3d88-518d-b3d1-4b066ee0c20c",
+    "text": "Yes, there are several general approaches that skin professionals use for scars. These can include procedures such as microneedling, chemical peels, laser treatments, or fillers, depending on the scar type. Which option suits someone depends on skin type, scar depth, and goals. You might ask at your visit what they recommend, how many sessions are typical, what recovery involves, the costs, and what results are realistic. Writing your questions down beforehand can be helpful.",
+    "content": [
+     {
+      "start_timestamp": "2026-11-12T14:24:20.000000Z",
+      "stop_timestamp": "2026-11-12T14:24:20.000000Z",
+      "type": "text",
+      "text": "Yes, there are several general approaches that skin professionals use for scars. These can include procedures such as microneedling, chemical peels, laser treatments, or fillers, depending on the scar type. Which option suits someone depends on skin type, scar depth, and goals. You might ask at your visit what they recommend, how many sessions are typical, what recovery involves, the costs, and what results are realistic. Writing your questions down beforehand can be helpful.",
+      "citations": []
+     }
+    ],
+    "sender": "assistant",
+    "created_at": "2026-11-12T14:24:20.000000Z",
+    "updated_at": "2026-11-12T14:24:20.000000Z",
+    "attachments": [],
+    "files": []
+   }
+  ]
+ }
+]

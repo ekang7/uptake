@@ -1,0 +1,20 @@
+{
+ "model": "claude-sonnet-5-5",
+ "prompt": "You write one synthetic chat between a (fictional) patient and a consumer AI assistant. It is test data for software that extracts clinical facts, so what the patient says about health must be exactly what is planned.\n\nPatient: 52-year-old male. Date: 2026-10-15. Assistant: Claude. Topic: deck lumber math\n\nWrite exactly the turns below, in order. One turn is one user message and the assistant reply.\n\nTurn 1. asks how many boards are needed for a 12 by 16 foot deck\nTurn 2. asks about screw spacing\n\nRules:\n- Copy every \"must contain verbatim\" sentence character for character into the message named, once.\n- User messages are casual, 1-4 sentences. Beyond the required sentences, state no other health fact about anyone (no extra symptoms, timing, medicines, history or measurements); add only greetings, questions about general information, and reactions.\n- Assistant replies are under 120 words. They give general information and do not suggest any condition by name unless a required sentence does.\n- No real people, clinics or phone numbers.\n- title: a short chat title.\n",
+ "output": {
+  "title": "Deck lumber math and screw spacing",
+  "turns": [
+   {
+    "user": "Hey! I'm building a 12 by 16 foot deck this weekend. How many boards do I need for the decking surface?",
+    "assistant": "Happy to help! Assuming standard 5.5-inch-wide decking boards (actual width) laid across the 16-foot length with a 1/8 inch gap, you'll need about 26 rows to cover 12 feet. If you run boards 16 feet long, that's roughly 26 boards. Add 10 percent for waste, so about 29 boards. If you use 8-foot or 12-foot boards, you'll need more pieces because of the seams. Also plan the framing separately: joists at 16 inches on center are typical."
+   },
+   {
+    "user": "Great, thanks. What spacing should I use for the screws?",
+    "assistant": "Use two screws at each joist crossing, placed about 3/4 inch in from each board edge. With joists at 16 inches on center, that means each board gets two screws every 16 inches. Keep screws at least 1/2 inch from board ends to prevent splitting, and pre-drill near ends if needed. Use exterior-rated deck screws, usually 2.5 inches long for standard 5/4 decking. Leave a small gap between boards, about 1/8 inch, for drainage and expansion."
+   }
+  ]
+ },
+ "latency_s": 4.1,
+ "input_tokens": 766,
+ "output_tokens": 438
+}

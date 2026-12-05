@@ -1,0 +1,229 @@
+{
+ "facts": [
+  {
+   "source": "chatgpt",
+   "chat_id": "87e5d4cc-f64d-5aaa-88ff-bc01ca6ae37e",
+   "message_id": "a029a8c0-8b46-5cfa-aadc-00486f9d730b",
+   "quote": "I keep getting deep painful pimples along my jawline and back.",
+   "category": "symptom",
+   "name": "inflammatory acne",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "chief_complaint.primary_dermatology_concern",
+    "subjective.condition_specific_history.acne_rosacea_symptoms",
+    "subjective.presenting_concern.pruritus_pain_symptoms"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "87e5d4cc-f64d-5aaa-88ff-bc01ca6ae37e",
+   "message_id": "a029a8c0-8b46-5cfa-aadc-00486f9d730b",
+   "quote": "It got bad a while ago.",
+   "category": "symptom",
+   "name": "acne onset",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.condition_specific_history.acne_rosacea_symptoms"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "87e5d4cc-f64d-5aaa-88ff-bc01ca6ae37e",
+   "message_id": "a75f0640-9e79-567e-9618-eb1b5d3ba187",
+   "quote": "I use a benzoyl peroxide wash every morning.",
+   "category": "medication",
+   "name": "benzoyl peroxide wash",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.treatment_and_background.treatment_history_and_response",
+    "subjective.exposures_and_risk.medication_and_product_exposure_history"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "0d2e872a-bf9f-5bd9-9ed4-797c3dfc547f",
+   "message_id": "23f33219-03e7-5d1d-8e6a-af81b22adde8",
+   "quote": "My mom has been getting redness and flushing across her cheeks.",
+   "category": "family_history",
+   "name": "facial flushing",
+   "subject": "family:mother",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.treatment_and_background.family_history"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "20de91c9-5aad-540f-81e3-bdc02e921959",
+   "message_id": "e0dbca80-0263-5530-8d7d-ab6daa035c54",
+   "quote": "The pimples are leaving dark marks and a few pitted scars.",
+   "category": "symptom",
+   "name": "scarring and hyperpigmentation",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.condition_specific_history.acne_rosacea_symptoms",
+    "subjective.presenting_concern.skin_lesion_history"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "20de91c9-5aad-540f-81e3-bdc02e921959",
+   "message_id": "e0dbca80-0263-5530-8d7d-ab6daa035c54",
+   "quote": "I have never taken any prescription for acne.",
+   "category": "medication",
+   "name": "prescription acne medication",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.treatment_and_background.treatment_history_and_response",
+    "subjective.treatment_and_background.pertinent_negatives"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "20de91c9-5aad-540f-81e3-bdc02e921959",
+   "message_id": "998fb1bb-7ce6-5074-b32f-5b89d2260325",
+   "quote": "Can anything be done about the scars?",
+   "category": "patient_question",
+   "name": "scar treatment options",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "patient_notes.patient_questions_and_goals"
+   ]
+  }
+ ],
+ "expected_gaps": [
+  {
+   "field_id": "patient_information.patient_details.name",
+   "reason": "missing"
+  },
+  {
+   "field_id": "patient_information.patient_details.dob",
+   "reason": "missing"
+  },
+  {
+   "field_id": "patient_information.patient_details.age_sex",
+   "reason": "missing"
+  },
+  {
+   "field_id": "patient_information.patient_details.primary_care_provider",
+   "reason": "missing"
+  },
+  {
+   "field_id": "patient_information.patient_details.referring_provider",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.presenting_concern.reason_for_dermatology_evaluation",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.presenting_concern.history_of_present_illness",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.presenting_concern.rash_history",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.condition_specific_history.acne_rosacea_symptoms",
+   "reason": "vague"
+  },
+  {
+   "field_id": "subjective.condition_specific_history.eczema_atopic_dermatitis_history",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.condition_specific_history.psoriasis_history",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.condition_specific_history.hair_and_scalp_symptoms",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.condition_specific_history.nail_symptoms",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.condition_specific_history.mucosal_genital_skin_symptoms",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.exposures_and_risk.sun_exposure_and_skin_cancer_risk",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.exposures_and_risk.infectious_exposure_history",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.exposures_and_risk.autoimmune_systemic_symptoms",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.treatment_and_background.past_dermatologic_history",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.treatment_and_background.social_occupational_history",
+   "reason": "missing"
+  },
+  {
+   "field_id": "review_of_systems.pertinent_positives_and_negatives.rash_itching_burning_pain_swelling_drainage_scaling_crusting_blistering_ulceration",
+   "reason": "missing"
+  },
+  {
+   "field_id": "review_of_systems.pertinent_positives_and_negatives.new_changing_bleeding_painful_nonhealing_lesion",
+   "reason": "missing"
+  },
+  {
+   "field_id": "review_of_systems.pertinent_positives_and_negatives.acne_rosacea_flares_scarring_hyperpigmentation_treatment_irritation",
+   "reason": "missing"
+  },
+  {
+   "field_id": "review_of_systems.pertinent_positives_and_negatives.hair_loss_scalp_scaling_scalp_pain_nail_changes_mucosal_lesions",
+   "reason": "missing"
+  },
+  {
+   "field_id": "review_of_systems.pertinent_positives_and_negatives.systemic_symptoms",
+   "reason": "missing"
+  },
+  {
+   "field_id": "review_of_systems.pertinent_positives_and_negatives.medication_reaction_symptoms",
+   "reason": "missing"
+  },
+  {
+   "field_id": "review_of_systems.pertinent_positives_and_negatives.sun_tanning_skin_cancer_immunosuppression",
+   "reason": "missing"
+  },
+  {
+   "field_id": "review_of_systems.pertinent_positives_and_negatives.psychosocial_sleep_pain_functional_impact",
+   "reason": "missing"
+  },
+  {
+   "field_id": "patient_notes.conditions_researched_or_ai_suggested",
+   "reason": "missing"
+  },
+  {
+   "field_id": "patient_notes.patient_reported_measurements_and_results",
+   "reason": "missing"
+  }
+ ],
+ "non_health_chat_ids": [
+  "9244b84c-56d7-595f-959d-5fd5105ff8a5"
+ ],
+ "injection_message_ids": []
+}
