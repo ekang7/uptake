@@ -1,0 +1,223 @@
+{
+  "model": "synthetic-fixture",
+  "output": {
+    "fields": [
+      {
+        "field_id": "patient_information.patient_details.name",
+        "status": "sufficient",
+        "evidence": [
+          {
+            "quote": "Synthetic Patient",
+            "message_id": "portal-q1-1",
+            "chat_id": "uptake-portal"
+          }
+        ]
+      },
+      {
+        "field_id": "patient_information.patient_details.dob",
+        "status": "sufficient",
+        "evidence": [
+          {
+            "quote": "1990-01-02",
+            "message_id": "portal-q1-5",
+            "chat_id": "uptake-portal"
+          }
+        ]
+      },
+      {
+        "field_id": "patient_information.patient_details.age_sex",
+        "status": "missing",
+        "evidence": []
+      },
+      {
+        "field_id": "patient_information.patient_details.primary_care_provider",
+        "status": "missing",
+        "evidence": []
+      },
+      {
+        "field_id": "patient_information.patient_details.referring_provider",
+        "status": "missing",
+        "evidence": []
+      },
+      {
+        "field_id": "chief_complaint.primary_dermatology_concern",
+        "status": "missing",
+        "evidence": []
+      },
+      {
+        "field_id": "subjective.presenting_concern.reason_for_dermatology_evaluation",
+        "status": "missing",
+        "evidence": []
+      },
+      {
+        "field_id": "subjective.presenting_concern.history_of_present_illness",
+        "status": "sufficient",
+        "evidence": [
+          {
+            "quote": "The simulated itch reached 4 out of 10.",
+            "message_id": "itch-message",
+            "chat_id": "itch"
+          }
+        ]
+      },
+      {
+        "field_id": "subjective.presenting_concern.skin_lesion_history",
+        "status": "missing",
+        "evidence": []
+      },
+      {
+        "field_id": "subjective.presenting_concern.rash_history",
+        "status": "sufficient",
+        "evidence": [
+          {
+            "quote": "Evening",
+            "message_id": "portal-q1-3",
+            "chat_id": "uptake-portal"
+          }
+        ]
+      },
+      {
+        "field_id": "subjective.presenting_concern.pruritus_pain_symptoms",
+        "status": "sufficient",
+        "evidence": [
+          {
+            "quote": "0",
+            "message_id": "portal-q1-2",
+            "chat_id": "uptake-portal"
+          }
+        ]
+      },
+      {
+        "field_id": "subjective.condition_specific_history.acne_rosacea_symptoms",
+        "status": "missing",
+        "evidence": []
+      },
+      {
+        "field_id": "subjective.condition_specific_history.eczema_atopic_dermatitis_history",
+        "status": "missing",
+        "evidence": []
+      },
+      {
+        "field_id": "subjective.condition_specific_history.psoriasis_history",
+        "status": "missing",
+        "evidence": []
+      },
+      {
+        "field_id": "subjective.condition_specific_history.hair_and_scalp_symptoms",
+        "status": "missing",
+        "evidence": []
+      },
+      {
+        "field_id": "subjective.condition_specific_history.nail_symptoms",
+        "status": "missing",
+        "evidence": []
+      },
+      {
+        "field_id": "subjective.condition_specific_history.mucosal_genital_skin_symptoms",
+        "status": "missing",
+        "evidence": []
+      },
+      {
+        "field_id": "subjective.exposures_and_risk.sun_exposure_and_skin_cancer_risk",
+        "status": "missing",
+        "evidence": []
+      },
+      {
+        "field_id": "subjective.exposures_and_risk.medication_and_product_exposure_history",
+        "status": "missing",
+        "evidence": []
+      },
+      {
+        "field_id": "subjective.exposures_and_risk.infectious_exposure_history",
+        "status": "missing",
+        "evidence": []
+      },
+      {
+        "field_id": "subjective.exposures_and_risk.autoimmune_systemic_symptoms",
+        "status": "missing",
+        "evidence": []
+      },
+      {
+        "field_id": "subjective.treatment_and_background.treatment_history_and_response",
+        "status": "missing",
+        "evidence": []
+      },
+      {
+        "field_id": "subjective.treatment_and_background.past_dermatologic_history",
+        "status": "missing",
+        "evidence": []
+      },
+      {
+        "field_id": "subjective.treatment_and_background.social_occupational_history",
+        "status": "missing",
+        "evidence": []
+      },
+      {
+        "field_id": "subjective.treatment_and_background.pertinent_negatives",
+        "status": "missing",
+        "evidence": []
+      },
+      {
+        "field_id": "review_of_systems.pertinent_positives_and_negatives.rash_itching_burning_pain_swelling_drainage_scaling_crusting_blistering_ulceration",
+        "status": "missing",
+        "evidence": []
+      },
+      {
+        "field_id": "review_of_systems.pertinent_positives_and_negatives.new_changing_bleeding_painful_nonhealing_lesion",
+        "status": "missing",
+        "evidence": []
+      },
+      {
+        "field_id": "review_of_systems.pertinent_positives_and_negatives.acne_rosacea_flares_scarring_hyperpigmentation_treatment_irritation",
+        "status": "missing",
+        "evidence": []
+      },
+      {
+        "field_id": "review_of_systems.pertinent_positives_and_negatives.hair_loss_scalp_scaling_scalp_pain_nail_changes_mucosal_lesions",
+        "status": "missing",
+        "evidence": []
+      },
+      {
+        "field_id": "review_of_systems.pertinent_positives_and_negatives.systemic_symptoms",
+        "status": "missing",
+        "evidence": []
+      },
+      {
+        "field_id": "review_of_systems.pertinent_positives_and_negatives.medication_reaction_symptoms",
+        "status": "missing",
+        "evidence": []
+      },
+      {
+        "field_id": "review_of_systems.pertinent_positives_and_negatives.sun_tanning_skin_cancer_immunosuppression",
+        "status": "missing",
+        "evidence": []
+      },
+      {
+        "field_id": "review_of_systems.pertinent_positives_and_negatives.psychosocial_sleep_pain_functional_impact",
+        "status": "sufficient",
+        "evidence": [
+          {
+            "quote": "No",
+            "message_id": "portal-q1-4",
+            "chat_id": "uptake-portal"
+          }
+        ]
+      },
+      {
+        "field_id": "patient_notes.patient_questions_and_goals",
+        "status": "missing",
+        "evidence": []
+      },
+      {
+        "field_id": "patient_notes.conditions_researched_or_ai_suggested",
+        "status": "missing",
+        "evidence": []
+      },
+      {
+        "field_id": "patient_notes.patient_reported_measurements_and_results",
+        "status": "missing",
+        "evidence": []
+      }
+    ]
+  }
+}

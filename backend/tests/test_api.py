@@ -51,6 +51,11 @@ def test_recorded_intake_selection_and_exports():
         assert pdf.headers["cache-control"] == "no-store"
         assert pdf.content.startswith(b"%PDF-")
         assert QUOTE.encode() in pdf.content
+        assert client.get(f"{session}/approval").json() == {"approved_at": None}
+        assert client.post(f"{session}/approval").json()["approved_at"]
+        assert client.get(f"{session}/outputs").json() == output
+        assert client.get(f"{session}/exports/json").json() == output
+        assert client.get(f"{session}/exports/pdf").content == pdf.content
 
 
 def test_recorded_escalation_stops_intake():
@@ -62,6 +67,7 @@ def test_recorded_escalation_stops_intake():
         assert response.json()["red_flags"][0]["status"] == "escalated"
         assert "summary" not in response.json()
         assert client.get(f"{session}/exports/pdf").status_code == 404
+        assert client.post(f"{session}/approval").status_code == 409
 
 
 def test_paste_and_bounded_inputs():

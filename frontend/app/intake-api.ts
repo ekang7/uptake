@@ -2,12 +2,19 @@
 // request routes are the integration boundary for D1A.
 export type FactEvidence = { chat_id: string; message_id: string; quote: string };
 type CitedStatement = { text: string; fact_ids: string[] };
+export type PatientView = {
+  concerns: CitedStatement[];
+  questions_and_goals: CitedStatement[];
+  patient_reported_measurements_and_results: CitedStatement[];
+  ai_suggestions_and_researched_conditions: CitedStatement[];
+};
 type Summary = {
   fields: { field_id: string; content: CitedStatement[] | null }[];
   open_gaps: {
     field_id: string;
     reason: "missing" | "vague" | "contradictory";
     current_evidence: FactEvidence[];
+    terminal_answer_status?: SkipStatus | null;
   }[];
   contradictions: CitedStatement[];
   ambiguous_evidence_fact_count?: number;
@@ -71,8 +78,62 @@ export function reviewIntake(input: FormData) {
 }
 
 export function generateOutputs(sessionId: string, chatIds: string[]) {
-  return post<IntakeOutput | Escalated>(`/api/intake/${encodeURIComponent(sessionId)}/outputs`, {
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ chat_ids: chatIds }),
+  return sessionRequest<IntakeOutput | Escalated>(sessionId, "outputs", "POST", { chat_ids: chatIds });
+}
+
+export type SkipStatus = "dont_know" | "prefer_not_to_say" | "not_applicable";
+export type Question = {
+  id: string;
+  text: string;
+  answer_type: "scale" | "choice" | "yes_no" | "date" | "free_text";
+  choices: string[] | null;
+};
+export type PatientState = {
+  state: "QUESTIONING" | "RENDERED" | "ESCALATED";
+  round: number;
+  questions: Question[];
+  answer_options: Partial<Record<SkipStatus, string>>;
+  escalation: string[];
+  result: PatientView | null;
+};
+export type Answer = { question_id: string } & (
+  { status: "answered"; value: string | number | boolean } | { status: SkipStatus }
+);
+type Approval = { approved_at: string | null };
+
+async function sessionRequest<T>(id: string, resource: string, method = "GET", data?: object): Promise<T> {
+  const response = await fetch(`/api/intake/${encodeURIComponent(id)}/${resource}`, {
+    method,
+    cache: "no-store",
+    ...(data && { headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) }),
   });
+  if (!response.ok) throw new Error(String(response.status));
+  return response.json();
+}
+
+export function startChat(id: string, chatIds: string[]) {
+  return sessionRequest<PatientState>(id, "state", "POST", { chat_ids: chatIds });
+}
+
+export async function sendAnswers(id: string, round: number, answers: Answer[]) {
+  try {
+    return await sessionRequest<PatientState>(id, "answers", "POST", { round, answers });
+  } catch (error) {
+    if (!(error instanceof Error) || error.message !== "409") throw error;
+    const state = await sessionRequest<PatientState>(id, "state");
+    if (state.state === "QUESTIONING" && state.round === round) throw error;
+    return state;
+  }
+}
+
+export function readOutputs(id: string) {
+  return sessionRequest<IntakeOutput | Escalated>(id, "outputs");
+}
+
+export function readApproval(id: string) {
+  return sessionRequest<Approval>(id, "approval");
+}
+
+export function approveSummary(id: string) {
+  return sessionRequest<Approval>(id, "approval", "POST");
 }

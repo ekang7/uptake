@@ -81,6 +81,55 @@ try {
   await page.keyboard.press("Enter");
   await page.locator("h1:focus").filter({ hasText: "Choose conversations" }).waitFor();
   assert.equal(await page.getByRole("checkbox", { name: "Pasted text" }).isChecked(), true);
+  await upload();
+  await page.getByRole("checkbox", { name: "Simulated urgent chat" }).uncheck();
+  await page.getByRole("button", { name: "Start follow-up chat" }).click();
+  await page.locator("h1:focus").filter({ hasText: "Follow-up questions" }).waitFor();
+  const group = (name) => page.getByRole("group", { name, exact: true });
+  const name = group("What name do you go by?");
+  await name.getByLabel("Your answer").fill("Synthetic Patient");
+  await group("How intense is the itch today, from 0 to 10?").getByRole("spinbutton").fill("0");
+  await group("When is the itch most noticeable?").getByRole("radio", { name: "Evening" }).check();
+  await group("Has the itch kept you awake?").getByRole("radio", { name: "No" }).check();
+  await group("What is your date of birth?").getByLabel("Date", { exact: true }).fill("1990-01-02");
+
+  async function submitAnswers() {
+    const recorded = page.waitForResponse((response) => response.url().endsWith("/answers"));
+    await page.getByRole("button", { name: "Submit answers" }).click();
+    const response = await recorded;
+    assert.equal(response.status(), 200);
+    return response.request().postDataJSON();
+  }
+
+  const firstRound = await submitAnswers();
+  assert.deepEqual(firstRound, {
+    round: 1,
+    answers: ["Synthetic Patient", 0, "Evening", false, "1990-01-02"].map((value, index) => ({
+      question_id: `q1-${index + 1}`, status: "answered", value,
+    })),
+  });
+  const family = group("Do skin conditions run in your family?");
+  await family.getByLabel("Response").selectOption("prefer_not_to_say");
+  assert.equal(await family.getByRole("radio", { name: "Yes" }).isVisible(), false);
+  const secondRound = await submitAnswers();
+  assert.deepEqual(secondRound, { round: 2, answers: [{ question_id: "q2-1", status: "prefer_not_to_say" }] });
+
+  await page.locator("h1:focus").filter({ hasText: "Patient summary" }).waitFor();
+  await page.getByRole("button", { name: "Open provider review" }).click();
+  await page.getByText("Draft · awaiting provider approval", { exact: true }).waitFor();
+  const draft = await download("json");
+  await page.getByText("Family history (Prefer not to say)", { exact: false }).waitFor();
+  const approvalResponse = page.waitForResponse((response) =>
+    response.url().endsWith("/approval") && response.request().method() === "POST");
+  await page.getByRole("button", { name: "Approve summary" }).click();
+  const approved = await approvalResponse;
+  assert.equal(approved.status(), 200);
+  const approval = await approved.json();
+  assert.ok(approval.approved_at);
+  await page.getByText("Provider-approved summary", { exact: true }).waitFor();
+  assert.deepEqual(await (await page.request.get(approved.url())).json(), approval);
+  assert.deepEqual(await download("json"), draft);
+  console.log(JSON.stringify({ submitted: [firstRound, secondRound], provider_status: "approved" }));
   assert.deepEqual(errors, []);
   console.log("Offline intake browser smoke passed through Next and FastAPI");
 } finally {

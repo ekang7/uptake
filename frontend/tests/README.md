@@ -10,7 +10,8 @@ uv run --locked uvicorn intake_demo:app --app-dir tests --host 127.0.0.1 --port 
 
 ```sh
 cd frontend
-npm run dev -- --hostname 127.0.0.1
+npm run build
+npm run start -- --hostname 127.0.0.1
 ```
 
 ```sh
@@ -22,4 +23,13 @@ npm run test:smoke
 The test backend uses a synthetic fixture, recorded model responses, and an
 in-memory repository. The browser uses the actual Next rewrite and FastAPI
 routes to upload, select, view citations and the timeline, and download the
-provider PDF and JSON. It also exercises the escalation screen.
+provider PDF and JSON. It also exercises paste and the escalation screen.
+
+The interactive journey uses the same generated Claude upload and the isolated
+D1 recordings, extended for the demo. It submits free text, a numeric zero,
+a choice, a boolean false, and a calendar date, then skips a follow-up. The
+script prints the exact submitted JSON and verifies that the provider review
+shows a draft until approval, that the API persists the approval timestamp,
+and that the JSON download matches the pre-approval export. The demo uses
+session ownership for access. Provider identity and role-based authorization
+are outside this demo.

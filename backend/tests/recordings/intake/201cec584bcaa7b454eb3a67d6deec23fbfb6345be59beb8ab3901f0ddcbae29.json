@@ -1,0 +1,21 @@
+{
+  "model": "synthetic-fixture",
+  "output": {
+    "questions": [
+      {
+        "id": "family",
+        "kind": "form_filling",
+        "text": "Do skin conditions run in your family?",
+        "answer_type": "yes_no",
+        "choices": null,
+        "target_field_ids": [
+          "subjective.treatment_and_background.family_history"
+        ],
+        "clinical_rationale": "Clarify family.",
+        "evidence_snippets": [],
+        "sources": [],
+        "priority": 1
+      }
+    ]
+  }
+}

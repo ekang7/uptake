@@ -1,5 +1,5 @@
 from datetime import date as CalendarDate
-from datetime import datetime
+from datetime import UTC, datetime
 from hashlib import sha256
 from pathlib import Path
 from secrets import token_urlsafe
@@ -65,6 +65,7 @@ class Escalated(Contract):
 
 
 class FinishedIntake(Contract):
+    approved_at: datetime | None = None
     selection: list[ChatId]
     result: IntakeOutput | Escalated
 
@@ -97,6 +98,15 @@ def patient_state(intake: InteractiveIntake) -> PatientState:
         escalation=escalation_messages(intake.safety),
         result=intake.result.patient_view if intake.result else None,
     )
+
+
+class Approval(Contract):
+    approved_at: datetime | None
+
+
+def require_summary(saved: dict) -> None:
+    if isinstance(provider_result(saved), Escalated):
+        raise HTTPException(409, "No summary is available for approval.")
 
 
 def provider_result(saved: dict) -> IntakeOutput | Escalated:
@@ -309,6 +319,33 @@ def create_app(
     ) -> IntakeOutput | Escalated:
         response.headers.update(PRIVATE)
         return provider_result(load_intake(owner, session_id))
+
+    @app.get(f"{INTAKE_PATH}/{{session_id}}/approval", response_model=Approval)
+    def get_approval(
+        session_id: str, response: Response, owner: Annotated[str, Depends(session_owner)],
+    ) -> Approval:
+        saved = load_intake(owner, session_id)
+        require_summary(saved)
+        response.headers.update(PRIVATE)
+        return Approval(approved_at=saved.get("approved_at"))
+
+    @app.post(f"{INTAKE_PATH}/{{session_id}}/approval", response_model=Approval)
+    def approve(
+        session_id: str, response: Response, owner: Annotated[str, Depends(session_owner)],
+    ) -> Approval:
+        def transition(saved: dict | None) -> tuple[SessionState, dict] | None:
+            if saved is None:
+                raise HTTPException(409, "No summary is available for approval.")
+            require_summary(saved)
+            if saved.get("approved_at"):
+                return None
+            return SessionState.RENDERED, {**saved, "approved_at": datetime.now(UTC).isoformat()}
+
+        saved = repository().update_intake(owner, session_id, transition)
+        if saved is None:
+            raise HTTPException(404, "Intake session unavailable.")
+        response.headers.update(PRIVATE)
+        return Approval(approved_at=saved["approved_at"])
 
     @app.get(f"{INTAKE_PATH}/{{session_id}}/exports/{{format}}")
     def export(

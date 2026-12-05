@@ -147,7 +147,7 @@ export function IntakeResults({ output, sessionId, titles }: { output: IntakeOut
           <section>
             <h2>Open gaps</h2>
             {summary.open_gaps.map((gap) => (
-              <div key={gap.field_id}>{label(gap.field_id)} ({gap.reason})
+              <div key={gap.field_id}>{label(gap.field_id)} ({gap.terminal_answer_status ? label(gap.terminal_answer_status) : gap.reason})
                 {gap.current_evidence.length > 0 && <Sources evidence={gap.current_evidence} />}
               </div>
             ))}

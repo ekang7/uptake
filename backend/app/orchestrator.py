@@ -51,6 +51,7 @@ class AnswerBatch(Contract):
 
 
 class InteractiveIntake(Contract):
+    approved_at: datetime | None = None
     selection: list[ChatId]
     state: SessionState
     transcript: list[SourceMessage]

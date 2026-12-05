@@ -1,7 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { generateOutputs, reviewIntake, type Escalated, type IntakeOutput, type Review } from "./intake-api";
+import {
+  approveSummary, generateOutputs, readApproval, readOutputs, reviewIntake, sendAnswers, startChat,
+  type Answer, type Escalated, type IntakeOutput, type PatientState, type Review,
+} from "./intake-api";
+import { IntakeChat, PatientSummary } from "./intake-chat";
 import { IntakeResults } from "./intake-results";
 
 export default function Home() {
@@ -9,11 +13,15 @@ export default function Home() {
   const [review, setReview] = useState<Review>();
   const [selected, setSelected] = useState<string[]>([]);
   const [output, setOutput] = useState<IntakeOutput | Escalated>();
+  const [chat, setChat] = useState<PatientState>();
+  const [approvedAt, setApprovedAt] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const heading = useRef<HTMLHeadingElement>(null);
-  const escalated = output && "status" in output ? output : undefined;
-  const step = output ? "results" : review ? "review" : "input";
+  const escalation = output && "status" in output ? output.escalation : chat?.escalation;
+  const escalated = output && "status" in output || chat?.state === "ESCALATED";
+  const step = escalated ? "escalation" : output ? "results" : chat?.state === "RENDERED"
+    ? "patient" : chat ? `questions-${chat.round}` : review ? "review" : "input";
 
   useEffect(() => {
     heading.current?.focus();
@@ -42,15 +50,53 @@ export default function Home() {
   async function generate(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!review || !selected.length) return;
+    const submitter = (event.nativeEvent as SubmitEvent).submitter;
+    const interactive = submitter instanceof HTMLButtonElement && submitter.value === "interactive";
+    await run(interactive ? "Follow-up questions could not be loaded." : "The visit summary could not be loaded.", async () => {
+      if (interactive) {
+        setChat(await startChat(review.session_id, selected));
+      } else {
+        await showOutput(await generateOutputs(review.session_id, selected), review.session_id);
+      }
+    });
+  }
+
+  async function run(message: string, action: () => Promise<void>) {
     setBusy(true);
     setError("");
     try {
-      setOutput(await generateOutputs(review.session_id, selected));
+      await action();
     } catch {
-      setError("The visit summary could not be loaded. Try again.");
+      setError(`${message} Try again.`);
     } finally {
       setBusy(false);
     }
+  }
+
+  async function showOutput(result: IntakeOutput | Escalated, id: string) {
+    if (!("status" in result)) setApprovedAt((await readApproval(id)).approved_at);
+    setOutput(result);
+  }
+
+  async function submit(answers: Answer[]) {
+    if (!review || !chat) return;
+    await run("Your answers could not be confirmed.", async () => {
+      setChat(await sendAnswers(review.session_id, chat.round, answers));
+    });
+  }
+
+  async function providerReview() {
+    if (!review) return;
+    await run("The visit summary could not be loaded.", async () => {
+      await showOutput(await readOutputs(review.session_id), review.session_id);
+    });
+  }
+
+  async function approve() {
+    if (!review) return;
+    await run("Approval could not be confirmed.", async () => {
+      setApprovedAt((await approveSummary(review.session_id)).approved_at);
+    });
   }
 
   return (
@@ -59,19 +105,35 @@ export default function Home() {
         Uptake
       </header>
       <h1 ref={heading} tabIndex={-1} className="mb-5 text-3xl font-semibold tracking-tight sm:text-4xl">
-        {escalated ? "Urgent safety instruction" : output ? "Pre-visit summary" : review ? "Choose conversations" : "Add conversations"}
+        {escalated ? "Urgent safety instruction" : output ? "Pre-visit summary" : chat?.state === "RENDERED"
+          ? "Patient summary" : chat ? "Follow-up questions" : review ? "Choose conversations" : "Add conversations"}
       </h1>
       {error && <p className="mb-4 font-medium text-red-800" role="alert">{error}</p>}
       <p className="mb-4 empty:mb-0" role="status">
-        {busy && (review ? "Preparing your summary…" : "Checking conversation relevance…")}
+        {busy && (review ? "Working…" : "Checking conversation relevance…")}
       </p>
 
       {escalated ? (
         <div role="alert" className="workspace-panel border-red-800 font-semibold text-red-900">
-          {escalated.escalation.map((instruction) => <p key={instruction}>{instruction}</p>)}
+          {escalation?.map((instruction) => <p key={instruction}>{instruction}</p>)}
         </div>
       ) : output && !("status" in output) && review ? (
-        <IntakeResults output={output} sessionId={review.session_id} titles={new Map(review.conversations.map((chat) => [chat.chat_id, chat.chat_title]))} />
+        <>
+          <section className="workspace-panel mb-5 flex flex-wrap items-center gap-3" aria-label="Provider approval">
+            <p role="status" className="font-semibold">{approvedAt ? "Provider-approved summary" : "Draft · awaiting provider approval"}</p>
+            {approvedAt ? <time dateTime={approvedAt}>{new Date(approvedAt).toLocaleString()}</time> : (
+              <button type="button" className="primary print:hidden" disabled={busy} onClick={approve}>Approve summary</button>
+            )}
+          </section>
+          <IntakeResults output={output} sessionId={review.session_id} titles={new Map(review.conversations.map((chat) => [chat.chat_id, chat.chat_title]))} />
+        </>
+      ) : chat?.state === "QUESTIONING" ? (
+        <IntakeChat key={chat.round} state={chat} busy={busy} send={submit} />
+      ) : chat?.state === "RENDERED" ? (
+        <div className="workspace-panel space-y-4">
+          {chat.result && <PatientSummary result={chat.result} />}
+          <button type="button" className="primary" disabled={busy} onClick={providerReview}>Open provider review</button>
+        </div>
       ) : review ? (
         <form onSubmit={generate} className="workspace-panel max-w-2xl">
           <fieldset disabled={busy}>
@@ -100,6 +162,7 @@ export default function Home() {
           </fieldset>
           <div className="mt-4 flex flex-wrap gap-3">
             <button className="primary" disabled={busy || !selected.length}>Generate summary</button>
+            <button value="interactive" disabled={busy || !selected.length}>Start follow-up chat</button>
             <button type="button" disabled={busy} onClick={() => { setError(""); setReview(undefined); }}>
               Add different conversations
             </button>

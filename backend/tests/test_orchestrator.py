@@ -68,12 +68,16 @@ def test_recorded_interactive_intake(monkeypatch):
             assert initial["state"] == "QUESTIONING"
             assert initial["round"] == 1
             assert initial["answer_options"]["prefer_not_to_say"] == "Prefer not to say"
-            assert initial["questions"] == [{
-                "id": "q1-1", "text": "What name do you go by?", "answer_type": "free_text", "choices": None,
-            }]
+            assert [question["answer_type"] for question in initial["questions"]] == [
+                "free_text", "scale", "choice", "yes_no", "date",
+            ]
             assert (await client.get(f"{path}/outputs")).status_code == 409
             assert (await client.post(f"{path}/outputs", json=selection)).status_code == 409
-            body = {"round": 1, "answers": [{"question_id": "q1-1", "value": "Synthetic Patient"}]}
+            assert (await client.post(f"{path}/approval")).status_code == 409
+            body = {"round": 1, "answers": [
+                {"question_id": question["id"], "value": value}
+                for question, value in zip(initial["questions"], ["Synthetic Patient", 0, "Evening", False, "1990-01-02"])
+            ]}
             assert (await stranger.post(f"{path}/answers", json=body)).status_code == 404
             assert (await client.post(f"{path}/answers", json=body)).status_code == 503
             assert (await client.get(f"{path}/state")).json() == initial
@@ -83,6 +87,12 @@ def test_recorded_interactive_intake(monkeypatch):
             assert len(attempts) == 2
             assert attempts[0] == attempts[1]
             assert attempts[1][0].source == "uptake"
+            next_round = (await client.get(f"{path}/state")).json()
+            assert next_round["state"] == "QUESTIONING"
+            assert next_round["round"] == 2
+            assert len(next_round["questions"]) == 1
+            skip = {"round": 2, "answers": [{"question_id": "q2-1", "status": "prefer_not_to_say"}]}
+            assert (await client.post(f"{path}/answers", json=skip)).status_code == 200
             final = (await client.get(f"{path}/state")).json()
             assert final["state"] == "RENDERED"
             assert final["questions"] == []
@@ -91,6 +101,14 @@ def test_recorded_interactive_intake(monkeypatch):
             output = (await client.get(f"{path}/outputs")).json()
             assert output["patient_view"] == final["result"]
             assert NAME not in {gap["field_id"] for gap in output["summary"]["open_gaps"]}
+            assert (await client.get(f"{path}/approval")).json() == {"approved_at": None}
+            assert (await stranger.post(f"{path}/approval")).status_code == 404
+            approvals = await asyncio.gather(*[client.post(f"{path}/approval") for _ in range(2)])
+            assert all(reply.status_code == 200 for reply in approvals)
+            approval = approvals[0].json()
+            assert approval["approved_at"]
+            assert approvals[1].json() == (await client.get(f"{path}/approval")).json() == approval
+            assert (await client.get(f"{path}/state")).json() == final
             assert (await client.get(f"{path}/exports/json")).json() == output
 
     asyncio.run(scenario())

@@ -15,6 +15,65 @@
         "evidence_snippets": [],
         "sources": [],
         "priority": 1
+      },
+      {
+        "id": "intensity",
+        "kind": "form_filling",
+        "text": "How intense is the itch today, from 0 to 10?",
+        "answer_type": "scale",
+        "choices": null,
+        "target_field_ids": [
+          "subjective.presenting_concern.pruritus_pain_symptoms"
+        ],
+        "clinical_rationale": "Clarify intensity.",
+        "evidence_snippets": [],
+        "sources": [],
+        "priority": 1
+      },
+      {
+        "id": "timing",
+        "kind": "form_filling",
+        "text": "When is the itch most noticeable?",
+        "answer_type": "choice",
+        "choices": [
+          "Morning",
+          "Evening"
+        ],
+        "target_field_ids": [
+          "subjective.presenting_concern.rash_history"
+        ],
+        "clinical_rationale": "Clarify timing.",
+        "evidence_snippets": [],
+        "sources": [],
+        "priority": 1
+      },
+      {
+        "id": "sleep",
+        "kind": "form_filling",
+        "text": "Has the itch kept you awake?",
+        "answer_type": "yes_no",
+        "choices": null,
+        "target_field_ids": [
+          "review_of_systems.pertinent_positives_and_negatives.psychosocial_sleep_pain_functional_impact"
+        ],
+        "clinical_rationale": "Clarify sleep.",
+        "evidence_snippets": [],
+        "sources": [],
+        "priority": 1
+      },
+      {
+        "id": "birth_date",
+        "kind": "form_filling",
+        "text": "What is your date of birth?",
+        "answer_type": "date",
+        "choices": null,
+        "target_field_ids": [
+          "patient_information.patient_details.dob"
+        ],
+        "clinical_rationale": "Clarify birth_date.",
+        "evidence_snippets": [],
+        "sources": [],
+        "priority": 1
       }
     ]
   }
