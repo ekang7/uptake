@@ -14,6 +14,8 @@ from typing import Any, TypeVar
 from pydantic import BaseModel, ValidationError
 from pydantic_core import to_json
 
+from app.redact import redact
+
 ROOT = Path(__file__).resolve().parents[2]
 PROMPTS = ROOT / "prompts"
 RUNS = ROOT / "runs"
@@ -186,8 +188,7 @@ def complete(
             "prompt_version": version,
             "model": model,
             "input_hash": hashlib.sha256(user.encode()).hexdigest(),
-            "output": output.model_dump(mode="json") if output else None,
-            "error": error,
+            **redact({"output": output.model_dump(mode="json") if output else None, "error": error}, user),
             "latency_s": round(time.monotonic() - start, 3),
             **usage,
         }
