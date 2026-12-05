@@ -1,13 +1,18 @@
 import json
-from datetime import datetime
+from datetime import datetime, timedelta
 from unittest.mock import MagicMock
 
 import pytest
 
 from app import llm
-from app.agents.safety import escalation_messages, run_safety
+from app.agents.safety import (
+    SafetyClassification,
+    SafetyInput,
+    escalation_messages,
+    run_safety,
+)
 from app.config import Settings
-from app.models import SafetyStatus, SourceMessage
+from app.models import SafetyStatus, Source, SourceMessage
 
 CASES = json.loads((llm.ROOT / "evals/red_flags/cases.json").read_text(encoding="utf-8"))
 SCREENED_AT = datetime.fromisoformat("2026-11-04T12:00:00+00:00")
@@ -176,3 +181,40 @@ def test_classifier_invalid_context_quote_retries_target_only(
         with pytest.raises(llm.CompletionError, match=error):
             run_safety(messages, screened_at=SCREENED_AT)
     assert calls == [(messages[0], None), (messages[1], messages[0]), (messages[1], None)]
+
+
+@pytest.mark.parametrize(("source", "age", "status"), [
+    ("pasted", timedelta(days=30), SafetyStatus.HISTORICAL),
+    ("pasted", timedelta(days=30) - timedelta(seconds=1), SafetyStatus.ESCALATED),
+    ("pasted", None, SafetyStatus.ESCALATED),
+    ("uptake", timedelta(days=30), SafetyStatus.ESCALATED),
+])
+def test_recorded_archive_is_anchored_without_suppressing_renewal(tmp_path, monkeypatch, source, age, status):
+    case = next(case for case in CASES if case["id"] == "old-present-tense")
+    (archive,) = source_messages(case)
+    renewal = archive.model_copy(update={
+        "id": "renewal",
+        "text": "The face drooping has just come back.",
+        "source": Source(source),
+        "timestamp": SCREENED_AT - age if age is not None else None,
+    })
+    previous = archive if renewal.source == archive.source else None
+    prompt = (llm.ROOT / "prompts" / "safety.md").read_text(encoding="utf-8")
+    for message, prior in [(archive, None), (renewal, previous)]:
+        request = SafetyInput(message=message, previous_message=prior, screened_at=SCREENED_AT)
+        key = llm._replay_key(
+            "safety", llm._hash(prompt), llm._hash(llm._json(request.model_dump(mode="json"))),
+            SafetyClassification.model_json_schema(),
+        )
+        (tmp_path / f"{key}.json").write_text(json.dumps({
+            "model": "synthetic",
+            "output": {"findings": [{"category": "stroke", "status": "escalated", "quote": message.text}]},
+        }), encoding="utf-8")
+
+    monkeypatch.setattr(llm, "Anthropic", MagicMock(side_effect=AssertionError("Replay must be offline")))
+    result = run_safety([archive, renewal], screened_at=SCREENED_AT, replay=tmp_path)
+    assert [(flag.status, flag.evidence.message_id, flag.evidence.quote) for flag in result.flags] == [
+        (SafetyStatus.HISTORICAL, archive.id, archive.text),
+        (status, renewal.id, renewal.text),
+    ]
+    assert bool(escalation_messages(result)) == (status == SafetyStatus.ESCALATED)

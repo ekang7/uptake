@@ -34,3 +34,4 @@ One line per decision: what, and why.
 
 When migrating synthetic extraction recordings to span selectors, build the span input from the same transcript and key the replacement recording against the new prompt, canonical input, and output schema. Regenerate downstream recordings if their input evidence changes.
 | 2026-12-05 | Use Anthropic strict tool output for numbered-span extraction and keep replay identity and local validation on the original Pydantic schema. | Constrains provider output shape after a malformed synthetic result while preserving exact evidence validation, shared token estimation, and existing replay cassettes. |
+| 2026-12-05 | Ground verified non-portal safety findings in source timestamps at least 30 full days before screening. | Records present-tense warnings from archived conversations as historical while screening recent, undated, and portal messages independently and preserving quote validation. |

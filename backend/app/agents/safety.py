@@ -109,6 +109,7 @@ def run_safety(
 ) -> SafetyResult:
     """Pass only selected messages, or the new message batch. Any failure blocks intake."""
     screened_at = screened_at if screened_at is not None else datetime.now(UTC)
+    archive_cutoff = screened_at.astimezone(UTC) - timedelta(days=30)
     previous: dict[tuple[Source, str], tuple[SourceMessage, list[SafetyFlag]]] = {}
     flags: list[SafetyFlag] = []
     options = dict(settings=settings, replay=replay, budget=budget, record=record, synthetic=record is not None)
@@ -159,8 +160,20 @@ def run_safety(
                 status=finding.status,
                 evidence=FactEvidence(chat_id=message.chat_id, message_id=message.id, quote=finding.quote),
             ))
-        flags.extend(message_flags)
         previous[chat] = (message, message_flags)
+        # Keep the original statuses for context-quote recovery on the next message.
+        archival = (
+            message.source != Source.UPTAKE and message.timestamp is not None
+            and message.timestamp <= archive_cutoff
+        )
+        if archival:
+            anchored = {
+                (flag.category, flag.evidence.quote): flag.model_copy(update={"status": SafetyStatus.HISTORICAL})
+                for flag in message_flags
+            }
+            flags.extend(anchored.values())
+        else:
+            flags.extend(message_flags)
     return SafetyResult(flags=flags)
 
 
