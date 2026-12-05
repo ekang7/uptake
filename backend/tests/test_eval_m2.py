@@ -81,15 +81,16 @@ def test_zero_output_cannot_pass():
 
 def test_recorded_eval_wires_both_exports_and_all_original_cases(monkeypatch, tmp_path):
     from app import llm
+    from app.agents.extractor import SpanMessage
     from app.config import Settings
     from app.eval_m2 import evaluate
 
     def respond(*, model, messages, **kwargs):
         if model == "extraction":
             payload = json.loads(messages[0]["content"])
-            source = SourceMessage.model_validate(payload["messages"][0])
+            source = SpanMessage.model_validate(payload["messages"][0])
             speaker = "patient" if source.role == "user" else "ai_suggestion"
-            output = {"facts": [candidate(source, asserted_by=speaker)]}
+            output = {"facts": [candidate(source, span_id=next(iter(source.spans)), asserted_by=speaker)]}
         else:
             output = {
                 "classifier": {"relevant": False},

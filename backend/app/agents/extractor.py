@@ -1,9 +1,12 @@
 """Extract candidate facts per conversation and enforce evidence before intake."""
 
+import re
 from collections import Counter
 from pathlib import Path
 from typing import Any
 from uuid import uuid4
+
+from pydantic import AwareDatetime
 
 from .. import llm
 from ..config import Settings
@@ -14,6 +17,7 @@ from ..models import (
     Contract,
     FactCategory,
     FactEvidence,
+    NonBlank,
     NormalizedCode,
     Role,
     Source,
@@ -33,6 +37,76 @@ class CandidateFact(ClinicalFact):
 
 class ExtractionCandidates(Contract):
     facts: list[CandidateFact]
+
+
+class SpanMessage(Contract):
+    chat_id: NonBlank
+    id: NonBlank
+    role: Role
+    timestamp: AwareDatetime | None
+    spans: dict[str, str]
+
+
+class SpanInput(Contract):
+    messages: list[SpanMessage]
+
+
+class SpanCitation(Contract):
+    chat_id: NonBlank
+    message_id: NonBlank
+    span_id: NonBlank
+
+
+class SpanCandidateFact(ClinicalFact):
+    evidence: list[SpanCitation]
+
+
+class SpanCandidates(Contract):
+    facts: list[SpanCandidateFact]
+
+
+def _span_input(
+    messages: list[SourceMessage], identities: Counter,
+) -> tuple[SpanInput, dict[str, tuple[FactEvidence, Role]]]:
+    span_messages = []
+    offered = {}
+    next_id = 1
+    for message in messages:
+        spans = {}
+        for segment in re.split(r"[\r\n]+|(?<=[.!?])[^\S\r\n]+", message.text):
+            quote = segment.strip()
+            if not quote:
+                continue
+            span_id = f"s{next_id}"
+            spans[span_id] = quote
+            next_id += 1
+            if identities[message.chat_id, message.id] == 1:
+                offered[span_id] = (FactEvidence(
+                    chat_id=message.chat_id, message_id=message.id, quote=quote,
+                ), message.role)
+        span_messages.append(SpanMessage(
+            chat_id=message.chat_id, id=message.id, role=message.role, timestamp=message.timestamp, spans=spans,
+        ))
+    return SpanInput(messages=span_messages), offered
+
+
+def _evidence_records(
+    candidates: SpanCandidates, offered: dict[str, tuple[FactEvidence, Role]],
+) -> list[dict[str, Any]]:
+    records = []
+    for fact in candidates.facts:
+        record = fact.model_dump(mode="json")
+        role = Role.ASSISTANT if fact.asserted_by == AssertedBy.AI_SUGGESTION else Role.USER
+        for index, citation in enumerate(fact.evidence):
+            match = offered.get(citation.span_id)
+            if match is None:
+                continue
+            evidence, source_role = match
+            if (citation.chat_id, citation.message_id, role) == (evidence.chat_id, evidence.message_id, source_role):
+                record["evidence"][index] = evidence.model_dump(mode="json")
+        # Unresolved citations keep their original selector and fail the same raw evidence validator.
+        records.append(record)
+    return records
 
 
 class ExtractionResult(Contract):
@@ -85,19 +159,18 @@ def run_extraction(
 
     facts, raw_records = [], []
     for messages in conversations.values():
-        candidates = llm.complete(
-            "extraction",
-            ExtractionInput(messages=messages),
-            ExtractionCandidates,
-            settings=settings,
-            replay=replay,
-            record=record,
-            synthetic=synthetic,
-            budget=budget,
-            max_input_tokens=max_input_tokens,
-            max_output_tokens=max_output_tokens,
+        options = dict(
+            settings=settings, replay=replay, record=record, synthetic=synthetic,
+            budget=budget, max_input_tokens=max_input_tokens, max_output_tokens=max_output_tokens,
         )
-        records = [fact.model_dump(mode="json") for fact in candidates.facts]
+        legacy_input = ExtractionInput(messages=messages)
+        if replay is not None and llm.has_replay_fixture("extraction", legacy_input, ExtractionCandidates, replay):
+            legacy = llm.complete("extraction", legacy_input, ExtractionCandidates, **options)
+            records = [fact.model_dump(mode="json") for fact in legacy.facts]
+        else:
+            span_input, offered = _span_input(messages, identities)
+            candidates = llm.complete("extraction", span_input, SpanCandidates, prompt_name="extractor_spans", **options)
+            records = _evidence_records(candidates, offered)
         raw_records.extend(records)
         # Citations omit the provider, so identity must also be unique across conversations.
         unambiguous = [message for message in messages if identities[message.chat_id, message.id] == 1]

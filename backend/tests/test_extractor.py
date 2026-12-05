@@ -1,6 +1,7 @@
 from pathlib import Path
 
 from app.agents import extractor
+from app.eval_m2 import score_raw
 from app.models import SourceMessage
 
 
@@ -65,6 +66,7 @@ def test_extraction_orders_conversations_and_keeps_attribution(monkeypatch):
         return output_type(facts=candidates[input.messages[0].chat_id])
 
     monkeypatch.setattr(extractor.llm, "complete", complete)
+    monkeypatch.setattr(extractor.llm, "has_replay_fixture", lambda *args: True)
     result = extractor.run_extraction(
         extractor.ExtractionInput(messages=[injection, clinician, later, family, suggestion, first]),
         replay=Path("unused"),
@@ -98,10 +100,14 @@ def test_normalization_only_attaches_an_exact_code_to_a_grounded_fact(monkeypatc
         }),
         fact("eczema", source, category="condition", quote="I have eczema"),
     ]
-    monkeypatch.setattr(
-        extractor.llm, "complete",
-        lambda agent, input, output_type, **kwargs: output_type(facts=candidates),
-    )
+    def complete(agent, input, output_type, **kwargs):
+        records = [fact.model_dump() for fact in candidates]
+        for record in records:
+            evidence = record["evidence"][0]
+            evidence["span_id"] = "s1" if evidence.pop("quote") == source.text else "unknown"
+        return output_type(facts=records)
+
+    monkeypatch.setattr(extractor.llm, "complete", complete)
     calls = []
 
     def search(table, term):
@@ -139,3 +145,63 @@ def test_extraction_passes_default_and_explicit_output_caps(monkeypatch):
     extractor.run_extraction(input, replay=Path("unused"), max_output_tokens=1024)
 
     assert caps == [8192, 1024]
+
+
+
+def test_source_spans_preserve_literal_case_and_count_all_invalid_selectors(monkeypatch):
+    first = message("a", "The rash started Monday. It's red.\n\nItching began Tuesday.")
+    second = message("b", "I am still itchy.")
+
+    def complete(agent, input, output_type, **kwargs):
+        assert kwargs["prompt_name"] == "extractor_spans"
+        assert input.messages[0].spans == {
+            "s1": "The rash started Monday.", "s2": "It's red.", "s3": "Itching began Tuesday.",
+        }
+        assert input.messages[1].spans == {"s4": second.text}
+        records = []
+        for chat_id, message_id, span_id in [
+            (first.chat_id, first.id, "s2"),
+            (first.chat_id, first.id, "unknown"),
+            (first.chat_id, first.id, "s4"),
+            ("other-chat", first.id, "s2"),
+        ]:
+            candidate = fact("rash", first).model_dump()
+            candidate["evidence"] = [{"chat_id": chat_id, "message_id": message_id, "span_id": span_id}]
+            records.append(candidate)
+        return output_type(facts=records)
+
+    monkeypatch.setattr(extractor.llm, "complete", complete)
+    result = extractor.run_extraction(extractor.ExtractionInput(messages=[first, second]), replay=Path("unused"))
+
+    assert [item.evidence[0].quote for item in result.facts] == ["It's red."]
+    assert [record["evidence"][0]["span_id"] for record in result.raw_records[1:]] == ["unknown", "s4", "s2"]
+    assert score_raw(result.raw_records, [first, second]) == {
+        "raw_facts": 4, "raw_facts_with_invalid_evidence": 3,
+    }
+
+
+def test_legacy_exact_key_replays_raw_quotes_without_correction(monkeypatch, tmp_path):
+    import json
+
+    source = message("a", "It's red.")
+    extraction_input = extractor.ExtractionInput(messages=[source])
+    prompt = (extractor.llm.ROOT / "prompts" / "extractor.md").read_text(encoding="utf-8")
+    key = extractor.llm._replay_key(
+        "extraction", extractor.llm._hash(prompt),
+        extractor.llm._hash(extractor.llm._json(extraction_input.model_dump(mode="json"))),
+        extractor.ExtractionCandidates.model_json_schema(),
+    )
+    candidate = fact("rash", source, quote="it's red.")
+    (tmp_path / f"{key}.json").write_text(json.dumps({
+        "model": "synthetic", "output": {"facts": [candidate.model_dump(mode="json")]},
+    }), encoding="utf-8")
+
+    def never_live(**kwargs):
+        raise AssertionError("Replay must stay offline")
+
+    monkeypatch.setattr(extractor.llm, "Anthropic", never_live)
+    result = extractor.run_extraction(extraction_input, replay=tmp_path)
+
+    assert result.facts == []
+    assert result.raw_records == [candidate.model_dump(mode="json")]
+    assert score_raw(result.raw_records, [source])["raw_facts_with_invalid_evidence"] == 1

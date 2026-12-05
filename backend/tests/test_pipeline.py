@@ -13,12 +13,13 @@ def message(id, source="pasted", role="user", text="I have an itchy spot.", chat
     )
 
 
-def candidate(message, *, quote=None, **overrides):
+def candidate(message, *, quote=None, span_id=None, **overrides):
+    selection = {"span_id": span_id} if span_id is not None else {"quote": quote or message.text}
     return {
         "id": "candidate", "category": "symptom", "name": "itchy spot", "attributes": {},
         "negated": False, "subject": "self", "asserted_by": "patient", "certainty": "confirmed",
         "reported_at": None,
-        "evidence": [{"chat_id": message.chat_id, "message_id": message.id, "quote": quote or message.text}],
+        "evidence": [{"chat_id": message.chat_id, "message_id": message.id, **selection}],
         **overrides,
     }
 
@@ -41,7 +42,7 @@ def test_pipeline_processes_only_selected_conversations_and_screens_first(monkey
             raw = {"findings": []}
         elif agent == "extraction":
             calls.append((agent, [item.id for item in input.messages]))
-            raw = {"facts": [candidate(input.messages[0]), candidate(deselected)]}
+            raw = {"facts": [candidate(input.messages[0], span_id="s1"), candidate(deselected, span_id="s1")]}
         else:
             calls.append((agent, [fact.evidence[0].message_id for fact in input.facts]))
             raw = {"duplicates": [], "contradictions": []}

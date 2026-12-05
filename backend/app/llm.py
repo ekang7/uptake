@@ -75,6 +75,16 @@ def _hash(value: str) -> str:
     return sha256(value.encode()).hexdigest()
 
 
+def _replay_key(agent: str, prompt_hash: str, input_hash: str, schema: dict) -> str:
+    return _hash(_json([agent, prompt_hash, input_hash, schema]))
+
+
+def has_replay_fixture(agent: str, input: BaseModel, output_type: type[BaseModel], replay: Path) -> bool:
+    prompt = (ROOT / "prompts" / f"{PROMPTS[agent]}.md").read_text(encoding="utf-8")
+    key = _replay_key(agent, _hash(prompt), _hash(_json(input.model_dump(mode="json"))), output_type.model_json_schema())
+    return (replay / f"{key}.json").is_file()
+
+
 def write_run_metadata(metadata: dict[str, object], started: float) -> None:
     """Persist only safe identifiers, usage, and outcome supplied by the caller."""
     record = {**metadata, "duration_ms": round((monotonic() - started) * 1_000)}
@@ -98,6 +108,7 @@ def complete[Output: BaseModel](
     budget: Budget | None = None,
     max_input_tokens: int | None = None,
     max_output_tokens: int = 4096,
+    prompt_name: str | None = None,
 ) -> Output:
     """Return one locally validated tool result. Replay paths are fixture directories."""
     if agent not in PROMPTS:
@@ -109,7 +120,7 @@ def complete[Output: BaseModel](
     if replay is None:
         settings = settings if settings is not None else Settings()
     model = getattr(settings, f"{agent}_model", None)
-    prompt_path = ROOT / "prompts" / f"{PROMPTS[agent]}.md"
+    prompt_path = ROOT / "prompts" / f"{prompt_name or PROMPTS[agent]}.md"
     started = monotonic()
     metadata = {
         "agent": agent,
@@ -129,7 +140,7 @@ def complete[Output: BaseModel](
         prompt_hash = _hash(prompt)
         input_hash = _hash(payload)
         metadata.update(prompt_hash=prompt_hash, input_hash=input_hash)
-        key = _hash(_json([agent, prompt_hash, input_hash, schema]))
+        key = _replay_key(agent, prompt_hash, input_hash, schema)
         if replay is not None:
             try:
                 fixture = json.loads((replay / f"{key}.json").read_text(encoding="utf-8"))
