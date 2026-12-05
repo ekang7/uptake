@@ -31,6 +31,17 @@ def test_chatgpt_accepts_zip():
     assert [m.id for m in chatgpt.parse(buf.getvalue())] == ["cg-u1", "cg-a2"]
 
 
+def test_chatgpt_password_zip_is_bad_input():
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as z:
+        z.writestr("conversations.json", "[]")
+    data = bytearray(buf.getvalue())
+    central = data.index(b"PK\x01\x02")
+    data[central + 8] |= 1  # the "encrypted" flag: reading now needs a password
+    with pytest.raises(ValueError):
+        chatgpt.parse(bytes(data))
+
+
 def test_claude_golden():
     msgs = claude.parse((GOLDEN / "claude_conversations.json").read_bytes())
     assert [(m.id, m.role) for m in msgs] == [("cl-msg-1", "user"), ("cl-msg-2", "assistant")]

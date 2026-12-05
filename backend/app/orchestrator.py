@@ -64,6 +64,15 @@ def _add(repo: Repo, table: str, sid: str, key: str, item: BaseModel, version: i
     repo.add(table, Row(id=row_id, session_id=sid, version=version, item=item.model_dump(mode="json")))
 
 
+def _put(repo: Repo, table: str, sid: str, key: str, item: BaseModel) -> None:
+    """Add, or overwrite the row a failed earlier attempt left."""
+    row_id = f"{sid}:{key}:0"
+    if repo.get(table, row_id, Row) is None:
+        _add(repo, table, sid, key, item)
+    else:
+        repo.update(table, row_id, item=item.model_dump(mode="json"))
+
+
 def _load(repo: Repo, table: str, sid: str, type):
     return [type.model_validate(r.item) for r in repo.query(table, Row, session_id=sid)]
 
@@ -200,11 +209,12 @@ def _record(repo: Repo, s: Session, submitted: list[AnswerSubmission]) -> None:
     except ValueError as e:
         raise pipeline.InvalidInput(str(e)) from e
     for a, m in new:
-        _add(repo, "source_messages", s.id, m.id, m)
+        # Keyed by question and overwritten, so a retry after a partly saved batch replaces it.
+        _put(repo, "source_messages", s.id, f"answer:{a.question_id}", m)
         record = Answer(
             **a.model_dump(), field_ids=asked[a.question_id].target_field_ids, message_id=m.id
         )
-        _add(repo, "answers", s.id, a.question_id, record)
+        _put(repo, "answers", s.id, a.question_id, record)
     s.batch = []
     # An opt-out states nothing, so there is nothing to extract from it.
     s.unextracted = [m.id for a, m in new if not a.terminal]
@@ -252,7 +262,13 @@ def _ask(repo: Repo, s: Session) -> None:
     asked, given = questions(repo, s.id), answers(repo, s.id)
     room = min(MAX_BATCH, MAX_QUESTIONS - len(asked))
     closed = {f for a in given if a.terminal for f in a.field_ids}
-    gaps = [g for g in s.gaps if g.field_id not in closed]
+    answered = {f for a in given if not a.terminal for f in a.field_ids}
+    # An answered contradiction stays a gap for the clinician but is not asked again: a retry only
+    # rewords it. Limit: a contradiction the answer itself creates is never put to the patient.
+    gaps = [
+        g for g in s.gaps
+        if g.field_id not in closed and not (g.reason == "contradictory" and g.field_id in answered)
+    ]
     if not gaps or s.round >= MAX_ROUNDS or room <= 0:
         s.state = State.COMPLETE
         return

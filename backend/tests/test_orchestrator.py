@@ -118,6 +118,46 @@ def test_same_upload_twice(stubs):
     assert len(orch.facts(repo, first)) == len(orch.facts(repo, second)) == 2
 
 
+def test_retry_after_a_partly_saved_answer_batch(stubs, monkeypatch):
+    repo = InMemoryRepo()
+    sid, _ = start(repo, "skin|rash")
+    real_add, saved = repo.add, []
+
+    def flaky(table, row):
+        if table == "answers" and len(saved) == 1:
+            raise ConnectionError("db dropped")
+        real_add(table, row)
+        if table == "answers":
+            saved.append(row)
+
+    monkeypatch.setattr(repo, "add", flaky)
+    with pytest.raises(ConnectionError):
+        reply(repo, sid, "fine")
+    monkeypatch.setattr(repo, "add", real_add)
+    # The retry replaces what the failed attempt saved.
+    reply(repo, sid, "itchy at night")
+    portal = {m.id: m for m in orch.messages(repo, orch.load(repo, sid)) if m.source == "portal"}
+    given = orch.answers(repo, sid)
+    assert len(given) == len(portal) == 5
+    assert all(a.value == "itchy at night" and "itchy at night" in portal[a.message_id].text for a in given)
+
+
+def test_answered_contradiction_is_not_reasked(stubs, monkeypatch):
+    def completeness(i):
+        gaps = stubs.completeness(i).gaps
+        # The reconciler keeps the contradiction even after the patient answers.
+        return CompletenessOut(gaps=[Gap(field_id=FIELDS[0], reason="contradictory"), *gaps[1:]])
+
+    monkeypatch.setattr(sys.modules["app.agents.completeness"], "run_completeness", completeness)
+    repo = InMemoryRepo()
+    sid, _ = start(repo, "skin|rash")
+    assert FIELDS[0] in orch.questions(repo, sid)[0].target_field_ids
+    reply(repo, sid)
+    later = orch.questions(repo, sid)[5:]
+    assert later and all(FIELDS[0] not in q.target_field_ids for q in later)
+    assert Gap(field_id=FIELDS[0], reason="contradictory") in orch.load(repo, sid).gaps
+
+
 def test_priority_wins_overlaps_then_batch_order(stubs, monkeypatch):
     def question(text, field, priority):
         return FollowUpQuestion(id="q", kind="form_filling", text=text, answer_type="free_text",

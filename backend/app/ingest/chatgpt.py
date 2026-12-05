@@ -27,7 +27,7 @@ def load(data: bytes):
                 raise ValueError("conversations.json too large")
             data = raw
         return json.loads(data)
-    except zipfile.BadZipFile as e:
+    except (zipfile.BadZipFile, RuntimeError, NotImplementedError) as e:  # + encrypted, unsupported method
         raise ValueError("bad zip") from e
 
 
