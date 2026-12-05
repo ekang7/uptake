@@ -15,11 +15,11 @@ A milestone starts once every milestone in its `Depends on:` line meets its acce
 
 ## M1 — Synthetic fixtures + ingestion
 **Depends on:** M0
-- [ ] Script generating 10 synthetic patients (Synthea) with dermatological issues → synthetic ChatGPT and Claude export files spanning ≥ 3 months (SPEC §5)
+- [x] Script generating 10 synthetic patients (Synthea) with dermatological issues → synthetic ChatGPT and Claude export files spanning ≥ 3 months (SPEC §5)
   - One patient has symptoms of hidradenitis suppurativa (not diagnosed)
   - Each tricky case appears at least once across the set: AI-suggested diagnosis, a parent's symptoms, a negation, a contradiction, a non-health conversation, an embedded prompt-injection string
-- [ ] Parsers for ChatGPT export, Claude export, and pasted text → `SourceMessage[]`
-- [ ] `RelevanceClassifier` interface + default LLM implementation (SPEC §3[A])
+- [x] Parsers for ChatGPT export, Claude export, and pasted text → `SourceMessage[]`
+- [x] `RelevanceClassifier` interface + default LLM implementation (SPEC §3[A])
 **Accept:** parsers produce correct message counts and timestamps on all fixtures (unit tests); the classifier excludes every non-health conversation in the fixtures.
 
 ## M2 — Safety screen + extraction (with evidence)
