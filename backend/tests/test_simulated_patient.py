@@ -89,6 +89,8 @@ def test_loop_score_counts_opt_outs_separately():
     got = score([], answers, gaps, {"f1", "f2", "f3", "f4"}, asked=2, escalated=False)
     assert (got["completeness"], got["completeness_closed"]) == (0.25, 0.5)
     assert (got["answered"], got["dont_know"], got["questions_to_completion"]) == (1, 1, None)
+    vague = [Gap(field_id="f1", reason="vague")]
+    assert score([], answers[:1], vague, {"f1"}, 1, False)["completeness"] == 0
     assert score([], answers, gaps[:1], {"f1", "f2"}, 2, False)["questions_to_completion"] == 2
 
 

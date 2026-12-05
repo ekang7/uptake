@@ -1,10 +1,11 @@
 """Full intake loop with the simulated patient (SPEC §5), live: `python -m evals.loop_eval [--smoke]`.
 
-completeness: target fields filled by a fact or a substantive answer. closed: also counts opt-outs.
+completeness: target fields with a fact or substantive answer and no open gap. closed: adds opt-outs.
 Substantive answers are checked against the record by run_simulated_patient, which turns any
 answer without a supporting record quote into "don't know".
 """
 
+import json
 import sys
 from collections import Counter
 from pathlib import Path
@@ -19,6 +20,7 @@ from evals import run
 def score(facts, answers, gaps, targets: set[str], asked: int, escalated: bool) -> dict:
     filled = {f for x in facts if x.superseded_by is None for f in x.field_ids}
     filled |= {f for a in answers if not a.terminal for f in a.field_ids}
+    filled -= {g.field_id for g in gaps}  # still missing, vague or contradictory
     opted_out = {f for a in answers if a.terminal for f in a.field_ids}
     completed = not escalated and not any(
         g.field_id in targets and g.field_id not in opted_out for g in gaps
@@ -107,7 +109,8 @@ def main(argv: list[str] | None = None) -> None:
             raise
         sys.exit("app.orchestrator is not available yet (D1); nothing was run.")
     run.METRICS[:] = [loop_metrics]
-    run.main(argv)
+    if json.loads(run.main(argv).read_text())["scores"]["loop_failed"]:
+        sys.exit("some patients failed; the means leave them out.")
 
 
 if __name__ == "__main__":
