@@ -76,6 +76,10 @@ class QuestionCandidates(Contract):
     questions: list[Any]
 
 
+class QuestionToolResult(Contract):
+    questions: list[FollowUpQuestion]
+
+
 class QuestionRound(Contract):
     questions: list[FollowUpQuestion]
     raw_count: int
@@ -167,7 +171,7 @@ def run_question_generation(
         patient_excerpts=excerpts, fetched_pages=pages, clinical_terms=terms,
     )
     candidates = llm.complete(
-        "question_generation", context, QuestionCandidates,
+        "question_generation", context, QuestionCandidates, tool_schema=QuestionToolResult.model_json_schema(),
         settings=settings, replay=replay, record=record, synthetic=synthetic, budget=budget,
         max_input_tokens=max_input_tokens, max_output_tokens=max_output_tokens,
     )

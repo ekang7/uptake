@@ -1,9 +1,12 @@
 import json
+from types import SimpleNamespace
+from unittest.mock import MagicMock
 
 import pytest
 
 from app import llm
 from app.agents.question_gen import QuestionCandidates, QuestionInput, ResearchReplay, run_question_generation
+from app.config import Settings
 from app.eval_questions import score_questions
 from app.models import ClinicalFact, Gap, SourceMessage
 from app.tools import clinical_tables, web_search
@@ -219,3 +222,52 @@ def test_open_gap_can_be_answered_without_research(question_input, monkeypatch):
     result = run_question_generation(question_input)
     assert result.questions[0].choices == ["Within the past week", "More than a week ago"]
     assert score_questions({"form-only": result})["question_acceptance_passed"]
+
+
+def test_question_tool_schema_guides_provider_and_preserves_raw_replay(question_input, monkeypatch, tmp_path):
+    prompt = (llm.ROOT / "prompts" / "question_gen.md").read_text()
+    (tmp_path / "prompts").mkdir()
+    (tmp_path / "prompts" / "question_gen.md").write_text(prompt)
+    monkeypatch.setattr(llm, "ROOT", tmp_path)
+    question_input.research_topic = None
+    settings = Settings(_env_file=None, anthropic_api_key="fake-key", question_generation_model="test-model")
+    constructor = MagicMock()
+    monkeypatch.setattr(llm, "Anthropic", constructor)
+    client = constructor.return_value.__enter__.return_value.messages
+    invalid = form_question(id="invalid")
+    del invalid["clinical_rationale"]
+    raw = {"questions": [form_question(), invalid, None]}
+    client.create.return_value = SimpleNamespace(
+        usage=SimpleNamespace(input_tokens=100, output_tokens=20),
+        stop_reason="tool_use",
+        content=[SimpleNamespace(type="tool_use", name="submit_result", input=raw)],
+    )
+
+    recording = tmp_path / "record"
+    result = run_question_generation(question_input, settings=settings, record=recording, synthetic=True)
+    request = client.create.call_args.kwargs
+    tool, = request["tools"]
+    assert "strict" not in tool
+    schema = tool["input_schema"]
+    assert schema["properties"]["questions"]["items"] == {"$ref": "#/$defs/FollowUpQuestion"}
+    definitions = schema["$defs"]
+    question = definitions["FollowUpQuestion"]
+    assert {"answer_type", "target_field_ids", "clinical_rationale", "evidence_snippets"} <= set(question["required"])
+    assert set(definitions["QuestionKind"]["enum"]) == {"form_filling", "context_enriching"}
+    assert "yes_no" in definitions["AnswerType"]["enum"]
+    assert question["properties"]["evidence_snippets"]["items"]["prefixItems"] == [
+        {"$ref": "#/$defs/PatientTranscriptSnippet"},
+        {"$ref": "#/$defs/ExternalSourceSnippet"},
+    ]
+    assert set(definitions["PatientTranscriptSnippet"]["required"]) == {"quote", "message_id"}
+    assert set(definitions["ExternalSourceSnippet"]["required"]) == {"quote", "source_url"}
+
+    assert [item.id for item in result.questions] == ["form"]
+    assert result.raw_count == 3 and result.rejected_count == 2
+    local_schema = QuestionCandidates.model_json_schema()
+    assert local_schema["properties"]["questions"]["items"] == {}
+    key = llm._replay_key("question_generation", llm._hash(prompt),
+                          llm._hash(request["messages"][0]["content"]), local_schema)
+    assert json.loads((recording / f"{key}.json").read_text())["output"] == raw
+    assert run_question_generation(question_input, replay=recording) == result
+    constructor.assert_called_once()

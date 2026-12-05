@@ -165,7 +165,7 @@ def complete[Output: BaseModel](
             tool = {
                 "name": "submit_result",
                 "description": "Return the structured result.",
-                "input_schema": schema,
+                "input_schema": schema if tool_schema is None else tool_schema,
             }
             if strict_tool:
                 tool.update(
