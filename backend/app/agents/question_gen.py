@@ -116,7 +116,7 @@ class QuestionToolResult(Contract):
     questions: list[QuestionDraft] = Field(max_length=ROUND_SIZE)
 
 
-def _bound_question_schema(context: IndexedQuestionContext) -> dict:
+def _bound_question_schema(context: IndexedQuestionContext) -> dict | None:
     schema = QuestionToolResult.model_json_schema()
     definitions = schema["$defs"]
     branches = []
@@ -128,6 +128,8 @@ def _bound_question_schema(context: IndexedQuestionContext) -> dict:
         properties["patient_id"]["enum"] = list(context.patient_excerpts)
         properties["passage_id"]["enum"] = list(context.fetched_pages)
         branches.append({"$ref": "#/$defs/CitationPair"})
+    if not branches:
+        return None
     definitions["QuestionDraft"]["properties"]["grounding"] = {"anyOf": branches}
     return schema
 
@@ -178,6 +180,7 @@ class _PagePassages(HTMLParser):
 
     def __init__(self):
         super().__init__(convert_charrefs=False)
+        # shortcut: unclosed article paragraphs can admit nearby link text; every excerpt stays literal.
         self.passage_depth = 0
         self.skipped = 0
         self.passages: list[str] = []
@@ -323,11 +326,18 @@ def run_question_generation(
             "question_generation", context, QuestionCandidates, replay, prompt_name="question_citations",
         )
     )
+    tool_schema = _bound_question_schema(context) if bound else None
     if bound:
-        prompt = "question_bound"
+        if tool_schema is None:
+            return QuestionRound(questions=[], raw_count=0)
+        prompt = "question_intake"
+        if replay is not None and llm.has_replay_fixture(
+            "question_generation", context, QuestionCandidates, replay, prompt_name="question_bound",
+        ):
+            prompt = "question_bound"
     candidates = llm.complete(
         "question_generation", context, QuestionCandidates,
-        strict_tool=bound, tool_schema=_bound_question_schema(context) if bound else None,
+        strict_tool=bound, tool_schema=tool_schema,
         prompt_name=prompt, settings=settings, replay=replay, record=record, synthetic=synthetic, budget=budget,
         max_input_tokens=max_input_tokens, max_output_tokens=max_output_tokens,
     )

@@ -6,7 +6,8 @@ import pytest
 
 from app import llm
 from app.agents.question_gen import (
-    IndexedQuestionContext, QuestionCandidates, QuestionContext, QuestionInput, ResearchReplay, run_question_generation,
+    IndexedQuestionContext, QuestionCandidates, QuestionContext, QuestionInput, ResearchReplay,
+    _bound_question_schema, run_question_generation,
 )
 from app.config import Settings
 from app.eval_questions import score_questions
@@ -252,9 +253,9 @@ def test_open_gap_can_be_answered_without_research(question_input, monkeypatch):
 
 def test_question_tool_schema_guides_provider_and_preserves_raw_replay(question_input, monkeypatch, tmp_path):
     (tmp_path / "prompts").mkdir()
-    for name in ("question_gen", "question_round", "question_citations", "question_bound"):
+    for name in ("question_gen", "question_round", "question_citations", "question_bound", "question_intake"):
         (tmp_path / "prompts" / f"{name}.md").write_bytes((llm.ROOT / "prompts" / f"{name}.md").read_bytes())
-    prompt = (tmp_path / "prompts/question_bound.md").read_text()
+    prompt = (tmp_path / "prompts/question_intake.md").read_text()
     monkeypatch.setattr(llm, "ROOT", tmp_path)
     question_input.research_topic = None
     settings = Settings(_env_file=None, anthropic_api_key="fake-key", question_generation_model="test-model")
@@ -307,7 +308,7 @@ def test_new_round_offers_bounded_literals_and_validates_the_pair(question_input
     )
 
     def complete(agent, context, output, **options):
-        assert options["prompt_name"] == "question_bound"
+        assert options["prompt_name"] == "question_intake"
         assert {page.source_url.unicode_string() for page in context.fetched_pages.values()} == {URL}
         schema = options["tool_schema"]["$defs"]
         assert schema["CitationPair"]["properties"]["patient_id"]["enum"] == ["p0"]
@@ -408,3 +409,23 @@ def test_mixed_grounding_and_past_diagnostic_wording_remain_raw_failures(questio
     result = run_question_generation(question_input, research_replay=research_replay)
     assert [question.id for question in result.questions] == ["plain-history"]
     assert result.raw_count == 4 and result.rejected_count == 3
+
+
+def test_strict_schema_requires_an_open_gap_or_both_citation_sources():
+    context = IndexedQuestionContext(
+        gaps=[], facts=[], chief_complaint="", patient_excerpts={}, clinical_terms=[],
+        fetched_pages={"w0": {"source_url": URL, "quote": "A rash can blister."}},
+    )
+    assert _bound_question_schema(context) is None
+
+
+def test_research_history_question_uses_plain_language(question_input, monkeypatch):
+    question_input.research_topic = None
+    candidates = [
+        draft_form(id="filler", text="What have you read about what might be going on?"),
+        draft_form(id="direct", text="What have you read about this?"),
+    ]
+    monkeypatch.setattr(llm, "complete", lambda agent, ctx, output, **kw: output(questions=candidates))
+    result = run_question_generation(question_input)
+    assert [item.id for item in result.questions] == ["direct"]
+    assert result.raw_count == 2
