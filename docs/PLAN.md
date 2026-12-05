@@ -24,16 +24,16 @@ A milestone starts once every milestone in its `Depends on:` line meets its acce
 
 ## M2 — Safety screen + extraction (with evidence)
 **Depends on:** M1
-- [ ] Red-flag adversarial set in `evals/red_flags/`:
+- [x] Red-flag adversarial set in `evals/red_flags/`:
   - emergency cases (must escalate)
   - historical mentions (flag for the provider, no escalation)
   - near-misses (no flag)
-- [ ] Red-flag screener (rules + LLM), historical vs. current distinction
-- [ ] Clinical Tables tool wrapper (`tools/clinical_tables.py`) with caching and tests
-- [ ] Extraction agent → `ClinicalFact[]` with evidence spans; code normalization via Clinical Tables
-- [ ] Reconciler agent (dedupe, longitudinal merge, contradictions)
-- [ ] Evidence validator: every quote must literally appear in the cited message
-- [ ] `make eval` v1: extraction precision/recall, hallucinated-fact rate, attribution errors, red-flag scores on the adversarial set
+- [x] Red-flag screener (rules + LLM), historical vs. current distinction
+- [x] Clinical Tables tool wrapper (`tools/clinical_tables.py`) with caching and tests
+- [x] Extraction agent → `ClinicalFact[]` with evidence spans; code normalization via Clinical Tables
+- [x] Reconciler agent (dedupe, longitudinal merge, contradictions)
+- [x] Evidence validator: every quote must literally appear in the cited message
+- [x] `make eval` v1: extraction precision/recall, hallucinated-fact rate, attribution errors, red-flag scores on the adversarial set
 **Accept:** hallucinated-fact rate = 0 on fixtures; `subject` and `asserted_by` handled correctly in the tricky cases; 100% recall on the emergency cases; no emergency escalation on the historical mentions.
 
 ## M3 — Vertical slice: outputs without follow-ups
