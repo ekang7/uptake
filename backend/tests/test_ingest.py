@@ -1,19 +1,22 @@
 import json
+import traceback
 from datetime import date, UTC, datetime
 from io import BytesIO
 from zipfile import ZipFile
 
 import pytest
 
+from app.ingest import common
 from app.ingest.chatgpt import parse_chatgpt
 from app.ingest.claude import parse_claude
 from app.ingest.paste import parse_pasted
 
 
-def export_zip(value):
+def export_zip(value, *names):
     stream = BytesIO()
     with ZipFile(stream, "w") as archive:
-        archive.writestr("conversations.json", json.dumps(value))
+        for name in names or ("conversations.json",):
+            archive.writestr(name, json.dumps(value))
     return stream.getvalue()
 
 
@@ -77,3 +80,113 @@ def test_pasted_text_is_exact_and_optional_date_is_supported():
     assert undated.text == dated.text == text
     assert undated.timestamp is None
     assert dated.timestamp == datetime(2024, 1, 2, tzinfo=UTC)
+
+
+def chatgpt_conversation(**message_fields):
+    item = {"id": "m", "author": {"role": "user"}, "content": {"parts": ["text"]}}
+    item.update(message_fields)
+    return {"id": "c", "current_node": "m", "mapping": {"m": {"parent": None, "message": item}}}
+
+
+@pytest.mark.parametrize("current", [None, ""])
+def test_chatgpt_requires_selected_node(current):
+    conversation = chatgpt_conversation()
+    conversation["current_node"] = current
+    with pytest.raises(ValueError, match="invalid current_node"):
+        parse_chatgpt(export_zip([conversation]))
+    del conversation["current_node"]
+    with pytest.raises(ValueError, match="missing current_node"):
+        parse_chatgpt(export_zip([conversation]))
+
+
+@pytest.mark.parametrize("parent", ["m", "missing"])
+def test_chatgpt_rejects_invalid_selected_branch(parent):
+    conversation = chatgpt_conversation()
+    conversation["mapping"]["m"]["parent"] = parent
+    with pytest.raises(ValueError, match="invalid selected branch"):
+        parse_chatgpt(export_zip([conversation]))
+
+
+def test_chatgpt_preserves_text_across_export_conversations():
+    first = chatgpt_conversation(content={"content_type": "code", "text": "  code  "})
+    second = chatgpt_conversation(id="next", content={"parts": [
+        {"content_type": "image_asset_pointer"}, {"text": "caption"}, " ", "reply",
+    ]})
+    second["id"] = "next-chat"
+    result = parse_chatgpt(export_zip([first, second], "conversations.json", "chat.html"))
+    assert [(m.chat_id, m.text) for m in result] == [("c", "  code  "), ("next-chat", "caption\n \nreply")]
+
+
+@pytest.mark.parametrize("content", [{"unknown": "private chat"}, {"parts": [42]}, {"parts": "text"}])
+def test_chatgpt_rejects_unrecognized_content(content):
+    with pytest.raises(ValueError, match="unsupported format: invalid message"):
+        parse_chatgpt(export_zip([chatgpt_conversation(content=content)]))
+
+
+@pytest.mark.parametrize("value", [10**100, float("inf"), "private chat", True])
+def test_timestamp_errors_do_not_quote_input(value):
+    with pytest.raises(ValueError, match="^invalid timestamp$") as err:
+        parse_chatgpt(export_zip([chatgpt_conversation(create_time=value)]))
+    assert "private chat" not in "".join(traceback.format_exception(err.value))
+
+
+def test_model_validation_errors_do_not_quote_input():
+    conversation = chatgpt_conversation()
+    conversation["title"] = {"private chat": "synthetic"}
+    with pytest.raises(ValueError, match="invalid source message fields") as err:
+        parse_chatgpt(export_zip([conversation]))
+    assert "private chat" not in "".join(traceback.format_exception(err.value))
+
+
+@pytest.mark.parametrize("parse", [parse_chatgpt, parse_claude])
+def test_archives_require_one_exact_bounded_member(parse, monkeypatch):
+    with pytest.raises(ValueError, match="one bounded"):
+        parse(export_zip([], "../conversations.json"))
+    with pytest.warns(UserWarning, match="Duplicate name"):
+        duplicated = export_zip([], "conversations.json", "conversations.json")
+    with pytest.raises(ValueError, match="one bounded"):
+        parse(duplicated)
+    monkeypatch.setattr(common, "MAX_JSON_BYTES", 1)
+    with pytest.raises(ValueError, match="one bounded"):
+        parse(export_zip([]))
+
+
+@pytest.mark.parametrize("encode", [export_zip, lambda value: json.dumps(value).encode()])
+def test_claude_export_parses_conversations_and_rejects_cross_chat_duplicates(encode):
+    first = {"uuid": "c1", "chat_messages": [
+        {"uuid": "m1", "sender": "human", "text": "  legacy text  ", "content": [],
+         "created_at": "2024-01-02T03:04:05"}
+    ]}
+    second = {"uuid": "c2", "chat_messages": [
+        {"uuid": "m2", "sender": "assistant", "content": "reply"}
+    ]}
+    result = parse_claude(encode([first, second]))
+    assert [(m.chat_id, m.id, m.text) for m in result] == [
+        ("c1", "m1", "  legacy text  "), ("c2", "m2", "reply")
+    ]
+    assert result[0].timestamp == datetime(2024, 1, 2, 3, 4, 5, tzinfo=UTC)
+    second["chat_messages"][0]["uuid"] = "m1"
+    with pytest.raises(ValueError, match="duplicate message identity"):
+        parse_claude(encode([first, second]))
+
+
+def test_claude_bounds_raw_json_before_decoding(monkeypatch):
+    monkeypatch.setattr(common, "MAX_JSON_BYTES", 1)
+    with pytest.raises(ValueError, match="JSON exceeds size limit"):
+        parse_claude(b"[]")
+
+
+def test_claude_rejects_malformed_text_blocks():
+    with pytest.raises(ValueError, match="invalid message block"):
+        parse_claude({"uuid": "c", "chat_messages": [
+            {"uuid": "m", "sender": "human", "content": [{"type": "text", "text": 7}]}
+        ]})
+
+
+def test_pasted_identities_distinguish_identical_text():
+    first = parse_pasted("same text")[0]
+    second = parse_pasted("same text")[0]
+    assert first.id != second.id
+    assert first.chat_id != second.chat_id
+    fixed = parse_pasted("same text", paste_id="saved-entry")[0]
+    assert fixed.id == fixed.chat_id == "saved-entry"
