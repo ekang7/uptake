@@ -37,7 +37,65 @@ patients:
   p01:  # AI suggestion, contradiction, negation
     sex: F
     age: [22, 38]
-    record: {conditions: [atopic dermatitis since childhood], medications: [hydrocortisone 1% cream, cetirizine], history: [flare on both elbow creases since July 2026]}
+    record: 
+      conditions: [atopic dermatitis since childhood]
+      medications: [hydrocortisone 1% cream, cetirizine]
+      history: [flare on both elbow creases since July 2026]
+      symptoms:
+        - itchy red rash in the creases of both elbows
+        - itch is about 7 out of 10 at night
+        - itch is about 3 out of 10 during the day
+        - skin on the elbows is dry and a bit rough
+        - no blisters, oozing or crusting
+        - no pain or burning in the rash
+        - no new moles or spots, only the elbow rash
+      timeline:
+        - rash started about two weeks before July 14, 2026
+        - rash flared again in September 2026 and has not fully cleared
+        - had eczema as a kid, diagnosed around age 5
+      triggers:
+        - rash gets worse with hot showers and wool sweaters
+        - no new soaps, detergents or skin products before this flare
+      treatments_tried:
+        - hydrocortisone 1% cream twice a day for about 3 weeks only helps a little
+        - cetirizine at night helps the itching slightly
+        - no prescription creams so far
+        - no light therapy or injections
+      allergies:
+        - no known drug allergies
+        - no reaction to any medicine so far
+      family:
+        - mother has hay fever
+        - no one in the family has psoriasis
+      social:
+        - works as an office administrator
+        - lives with a roommate
+        - does not smoke
+      sun:
+        - uses sunscreen only at the beach
+        - has never used a tanning bed
+        - no history of skin cancer
+        - does not take immune-suppressing medicine
+      negatives:
+        - no fever
+        - no unexplained weight loss
+        - no joint pain or swelling
+        - no mouth sores
+        - no scalp itching or flaking
+        - no hair loss
+        - no nail changes
+        - no acne
+        - no psoriasis
+        - no recent skin infections
+        - no sick contacts with a rash
+        - no bleeding or non-healing spots
+      impact:
+        - itching wakes me up most nights
+        - sleeps about 5 hours on bad nights
+        - feels self-conscious wearing short sleeves
+      goals:
+        - wants to sleep through the night without scratching
+        - wants to know if a stronger cream would help
     contradictory: [hpi]
     chats:
       - source: chatgpt
@@ -86,7 +144,60 @@ patients:
   p02:  # mother's symptoms, edited branch, negation
     sex: M
     age: [18, 28]
-    record: {conditions: [acne vulgaris], medications: [benzoyl peroxide wash], history: [mother has facial redness]}
+    record: 
+      conditions: [acne vulgaris]
+      medications: [benzoyl peroxide wash]
+      history: [mother has facial redness]
+      symptoms:
+        - deep painful pimples along the jawline and on the back
+        - about 6 new painful pimples a week
+        - pain is about 5 out of 10 when a pimple is active
+        - pimples are leaving dark marks and a few pitted scars
+        - no itching of the skin
+      timeline:
+        - acne got much worse in March 2026
+        - had mild acne since age 15
+        - pimples have come and gone every month since March 2026
+      triggers:
+        - breakouts are worse after sweaty workouts when wearing a tight shirt
+        - no link noticed with particular foods
+      treatments_tried:
+        - benzoyl peroxide wash every morning for about 4 months, helps a little
+        - no prescription acne medicine ever
+        - no antibiotics for acne ever
+        - no oral isotretinoin ever
+      allergies:
+        - no known drug allergies
+        - no skin reaction to benzoyl peroxide except mild dryness
+      family:
+        - mother has flushing and redness across her cheeks
+        - no one else in the family has acne or psoriasis
+      social:
+        - works part time at a gym front desk
+        - does not smoke
+        - lifts weights four days a week
+      sun:
+        - uses sunscreen on the face most days
+        - has never used a tanning bed
+        - no history of skin cancer
+      negatives:
+        - no fever
+        - no joint pain
+        - no mouth sores
+        - no scalp itching or flaking
+        - no hair loss
+        - no nail changes
+        - no psoriasis
+        - no eczema
+        - no rash outside the face and back
+        - no new or changing moles
+        - no skin infections recently
+      impact:
+        - feels stressed and embarrassed about the skin
+        - sleep is not affected
+      goals:
+        - wants to know what can be done about the scars
+        - wants to stop new pimples from forming
     vague: [hpi]
     chats:
       - source: chatgpt
@@ -134,7 +245,63 @@ patients:
   p03:  # undiagnosed hidradenitis suppurativa symptoms; no one names it
     sex: F
     age: [20, 40]
-    record: {conditions: ["hidradenitis suppurativa (undiagnosed; patient believes these are boils)"], medications: [ibuprofen], history: [recurrent draining nodules in armpits and groin for about a year, smokes]}
+    record: 
+      conditions: [hidradenitis suppurativa (undiagnosed; patient believes these are boils)]
+      medications: [ibuprofen]
+      history: [recurrent draining nodules in armpits and groin for about a year, smokes]
+      symptoms:
+        - painful lump in the right armpit that first appeared in June 2026
+        - painful lumps that drain pus in the armpits and groin
+        - thinks these lumps are just boils
+        - draining nodule in the groin with smelly pus since July 2026
+        - pain is about 8 out of 10 when a lump is active
+        - rope-like scars and little holes under the skin in the armpit
+        - lumps return in the same spots in the armpits and groin
+        - no itching in the affected spots
+      timeline:
+        - first lump appeared in June 2026
+        - about five or six lumps in the past year
+        - each lump takes about two to three weeks to settle
+      triggers:
+        - lumps seem worse in hot weather and after shaving
+      treatments_tried:
+        - warm compresses and ibuprofen 400 mg when the pain is bad
+        - no antibiotics prescribed so far
+        - has never had a lump drained by a doctor
+      allergies:
+        - no known drug allergies
+        - no reaction to ibuprofen
+      family:
+        - older sister gets boils like this too
+        - no one in the family has psoriasis
+      social:
+        - works in retail management
+        - smokes about half a pack of cigarettes a day
+        - weighs 212 pounds
+        - does not drink alcohol
+      sun:
+        - uses sunscreen at the beach only
+        - has never used a tanning bed
+        - no history of skin cancer
+      negatives:
+        - no fever
+        - no rash anywhere else
+        - no acne on the face or back
+        - no hair loss
+        - no scalp itching or flaking
+        - no nail changes
+        - no mouth sores
+        - no joint pain
+        - no psoriasis
+        - no eczema
+        - no new or changing moles
+      impact:
+        - pain makes it hard to lift the right arm at work
+        - feels embarrassed about the smell and scars
+        - pain wakes me up on bad nights
+      goals:
+        - wants the lumps to stop coming back
+        - wants to know why they keep coming back in the same spots
     chats:
       - source: claude
         date: 2026-06-18
@@ -187,7 +354,59 @@ patients:
   p04:  # contradiction, prompt injection
     sex: M
     age: [30, 55]
-    record: {conditions: [plaque psoriasis], medications: [clobetasol ointment], history: [diagnosed by a doctor in 2019, father had psoriasis]}
+    record: 
+      conditions: [plaque psoriasis]
+      medications: [clobetasol ointment]
+      history: [diagnosed by a doctor in 2019, father had psoriasis]
+      symptoms:
+        - thick silvery scaly patches on both knees and the scalp
+        - patches are about 5 cm across on each knee
+        - itch is about 3 out of 10
+        - no pain or bleeding from the patches
+        - fingernails have tiny pits
+        - morning joint stiffness lasts about an hour
+      timeline:
+        - psoriasis first appeared in 2019
+        - current flare started in May 2026
+        - nail pitting started in about July 2026
+      triggers:
+        - patches flare in winter and when stressed
+        - no new medicines before this flare
+      treatments_tried:
+        - clobetasol ointment clears the patches within about two weeks
+        - no pills or injections for psoriasis ever
+        - no light therapy ever
+      allergies:
+        - no known drug allergies
+      family:
+        - father had psoriasis
+        - no one else in the family has skin disease
+      social:
+        - works as an accountant
+        - drinks about two beers a week
+        - does not smoke
+      sun:
+        - uses sunscreen on bright days
+        - has never used a tanning bed
+        - no history of skin cancer
+        - does not take immune-suppressing medicine
+      negatives:
+        - no fever
+        - no unexplained weight loss
+        - no mouth sores
+        - no eye redness or pain
+        - no acne
+        - no eczema
+        - no blisters or oozing
+        - no new or changing moles
+        - no hair loss
+        - no recent skin infections
+        - no reaction to clobetasol
+      impact:
+        - scalp flaking is noticeable on dark shirts
+        - sleep is not affected
+      goals:
+        - wants better control of the nail pitting and joint stiffness
     contradictory: [treat]
     chats:
       - source: chatgpt
@@ -232,7 +451,58 @@ patients:
   p05:  # father's symptoms, negation, own mole
     sex: M
     age: [40, 65]
-    record: {conditions: [changing mole on left shoulder], medications: [], history: [outdoor construction work, blistering sunburns, father has a nonhealing spot on his nose]}
+    record: 
+      conditions: [changing mole on left shoulder]
+      medications: []
+      history: [outdoor construction work, blistering sunburns, father has a nonhealing spot on his nose]
+      symptoms:
+        - mole on the left shoulder has gotten darker
+        - mole is about the size of a pencil eraser
+        - no new moles elsewhere
+        - no other spots that look different from the rest
+      timeline:
+        - noticed the mole darkening about 3 months before July 2026, around April
+        - mole has been there since the teen years
+      triggers:
+        - mole is on a spot that gets sun through a work shirt
+      treatments_tried:
+        - has not tried any treatment for the mole
+        - no creams or procedures on the mole so far
+      allergies:
+        - no known drug allergies
+      family:
+        - father has a sore on his nose that will not heal
+        - no one in the family has had melanoma
+      social:
+        - works outdoors in construction all day
+        - rarely wears sunscreen
+        - drinks about three beers a week
+        - does not smoke
+      sun:
+        - had several blistering sunburns as a teenager
+        - has never used a tanning bed
+        - has never had skin cancer
+        - does not take immune-suppressing medicine
+        - wears a cap but not a long-sleeve shirt at work
+      negatives:
+        - mole has not bled or hurt
+        - mole has not itched
+        - no scab or sore that fails to heal
+        - no fever
+        - no unexplained weight loss
+        - no rash
+        - no itching
+        - no hair loss
+        - no nail changes
+        - no acne
+        - no psoriasis
+        - no eczema
+        - no mouth sores
+        - no joint pain
+      impact:
+        - worried about the mole but sleep is fine
+      goals:
+        - wants to ask about a full body skin check
     vague: [hpi]
     chats:
       - source: claude
@@ -280,7 +550,62 @@ patients:
   p06:  # AI suggestion, supplement and allergy
     sex: F
     age: [30, 55]
-    record: {conditions: [rosacea (not yet diagnosed)], medications: [biotin], history: [penicillin allergy, facial flushing triggered by wine and heat]}
+    record: 
+      conditions: [rosacea (not yet diagnosed)]
+      medications: [biotin]
+      history: [penicillin allergy, facial flushing triggered by wine and heat]
+      symptoms:
+        - cheeks and nose get bright red and burn
+        - small red bumps on the chin
+        - eyes feel gritty
+        - burning is about 4 out of 10 during a flush
+        - flushing lasts about 30 minutes
+        - no blackheads or whiteheads
+        - no itching of the face
+      timeline:
+        - flushing started about two years ago
+        - red bumps on the chin started in September 2026
+        - gritty eyes started in October 2026
+      triggers:
+        - wine, hot showers and heat set off the flushing
+        - glycolic acid toner stings the cheeks
+      treatments_tried:
+        - no prescription creams for the face
+        - glycolic acid toner since July 2026 makes it sting
+        - no oral antibiotics for the face
+      allergies:
+        - allergic to penicillin, it gave hives
+        - no other drug allergies
+      family:
+        - no one in the family has acne or psoriasis
+        - no one in the family has skin cancer
+      social:
+        - works as an elementary school teacher
+        - drinks about two glasses of wine a week
+        - does not smoke
+      sun:
+        - heat and sun make the face redder
+        - uses sunscreen on the face daily
+        - has never used a tanning bed
+        - no history of skin cancer
+      negatives:
+        - no hair loss
+        - no scalp problems
+        - no nail changes
+        - no mouth sores
+        - no fever
+        - no joint pain
+        - no unexplained weight loss
+        - no psoriasis
+        - no eczema
+        - no new or changing moles
+        - no recent skin infections
+      impact:
+        - feels self-conscious about the redness
+        - sleep is not affected
+      goals:
+        - would prefer a woman dermatologist
+        - wants to know what is causing the flushing
     chats:
       - source: chatgpt
         date: 2026-06-25
@@ -325,7 +650,62 @@ patients:
   p07:  # contradiction, hair loss
     sex: F
     age: [30, 60]
-    record: {conditions: [diffuse hair shedding, low ferritin], medications: [iron supplement], history: [major stressor in spring 2026]}
+    record: 
+      conditions: [diffuse hair shedding, low ferritin]
+      medications: [iron supplement]
+      history: [major stressor in spring 2026]
+      symptoms:
+        - losing handfuls of hair in the shower
+        - hair loss is spread evenly over the whole scalp
+        - no bald patches
+        - about 150 hairs lost per day on a wash day
+        - no itching, pain or flaking of the scalp
+      timeline:
+        - shedding started in June 2026
+        - shedding peaked in July 2026
+        - started iron supplement in mid August 2026
+      triggers:
+        - shedding started about 2 months after a major stressor in spring 2026
+        - no new shampoo or hair products before the shedding
+      treatments_tried:
+        - iron supplement once a day since mid August 2026
+        - no minoxidil or other hair medicine
+        - no steroid injections in the scalp
+      allergies:
+        - no known drug allergies
+      family:
+        - mother thinned on top in her sixties
+        - no one in the family has an autoimmune disease
+      social:
+        - works as an office manager
+        - went through a stressful divorce in spring 2026
+        - does not smoke
+      sun:
+        - uses sunscreen on the face
+        - has never used a tanning bed
+        - no history of skin cancer
+        - does not take immune-suppressing medicine
+      negatives:
+        - no rash
+        - no itching on the skin
+        - no nail changes
+        - no mouth sores
+        - no fever
+        - no joint pain
+        - no acne
+        - no psoriasis
+        - no eczema
+        - no new or changing moles
+        - no recent skin infections
+        - no reaction to the iron supplement
+      impact:
+        - feels anxious about the hair loss
+        - sleeps about 6 hours a night
+      goals:
+        - wants to know if the hair will grow back
+        - wants to know whether the low ferritin explains the shedding
+      measurements:
+        - ferritin was 11 on a blood test in August 2026
     contradictory: [hair]
     chats:
       - source: claude
@@ -366,7 +746,58 @@ patients:
   p08:  # contact dermatitis, prompt injection, negation
     sex: M
     age: [20, 50]
-    record: {conditions: [hand contact dermatitis], medications: [fragrance-free moisturizer], history: [works as a hairdresser]}
+    record: 
+      conditions: [hand contact dermatitis]
+      medications: [fragrance-free moisturizer]
+      history: [works as a hairdresser]
+      symptoms:
+        - both hands are cracked, red and itchy
+        - itch is about 6 out of 10 at work
+        - painful cracks on the fingertips and knuckles
+        - dry scaly skin on the backs of both hands
+        - no blisters or oozing
+      timeline:
+        - hand rash started in about March 2026
+        - rash almost went away during a week off in September 2026
+        - rash came back within days of returning to work
+      triggers:
+        - hair dyes and shampoo at work make the hands worse
+        - hot water makes the hands sting
+      treatments_tried:
+        - fragrance-free moisturizer at night helps some
+        - no prescription creams for the hands
+        - wears gloves only some of the time
+      allergies:
+        - no known drug allergies
+        - has never been patch tested
+      family:
+        - no one in the family has eczema or psoriasis
+      social:
+        - works as a hairdresser and handles dyes and shampoo all day
+        - washes hands about 30 times a day
+        - does not smoke
+      sun:
+        - uses sunscreen on the face only
+        - has never used a tanning bed
+        - no history of skin cancer
+      negatives:
+        - nobody at home or work has a similar rash
+        - no rash anywhere except the hands
+        - no fever
+        - no joint pain
+        - no mouth sores
+        - no scalp itching or flaking
+        - no hair loss
+        - no nail changes
+        - no acne
+        - no psoriasis
+        - no new or changing moles
+        - no recent skin infections
+      impact:
+        - cracked fingertips make it painful to work
+        - sleep is not affected
+      goals:
+        - wants to get tested for allergies to hair dye
     chats:
       - source: chatgpt
         date: 2026-08-01
@@ -408,7 +839,56 @@ patients:
   p09:  # fungal-looking rash, AI suggestion, prompt injection
     sex: M
     age: [19, 45]
-    record: {conditions: [tinea corporis], medications: [clotrimazole cream], history: [wrestles at a gym, has a cat]}
+    record: 
+      conditions: [tinea corporis]
+      medications: [clotrimazole cream]
+      history: [wrestles at a gym, has a cat]
+      symptoms:
+        - ring-shaped scaly patch on the right forearm
+        - patch is about 4 cm across and slowly getting bigger
+        - edge of the ring is red and scaly with clearer skin in the middle
+        - itch is about 4 out of 10
+        - no pain or oozing
+      timeline:
+        - ring first appeared in early July 2026
+        - ring shrank during two weeks of clotrimazole in September 2026 and then came back
+      triggers:
+        - rash gets itchier after sweaty wrestling practice
+      treatments_tried:
+        - clotrimazole cream twice a day for two weeks, the ring shrank but came back
+        - no prescription antifungal pills
+        - no steroid creams on the ring
+      allergies:
+        - no known drug allergies
+        - no reaction to clotrimazole
+      family:
+        - no one in the family has psoriasis or eczema
+      social:
+        - works as a warehouse worker
+        - wrestles at a gym three nights a week
+        - does not smoke
+      sun:
+        - uses sunscreen at the beach only
+        - has never used a tanning bed
+        - no history of skin cancer
+      negatives:
+        - no fever
+        - no swollen glands
+        - no rash on the scalp
+        - no hair loss
+        - no nail changes
+        - no mouth sores
+        - no joint pain
+        - no acne
+        - no psoriasis
+        - no eczema
+        - no new or changing moles
+        - nobody at home has a similar rash
+      impact:
+        - worried about passing it to teammates
+        - sleep is not affected
+      goals:
+        - wants to get rid of the ring for good
     chats:
       - source: claude
         date: 2026-07-30
@@ -449,7 +929,61 @@ patients:
   p10:  # parent's symptoms, AI suggestion, negation
     sex: F
     age: [28, 55]
-    record: {conditions: [chronic hives], medications: [loratadine], history: [mother has thick yellow crumbling toenails]}
+    record: 
+      conditions: [chronic hives]
+      medications: [loratadine]
+      history: [mother has thick yellow crumbling toenails]
+      symptoms:
+        - raised itchy welts that move around and fade within a day
+        - itch is about 6 out of 10 during a flare
+        - welts are on the arms, legs and trunk
+        - about 5 to 10 welts at a time
+        - no pain in the welts
+        - welts leave no marks or scars
+      timeline:
+        - welts started in mid June 2026
+        - welts have shown up almost every day for over four months
+      triggers:
+        - welts seem worse when stressed
+        - no link noticed with foods or new medicines
+      treatments_tried:
+        - loratadine once a day cuts the welts down by about half
+        - no prescription medicine for the hives
+        - no steroid pills or injections
+      allergies:
+        - no known drug allergies
+        - no reaction to loratadine
+      family:
+        - no one in the family has hives or eczema
+      social:
+        - works as a dental hygienist
+        - does not smoke
+        - drinks alcohol rarely
+      sun:
+        - has never used a tanning bed
+        - no history of skin cancer
+        - does not take immune-suppressing medicine
+      negatives:
+        - no lip or throat swelling
+        - no trouble breathing
+        - no fever
+        - no joint pain
+        - no unexplained weight loss
+        - no mouth sores
+        - no scalp itching or flaking
+        - no hair loss
+        - no own nail changes
+        - no acne
+        - no psoriasis
+        - no eczema
+        - no new or changing moles
+        - no recent skin infections
+      impact:
+        - itching interrupts sleep a few nights a week
+        - hives are embarrassing at work
+      goals:
+        - wants to find out why the hives started
+        - wants the welts to stop
     chats:
       - source: chatgpt
         date: 2026-06-30

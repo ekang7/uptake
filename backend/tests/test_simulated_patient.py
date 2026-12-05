@@ -32,16 +32,16 @@ def ask(pid, *questions):
 
 
 def test_answers_from_the_record_and_dont_know_when_silent():
-    cream, since, fever, job = ask(
+    cream, since, tattoo, travel = ask(
         "p01",
         ("Which creams or medicines do you use for your skin?", "free_text", None),
         ("Have you had atopic dermatitis since you were a child?", "yes_no", None),
-        ("In the past month, have you had a fever?", "yes_no", None),
-        ("What do you do for work?", "free_text", None),
+        ("Do you have any tattoos?", "yes_no", None),
+        ("Have you traveled outside the country in the past year?", "yes_no", None),
     )
     assert "hydrocortisone" in cream.value.lower()
     assert since.value is True
-    assert fever.terminal == job.terminal == "dont_know"
+    assert tattoo.terminal == travel.terminal == "dont_know"
 
 
 def test_never_names_an_undiagnosed_condition():
