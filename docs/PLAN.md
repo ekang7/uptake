@@ -10,7 +10,7 @@ A milestone starts once every milestone in its `Depends on:` line meets its acce
 - [ ] Pydantic models for every type in SPEC §3 (`models.py`)
 - [ ] Pydantic loader for `schemas/intake_form.yaml` (format per SPEC §3[D])
 - [ ] `schemas/red_flags.yaml` starter list
-- [ ] `docs/DECISIONS.md` created
+- [x] `docs/DECISIONS.md` created
 **Accept:** `make dev` boots all services; `make test` runs; the intake form loads and validates, and every `clinician_only` path resolves to a node in the form.
 
 ## M1 — Synthetic fixtures + ingestion
