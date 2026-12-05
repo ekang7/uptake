@@ -230,7 +230,9 @@ fields:
   age_sex:
     known: 27-year-old woman
     evidence: [[jaw.1, "I'm 27, female"]]
-  referring_provider: {gap: missing, status: not_applicable}
+  referring_provider:
+    known: Self-referred.
+    evidence: [[appt.1, "No referral, I just called"]]
   primary_dermatology_concern:
     known: Deep, sore pimples along the jawline and chin that leave dark marks.
     evidence: [[jaw.1, "I've been getting deep, sore pimples along my jawline and chin"]]

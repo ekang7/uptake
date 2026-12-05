@@ -884,12 +884,18 @@
    "evidence": []
   },
   "patient_information.patient_details.referring_provider": {
-   "expected": "gap",
-   "reason": "missing",
-   "answer_status": "not_applicable",
-   "answer": null,
-   "source": "overlay",
-   "evidence": []
+   "expected": "known",
+   "reason": null,
+   "answer_status": "answered",
+   "answer": "Self-referred.",
+   "source": "transcript",
+   "evidence": [
+    {
+     "chat_id": "8c55a67f-58b4-56b0-bf66-4c848825b4c5",
+     "message_id": "6d1715a6-22a2-5fd2-bb9a-b1df690374cc",
+     "quote": "No referral, I called them myself"
+    }
+   ]
   },
   "chief_complaint.primary_dermatology_concern": {
    "expected": "known",

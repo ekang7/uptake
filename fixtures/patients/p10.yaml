@@ -207,7 +207,9 @@ fields:
   age_sex:
     known: 54-year-old man
     evidence: [[ear.1, "I'm a 54 year old man"]]
-  referring_provider: {gap: missing, status: not_applicable}
+  referring_provider:
+    known: Self-referred.
+    evidence: [[appt.1, "No referral, I called them myself"]]
   primary_dermatology_concern:
     known: A sore on the top rim of the right ear that will not heal.
     evidence: [[ear.1, "There's a sore on the top rim of my right ear that won't heal"]]

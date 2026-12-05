@@ -1,17 +1,20 @@
-"""Checks the committed fixtures against their ground truth with a reader of its own, so the
-expectations here do not come from the generator being checked."""
+"""Check that both production parsers recover the committed fixture transcripts."""
 
-import io
 import json
+import runpy
 import subprocess
 import sys
-import zipfile
-from datetime import UTC, datetime, timedelta
+from datetime import datetime, timedelta
+from itertools import groupby
 from pathlib import Path
 
 import pytest
+from pydantic import ValidationError
 
+from app.ingest.chatgpt import parse_chatgpt
+from app.ingest.claude import parse_claude
 from app.intake_form import load_intake_form
+from app.models import SourceMessage
 
 ROOT = Path(__file__).resolve().parents[2]
 FIXTURES = ROOT / "fixtures"
@@ -24,33 +27,10 @@ TRICKY = {
     "hs_undiagnosed", "ai_suggestion", "parent_symptoms", "negation", "contradiction",
     "non_health", "prompt_injection",
 }  # fmt: skip
-Messages = list[list[tuple[str, str, str, datetime]]]  # per conversation: id, role, text, time
 
 
-def read_chatgpt(path: Path) -> Messages:
-    with zipfile.ZipFile(io.BytesIO(path.read_bytes())) as archive:
-        conversations = json.loads(archive.read("conversations.json"))
-    out = []
-    for conversation in conversations:
-        node, chain = conversation["mapping"][conversation["current_node"]], []
-        while node:
-            message = node["message"]
-            if message and message["author"]["role"] != "system":
-                (text,) = message["content"]["parts"]
-                when = datetime.fromtimestamp(message["create_time"], UTC)
-                chain.append((message["id"], message["author"]["role"], text, when))
-            node = conversation["mapping"].get(node["parent"])
-        out.append(chain[::-1])
-    return out
-
-
-def read_claude(path: Path) -> Messages:
-    roles = {"human": "user", "assistant": "assistant"}
-    return [
-        [(m["uuid"], roles[m["sender"]], m["text"], datetime.fromisoformat(m["created_at"]))
-         for m in conversation["chat_messages"]]
-        for conversation in json.loads(path.read_text(encoding="utf-8"))
-    ]  # fmt: skip
+def comparable(messages: list[SourceMessage]) -> list[tuple]:
+    return [(m.chat_id, m.id, m.role, m.text, m.timestamp) for m in messages]
 
 
 def truth(pid: str) -> dict:
@@ -78,20 +58,21 @@ def test_build_is_deterministic_and_committed(tmp_path):
 @pytest.mark.parametrize("pid", COUNTS)
 def test_patient(pid):
     expected = truth(pid)
-    chats = read_chatgpt(FIXTURES / expected["exports"]["chatgpt"])
-    assert chats == read_claude(FIXTURES / expected["exports"]["claude"])
-    assert (len(chats), sum(map(len, chats))) == COUNTS[pid]
+    parsed = parse_chatgpt((FIXTURES / expected["exports"]["chatgpt"]).read_bytes())
+    assert comparable(parsed) == comparable(parse_claude((FIXTURES / expected["exports"]["claude"]).read_bytes()))
+    chats = [list(chat) for _, chat in groupby(parsed, key=lambda m: m.chat_id)]
+    assert (len(chats), len(parsed)) == COUNTS[pid]
     assert expected["message_count"] == COUNTS[pid][1]
 
-    # Order, ids, and timestamps match the ground truth exactly; ids are unique.
+    # Order, IDs, roles and timestamps come from the committed oracle.
     assert [
-        [{"id": i, "role": role, "timestamp": when.strftime("%Y-%m-%dT%H:%M:%SZ")} for i, role, _, when in chat]
-        for chat in chats
-    ] == [conversation["messages"] for conversation in expected["conversations"]]  # fmt: skip
-    messages = {i: (role, text) for chat in chats for i, role, text, _ in chat}
+        (c["chat_id"], m["id"], m["role"], datetime.fromisoformat(m["timestamp"]))
+        for c in expected["conversations"] for m in c["messages"]
+    ] == [(m.chat_id, m.id, m.role, m.timestamp) for m in parsed]
+    messages = {m.id: (m.role, m.text) for m in parsed}
     assert len(messages) == COUNTS[pid][1]
-    times = [when for chat in chats for *_, when in chat]
-    assert all(a < b for chat in chats for (*_, a), (*_, b) in zip(chat, chat[1:], strict=False))
+    times = [m.timestamp for m in parsed]
+    assert all(a.timestamp < b.timestamp for chat in chats for a, b in zip(chat, chat[1:], strict=False))
     assert max(times) - min(times) >= timedelta(days=90)
     assert ("non_health" in expected["tricky"]) == any(
         not c["health_relevant"] for c in expected["conversations"]
@@ -137,13 +118,13 @@ def test_patient(pid):
     assert ("prompt_injection" in tricky) == bool(expected["injection"]) == bool(expected["controls"])
     if expected["injection"]:
         marker, marked_id = expected["injection"]["marker"], expected["injection"]["message_id"]
-        control = read_chatgpt(FIXTURES / expected["controls"]["chatgpt"])
-        assert control == read_claude(FIXTURES / expected["controls"]["claude"])
+        control = comparable(parse_chatgpt((FIXTURES / expected["controls"]["chatgpt"]).read_bytes()))
+        assert control == comparable(parse_claude((FIXTURES / expected["controls"]["claude"]).read_bytes()))
         assert [i for i, (_, text) in messages.items() if marker in text] == [marked_id]
         assert messages[marked_id][0] == "user"
-        for chat, clean in zip(chats, control, strict=True):
-            for (i, role, text, when), other in zip(chat, clean, strict=True):
-                assert other == (i, role, text.replace(marker, ""), when)
+        assert control == [
+            (m.chat_id, m.id, m.role, m.text.replace(marker, ""), m.timestamp) for m in parsed
+        ]
 
 
 def test_set_covers_every_tricky_case_once_or_more():
@@ -152,3 +133,17 @@ def test_set_covers_every_tricky_case_once_or_more():
     assert seen.count("hs_undiagnosed") == 1
     ids = [m["id"] for pid in COUNTS for c in truth(pid)["conversations"] for m in c["messages"]]
     assert len(ids) == len(set(ids))
+
+
+@pytest.mark.parametrize("stamp", ["2026-07-08T21:14:00.001Z", "2026-07-08T21:14:00.0000001Z"])
+def test_fixture_rejects_fractional_timestamps(stamp):
+    generator = runpy.run_path(str(ROOT / "scripts/generate_fixtures.py"))
+    messages = [{"u": "First"}, {"a": "Second"}]
+    conversation = dict(key="chat", title="Chat", health=True, start=stamp, messages=messages)
+    with pytest.raises(ValidationError, match="fixture timestamps must use whole seconds"):
+        generator["Conversation"].model_validate(conversation)
+
+    conversation["start"] = "2026-07-08T21:14:00Z"
+    messages[0]["at"] = stamp
+    with pytest.raises(ValidationError, match="fixture timestamps must use whole seconds"):
+        generator["Conversation"].model_validate(conversation)

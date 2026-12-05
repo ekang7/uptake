@@ -10,6 +10,7 @@ import argparse
 import csv
 import io
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -20,7 +21,7 @@ from pathlib import Path
 from typing import Annotated, Literal, Self
 
 import yaml
-from pydantic import AwareDatetime, Field, StrictBool, model_validator
+from pydantic import AfterValidator, AwareDatetime, BeforeValidator, Field, StrictBool, model_validator
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "backend"))
@@ -75,10 +76,26 @@ Tricky = Literal[
 ]  # fmt: skip
 
 
+def reject_fraction(value: object) -> object:
+    # Check the source before datetime parsing can discard sub-microsecond precision.
+    if isinstance(value, str) and re.search(r"[.,][0-9]", value):
+        raise ValueError("fixture timestamps must use whole seconds")
+    return value
+
+
+def whole_second(value: datetime) -> datetime:
+    if value.microsecond:
+        raise ValueError("fixture timestamps must use whole seconds")
+    return value
+
+
+FixtureTimestamp = Annotated[AwareDatetime, BeforeValidator(reject_fraction), AfterValidator(whole_second)]
+
+
 class Message(Contract):
     u: NonBlank | None = None
     a: NonBlank | None = None
-    at: AwareDatetime | None = None
+    at: FixtureTimestamp | None = None
     inject: NonBlank | None = None
 
     @model_validator(mode="after")
@@ -102,7 +119,7 @@ class Conversation(Contract):
     key: Annotated[str, Field(pattern=r"^[a-z0-9_]+$")]
     title: NonBlank
     health: StrictBool
-    start: AwareDatetime
+    start: FixtureTimestamp
     messages: Annotated[list[Message], Field(min_length=2)]
 
 
@@ -372,6 +389,7 @@ def spans(rows: list[dict], patient_id: str, extra: tuple[str, ...] = ()) -> lis
 
 
 def synthea(jar: Path) -> None:
+    jar = jar.resolve()
     with tempfile.TemporaryDirectory() as tmp:
         subprocess.run(
             ["java", "-jar", str(jar), *SYNTHEA_ARGS, f"--exporter.baseDirectory={tmp}/", "Massachusetts"],
