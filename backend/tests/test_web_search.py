@@ -1,0 +1,121 @@
+"""Offline: search URLs and a page excerpt recorded from a live run; HTTP is mocked."""
+
+import json
+from pathlib import Path
+from types import SimpleNamespace as NS
+
+import httpx
+import pytest
+
+from app import llm
+from app.models import quote_in
+from app.tools import web_search as ws
+
+CASSETTE = json.loads((Path(__file__).parent / "cassettes/web_search/headache.json").read_text())
+QUERY, URLS = CASSETTE["query"], CASSETTE["urls"]
+PAGE_URL = next(iter(CASSETTE["pages"]))
+DETAILS = ["Zed Testperson", "1990-03-04", ""]
+
+
+@pytest.fixture
+def env(tmp_path, monkeypatch):
+    settings = NS(
+        relevance_classifier_model="claude-haiku-5-5",
+        budget_usd=100,
+        spend_ledger_path=tmp_path / "spend.json",
+    )
+    log = NS(searches=[], requests=[], settings=settings)
+
+    def create(**kw):
+        log.searches.append(kw)
+        block = NS(type="web_search_tool_result", content=[NS(url=u) for u in URLS])
+        usage = NS(
+            input_tokens=1000,
+            output_tokens=100,
+            server_tool_use=NS(web_search_requests=1),
+        )
+        return NS(content=[block], usage=usage)
+
+    def handler(request):
+        log.requests.append(str(request.url))
+        html = CASSETTE["pages"].get(str(request.url))
+        if html is None:
+            return httpx.Response(403)
+        return httpx.Response(200, html=html)
+
+    monkeypatch.setattr(llm, "_settings", lambda: settings)
+    monkeypatch.setattr(llm, "_client", lambda s: NS(messages=NS(create=create)))
+    monkeypatch.setattr(llm, "RUNS", tmp_path / "runs")
+    log.client = httpx.Client(transport=httpx.MockTransport(handler))
+    return log
+
+
+def test_search_returns_verifiable_cached_recorded_pages(env):
+    web = ws.WebSearch(DETAILS, env.client)
+    pages = web.search(QUERY)
+    assert [p.url for p in pages] == [PAGE_URL]  # blocked results are skipped
+    assert quote_in(pages[0].text, "Most headaches aren't a symptom of a life-threatening")
+    assert "tracking" not in pages[0].text and "Skip to Content" not in pages[0].text
+    fetched = len(env.requests)
+    assert web.search(f"  {QUERY.upper()} ") == pages
+    assert (len(env.searches), len(env.requests), web.pages) == (1, fetched, pages)
+    assert env.searches[0]["messages"] == [{"role": "user", "content": QUERY}]
+    assert json.loads(env.settings.spend_ledger_path.read_text())["total_usd"] > 0.01
+    assert web.tool.run(web.tool.input_model(query=QUERY)) == pages
+
+
+@pytest.mark.parametrize(
+    "query",
+    [
+        "headache zed testperson",
+        "TESTPERSON headache",
+        "headache born 1990-03-04",
+        "headache 3/4/1990",
+        "headache March 4, 1990",
+    ],
+)
+def test_phi_query_rejected_before_any_request(env, query):
+    web = ws.WebSearch(DETAILS, env.client)
+    with pytest.raises(ws.PHIQueryError) as error:
+        web.search(query)
+    assert "estperson" not in str(error.value)
+    assert env.searches == env.requests == web.pages == []
+
+
+@pytest.mark.parametrize(
+    "url",
+    [
+        "https://example.com/a",
+        "https://nih.gov.evil.com/a",
+        "https://evilnih.gov/a",
+        "https://nih.gov@evil.com/a",
+        "http://www.nih.gov/a",
+    ],
+)
+def test_off_allowlist_url_rejected(env, url):
+    with pytest.raises(ValueError, match="allowlist"):
+        ws.fetch(url, env.client)
+    assert env.requests == []
+
+
+def test_redirect_off_allowlist_is_not_followed():
+    seen = []
+
+    def handler(request):
+        seen.append(request.url.host)
+        return httpx.Response(302, headers={"location": "https://example.com/"})
+
+    with pytest.raises(ValueError, match="allowlist"):
+        ws.fetch("https://www.cdc.gov/x", httpx.Client(transport=httpx.MockTransport(handler)))
+    assert seen == ["www.cdc.gov"]
+
+
+def test_spend_cap_blocks_search(env):
+    env.settings.budget_usd = 0
+    with pytest.raises(llm.BudgetExceeded):
+        ws.WebSearch([], env.client).search(QUERY)
+    assert env.searches == []
+
+
+def test_text_survives_unclosed_head_and_inline_tags():
+    assert ws.extract_text("<head><meta><body><p>head<b>ache</b> &amp; aura</p>") == "headache & aura"
