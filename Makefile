@@ -9,7 +9,7 @@ test:
 	cd frontend && npm run typecheck && npm run lint
 
 eval:
-	@echo "eval: not implemented yet"
+	PYTHONPATH=backend uv run --project backend --locked python -m evals.run $(if $(SMOKE),--smoke)
 
 db-apply:
-	@echo "db-apply: not implemented yet"
+	cd backend && uv run --locked python -m app.db_apply
