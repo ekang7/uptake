@@ -1,0 +1,55 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "kind": "form_filling",
+      "text": "When did the rash in your elbow creases first start, and has it ever fully cleared up and come back since then?",
+      "answer_type": "free_text",
+      "choices": null,
+      "target_field_ids": [
+        "subjective.presenting_concern.history_of_present_illness"
+      ],
+      "clinical_rationale": "Messages give conflicting timelines (about two weeks, since early spring, and 'back' in September), so the clinician needs a clear onset and course of the rash.",
+      "evidence_snippets": [],
+      "sources": [],
+      "priority": 1
+    },
+    {
+      "id": "q2",
+      "kind": "form_filling",
+      "text": "Do you have any photos of the rash, test results, or measurements (like the size of the patches) that you can share?",
+      "answer_type": "free_text",
+      "choices": null,
+      "target_field_ids": [
+        "patient_notes.patient_reported_measurements_and_results"
+      ],
+      "clinical_rationale": "No patient-reported photos, measurements or prior test results are documented, and these would help track the rash over time.",
+      "evidence_snippets": [],
+      "sources": [],
+      "priority": 2
+    },
+    {
+      "id": "q3",
+      "kind": "context_enriching",
+      "text": "Have you noticed anything that seems to make the rash or itch worse, such as certain soaps, laundry products, skin products, or fabrics?",
+      "answer_type": "free_text",
+      "choices": null,
+      "target_field_ids": [],
+      "clinical_rationale": "Identifying possible irritant or product triggers is a standard part of a history for an itchy rash in the elbow creases.",
+      "evidence_snippets": [
+        [
+          {
+            "quote": "I have an itchy red rash in the creases of both elbows.",
+            "message_id": "6f52a2fc-9ae7-5640-9bc6-8cc9f8de4bf0"
+          },
+          {
+            "quote": "Have you noticed something triggers or worsens your symptoms like certain soaps or detergents?",
+            "source_url": "https://my.clevelandclinic.org/health/diseases/9998-eczema&gsessionid=2dghwvlke7nqra9t_xvtcz0m9l0maaejwbf_fz_iuse8ftfthd0v_w"
+          }
+        ]
+      ],
+      "sources": [],
+      "priority": 4
+    }
+  ]
+}

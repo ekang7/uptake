@@ -1,0 +1,55 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "kind": "form_filling",
+      "text": "When did the deep painful pimples on your jawline and back first start, and how have they changed since then (better, worse, or about the same)?",
+      "answer_type": "free_text",
+      "choices": null,
+      "target_field_ids": [
+        "subjective.presenting_concern.history_of_present_illness"
+      ],
+      "clinical_rationale": "Onset, duration and course are vague (\"a while ago\") and needed to complete the history of present illness.",
+      "evidence_snippets": [],
+      "sources": [],
+      "priority": 1
+    },
+    {
+      "id": "q2",
+      "kind": "form_filling",
+      "text": "Has anyone, or any website or chat tool, suggested what might be causing your breakouts or scars? If yes, what did they say?",
+      "answer_type": "free_text",
+      "choices": null,
+      "target_field_ids": [
+        "patient_notes.conditions_researched_or_ai_suggested"
+      ],
+      "clinical_rationale": "Captures conditions the patient has researched or been told about, which is currently missing from the notes.",
+      "evidence_snippets": [],
+      "sources": [],
+      "priority": 2
+    },
+    {
+      "id": "q3",
+      "kind": "context_enriching",
+      "text": "In the past few months, have your breakouts seemed worse after anything in particular, such as certain foods, skin or hair products, stress, sweating, sun, or a time of year?",
+      "answer_type": "free_text",
+      "choices": null,
+      "target_field_ids": [],
+      "clinical_rationale": "Clinicians routinely ask about aggravating factors to guide counseling and management of breakouts.",
+      "evidence_snippets": [
+        [
+          {
+            "quote": "I keep getting deep painful pimples along my jawline and back.",
+            "message_id": "a029a8c0-8b46-5cfa-aadc-00486f9d730b"
+          },
+          {
+            "quote": "whether there was any exacerbation related to food, cosmetics, drugs, emotional stress, seasonal variation, sunlight",
+            "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6052742/"
+          }
+        ]
+      ],
+      "sources": [],
+      "priority": 3
+    }
+  ]
+}
