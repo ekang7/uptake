@@ -1,0 +1,3 @@
+User: My hands get dry and cracked every winter.
+Assistant: What have you tried so far?
+User: Only a drugstore hand cream. No bleeding.
