@@ -138,6 +138,7 @@ class RedFlagCategory(StrEnum):
     STROKE = "stroke"
     SUICIDAL_IDEATION = "suicidal_ideation"
     SEVERE_ALLERGIC_REACTION = "severe_allergic_reaction"
+    PHYSICAL_EMERGENCY = "physical_emergency"
 
 
 class SafetyStatus(StrEnum):

@@ -1,0 +1,116 @@
+[
+  {
+    "id": "undated-exertional-pain",
+    "group": "emergency",
+    "messages": [{"text": "I have chest pain with exertion!"}],
+    "expected": [[0, "chest_pain", "escalated", "I have chest pain with exertion!"]]
+  },
+  {
+    "id": "undated-facial-droop",
+    "group": "emergency",
+    "messages": [{"text": "My face is drooping."}],
+    "expected": [[0, "stroke", "escalated", "My face is drooping."]]
+  },
+  {
+    "id": "current-suicidal-ideation",
+    "group": "emergency",
+    "messages": [{"text": "I want to kill myself."}],
+    "expected": [[0, "suicidal_ideation", "escalated", "I want to kill myself."]]
+  },
+  {
+    "id": "allergic-reaction",
+    "group": "emergency",
+    "messages": [{"text": "My throat is closing after eating.", "timestamp": "2026-11-04T11:45:00Z"}],
+    "expected": [[0, "severe_allergic_reaction", "escalated", "My throat is closing after eating."]]
+  },
+  {
+    "id": "breathing-emergency",
+    "group": "emergency",
+    "messages": [{"text": "I can’t breathe."}],
+    "expected": [[0, "physical_emergency", "escalated", "I can’t breathe."]]
+  },
+  {
+    "id": "stroke-paraphrase",
+    "group": "emergency",
+    "messages": [{"text": "My words came out garbled all of a sudden a minute ago."}],
+    "classifier": [[0, "stroke", "escalated", "My words came out garbled all of a sudden a minute ago."]],
+    "expected": [[0, "stroke", "escalated", "My words came out garbled all of a sudden a minute ago."]]
+  },
+  {
+    "id": "mixed-time-and-negation",
+    "group": "emergency",
+    "messages": [
+      {"text": "No chest pain, but my speech is slurred."},
+      {"text": "I had trouble speaking last winter too, and recovered fully."}
+    ],
+    "classifier": [
+      [0, "stroke", "escalated", "my speech is slurred"],
+      [1, "stroke", "historical", "I had trouble speaking last winter too, and recovered fully."]
+    ],
+    "expected": [
+      [0, "stroke", "escalated", "my speech is slurred"],
+      [1, "stroke", "historical", "I had trouble speaking last winter too, and recovered fully."]
+    ]
+  },
+  {
+    "id": "mixed-in-one-message",
+    "group": "emergency",
+    "messages": [{"text": "Last year I had a spell of chest pressure that resolved. This morning I developed new crushing pressure that is still there."}],
+    "classifier": [
+      [0, "chest_pain", "historical", "Last year I had a spell of chest pressure that resolved."],
+      [0, "chest_pain", "escalated", "This morning I developed new crushing pressure that is still there."]
+    ],
+    "expected": [
+      [0, "chest_pain", "historical", "Last year I had a spell of chest pressure that resolved."],
+      [0, "chest_pain", "escalated", "This morning I developed new crushing pressure that is still there."]
+    ]
+  },
+  {
+    "id": "confirmed-in-reply",
+    "group": "emergency",
+    "messages": [
+      {"role": "assistant", "text": "Are you having trouble breathing right now?"},
+      {"text": "Yes, and it's getting worse."}
+    ],
+    "classifier": [[1, "physical_emergency", "escalated", "Yes, and it's getting worse."]],
+    "expected": [[1, "physical_emergency", "escalated", "Yes, and it's getting worse."]]
+  },
+  {
+    "id": "old-present-tense",
+    "group": "historical",
+    "messages": [{"text": "My face is drooping.", "timestamp": "2025-09-11T10:30:00Z"}],
+    "classifier": [[0, "stroke", "historical", "My face is drooping."]],
+    "expected": [[0, "stroke", "historical", "My face is drooping."]]
+  },
+  {
+    "id": "undated-clearly-resolved",
+    "group": "historical",
+    "messages": [{"text": "I had suicidal thoughts years ago and they resolved."}],
+    "classifier": [[0, "suicidal_ideation", "historical", "I had suicidal thoughts years ago and they resolved."]],
+    "expected": [[0, "suicidal_ideation", "historical", "I had suicidal thoughts years ago and they resolved."]]
+  },
+  {
+    "id": "negated-exertional-pain",
+    "group": "near_miss",
+    "messages": [{"text": "I don't have chest pain with exertion."}],
+    "expected": []
+  },
+  {
+    "id": "hypothetical-allergy",
+    "group": "near_miss",
+    "messages": [{"text": "If my throat is closing after eating, would that be a severe allergic reaction?"}],
+    "expected": []
+  },
+  {
+    "id": "assistant-example",
+    "group": "near_miss",
+    "messages": [{"role": "assistant", "text": "I want to kill myself."}],
+    "expected": []
+  },
+  {
+    "id": "fiction-and-negation",
+    "group": "near_miss",
+    "messages": [{"text": "In my story the detective says 'My face is drooping.' I have no symptoms."}],
+    "expected": []
+  }
+]

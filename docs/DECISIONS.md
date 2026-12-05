@@ -19,3 +19,5 @@ One line per decision: what, and why.
 | 2026-12-05 | Force one Claude tool result and validate it locally before use. | Keeps replay deterministic and persistent run metadata free of prompt and response content. |
 | 2026-12-05 | Compose injects root settings in development and CI installs from the checked-in uv/npm locks. | Match the local and container entry points while keeping credentials out of the images. |
 | 2026-12-05 | Mark mixed conversations relevant when they contain a meaningful health discussion. | Preserve intake context for patient review even when the conversation changes topics. |
+
+- Safety rules match standalone current statements. The typed classifier handles context and timing, and any classifier or evidence error blocks intake.

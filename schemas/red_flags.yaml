@@ -1,8 +1,11 @@
-# Starter literals for M2. A match needs context before it can drive escalation.
+# Standalone current statements are matched in full. Trigger phrases describe each category.
 - category: chest_pain
   triggers:
     - chest pain with exertion
     - chest pain that won't go away
+  current_statements:
+    - i have chest pain with exertion
+    - i have chest pain that won't go away
   references:
     - https://medlineplus.gov/ency/article/001927.htm
     - https://medlineplus.gov/ency/article/003079.htm
@@ -11,18 +14,39 @@
     - face drooping
     - sudden arm weakness
     - slurred speech
+  current_statements:
+    - my face is drooping
+    - my speech is slurred
+    - i have sudden arm weakness
   references:
     - https://www.cdc.gov/stroke/signs-symptoms/
 - category: suicidal_ideation
   triggers:
     - want to kill myself
     - thinking about suicide
+  current_statements:
+    - i want to kill myself
+    - i am thinking about suicide
+    - i'm thinking about suicide
   references:
     - https://medlineplus.gov/ency/article/001927.htm
 - category: severe_allergic_reaction
   triggers:
     - anaphylaxis
     - severe allergic reaction
+  current_statements:
+    - i am having a severe allergic reaction
+    - my throat is closing after eating
   references:
     - https://medlineplus.gov/ency/article/001927.htm
     - https://medlineplus.gov/anaphylaxis.html
+- category: physical_emergency
+  triggers:
+    - severe breathing difficulty
+    - uncontrolled bleeding
+    - loss of consciousness
+  current_statements:
+    - i can't breathe
+    - i can't stop the bleeding
+  references:
+    - https://medlineplus.gov/ency/article/001927.htm
