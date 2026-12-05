@@ -4,7 +4,7 @@ from types import SimpleNamespace
 from unittest.mock import MagicMock
 
 import pytest
-from anthropic import APIConnectionError, transform_schema
+from anthropic import APIConnectionError, APITimeoutError, transform_schema
 from pydantic import BaseModel
 
 from app import llm
@@ -81,6 +81,7 @@ def test_record_then_replay_is_offline_and_logs_only_metadata(fixture_root, sdk,
     assert len(run_data) == 3
     assert all(marker not in run for run in run_data for marker in ("UF-0193", "private synthetic text", "relevant"))
     live = next(record for run in run_data if (record := json.loads(run))["mode"] == "live")
+    assert "failure_kind" not in live
     assert live["input_tokens"] == 100
     assert live["output_tokens"] == 5
 
@@ -106,6 +107,8 @@ def test_budget_reserves_then_reconciles_usage(fixture_root, sdk):
     assert llm.complete("classifier", Request(text="synthetic"), Result, **kwargs).relevant
     assert budget.spent_usd == Decimal("0.00125")
     client.create.assert_called_once()
+    records = [json.loads(path.read_text()) for path in (fixture_root / "runs").glob("*.json")]
+    assert {row["failure_kind"] for row in records if row["outcome"] == "error"} == {"input_limit", "budget"}
 
 
 @pytest.mark.parametrize("strict_tool", [False, True])
@@ -128,6 +131,47 @@ def test_safe_provider_and_validation_errors(fixture_root, sdk, strict_tool):
 
     records = [path.read_text() for path in (fixture_root / "runs").glob("*.json")]
     assert len(records) == 2 and all(json.loads(row)["outcome"] == "error" for row in records)
+    assert {json.loads(row)["failure_kind"] for row in records} == {"invalid_output", "provider_connection"}
     assert all(marker not in row for row in records for marker in (
         "Synthetic identifier 0193", "secret response", "secret provider response", "fake-key",
     ))
+
+
+@pytest.mark.parametrize("cap", [4096, 8192])
+def test_provider_timeout_keeps_reservation_and_logs_only_kind(fixture_root, sdk, cap):
+    constructor, client = sdk
+    settings = Settings(_env_file=None, anthropic_api_key="key-0193", classifier_model="test-model")
+    budget = llm.Budget(Decimal("1"), Decimal("5"), Decimal("25"))
+    client.create.side_effect = APITimeoutError(request=MagicMock())
+
+    with pytest.raises(llm.CompletionError, match="APITimeoutError"):
+        llm.complete("classifier", Request(text="private-id-0193"), Result, settings=settings,
+                     budget=budget, max_output_tokens=cap)
+
+    client.count_tokens.assert_called_once()
+    assert "timeout" not in client.count_tokens.call_args.kwargs
+    assert constructor.call_args.kwargs["timeout"] == 60
+    assert constructor.call_args.kwargs["max_retries"] == 0
+    client.create.assert_called_once()
+    args = client.create.call_args.kwargs
+    assert args["max_tokens"] == cap
+    if cap == 8192:
+        assert args["timeout"].as_dict() == {"connect": 60, "read": 120, "write": 60, "pool": 60}
+    else:
+        assert args["timeout"] == 60
+    assert budget.spent_usd == budget.cost(622, cap)
+    row, = (fixture_root / "runs").glob("*.json")
+    raw = row.read_text()
+    assert json.loads(raw)["failure_kind"] == "provider_timeout"
+    assert all(marker not in raw for marker in ("private-id-0193", "key-0193", "Request timed out"))
+
+
+def test_output_token_limit_is_distinct_from_malformed_tool_output(fixture_root, sdk):
+    _, client = sdk
+    settings = Settings(_env_file=None, anthropic_api_key="fake-key", classifier_model="test-model")
+    for stop in ("max_tokens", "end_turn"):
+        client.create.return_value.stop_reason = stop
+        with pytest.raises(llm.CompletionError, match="complete structured result"):
+            llm.complete("classifier", Request(text="synthetic"), Result, settings=settings)
+    records = [json.loads(path.read_text()) for path in (fixture_root / "runs").glob("*.json")]
+    assert {row["failure_kind"] for row in records} == {"output_limit", "invalid_output"}

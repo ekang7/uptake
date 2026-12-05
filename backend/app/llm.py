@@ -4,13 +4,14 @@ import json
 import logging
 from dataclasses import dataclass, field
 from decimal import Decimal
+from enum import StrEnum
 from hashlib import sha256
 from pathlib import Path
 from threading import Lock
 from time import monotonic
 from uuid import uuid4
 
-from anthropic import Anthropic, APIError, transform_schema
+from anthropic import Anthropic, APIConnectionError, APIError, APITimeoutError, Timeout, transform_schema
 from pydantic import BaseModel, ValidationError
 
 from .config import Settings
@@ -30,8 +31,21 @@ PROMPTS = {
 logging.getLogger("anthropic._base_client").disabled = True
 
 
+class FailureKind(StrEnum):
+    LOCAL = "local"
+    PROVIDER_TIMEOUT = "provider_timeout"
+    PROVIDER_CONNECTION = "provider_connection"
+    PROVIDER_ERROR = "provider_error"
+    BUDGET = "budget"
+    INPUT_LIMIT = "input_limit"
+    OUTPUT_LIMIT = "output_limit"
+    INVALID_OUTPUT = "invalid_output"
+
+
 class CompletionError(RuntimeError):
-    pass
+    def __init__(self, message: str, kind: FailureKind = FailureKind.LOCAL):
+        super().__init__(message)
+        self.kind = kind
 
 
 @dataclass
@@ -58,7 +72,7 @@ class Budget:
         reserved = self.cost(input_tokens, output_tokens)
         with self._lock:
             if self.spent_usd + reserved > self.limit_usd:
-                raise CompletionError("Live eval budget exhausted")
+                raise CompletionError("Live eval budget exhausted", FailureKind.BUDGET)
             self.spent_usd += reserved
         return reserved
 
@@ -191,15 +205,23 @@ def complete[Output: BaseModel](
                     if budget is not None or max_input_tokens is not None:
                         estimated = client.messages.count_tokens(**request).input_tokens
                         if max_input_tokens is not None and estimated > max_input_tokens:
-                            raise CompletionError("Completion exceeds the input token cap")
+                            raise CompletionError("Completion exceeds the input token cap", FailureKind.INPUT_LIMIT)
                     if budget is not None:
                         # Count Tokens gives an estimate. Retain the reserve on ambiguous failures.
                         reserved = budget.reserve((estimated * 11 + 9) // 10 + 512, max_output_tokens)
-                    message = client.messages.create(**request, max_tokens=max_output_tokens)
+                    # Only generation needs longer reads for larger structured responses.
+                    timeout = Timeout(60, read=120) if max_output_tokens >= 8192 else 60
+                    message = client.messages.create(**request, max_tokens=max_output_tokens, timeout=timeout)
             except APIError as error:
                 status = getattr(error, "status_code", None)
                 detail = f" (HTTP {status})" if isinstance(status, int) else ""
-                raise CompletionError(f"Claude {type(error).__name__}{detail}") from None
+                if isinstance(error, APITimeoutError):
+                    kind = FailureKind.PROVIDER_TIMEOUT
+                elif isinstance(error, APIConnectionError):
+                    kind = FailureKind.PROVIDER_CONNECTION
+                else:
+                    kind = FailureKind.PROVIDER_ERROR
+                raise CompletionError(f"Claude {type(error).__name__}{detail}", kind) from None
             usage = message.usage
             input_tokens = usage.input_tokens
             output_tokens = usage.output_tokens
@@ -207,24 +229,32 @@ def complete[Output: BaseModel](
             if budget is not None:
                 budget.settle(reserved, input_tokens, output_tokens)
             if max_input_tokens is not None and input_tokens > max_input_tokens:
-                raise CompletionError("Claude reported usage above the input token cap")
+                raise CompletionError("Claude reported usage above the input token cap", FailureKind.INPUT_LIMIT)
             tool_blocks = [block for block in message.content if block.type == "tool_use"]
             if (
                 message.stop_reason != "tool_use"
                 or len(tool_blocks) != 1
                 or tool_blocks[0].name != "submit_result"
             ):
-                raise CompletionError("Claude did not return exactly one complete structured result")
+                kind = FailureKind.OUTPUT_LIMIT if message.stop_reason == "max_tokens" else FailureKind.INVALID_OUTPUT
+                raise CompletionError("Claude did not return exactly one complete structured result", kind)
             raw = tool_blocks[0].input
         try:
             result = output_type.model_validate(raw)
         except ValidationError as error:
-            raise CompletionError(f"Structured result failed validation ({error.error_count()} errors)") from None
+            raise CompletionError(
+                f"Structured result failed validation ({error.error_count()} errors)", FailureKind.INVALID_OUTPUT,
+            ) from None
         if record is not None:
             record.mkdir(parents=True, exist_ok=True)
             with (record / f"{key}.json").open("x", encoding="utf-8") as fixture_file:
                 fixture_file.write(_json({"model": model, "output": result.model_dump(mode="json")}) + "\n")
         metadata["outcome"] = "ok"
         return result
+    except CompletionError as error:
+        metadata["failure_kind"] = error.kind
+        raise
     finally:
+        if metadata["outcome"] == "error":
+            metadata.setdefault("failure_kind", FailureKind.LOCAL)
         write_run_metadata(metadata, started)
