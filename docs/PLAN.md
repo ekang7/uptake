@@ -5,10 +5,10 @@ Work top to bottom. Each milestone must meet its acceptance criteria before the 
 ## M0 — Scaffolding & source-of-truth schemas
 - [ ] Repo layout per SPEC §6, docker compose (Postgres, backend, frontend), Makefile (`dev`, `test`, `eval`)
 - [ ] Pydantic models for every type in SPEC §3 (`models.py`)
-- [ ] `schemas/intake_form.yaml` with all sections from SPEC §3[D]
+- [ ] Pydantic loader for `schemas/intake_form.yaml` (format per SPEC §3[D])
 - [ ] `schemas/red_flags.yaml` starter list
 - [ ] `docs/DECISIONS.md` created
-**Accept:** `make dev` boots all services; `make test` runs; the YAML loads and validates against a schema.
+**Accept:** `make dev` boots all services; `make test` runs; the intake form loads and validates, and every `clinician_only` path resolves to a node in the form.
 
 ## M1 — Synthetic fixtures + ingestion
 - [ ] Script generating 5 synthetic patients (Synthea) → synthetic ChatGPT and Claude export files spanning ≥ 3 months, including tricky cases with dermatological issues: AI-suggested diagnoses, a parent's symptoms, negations, a contradiction, one non-health conversation, one embedded prompt-injection string
@@ -28,7 +28,7 @@ Work top to bottom. Each milestone must meet its acceptance criteria before the 
 - [ ] Summarizer → SOAP-shaped provider summary with sentence-level citations (SPEC §3[G])
 - [ ] Symptom timeline table + chart
 - [ ] Minimal UI: upload → pick conversations → view summary & timeline → PDF/JSON export
-**Accept:** a fixture upload produces a summary in the browser where every HPI sentence links back to its source quote. A/P sections contain no diagnostic language (automated check).
+**Accept:** a fixture upload produces a summary in the browser where every HPI sentence links back to its source quote. O, A, P, and all `clinician_only` fields are empty (automated check).
 
 ## M4 — Completeness checker
 - [ ] Layer 1 deterministic field mapping, layer 2 LLM specificity check
@@ -44,7 +44,7 @@ Work top to bottom. Each milestone must meet its acceptance criteria before the 
 - [ ] Patient chat UI with structured answer widgets; native-chat entry path (no upload)
 - [ ] Incremental re-extraction on answers; re-screen every message
 - [ ] Simulated-patient eval: full loop end to end on all fixtures
-**Accept:** simulated patients reach ≥ 90% required-field completeness within budget; scorecard includes questions-to-completion.
+**Accept:** simulated patients reach ≥ 90% target-field completeness (SPEC §3[D]) within budget; scorecard includes questions-to-completion.
 
 ## M7 — Provider view, exports
 - [ ] Provider view (summary, timeline, gaps, contradictions, red flags, provenance)

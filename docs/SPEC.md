@@ -71,13 +71,21 @@ ClinicalFact {
 Process the transcripts chronologically, conversation by conversation, then run a **reconciliation pass** that merges duplicates, tracks how a symptom changes over time (e.g. severity 4 in Jan → 7 in Mar), and keeps contradictions instead of silently overwriting them (surface them as questions).
 
 ### [D] Completeness checker
-- Reads `schemas/intake_form.yaml`. Each field has `id`, `section`, `required: always | if:<condition>`, `answer_type`, and an `acceptable_if` description.
-- **Layer 1 (deterministic):** is there any fact or answer mapped to the field?
+Reads `schemas/intake_form.yaml`.
+
+**Intake form format**
+- One root key per form. The current form is `dermatology_soap_note`, a demo form.
+- Under the root: a nested tree of sections. Leaves are fields of type `str`.
+- Field id = dotted path from the root, e.g. `subjective.presenting_concern.rash_history`.
+- Top-level `clinician_only`: list of dotted paths (whole sections or single fields). These are filled by the provider or scribe, are excluded from completeness checks, and render blank in outputs.
+- Target fields: every leaf not covered by `clinician_only`.
+- Forms are swappable data. Provider-uploaded forms are out of scope for v1.
+
+**Checks**
+- **Layer 1 (deterministic):** is there any fact or answer mapped to the target field?
 - **Layer 2 (LLM):** is what we have specific enough? ("a while ago" is not an acceptable onset.)
 - Output: `Gap[] {field_id, reason: missing|vague|contradictory, current_evidence}`.
-- "Prefer not to say" and "don't know" are valid terminal answers. Don't re-ask.
-
-Minimum intake sections: chief complaint, HPI (OLDCARTS per active symptom), relevant ROS, past medical history, medications + supplements, allergies (with reaction), surgical history, family history, social history (tobacco/alcohol/substances, occupation, living situation), visit goals and the patient's questions, pharmacy/insurance (optional).
+- "Prefer not to say", "don't know", and "not applicable" are valid terminal answers. Don't re-ask.
 
 ### [E] Research + question generator agent
 Input: gaps, facts so far, chief complaint. Tools (wrap each as a typed tool):
@@ -126,11 +134,14 @@ Easy, factual questions first; sensitive ones (sexual health, substances, mood) 
 - After each answer batch, go back to [B] → [C] (incremental extraction on the new messages only) → [D].
 
 ### [G] Outputs
-1. **Pre-visit summary (provider view)**, SOAP-shaped:
-   - **S:** chief complaint (patient's words), HPI narrative generated *only* from facts with citations (each sentence links to fact ids → source quotes), ROS (positives and pertinent negatives), PMH, meds, allergies, FH, SH.
-   - **O:** self-reported measurements only, clearly labeled "patient-reported" (home BP, weight, glucose, wearable data mentioned).
-   - **A:** *left for the clinician.* Show "Conditions the patient has researched or been told about by an AI" as an informational list, clearly labeled.
-   - **P:** *left for the clinician.* Show "Patient's questions and goals for this visit".
+1. **Pre-visit summary (provider view)**, rendered in the order of the intake form:
+   - **S:** target fields of `chief_complaint`, `subjective`, and `review_of_systems`. Chief complaint in the patient's words. HPI narrative generated *only* from facts with citations (each sentence links to fact ids → source quotes). ROS lists positives and pertinent negatives.
+   - **O, A, P:** blank, for the clinician.
+   - All `clinician_only` fields render blank.
+   - **Patient notes** (separate section, outside SOAP), from `patient_notes`:
+     - Patient's questions and goals for this visit.
+     - Conditions the patient has researched or been told about by an AI, labeled as such.
+     - Patient-reported measurements and results (home BP, weight, glucose, wearable data, lab results mentioned), labeled "patient-reported".
    - Plus: open gaps, contradictions, red flags, and data provenance (which chats, date range).
 2. **Symptom timeline:** a table and chart. Rows: `date | symptom | attribute | value | severity | source (msg link)`. It gives a longitudinal view of how each symptom changed.
 3. **Patient view:** plain-language version of the summary.
