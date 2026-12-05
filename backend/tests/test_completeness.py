@@ -480,3 +480,42 @@ def test_measurement_anchors_in_adjacent_patient_sentences(monkeypatch, separate
     evidence = {}
     run_completeness(CompletenessInput(facts=[], transcript=transcript), sufficient_evidence=evidence)
     assert [item.quote for item in evidence.get(field_id, [])] == ([] if separate else [transcript[0].text])
+
+@pytest.mark.parametrize(("category", "attributes", "name", "text", "item", "value", "same_source", "supported"), [
+    ("self_reported_measurement", {}, "pulse rate at rest", "My watch showed 72 bpm.", "pulse rate", "72 bpm", True, True),
+    ("self_reported_measurement", {}, "pulse rate at rest", "My watch showed 72 bpm.", "pulse rate", "72 bpm", False, False),
+    ("self_reported_measurement", {}, "pulse rate at rest", "My watch showed 72 bpm.", "pulse rate", "70 bpm", True, False),
+    ("symptom", {"severity_0_10": 3}, "headache", "I rate my headache 3/10.", "headache", "3/10", True, False),
+    ("symptom", {"duration": "3 weeks"}, "stiffness", "My stiffness lasted 3 weeks.", "stiffness", "3 weeks", True, False),
+    ("medication", {"dose": "20 mg"}, "tablet", "I take a 20 mg tablet.", "tablet", "20 mg", True, False),
+])
+def test_measurement_scope_uses_attributed_facts_with_same_source_only(
+    monkeypatch, category, attributes, name, text, item, value, same_source, supported,
+):
+    field_id = "patient_notes.patient_reported_measurements_and_results"
+    source = message("observed", text)
+    other = message("unrelated", "A different observation.")
+    ref = source if same_source else other
+    detail = fact("clinical", category=category, **attributes).model_copy(update={"name": name})
+    detail.evidence = [detail.evidence[0].model_copy(update={"message_id": ref.id, "chat_id": ref.chat_id, "quote": ref.text})]
+
+    def complete(agent, request, output, **options):
+        quote_id = next(c.index for c in request.evidence if c.quote == text)
+        return output(fields={
+            str(field.index): ({"s": 1, "e": [quote_id], "basis": "quantity", "item": item, "value": value}
+                               if field.field_id == field_id else {"s": 0, "e": []})
+            for field in request.fields
+        })
+
+    monkeypatch.setattr(llm, "complete", complete)
+    evidence = {}
+    run_completeness(CompletenessInput(facts=[detail], transcript=[source, other]), sufficient_evidence=evidence)
+    assert [c.quote for c in evidence.get(field_id, [])] == ([text] if supported else [])
+
+
+def test_measurement_prompt_preserves_the_general_field_rules():
+    base = (llm.ROOT / "prompts/completeness_scope.md").read_text()
+    current = (llm.ROOT / "prompts/completeness_measurements.md").read_text()
+    shared_rules = base[base.index("Include every supplied field index"):base.index("For every non-missing verdict")]
+    assert shared_rules in current
+    assert current[current.index("Clinical details require"):] == base[base.index("Clinical details require"):]

@@ -41,6 +41,7 @@ _NUMBER = re.compile(
 )
 _REGULARITY = re.compile(r"(?:irregular(?:ly)?|regular(?:ly)?|usually|often|sometimes|always|"
                          r"daily|weekly|monthly|yearly|annually)", re.I)
+_SEVERITY_SCORE = re.compile(r"(\d+(?:\.\d+)?)\s*(?:/|out of)\s*10", re.I)
 _HABIT = re.compile(r"\b(?:habits?|routines?|schedules?)\b", re.I)
 _RESULT_CONTEXT = re.compile(r"\b(?:tests?|results?|readings?|measured|showed|shows|tracing|recorded)\b", re.I)
 
@@ -134,8 +135,25 @@ class GroundedSpecificityResult(Contract):
     fields: dict[str, MappedVerdict | MeasurementVerdict]
 
 
+def _is_history_value(
+    fact: ClinicalFact, cite: FactEvidence, item: re.Pattern, value: str, rating: re.Match | None,
+) -> bool:
+    # Duration, symptom severity and drug doses have their own roles in the original fact.
+    if fact.subject != "self" or fact.asserted_by == AssertedBy.AI_SUGGESTION or cite not in fact.evidence:
+        return False
+    if fact.category == "symptom":
+        if rating and fact.attributes.severity_0_10 == float(rating[1]):
+            return True
+        return bool(item.search(fact.name) and value == fact.attributes.duration)
+    if fact.category in ("medication", "supplement") and item.search(fact.name):
+        extra = fact.attributes.model_extra or {}
+        return value in (extra.get("dose"), extra.get("dosage"))
+    return False
+
+
 def _measurement_citations(
     verdict: MeasurementVerdict, evidence: list[FactEvidence], field: FieldCandidates, questions: dict[str, str],
+    facts: list[ClinicalFact],
 ) -> list[FactEvidence]:
     item, value = verdict.item.strip(), verdict.value.strip()
     if not item or not value or item.casefold() == value.casefold() or verdict.basis == "none":
@@ -144,12 +162,22 @@ def _measurement_citations(
         return []
     item_anchor = re.compile(r"(?<!\w)" + re.escape(item) + r"(?!\w)")
     value_anchor = re.compile(r"(?<!\w)" + re.escape(value) + r"(?!\w)")
+    rating = _SEVERITY_SCORE.fullmatch(value)
     matched = []
     for cite in evidence:
         if not value_anchor.search(cite.quote):
             continue
+        if verdict.basis == "quantity" and any(
+            _is_history_value(fact, cite, item_anchor, value, rating) for fact in facts
+        ):
+            continue
+        # An extracted measurement can name the item using the same original citation.
+        mapped_item = verdict.basis == "quantity" and any(
+            mapped.mapping_key == "self_reported_measurement" and not mapped.fact.negated
+            and mapped.fact.certainty == "confirmed" and cite in mapped.fact.evidence and item_anchor.search(mapped.fact.name) for mapped in field.facts
+        )
         context = cite.quote
-        if not item_anchor.search(context):
+        if not (item_anchor.search(context) or mapped_item):
             asked = [questions.get(answer.answer.question_id, "") for answer in field.answers if answer.evidence == cite]
             context = next((f"{question} {cite.quote}" for question in asked if item_anchor.search(question)), "")
             if not context:
@@ -173,7 +201,7 @@ def _field_map_schema(keys: list[str], measurement: str | None = None) -> dict:
 
 
 def _specificity_result(
-    request: SpecificityInput, *, question_wording: dict[str, str], replay: Path | None, **options: Any,
+    request: SpecificityInput, *, facts: list[ClinicalFact], question_wording: dict[str, str], replay: Path | None, **options: Any,
 ) -> SpecificityResult:
     if replay is not None and llm.has_replay_fixture("completeness", request, SpecificityResult, replay):
         return llm.complete("completeness", request, SpecificityResult, replay=replay, **options)
@@ -276,10 +304,10 @@ def _specificity_result(
         if str(verdict.i) == measurement_key and status_name == "sufficient":
             if isinstance(measurement_verdict, MeasurementVerdict):
                 field = request.fields[verdict.i]
-                matched = _measurement_citations(measurement_verdict, cited, field, question_wording)
+                matched = _measurement_citations(measurement_verdict, cited, field, question_wording, facts)
                 if not matched and len(cited) > 1:
                     adjacent = _adjacent_patient_quotes(cited, {key: [msg] for key, msg in sources.items()}, {})
-                    matched = _measurement_citations(measurement_verdict, list(adjacent), field, question_wording)
+                    matched = _measurement_citations(measurement_verdict, list(adjacent), field, question_wording, facts)
                 cited = matched
             else:
                 cited = []
@@ -423,7 +451,7 @@ def run_completeness(
             for field in pending for item in field.answers
         }
         result = _specificity_result(
-            SpecificityInput(fields=pending, transcript=transcript), question_wording=question_wording,
+            SpecificityInput(fields=pending, transcript=transcript), facts=input.facts, question_wording=question_wording,
             settings=settings, replay=replay, record=record, synthetic=synthetic,
             budget=budget, max_input_tokens=max_input_tokens, max_output_tokens=max_output_tokens,
         )
