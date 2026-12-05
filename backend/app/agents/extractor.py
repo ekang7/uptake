@@ -2,6 +2,7 @@
 
 import re
 from collections import Counter
+from copy import deepcopy
 from pathlib import Path
 from typing import Any
 from uuid import uuid4
@@ -92,6 +93,28 @@ def _span_input(
     return SpanInput(messages=span_messages), offered
 
 
+def _role_bound_schema(offered: dict[str, tuple[FactEvidence, Role]]) -> dict[str, Any]:
+    schema = SpanCandidates.model_json_schema()
+    definitions = schema["$defs"]
+    candidate = definitions["SpanCandidateFact"]
+    branches = []
+    for role, attributions in (
+        (Role.USER, [AssertedBy.PATIENT.value, AssertedBy.CLINICIAN_REPORTED.value]),
+        (Role.ASSISTANT, [AssertedBy.AI_SUGGESTION.value]),
+    ):
+        allowed = [span_id for span_id, (_, speaker) in offered.items() if speaker == role]
+        if not allowed:
+            continue
+        branch = deepcopy(candidate)
+        branch["properties"]["asserted_by"] = {"type": "string", "enum": attributions}
+        citation = deepcopy(definitions["SpanCitation"])
+        citation["properties"]["span_id"] = {"type": "string", "enum": allowed}
+        branch["properties"]["evidence"] = {"type": "array", "items": citation, "minItems": 1}
+        branches.append(branch)
+    definitions["SpanCandidateFact"] = {"anyOf": branches}
+    return schema
+
+
 def _evidence_records(
     candidates: SpanCandidates, offered: dict[str, tuple[FactEvidence, Role]],
 ) -> list[dict[str, Any]]:
@@ -123,9 +146,9 @@ def _family_subject(subject: str) -> str:
     sibling = re.fullmatch(r"(?:older|younger) (sister|brother)|(sister|brother) (?:older|younger)", relation)
     if sibling:
         return f"family:{sibling[1] or sibling[2]}"
-    branch = re.fullmatch(r"(aunt|uncle) (maternal|paternal)", relation)
+    branch = re.fullmatch(r"(aunt|uncle) (?:(maternal|paternal)|\((maternal|paternal)\))", relation)
     if branch:
-        return f"family:{branch[2]} {branch[1]}"
+        return f"family:{branch[2] or branch[3]} {branch[1]}"
     return subject
 
 
@@ -212,8 +235,11 @@ def run_extraction(
             records = [fact.model_dump(mode="json") for fact in legacy.facts]
         else:
             span_input, offered = _span_input(messages, identities)
+            if not offered:
+                continue
             candidates = llm.complete(
-                "extraction", span_input, SpanCandidates, prompt_name="extractor_spans", strict_tool=True, **options,
+                "extraction", span_input, SpanCandidates, prompt_name="extractor_spans",
+                strict_tool=True, tool_schema=_role_bound_schema(offered), **options,
             )
             records = _evidence_records(candidates, offered)
         raw_records.extend(records)

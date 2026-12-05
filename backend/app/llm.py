@@ -110,8 +110,9 @@ def complete[Output: BaseModel](
     max_output_tokens: int = 4096,
     prompt_name: str | None = None,
     strict_tool: bool = False,
+    tool_schema: dict | None = None,
 ) -> Output:
-    """Return one locally validated tool result. Replay paths are fixture directories."""
+    """Return one locally validated tool result. A supplied tool schema constrains provider generation."""
     if agent not in PROMPTS:
         raise CompletionError("Unknown completion agent")
     if record is not None and (replay is not None or not synthetic):
@@ -137,7 +138,7 @@ def complete[Output: BaseModel](
         except OSError:
             raise CompletionError(f"Missing prompt {prompt_path.name}") from None
         payload = _json(input.model_dump(mode="json"))
-        schema = output_type.model_json_schema()
+        schema = output_type.model_json_schema() if tool_schema is None else tool_schema
         prompt_hash = _hash(prompt)
         input_hash = _hash(payload)
         metadata.update(prompt_hash=prompt_hash, input_hash=input_hash)
@@ -165,7 +166,10 @@ def complete[Output: BaseModel](
                 "input_schema": schema,
             }
             if strict_tool:
-                tool.update(input_schema=transform_schema(output_type), strict=True)
+                tool.update(
+                    input_schema=transform_schema(output_type if tool_schema is None else tool_schema),
+                    strict=True,
+                )
             request = {
                 "model": model,
                 "system": prompt,
