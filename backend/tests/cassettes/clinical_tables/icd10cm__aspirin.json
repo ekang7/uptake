@@ -1,0 +1,4 @@
+{
+  "status": 200,
+  "body": "[19,[\"T39.016S\",\"T39.013S\",\"T39.014S\",\"T39.015S\",\"T39.016A\",\"T39.016D\",\"T39.011S\"],null,[[\"T39.016S\",\"Underdosing of aspirin, sequela\"],[\"T39.013S\",\"Poisoning by aspirin, assault, sequela\"],[\"T39.014S\",\"Poisoning by aspirin, undetermined, sequela\"],[\"T39.015S\",\"Adverse effect of aspirin, sequela\"],[\"T39.016A\",\"Underdosing of aspirin, initial encounter\"],[\"T39.016D\",\"Underdosing of aspirin, subsequent encounter\"],[\"T39.011S\",\"Poisoning by aspirin, accidental (unintentional), sequela\"]]]"
+}

@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-5",
+ "prompt": "You write one synthetic chat between a (fictional) patient and a consumer AI assistant. It is test data for software that extracts clinical facts, so what the patient says about health must be exactly what is planned.\n\nPatient: 30-year-old female. Date: 2026-08-11. Assistant: Claude. Topic: antihistamine\n\nWrite exactly the turns below, in order. One turn is one user message and the assistant reply.\n\nTurn 1. reports medicine use\n  user message must contain verbatim: \"Loratadine once a day cuts the welts down by about half.\"\n  user message must contain verbatim: \"I have not had any lip or throat swelling.\"\n\nRules:\n- Copy every \"must contain verbatim\" sentence character for character into the message named, once.\n- User messages are casual, 1-4 sentences. Beyond the required sentences, state no other health fact about anyone (no extra symptoms, timing, medicines, history or measurements); add only greetings, questions about general information, and reactions.\n- Assistant replies are under 120 words. They give general information and do not suggest any condition by name unless a required sentence does.\n- No real people, clinics or phone numbers.\n- title: a short chat title.\n",
+ "output": {
+  "title": "Loratadine and welts",
+  "turns": [
+   {
+    "user": "Hi Claude! Loratadine once a day cuts the welts down by about half. I have not had any lip or throat swelling. Is it normal for an antihistamine to only help partway?",
+    "assistant": "Hi! Yes, it's common for an antihistamine to give only partial relief. Histamine is one of several chemicals involved in skin reactions like welts, so blocking it may not cover everything. Some people talk with a doctor or pharmacist about whether adjusting the dose, changing the timing, or trying a different option makes sense. It's also useful to keep a simple log of how things go. Since you mentioned no lip or throat swelling, that's good to note. If swelling of the lips, tongue, or throat or trouble breathing ever appears, seek urgent medical care right away."
+   }
+  ]
+ },
+ "latency_s": 2.7,
+ "input_tokens": 793,
+ "output_tokens": 277
+}

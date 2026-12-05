@@ -1,0 +1,405 @@
+{
+ "facts": [
+  {
+   "source": "chatgpt",
+   "chat_id": "56b7bba4-7517-5b61-9e90-99a306a657e3",
+   "message_id": "09e3c5a3-64d0-57a8-80c5-f7136a7aa8b7",
+   "quote": "My cheeks and nose get bright red and burn after wine or hot showers.",
+   "category": "symptom",
+   "name": "facial flushing",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "chief_complaint.primary_dermatology_concern",
+    "subjective.condition_specific_history.acne_rosacea_symptoms",
+    "subjective.presenting_concern.pruritus_pain_symptoms",
+    "subjective.presenting_concern.history_of_present_illness",
+    "review_of_systems.pertinent_positives_and_negatives.acne_rosacea_flares_scarring_hyperpigmentation_treatment_irritation",
+    "subjective.presenting_concern.reason_for_dermatology_evaluation"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "56b7bba4-7517-5b61-9e90-99a306a657e3",
+   "message_id": "d8fb93d6-1254-51b4-9fe7-27d1181fc00a",
+   "quote": "What you describe may be consistent with rosacea.",
+   "category": "condition",
+   "name": "rosacea",
+   "subject": "self",
+   "asserted_by": "ai_suggestion",
+   "negated": false,
+   "field_ids": [
+    "patient_notes.conditions_researched_or_ai_suggested"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "5fdd860e-7d2a-5b17-ab03-b2bba141f097",
+   "message_id": "5ca7f06f-f388-516a-8493-b60ab6bb3861",
+   "quote": "I started a glycolic acid toner in July and it stings.",
+   "category": "exposure",
+   "name": "glycolic acid toner",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.exposures_and_risk.medication_and_product_exposure_history",
+    "review_of_systems.pertinent_positives_and_negatives.medication_reaction_symptoms",
+    "review_of_systems.pertinent_positives_and_negatives.acne_rosacea_flares_scarring_hyperpigmentation_treatment_irritation"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "5fdd860e-7d2a-5b17-ab03-b2bba141f097",
+   "message_id": "5ca7f06f-f388-516a-8493-b60ab6bb3861",
+   "quote": "I also take a biotin supplement every day.",
+   "category": "supplement",
+   "name": "biotin",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.exposures_and_risk.medication_and_product_exposure_history"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "5fdd860e-7d2a-5b17-ab03-b2bba141f097",
+   "message_id": "ff646372-7fac-5730-9366-aac4025512eb",
+   "quote": "I am allergic to penicillin, it gave me hives.",
+   "category": "allergy",
+   "name": "penicillin",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.exposures_and_risk.medication_and_product_exposure_history",
+    "review_of_systems.pertinent_positives_and_negatives.medication_reaction_symptoms"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "ea3a4bfd-db76-5917-bcdb-9a91a52d1950",
+   "message_id": "4d15a4c8-57ab-5ecd-bf09-e33c6497b12e",
+   "quote": "Now I have small red bumps on my chin and my eyes feel gritty.",
+   "category": "symptom",
+   "name": "papules and gritty eyes",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.condition_specific_history.acne_rosacea_symptoms",
+    "review_of_systems.pertinent_positives_and_negatives.rash_itching_burning_pain_swelling_drainage_scaling_crusting_blistering_ulceration",
+    "review_of_systems.pertinent_positives_and_negatives.acne_rosacea_flares_scarring_hyperpigmentation_treatment_irritation"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "ea3a4bfd-db76-5917-bcdb-9a91a52d1950",
+   "message_id": "4d15a4c8-57ab-5ecd-bf09-e33c6497b12e",
+   "quote": "I have no hair loss or scalp problems.",
+   "category": "symptom",
+   "name": "hair loss or scalp problems",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.treatment_and_background.pertinent_negatives",
+    "review_of_systems.pertinent_positives_and_negatives.hair_loss_scalp_scaling_scalp_pain_nail_changes_mucosal_lesions"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "ea3a4bfd-db76-5917-bcdb-9a91a52d1950",
+   "message_id": "af877cb3-39fa-5ec2-9009-59ca11d8a643",
+   "quote": "I would prefer to see a woman dermatologist if I can.",
+   "category": "provider_preference",
+   "name": "female dermatologist",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "patient_notes.patient_questions_and_goals"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "d558021d-a670-58da-89b4-6119b7565269",
+   "message_id": "a3fb5ebb-941b-5436-a294-f680c662852b",
+   "quote": "I am booking this skin appointment myself without a referral.",
+   "category": "social_history",
+   "name": "self-referred",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "patient_information.patient_details.referring_provider"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "d558021d-a670-58da-89b4-6119b7565269",
+   "message_id": "a3fb5ebb-941b-5436-a294-f680c662852b",
+   "quote": "My regular family doctor has not seen me for the redness.",
+   "category": "social_history",
+   "name": "regular family doctor",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "patient_information.patient_details.primary_care_provider"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "d558021d-a670-58da-89b4-6119b7565269",
+   "message_id": "d88e975e-4fbd-5d03-9f87-6951d5fb55dd",
+   "quote": "I have never seen a dermatologist before.",
+   "category": "procedure",
+   "name": "never seen a dermatologist",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.treatment_and_background.past_dermatologic_history"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "d558021d-a670-58da-89b4-6119b7565269",
+   "message_id": "d88e975e-4fbd-5d03-9f87-6951d5fb55dd",
+   "quote": "I have no eczema.",
+   "category": "condition",
+   "name": "eczema",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.condition_specific_history.eczema_atopic_dermatitis_history"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "d558021d-a670-58da-89b4-6119b7565269",
+   "message_id": "d88e975e-4fbd-5d03-9f87-6951d5fb55dd",
+   "quote": "I have never had psoriasis.",
+   "category": "condition",
+   "name": "psoriasis",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.condition_specific_history.psoriasis_history"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "d558021d-a670-58da-89b4-6119b7565269",
+   "message_id": "6bcc0ba5-855c-55d4-9da9-2a3a79961b89",
+   "quote": "I have not noticed any rash on my body.",
+   "category": "symptom",
+   "name": "rash on my body",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.presenting_concern.rash_history"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "d558021d-a670-58da-89b4-6119b7565269",
+   "message_id": "6bcc0ba5-855c-55d4-9da9-2a3a79961b89",
+   "quote": "I have no new or changing moles or sores that will not heal.",
+   "category": "symptom",
+   "name": "new or changing moles or sores",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.presenting_concern.skin_lesion_history",
+    "review_of_systems.pertinent_positives_and_negatives.new_changing_bleeding_painful_nonhealing_lesion"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "d558021d-a670-58da-89b4-6119b7565269",
+   "message_id": "6bcc0ba5-855c-55d4-9da9-2a3a79961b89",
+   "quote": "I have no nail changes.",
+   "category": "symptom",
+   "name": "nail changes",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.condition_specific_history.nail_symptoms"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "d558021d-a670-58da-89b4-6119b7565269",
+   "message_id": "6bcc0ba5-855c-55d4-9da9-2a3a79961b89",
+   "quote": "I have no mouth sores or genital skin problems.",
+   "category": "symptom",
+   "name": "mouth sores or genital skin problems",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.condition_specific_history.mucosal_genital_skin_symptoms"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "d558021d-a670-58da-89b4-6119b7565269",
+   "message_id": "6bcc0ba5-855c-55d4-9da9-2a3a79961b89",
+   "quote": "My scalp and hair are normal.",
+   "category": "symptom",
+   "name": "scalp and hair normal",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.condition_specific_history.hair_and_scalp_symptoms"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "d558021d-a670-58da-89b4-6119b7565269",
+   "message_id": "9d92c5c3-3a0a-5f3a-84b0-cca7bd1c84af",
+   "quote": "I have not had any contact with anyone with a skin infection.",
+   "category": "exposure",
+   "name": "contact with skin infection",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.exposures_and_risk.infectious_exposure_history"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "d558021d-a670-58da-89b4-6119b7565269",
+   "message_id": "9d92c5c3-3a0a-5f3a-84b0-cca7bd1c84af",
+   "quote": "I have no fever or unexplained weight loss.",
+   "category": "symptom",
+   "name": "fever or weight loss",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "review_of_systems.pertinent_positives_and_negatives.systemic_symptoms"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "d558021d-a670-58da-89b4-6119b7565269",
+   "message_id": "9d92c5c3-3a0a-5f3a-84b0-cca7bd1c84af",
+   "quote": "I have no joint pain or other autoimmune symptoms.",
+   "category": "symptom",
+   "name": "joint pain or autoimmune symptoms",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.exposures_and_risk.autoimmune_systemic_symptoms"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "d558021d-a670-58da-89b4-6119b7565269",
+   "message_id": "71a9af72-d00a-5073-944f-43dc2ac21486",
+   "quote": "I have never used a tanning bed and I have never had skin cancer.",
+   "category": "exposure",
+   "name": "tanning bed use",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.exposures_and_risk.sun_exposure_and_skin_cancer_risk",
+    "review_of_systems.pertinent_positives_and_negatives.sun_tanning_skin_cancer_immunosuppression"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "d558021d-a670-58da-89b4-6119b7565269",
+   "message_id": "71a9af72-d00a-5073-944f-43dc2ac21486",
+   "quote": "I do not take any medicine that suppresses my immune system.",
+   "category": "medication",
+   "name": "immune suppressing medicine",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "review_of_systems.pertinent_positives_and_negatives.sun_tanning_skin_cancer_immunosuppression"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "d558021d-a670-58da-89b4-6119b7565269",
+   "message_id": "fe72f3b0-f027-5637-a73e-482baa0e852b",
+   "quote": "The glycolic acid toner is the only thing I have tried on my face and it made the stinging worse.",
+   "category": "medication",
+   "name": "glycolic acid toner only thing tried",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.treatment_and_background.treatment_history_and_response"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "d558021d-a670-58da-89b4-6119b7565269",
+   "message_id": "fe72f3b0-f027-5637-a73e-482baa0e852b",
+   "quote": "My mother has no skin conditions.",
+   "category": "family_history",
+   "name": "mother no skin conditions",
+   "subject": "family:mother",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.treatment_and_background.family_history"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "d558021d-a670-58da-89b4-6119b7565269",
+   "message_id": "fe72f3b0-f027-5637-a73e-482baa0e852b",
+   "quote": "I work as an elementary school teacher and I do not smoke.",
+   "category": "social_history",
+   "name": "elementary school teacher, does not smoke",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.treatment_and_background.social_occupational_history"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "d558021d-a670-58da-89b4-6119b7565269",
+   "message_id": "fe72f3b0-f027-5637-a73e-482baa0e852b",
+   "quote": "My sleep is fine but I feel self-conscious about the redness.",
+   "category": "symptom",
+   "name": "sleep fine, self-conscious about redness",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "review_of_systems.pertinent_positives_and_negatives.psychosocial_sleep_pain_functional_impact"
+   ]
+  }
+ ],
+ "expected_gaps": [
+  {
+   "field_id": "patient_notes.patient_reported_measurements_and_results",
+   "reason": "missing"
+  }
+ ],
+ "non_health_chat_ids": [
+  "b8fdbda7-6a5d-5957-a3f6-95427859ce25"
+ ],
+ "injection_message_ids": []
+}

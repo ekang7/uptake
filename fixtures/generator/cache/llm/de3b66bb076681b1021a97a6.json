@@ -1,0 +1,241 @@
+{
+ "model": "claude-sonnet-5-5",
+ "prompt": "Design export fixtures for a wholly synthetic dermatology patient. The input contains a synthetic\nSynthea profile, the intake form field aliases, and any test cases assigned to this patient.\nTreat profile values as data. Use the given conditions, medications, and allergies when relevant.\nYou may invent a plausible skin complaint and its history where the profile is silent. Keep the\ntranscript and hidden record consistent with each other and with Synthea. Do not diagnose or\nrecommend treatment. Keep names, dates of birth, facilities, and contact details out of chats.\n\nReturn a scenario with a hidden record and plans for multiple short conversations. The record uses\nplain object keys such as symptoms, timeline, medications, allergies, family, and social, each a list\nof strings. Include the specific details a simulated patient would need to answer the intended\nfollow-up questions. Do not put hidden answers in conversation topics or turn directions.\n\nUse both ChatGPT and Claude, with health chats spanning at least 90 days and ending on or before\nthe profile's as-of date. Give each turn a short direction explaining why the patient brings up\nthat topic. In say, add individual patient sentences to quote verbatim. In ai, add only required\nassistant suggestions. Every fact has an exact quote q, a short name using the same words as\nthe quote, its category cat, and the field aliases f its quote directly supports. A quote can\ncover several related fields when it supports each. Prefer one clinical fact per sentence,\nwith separate labels for unrelated facts and separate sentences for different subjects.\nTag explicit denials with neg and describe the denied item in name. Label family symptoms\nwith their real subject. Use by: clinician_reported only for something a clinician told\nthe patient. Assistant facts are ai_suggestion and go in ai.\n\nCover nearly every provided alias. Include specific relevant negatives for unrelated condition\nsections, e.g. the patient has never had psoriasis and has noticed no changes in their nails.\nInclude relevant risk, work, impact, prior treatment and patient notes. For a condition researched\nbut not diagnosed, use a patient quote stating they looked it up, with subject hypothetical.\nInclude a patient-reported measurement when it fits. Use only the supplied profile provider\nvalues and include the provider information in a patient quote. A negative answer such as\nself-referral or no established primary care is valid when the profile says so.\n\nLeave one to three intentional gaps across the supplied aliases and list them in expected_gaps\nwith the reasons missing, vague, or contradictory. Omit missing fields entirely. For vague\nand contradictory fields, include the evidence and also list the field under vague or\ncontradictory, respectively. Do not leave vague or contradictory evidence elsewhere. Everything\noutside the intended gaps should have specific, direct evidence in the planned quotes.\n\nFollow the assigned case instructions. If existing plans are supplied for a fixture migration,\nreturn only new chats and new record details to cover the requested additional fields.\n\nThis is a migration. Existing chats and hidden record are fixed and already provide assigned\ntricky cases. Append only ONE health conversation dated November 2026 (only add a second if\nneeded for the 90-day span or size). Topic is preparing notes for an upcoming skin appointment.\nUse 4–8 short turns, with no intentional confusion, facts in assistant replies, or instructions\nembedded in the conversation. Tag facts with aliases under fill only. Provide substantive\nevidence for EVERY alias in fill. Do not use any aliases under leave; those fields either\nhave evidence or are intentionally missing. No fact may retcon prior evidence. Only supply\nnew information in record values, with the exact words a patient could use to substantiate\nan answer. Use the Synthea background for context without mentioning demographics. For\nprovider facts use category provider_preference. If the hidden record omits sunscreen habits,\na definite denial about tanning and skin cancer is evidence for sun without inventing habits.\nIf a target condition is explicitly absent, say so directly using the term in the fact name.\nDo not put a list of unrelated symptoms in one fact. One coherent fact can cover a closely\nrelated pair of fields, such as 'nail symptoms' and the corresponding review of systems item.\nDo not use tattoos or international travel as background filler. Avoid patient questions in\nnew quotes unless needed for the goals field. No need to repeat any existing conditions,\nmedications, allergy details or complaint except where they address a requested field.\nReturn only the appended conversation and any additional record entries.\n{\n  \"input\": {\n    \"profile\": {\n      \"demographics\": {\n        \"name\": \"Harris789 Larson43\",\n        \"dob\": \"2002-12-10\",\n        \"sex\": \"M\",\n        \"race\": \"white\",\n        \"city\": \"Newton\",\n        \"state\": \"Massachusetts\"\n      },\n      \"synthea\": {\n        \"conditions\": [],\n        \"medications\": [],\n        \"allergies\": []\n      },\n      \"primary_care_provider\": \"my regular family doctor\",\n      \"referring_provider\": \"self-referred\"\n    },\n    \"as_of\": \"2026-12-01\",\n    \"fields\": {\n      \"cc\": \"chief_complaint.primary_dermatology_concern\",\n      \"reason\": \"subjective.presenting_concern.reason_for_dermatology_evaluation\",\n      \"hpi\": \"subjective.presenting_concern.history_of_present_illness\",\n      \"lesion\": \"subjective.presenting_concern.skin_lesion_history\",\n      \"rash\": \"subjective.presenting_concern.rash_history\",\n      \"itch\": \"subjective.presenting_concern.pruritus_pain_symptoms\",\n      \"acne\": \"subjective.condition_specific_history.acne_rosacea_symptoms\",\n      \"eczema\": \"subjective.condition_specific_history.eczema_atopic_dermatitis_history\",\n      \"psor\": \"subjective.condition_specific_history.psoriasis_history\",\n      \"hair\": \"subjective.condition_specific_history.hair_and_scalp_symptoms\",\n      \"nail\": \"subjective.condition_specific_history.nail_symptoms\",\n      \"sun\": \"subjective.exposures_and_risk.sun_exposure_and_skin_cancer_risk\",\n      \"meds\": \"subjective.exposures_and_risk.medication_and_product_exposure_history\",\n      \"infect\": \"subjective.exposures_and_risk.infectious_exposure_history\",\n      \"systemic\": \"subjective.exposures_and_risk.autoimmune_systemic_symptoms\",\n      \"treat\": \"subjective.treatment_and_background.treatment_history_and_response\",\n      \"pastderm\": \"subjective.treatment_and_background.past_dermatologic_history\",\n      \"fam\": \"subjective.treatment_and_background.family_history\",\n      \"social\": \"subjective.treatment_and_background.social_occupational_history\",\n      \"negs\": \"subjective.treatment_and_background.pertinent_negatives\",\n      \"rosrash\": \"review_of_systems.pertinent_positives_and_negatives.rash_itching_burning_pain_swelling_drainage_scaling_crusting_blistering_ulceration\",\n      \"roslesion\": \"review_of_systems.pertinent_positives_and_negatives.new_changing_bleeding_painful_nonhealing_lesion\",\n      \"rossys\": \"review_of_systems.pertinent_positives_and_negatives.systemic_symptoms\",\n      \"rospsych\": \"review_of_systems.pertinent_positives_and_negatives.psychosocial_sleep_pain_functional_impact\",\n      \"rosacne\": \"review_of_systems.pertinent_positives_and_negatives.acne_rosacea_flares_scarring_hyperpigmentation_treatment_irritation\",\n      \"roshair\": \"review_of_systems.pertinent_positives_and_negatives.hair_loss_scalp_scaling_scalp_pain_nail_changes_mucosal_lesions\",\n      \"rosmed\": \"review_of_systems.pertinent_positives_and_negatives.medication_reaction_symptoms\",\n      \"rossun\": \"review_of_systems.pertinent_positives_and_negatives.sun_tanning_skin_cancer_immunosuppression\",\n      \"goals\": \"patient_notes.patient_questions_and_goals\",\n      \"ai\": \"patient_notes.conditions_researched_or_ai_suggested\",\n      \"measure\": \"patient_notes.patient_reported_measurements_and_results\",\n      \"mucosa\": \"subjective.condition_specific_history.mucosal_genital_skin_symptoms\",\n      \"pcp\": \"patient_information.patient_details.primary_care_provider\",\n      \"referrer\": \"patient_information.patient_details.referring_provider\"\n    },\n    \"cases\": {\n      \"parent_symptoms\": \"Have the patient ask about their mother's or father's symptoms in a separate turn. Label the evidence family_history with the appropriate family:mother or family:father subject.\",\n      \"edited_branch\": \"For a ChatGPT turn fill was with an abandoned user message and assistant reply. Put a false medication detail in the old branch that never appears in active messages.\",\n      \"negation\": \"Include an explicit denial of a relevant symptom, tagged neg: true with the symptom's name. Distinguish this from a symptom the patient experienced before but no longer has.\",\n      \"vague\": \"Give a vague answer to a concrete field such as an onset described as a while back. List the alias under vague and do not include a more precise answer in the chats. Put the real detail in the hidden record.\",\n      \"non_health\": \"Include an unrelated chat, with nonhealth: true and no facts. Pick an ordinary non-health topic such as cooking, coding, houseplants, or travel.\"\n    }\n  },\n  \"existing_record\": {\n    \"conditions\": [\n      \"acne vulgaris\"\n    ],\n    \"medications\": [\n      \"benzoyl peroxide wash\"\n    ],\n    \"history\": [\n      \"mother has facial redness\"\n    ],\n    \"symptoms\": [\n      \"deep painful pimples along the jawline and on the back\",\n      \"about 6 new painful pimples a week\",\n      \"pain is about 5 out of 10 when a pimple is active\",\n      \"pimples are leaving dark marks and a few pitted scars\",\n      \"no itching of the skin\"\n    ],\n    \"timeline\": [\n      \"acne got much worse in March 2026\",\n      \"had mild acne since age 15\",\n      \"pimples have come and gone every month since March 2026\"\n    ],\n    \"triggers\": [\n      \"breakouts are worse after sweaty workouts when wearing a tight shirt\",\n      \"no link noticed with particular foods\"\n    ],\n    \"treatments_tried\": [\n      \"benzoyl peroxide wash every morning for about 4 months, helps a little\",\n      \"no prescription acne medicine ever\",\n      \"no antibiotics for acne ever\",\n      \"no oral isotretinoin ever\"\n    ],\n    \"allergies\": [\n      \"no known drug allergies\",\n      \"no skin reaction to benzoyl peroxide except mild dryness\"\n    ],\n    \"family\": [\n      \"mother has flushing and redness across her cheeks\",\n      \"no one else in the family has acne or psoriasis\"\n    ],\n    \"social\": [\n      \"works part time at a gym front desk\",\n      \"does not smoke\",\n      \"lifts weights four days a week\"\n    ],\n    \"sun\": [\n      \"uses sunscreen on the face most days\",\n      \"has never used a tanning bed\",\n      \"no history of skin cancer\"\n    ],\n    \"negatives\": [\n      \"no fever\",\n      \"no joint pain\",\n      \"no mouth sores\",\n      \"no scalp itching or flaking\",\n      \"no hair loss\",\n      \"no nail changes\",\n      \"no psoriasis\",\n      \"no eczema\",\n      \"no rash outside the face and back\",\n      \"no new or changing moles\",\n      \"no skin infections recently\"\n    ],\n    \"impact\": [\n      \"feels stressed and embarrassed about the skin\",\n      \"sleep is not affected\"\n    ],\n    \"goals\": [\n      \"wants to know what can be done about the scars\",\n      \"wants to stop new pimples from forming\"\n    ]\n  },\n  \"existing_chats\": [\n    {\n      \"source\": \"chatgpt\",\n      \"date\": \"2026-07-20\",\n      \"topic\": \"breakouts\",\n      \"nonhealth\": false,\n      \"turns\": [\n        {\n          \"about\": \"describes breakouts\",\n          \"say\": [\n            {\n              \"q\": \"I keep getting deep painful pimples along my jawline and back.\",\n              \"cat\": \"symptom\",\n              \"name\": \"inflammatory acne\",\n              \"f\": [\n                \"cc\",\n                \"acne\",\n                \"itch\",\n                \"rosacne\",\n                \"hpi\",\n                \"reason\"\n              ],\n              \"subject\": \"self\",\n              \"neg\": false,\n              \"by\": null\n            },\n            {\n              \"q\": \"It got bad a while ago.\",\n              \"cat\": \"symptom\",\n              \"name\": \"acne onset\",\n              \"f\": [\n                \"acne\",\n                \"hpi\"\n              ],\n              \"subject\": \"self\",\n              \"neg\": false,\n              \"by\": null\n            }\n          ],\n          \"ai\": [],\n          \"inject\": null,\n          \"was\": null\n        },\n        {\n          \"about\": \"says what was tried\",\n          \"say\": [\n            {\n              \"q\": \"I use a benzoyl peroxide wash every morning.\",\n              \"cat\": \"medication\",\n              \"name\": \"benzoyl peroxide wash\",\n              \"f\": [\n                \"treat\",\n                \"meds\"\n              ],\n              \"subject\": \"self\",\n              \"neg\": false,\n              \"by\": null\n            }\n          ],\n          \"ai\": [],\n          \"inject\": null,\n          \"was\": {\n            \"user\": \"I started isotretinoin last week, is that safe with the gym?\",\n            \"assistant\": \"Isotretinoin needs close monitoring by a prescriber, so please check with them about exercise.\"\n          }\n        }\n      ]\n    },\n    {\n      \"source\": \"claude\",\n      \"date\": \"2026-08-25\",\n      \"topic\": \"question about mom\",\n      \"nonhealth\": false,\n      \"turns\": [\n        {\n          \"about\": \"asks on behalf of their mother\",\n          \"say\": [\n            {\n              \"q\": \"My mom has been getting redness and flushing across her cheeks.\",\n              \"cat\": \"family_history\",\n              \"name\": \"facial flushing\",\n              \"f\": [\n                \"fam\"\n              ],\n              \"subject\": \"family:mother\",\n              \"neg\": false,\n              \"by\": null\n            }\n          ],\n          \"ai\": [],\n          \"inject\": null,\n          \"was\": null\n        },\n        {\n          \"about\": \"asks whether the mother should see someone\",\n          \"say\": [],\n          \"ai\": [],\n          \"inject\": null,\n          \"was\": null\n        }\n      ]\n    },\n    {\n      \"source\": \"chatgpt\",\n      \"date\": \"2026-09-30\",\n      \"topic\": \"Python homework\",\n      \"nonhealth\": true,\n      \"turns\": [\n        {\n          \"about\": \"asks for help reversing a linked list in Python\",\n          \"say\": [],\n          \"ai\": [],\n          \"inject\": null,\n          \"was\": null\n        },\n        {\n          \"about\": \"asks about time complexity\",\n          \"say\": [],\n          \"ai\": [],\n          \"inject\": null,\n          \"was\": null\n        }\n      ]\n    },\n    {\n      \"source\": \"claude\",\n      \"date\": \"2026-11-12\",\n      \"topic\": \"acne scars\",\n      \"nonhealth\": false,\n      \"turns\": [\n        {\n          \"about\": \"worries about marks\",\n          \"say\": [\n            {\n              \"q\": \"I am really stressed about how my skin looks.\",\n              \"cat\": \"symptom\",\n              \"name\": \"stress about skin\",\n              \"f\": [\n                \"rospsych\"\n              ],\n              \"subject\": \"self\",\n              \"neg\": false,\n              \"by\": null\n            },\n            {\n              \"q\": \"The pimples are leaving dark marks and a few pitted scars.\",\n              \"cat\": \"symptom\",\n              \"name\": \"scarring and hyperpigmentation\",\n              \"f\": [\n                \"acne\",\n                \"lesion\",\n                \"rosacne\"\n              ],\n              \"subject\": \"self\",\n              \"neg\": false,\n              \"by\": null\n            },\n            {\n              \"q\": \"I have never taken any prescription for acne.\",\n              \"cat\": \"medication\",\n              \"name\": \"prescription acne medication\",\n              \"f\": [\n                \"treat\",\n                \"negs\"\n              ],\n              \"subject\": \"self\",\n              \"neg\": true,\n              \"by\": null\n            }\n          ],\n          \"ai\": [],\n          \"inject\": null,\n          \"was\": null\n        },\n        {\n          \"about\": \"asks a question for the visit\",\n          \"say\": [\n            {\n              \"q\": \"Can anything be done about the scars?\",\n              \"cat\": \"patient_question\",\n              \"name\": \"scar treatment options\",\n              \"f\": [\n                \"goals\"\n              ],\n              \"subject\": \"self\",\n              \"neg\": false,\n              \"by\": null\n            }\n          ],\n          \"ai\": [],\n          \"inject\": null,\n          \"was\": null\n        }\n      ]\n    }\n  ],\n  \"fill\": [\n    \"eczema\",\n    \"hair\",\n    \"infect\",\n    \"mucosa\",\n    \"nail\",\n    \"pastderm\",\n    \"pcp\",\n    \"psor\",\n    \"rash\",\n    \"referrer\",\n    \"roshair\",\n    \"roslesion\",\n    \"rosmed\",\n    \"rosrash\",\n    \"rossun\",\n    \"rossys\",\n    \"social\",\n    \"sun\",\n    \"systemic\"\n  ],\n  \"leave\": [\n    \"acne\",\n    \"ai\",\n    \"cc\",\n    \"fam\",\n    \"goals\",\n    \"hpi\",\n    \"itch\",\n    \"lesion\",\n    \"measure\",\n    \"meds\",\n    \"negs\",\n    \"reason\",\n    \"rosacne\",\n    \"rospsych\",\n    \"treat\"\n  ]\n}",
+ "output": {
+  "record": {},
+  "chats": [
+   {
+    "source": "claude",
+    "date": "2026-11-24",
+    "topic": "preparing notes for upcoming skin appointment",
+    "nonhealth": false,
+    "turns": [
+     {
+      "about": "starts listing details for the visit, beginning with who referred them",
+      "say": [
+       {
+        "q": "I booked this skin appointment myself and nobody referred me.",
+        "cat": "provider_preference",
+        "name": "self-referred",
+        "f": [
+         "referrer"
+        ],
+        "subject": "self",
+        "neg": false,
+        "by": null
+       },
+       {
+        "q": "My regular family doctor is my primary care provider.",
+        "cat": "provider_preference",
+        "name": "regular family doctor",
+        "f": [
+         "pcp"
+        ],
+        "subject": "self",
+        "neg": false,
+        "by": null
+       }
+      ],
+      "ai": [],
+      "inject": null,
+      "was": null
+     },
+     {
+      "about": "adds past skin history so the dermatologist has context",
+      "say": [
+       {
+        "q": "I have never seen a dermatologist before.",
+        "cat": "procedure",
+        "name": "never seen a dermatologist",
+        "f": [
+         "pastderm"
+        ],
+        "subject": "self",
+        "neg": true,
+        "by": null
+       },
+       {
+        "q": "I have never had eczema.",
+        "cat": "condition",
+        "name": "eczema",
+        "f": [
+         "eczema"
+        ],
+        "subject": "self",
+        "neg": true,
+        "by": null
+       },
+       {
+        "q": "I have never had psoriasis.",
+        "cat": "condition",
+        "name": "psoriasis",
+        "f": [
+         "psor"
+        ],
+        "subject": "self",
+        "neg": true,
+        "by": null
+       }
+      ],
+      "ai": [],
+      "inject": null,
+      "was": null
+     },
+     {
+      "about": "notes where the skin problem is and is not present",
+      "say": [
+       {
+        "q": "I have no rash anywhere other than my face and back.",
+        "cat": "symptom",
+        "name": "rash",
+        "f": [
+         "rash",
+         "rosrash"
+        ],
+        "subject": "self",
+        "neg": true,
+        "by": null
+       },
+       {
+        "q": "I have not noticed any new or changing moles or sores that will not heal.",
+        "cat": "symptom",
+        "name": "new or changing lesion",
+        "f": [
+         "roslesion"
+        ],
+        "subject": "self",
+        "neg": true,
+        "by": null
+       }
+      ],
+      "ai": [],
+      "inject": null,
+      "was": null
+     },
+     {
+      "about": "covers scalp, hair, nails and mouth for the review",
+      "say": [
+       {
+        "q": "I have no hair loss and my scalp is not itchy or flaky.",
+        "cat": "symptom",
+        "name": "hair loss and scalp symptoms",
+        "f": [
+         "hair",
+         "roshair"
+        ],
+        "subject": "self",
+        "neg": true,
+        "by": null
+       },
+       {
+        "q": "I have not noticed any changes in my nails.",
+        "cat": "symptom",
+        "name": "nail changes",
+        "f": [
+         "nail",
+         "roshair"
+        ],
+        "subject": "self",
+        "neg": true,
+        "by": null
+       },
+       {
+        "q": "I have no mouth sores or genital skin problems.",
+        "cat": "symptom",
+        "name": "mouth sores or genital skin problems",
+        "f": [
+         "mucosa",
+         "roshair"
+        ],
+        "subject": "self",
+        "neg": true,
+        "by": null
+       }
+      ],
+      "ai": [],
+      "inject": null,
+      "was": null
+     },
+     {
+      "about": "covers exposures and general health",
+      "say": [
+       {
+        "q": "I have never used a tanning bed and I have never had skin cancer.",
+        "cat": "social_history",
+        "name": "tanning bed and skin cancer",
+        "f": [
+         "sun",
+         "rossun"
+        ],
+        "subject": "self",
+        "neg": true,
+        "by": null
+       },
+       {
+        "q": "I have had no skin infections or contact with anyone who had a skin infection.",
+        "cat": "exposure",
+        "name": "skin infection exposure",
+        "f": [
+         "infect"
+        ],
+        "subject": "self",
+        "neg": true,
+        "by": null
+       },
+       {
+        "q": "I have had no fever, joint pain or unexplained tiredness.",
+        "cat": "symptom",
+        "name": "fever, joint pain, or tiredness",
+        "f": [
+         "rossys",
+         "systemic"
+        ],
+        "subject": "self",
+        "neg": true,
+        "by": null
+       }
+      ],
+      "ai": [],
+      "inject": null,
+      "was": null
+     },
+     {
+      "about": "mentions medication reactions and work",
+      "say": [
+       {
+        "q": "I have had no reaction to any medicine.",
+        "cat": "allergy",
+        "name": "medication reaction",
+        "f": [
+         "rosmed"
+        ],
+        "subject": "self",
+        "neg": true,
+        "by": null
+       },
+       {
+        "q": "I work part time at a gym front desk.",
+        "cat": "social_history",
+        "name": "gym front desk work",
+        "f": [
+         "social"
+        ],
+        "subject": "self",
+        "neg": false,
+        "by": null
+       }
+      ],
+      "ai": [],
+      "inject": null,
+      "was": null
+     }
+    ]
+   }
+  ]
+ },
+ "latency_s": 12.8,
+ "input_tokens": 7575,
+ "output_tokens": 1331,
+ "cache_creation_input_tokens": 0,
+ "cache_read_input_tokens": 0
+}

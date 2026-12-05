@@ -1,0 +1,38 @@
+{
+ "model": "claude-sonnet-5-5",
+ "prompt": "You write one synthetic chat between a (fictional) patient and a consumer AI assistant. It is test data for software that extracts clinical facts, so what the patient says about health must be exactly what is planned.\n\nPatient: 47-year-old female. Date: 2026-11-18. Assistant: ChatGPT. Topic: preparing notes for skin appointment\n\nWrite exactly the turns below, in order. One turn is one user message and the assistant reply.\n\nTurn 1. wants to start organizing notes for the visit and gives the provider background\n  user message must contain verbatim: \"I am booking this skin appointment myself without a referral.\"\n  user message must contain verbatim: \"My regular family doctor has not seen me for the redness.\"\nTurn 2. adds past skin history so the notes are complete\n  user message must contain verbatim: \"I have never seen a dermatologist before.\"\n  user message must contain verbatim: \"I have no eczema.\"\n  user message must contain verbatim: \"I have never had psoriasis.\"\nTurn 3. lists what has not changed on the skin to include in the notes\n  user message must contain verbatim: \"I have not noticed any rash on my body.\"\n  user message must contain verbatim: \"I have no new or changing moles or sores that will not heal.\"\n  user message must contain verbatim: \"I have no nail changes.\"\n  user message must contain verbatim: \"I have no mouth sores or genital skin problems.\"\n  user message must contain verbatim: \"My scalp and hair are normal.\"\nTurn 4. covers exposure and general health items for the notes\n  user message must contain verbatim: \"I have not had any contact with anyone with a skin infection.\"\n  user message must contain verbatim: \"I have no fever or unexplained weight loss.\"\n  user message must contain verbatim: \"I have no joint pain or other autoimmune symptoms.\"\nTurn 5. gives sun and tanning risk details\n  user message must contain verbatim: \"I have never used a tanning bed and I have never had skin cancer.\"\n  user message must contain verbatim: \"I do not take any medicine that suppresses my immune system.\"\nTurn 6. adds treatment, family, work and impact notes\n  user message must contain verbatim: \"The glycolic acid toner is the only thing I have tried on my face and it made the stinging worse.\"\n  user message must contain verbatim: \"My mother has no skin conditions.\"\n  user message must contain verbatim: \"I work as an elementary school teacher and I do not smoke.\"\n  user message must contain verbatim: \"My sleep is fine but I feel self-conscious about the redness.\"\n\nRules:\n- Copy every \"must contain verbatim\" sentence character for character into the message named, once.\n- User messages are casual, 1-4 sentences. Beyond the required sentences, state no other health fact about anyone (no extra symptoms, timing, medicines, history or measurements); add only greetings, questions about general information, and reactions.\n- Assistant replies are under 120 words. They give general information and do not suggest any condition by name unless a required sentence does.\n- No real people, clinics or phone numbers.\n- title: a short chat title.\n",
+ "output": {
+  "title": "Preparing notes for my skin appointment",
+  "turns": [
+   {
+    "user": "Hi! I want to start organizing notes for my visit. I am booking this skin appointment myself without a referral. My regular family doctor has not seen me for the redness.",
+    "assistant": "Happy to help you organize your notes. Since you're booking directly, it can help to bring a short summary at the top: why you're coming, what you hope to get from the visit, and a list of questions. We can add sections for history, products, and concerns as we go."
+   },
+   {
+    "user": "Great, thanks. I want the past history to be complete too. I have never seen a dermatologist before. I have no eczema. I have never had psoriasis.",
+    "assistant": "Good to include. I'll add a Past Skin History section noting this is your first dermatology visit, along with the other items you mentioned. Providers often like clear statements about past conditions, so listing what you do not have is useful as well."
+   },
+   {
+    "user": "Next I want to list what has not changed. I have not noticed any rash on my body. I have no new or changing moles or sores that will not heal. I have no nail changes. I have no mouth sores or genital skin problems. My scalp and hair are normal.",
+    "assistant": "That's a helpful list. I'll put these under a section called Other Areas Reviewed. Noting what is normal gives the provider a fuller picture. You can bring this as a short checklist so nothing gets missed during the appointment."
+   },
+   {
+    "user": "Okay, now exposure and general health. I have not had any contact with anyone with a skin infection. I have no fever or unexplained weight loss. I have no joint pain or other autoimmune symptoms.",
+    "assistant": "Thanks. I'll add an Exposures and General Health section with these points. Providers often ask about contacts, whole-body symptoms, and related concerns, so having them written down will save time. Do you want a separate page for questions?"
+   },
+   {
+    "user": "Sure, soon. First the sun stuff. I have never used a tanning bed and I have never had skin cancer. I do not take any medicine that suppresses my immune system.",
+    "assistant": "Noted. I'll create a Sun and Risk History section with those statements. Many providers ask about tanning, prior skin cancer, and immune-related factors, so this will be handy. You might also jot down your usual sun protection habits if you'd like to discuss them."
+   },
+   {
+    "user": "Last part: The glycolic acid toner is the only thing I have tried on my face and it made the stinging worse. My mother has no skin conditions. I work as an elementary school teacher and I do not smoke. My sleep is fine but I feel self-conscious about the redness.",
+    "assistant": "Thank you, that completes the draft. I'll add sections for Treatments Tried, Family History, Work and Lifestyle, and Impact. Before the visit, you could also bring a list of your current skin care products and a few questions for the provider. Want me to format it as a one-page summary?"
+   }
+  ]
+ },
+ "latency_s": 9.6,
+ "input_tokens": 1455,
+ "output_tokens": 945,
+ "cache_creation_input_tokens": 0,
+ "cache_read_input_tokens": 0
+}

@@ -1,0 +1,113 @@
+[
+  {
+    "title": "Itchy elbow rash",
+    "create_time": 1788256800,
+    "update_time": 1788257000,
+    "conversation_id": "cg-conv-1",
+    "id": "cg-conv-1",
+    "current_node": "cg-a2",
+    "mapping": {
+      "cg-root": {
+        "id": "cg-root",
+        "parent": null,
+        "children": [
+          "cg-u1-old",
+          "cg-u1"
+        ],
+        "message": null
+      },
+      "cg-u1-old": {
+        "id": "cg-u1-old",
+        "parent": "cg-root",
+        "children": [
+          "cg-a1-old"
+        ],
+        "message": {
+          "id": "cg-u1-old",
+          "author": {
+            "role": "user",
+            "name": null,
+            "metadata": {}
+          },
+          "create_time": 1788256800,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "I have an itchy rash on my knee."
+            ]
+          },
+          "status": "finished_successfully",
+          "metadata": {}
+        }
+      },
+      "cg-a1-old": {
+        "id": "cg-a1-old",
+        "parent": "cg-u1-old",
+        "children": [],
+        "message": {
+          "id": "cg-a1-old",
+          "author": {
+            "role": "assistant",
+            "name": null,
+            "metadata": {}
+          },
+          "create_time": 1788256810,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "How long has it been there?"
+            ]
+          },
+          "status": "finished_successfully",
+          "metadata": {}
+        }
+      },
+      "cg-u1": {
+        "id": "cg-u1",
+        "parent": "cg-root",
+        "children": [
+          "cg-a2"
+        ],
+        "message": {
+          "id": "cg-u1",
+          "author": {
+            "role": "user",
+            "name": null,
+            "metadata": {}
+          },
+          "create_time": 1788256900,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "I have an itchy rash on my elbow."
+            ]
+          },
+          "status": "finished_successfully",
+          "metadata": {}
+        }
+      },
+      "cg-a2": {
+        "id": "cg-a2",
+        "parent": "cg-u1",
+        "children": [],
+        "message": {
+          "id": "cg-a2",
+          "author": {
+            "role": "assistant",
+            "name": null,
+            "metadata": {}
+          },
+          "create_time": 1788256910,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "How long has it been there?"
+            ]
+          },
+          "status": "finished_successfully",
+          "metadata": {}
+        }
+      }
+    }
+  }
+]

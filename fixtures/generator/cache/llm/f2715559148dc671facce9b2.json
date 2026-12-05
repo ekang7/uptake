@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-5",
+ "prompt": "You write one synthetic chat between a (fictional) patient and a consumer AI assistant. It is test data for software that extracts clinical facts, so what the patient says about health must be exactly what is planned.\n\nPatient: 58-year-old female. Date: 2026-08-23. Assistant: ChatGPT. Topic: lab results\n\nWrite exactly the turns below, in order. One turn is one user message and the assistant reply.\n\nTurn 1. shares a lab result\n  user message must contain verbatim: \"My ferritin came back at 11 on a blood test.\"\n  user message must contain verbatim: \"I started an iron supplement last week.\"\n\nRules:\n- Copy every \"must contain verbatim\" sentence character for character into the message named, once.\n- User messages are casual, 1-4 sentences. Beyond the required sentences, state no other health fact about anyone (no extra symptoms, timing, medicines, history or measurements); add only greetings, questions about general information, and reactions.\n- Assistant replies are under 120 words. They give general information and do not suggest any condition by name unless a required sentence does.\n- No real people, clinics or phone numbers.\n- title: a short chat title.\n",
+ "output": {
+  "title": "Low ferritin result question",
+  "turns": [
+   {
+    "user": "Hi! My ferritin came back at 11 on a blood test. I started an iron supplement last week. Can you explain what ferritin actually measures?",
+    "assistant": "Hello! Ferritin is a protein that stores iron in your body, so the blood level of ferritin is commonly used as an indicator of your iron stores. Lab reference ranges differ, but a value of 11 is typically considered low, which usually means iron stores are depleted. It's good that you're already discussing this with your own testing in mind. Your healthcare provider can interpret the number alongside your other results and tell you how long to take a supplement and when to recheck. If you have the lab's reference range on your report, that can help you see how your result compares."
+   }
+  ]
+ },
+ "latency_s": 2.8,
+ "input_tokens": 789,
+ "output_tokens": 252
+}

@@ -1,0 +1,20 @@
+{
+ "model": "claude-sonnet-5-5",
+ "prompt": "You write one synthetic chat between a (fictional) patient and a consumer AI assistant. It is test data for software that extracts clinical facts, so what the patient says about health must be exactly what is planned.\n\nPatient: 25-year-old female. Date: 2026-09-22. Assistant: ChatGPT. Topic: scars and smoking\n\nWrite exactly the turns below, in order. One turn is one user message and the assistant reply.\n\nTurn 1. describes what is left behind\n  user message must contain verbatim: \"My armpit has rope-like scars and little holes that connect under the skin.\"\n  user message must contain verbatim: \"I smoke about half a pack of cigarettes a day.\"\nTurn 2. mentions weight\n  user message must contain verbatim: \"I weighed 212 pounds this morning.\"\n\nRules:\n- Copy every \"must contain verbatim\" sentence character for character into the message named, once.\n- User messages are casual, 1-4 sentences. Beyond the required sentences, state no other health fact about anyone (no extra symptoms, timing, medicines, history or measurements); add only greetings, questions about general information, and reactions.\n- Assistant replies are under 120 words. They give general information and do not suggest any condition by name unless a required sentence does.\n- No real people, clinics or phone numbers.\n- title: a short chat title.\n",
+ "output": {
+  "title": "Armpit scars and smoking",
+  "turns": [
+   {
+    "user": "Hi! My armpit has rope-like scars and little holes that connect under the skin. I smoke about half a pack of cigarettes a day. Can you tell me in general how skin healing works?",
+    "assistant": "Hello! In general, skin heals in stages: the body first closes the area, then calms inflammation, builds new tissue, and finally remodels it over months. Scar tissue is made of collagen and often looks different from the surrounding skin. Smoking can reduce oxygen delivery to tissues, which may slow healing. A healthcare professional, such as a primary care clinician or dermatologist, can examine the area in person and talk through options for care and for cutting back on smoking."
+   },
+   {
+    "user": "Thanks, that makes sense. I weighed 212 pounds this morning. Does body weight matter for skin and healing in general?",
+    "assistant": "In general, body weight can play a role in skin health. Extra friction and moisture in skin folds can irritate skin, and weight can influence inflammation and circulation, which are part of healing. Many factors matter too, including nutrition, sleep, and activity. Gentle skin care, breathable clothing, and keeping a record of questions can help your visit with a clinician. They can give advice that fits you personally rather than general information."
+   }
+  ]
+ },
+ "latency_s": 7.5,
+ "input_tokens": 845,
+ "output_tokens": 431
+}

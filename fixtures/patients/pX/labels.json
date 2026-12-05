@@ -1,0 +1,914 @@
+{
+ "facts": [
+  {
+   "source": "claude",
+   "chat_id": "47e85024-d384-58e2-b8fd-c9802448bb0e",
+   "message_id": "1ae3eee3-907d-5a65-ba5e-0371fc0165d3",
+   "quote": "My acne's been flaring again and my routine isn't keeping up.",
+   "category": "symptom",
+   "name": "acne flare",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.condition_specific_history.acne_rosacea_symptoms",
+    "review_of_systems.pertinent_positives_and_negatives.acne_rosacea_flares_scarring_hyperpigmentation_treatment_irritation"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "47e85024-d384-58e2-b8fd-c9802448bb0e",
+   "message_id": "1ae3eee3-907d-5a65-ba5e-0371fc0165d3",
+   "quote": "It's been on and off since high school, but it's gotten worse over the past year.",
+   "category": "symptom",
+   "name": "acne onset and course",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.presenting_concern.history_of_present_illness",
+    "subjective.treatment_and_background.past_dermatologic_history"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "47e85024-d384-58e2-b8fd-c9802448bb0e",
+   "message_id": "1ae3eee3-907d-5a65-ba5e-0371fc0165d3",
+   "quote": "It's mostly on my jawline, my chin and my upper back.",
+   "category": "symptom",
+   "name": "acne location",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.presenting_concern.history_of_present_illness",
+    "subjective.condition_specific_history.acne_rosacea_symptoms",
+    "subjective.presenting_concern.skin_lesion_history"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "47e85024-d384-58e2-b8fd-c9802448bb0e",
+   "message_id": "1ae3eee3-907d-5a65-ba5e-0371fc0165d3",
+   "quote": "They're red bumps, and some deep ones on my chin that hurt.",
+   "category": "symptom",
+   "name": "painful deep acne lesions",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.condition_specific_history.acne_rosacea_symptoms",
+    "subjective.presenting_concern.skin_lesion_history",
+    "subjective.presenting_concern.pruritus_pain_symptoms"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "47e85024-d384-58e2-b8fd-c9802448bb0e",
+   "message_id": "1ae3eee3-907d-5a65-ba5e-0371fc0165d3",
+   "quote": "Each breakout lasts one to two weeks.",
+   "category": "symptom",
+   "name": "acne breakout duration",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.presenting_concern.history_of_present_illness"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "47e85024-d384-58e2-b8fd-c9802448bb0e",
+   "message_id": "d86235ec-f632-5185-81bb-1f7d8286e219",
+   "quote": "It flares every month, usually right around my period, and also when I'm stressed or not sleeping.",
+   "category": "symptom",
+   "name": "acne timing and triggers",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.presenting_concern.history_of_present_illness",
+    "review_of_systems.pertinent_positives_and_negatives.acne_rosacea_flares_scarring_hyperpigmentation_treatment_irritation"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "47e85024-d384-58e2-b8fd-c9802448bb0e",
+   "message_id": "d86235ec-f632-5185-81bb-1f7d8286e219",
+   "quote": "I use adapalene gel from the drugstore every night and a benzoyl peroxide wash in the morning.",
+   "category": "medication",
+   "name": "adapalene gel and benzoyl peroxide wash",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.exposures_and_risk.medication_and_product_exposure_history",
+    "subjective.treatment_and_background.treatment_history_and_response"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "47e85024-d384-58e2-b8fd-c9802448bb0e",
+   "message_id": "d86235ec-f632-5185-81bb-1f7d8286e219",
+   "quote": "I'm also on a combined birth control pill.",
+   "category": "medication",
+   "name": "combined oral contraceptive",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.exposures_and_risk.medication_and_product_exposure_history"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "47e85024-d384-58e2-b8fd-c9802448bb0e",
+   "message_id": "d86235ec-f632-5185-81bb-1f7d8286e219",
+   "quote": "Nothing really works for long.",
+   "category": "medication",
+   "name": "limited response to acne treatment",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.treatment_and_background.treatment_history_and_response"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "47e85024-d384-58e2-b8fd-c9802448bb0e",
+   "message_id": "5e4999cf-ad31-5f89-83ec-faf33d8381b0",
+   "quote": "In college a doctor put me on an antibiotic for acne for a few months.",
+   "category": "medication",
+   "name": "oral antibiotic for acne in college",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.treatment_and_background.treatment_history_and_response",
+    "subjective.treatment_and_background.past_dermatologic_history"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "47e85024-d384-58e2-b8fd-c9802448bb0e",
+   "message_id": "5e4999cf-ad31-5f89-83ec-faf33d8381b0",
+   "quote": "It helped while I was taking it but it came back after I stopped.",
+   "category": "medication",
+   "name": "acne recurred after antibiotic",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.treatment_and_background.treatment_history_and_response"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "47e85024-d384-58e2-b8fd-c9802448bb0e",
+   "message_id": "5e4999cf-ad31-5f89-83ec-faf33d8381b0",
+   "quote": "The adapalene also makes my chin a little dry and flaky.",
+   "category": "symptom",
+   "name": "adapalene dryness and flaking",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "review_of_systems.pertinent_positives_and_negatives.medication_reaction_symptoms",
+    "review_of_systems.pertinent_positives_and_negatives.acne_rosacea_flares_scarring_hyperpigmentation_treatment_irritation"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "47e85024-d384-58e2-b8fd-c9802448bb0e",
+   "message_id": "aa01d75f-0ff6-5f30-be05-1d6be7c5b3e0",
+   "quote": "Honestly the acne doesn't hurt that much, it's mostly how it looks.",
+   "category": "symptom",
+   "name": "cosmetic concern about acne",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "review_of_systems.pertinent_positives_and_negatives.psychosocial_sleep_pain_functional_impact",
+    "subjective.presenting_concern.pruritus_pain_symptoms"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "47e85024-d384-58e2-b8fd-c9802448bb0e",
+   "message_id": "aa01d75f-0ff6-5f30-be05-1d6be7c5b3e0",
+   "quote": "It doesn't itch at all.",
+   "category": "symptom",
+   "name": "itching",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.presenting_concern.pruritus_pain_symptoms",
+    "review_of_systems.pertinent_positives_and_negatives.rash_itching_burning_pain_swelling_drainage_scaling_crusting_blistering_ulceration",
+    "subjective.treatment_and_background.pertinent_negatives"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "99df9e29-10bd-563f-be15-5ebfd8bfc5ab",
+   "message_id": "a56d6466-a6a0-590b-b680-33d28e8deb28",
+   "quote": "I have a really painful lump in my left armpit, like a pea-sized bump under the skin.",
+   "category": "symptom",
+   "name": "painful left axillary nodule",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.presenting_concern.skin_lesion_history",
+    "subjective.presenting_concern.pruritus_pain_symptoms",
+    "review_of_systems.pertinent_positives_and_negatives.new_changing_bleeding_painful_nonhealing_lesion",
+    "subjective.presenting_concern.history_of_present_illness"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "99df9e29-10bd-563f-be15-5ebfd8bfc5ab",
+   "message_id": "a56d6466-a6a0-590b-b680-33d28e8deb28",
+   "quote": "It hurts to put my arm down.",
+   "category": "symptom",
+   "name": "axillary pain with arm movement",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.presenting_concern.pruritus_pain_symptoms",
+    "review_of_systems.pertinent_positives_and_negatives.psychosocial_sleep_pain_functional_impact"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "99df9e29-10bd-563f-be15-5ebfd8bfc5ab",
+   "message_id": "bc0339cd-ff21-50ec-96d8-629b9cce17fe",
+   "quote": "I shave like every other day, could that be it?",
+   "category": "exposure",
+   "name": "frequent underarm shaving",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.exposures_and_risk.medication_and_product_exposure_history"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "73b17818-7859-55c1-928a-62567561aaa5",
+   "message_id": "0ab3adf4-ddc0-5d7f-a125-79794ed59ddb",
+   "quote": "Another one, same armpit, almost the same spot as last month.",
+   "category": "symptom",
+   "name": "recurrent left axillary nodule",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.presenting_concern.skin_lesion_history",
+    "subjective.presenting_concern.history_of_present_illness",
+    "review_of_systems.pertinent_positives_and_negatives.new_changing_bleeding_painful_nonhealing_lesion"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "73b17818-7859-55c1-928a-62567561aaa5",
+   "message_id": "0ab3adf4-ddc0-5d7f-a125-79794ed59ddb",
+   "quote": "This one is bigger and it's hot to touch.",
+   "category": "symptom",
+   "name": "enlarging warm axillary nodule",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.presenting_concern.skin_lesion_history",
+    "review_of_systems.pertinent_positives_and_negatives.rash_itching_burning_pain_swelling_drainage_scaling_crusting_blistering_ulceration"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "73b17818-7859-55c1-928a-62567561aaa5",
+   "message_id": "e11dbe2c-090f-5c37-b9ec-e7356acd9aaf",
+   "quote": "It popped on its own overnight and drained a lot of gross stuff.",
+   "category": "symptom",
+   "name": "spontaneous drainage of axillary nodule",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "review_of_systems.pertinent_positives_and_negatives.rash_itching_burning_pain_swelling_drainage_scaling_crusting_blistering_ulceration",
+    "subjective.presenting_concern.skin_lesion_history"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "73b17818-7859-55c1-928a-62567561aaa5",
+   "message_id": "e11dbe2c-090f-5c37-b9ec-e7356acd9aaf",
+   "quote": "It smells really bad.",
+   "category": "symptom",
+   "name": "malodorous drainage",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "review_of_systems.pertinent_positives_and_negatives.rash_itching_burning_pain_swelling_drainage_scaling_crusting_blistering_ulceration"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "ee9d8e42-0f98-524a-b93b-7498730cba72",
+   "message_id": "a73d23fb-b391-551b-8a78-f8bfb7a10eb0",
+   "quote": "I have one on my inner thigh near my bikini line and I can't walk properly.",
+   "category": "symptom",
+   "name": "painful groin boil limiting walking",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.presenting_concern.skin_lesion_history",
+    "subjective.condition_specific_history.mucosal_genital_skin_symptoms",
+    "subjective.presenting_concern.pruritus_pain_symptoms",
+    "review_of_systems.pertinent_positives_and_negatives.psychosocial_sleep_pain_functional_impact"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "ee9d8e42-0f98-524a-b93b-7498730cba72",
+   "message_id": "55d34502-6095-5dfa-838d-bda67cd370d4",
+   "quote": "Painful boils that keep coming back in areas like the armpits and groin can sometimes be caused by a condition called hidradenitis suppurativa, among other possibilities.",
+   "category": "condition",
+   "name": "hidradenitis suppurativa",
+   "subject": "self",
+   "asserted_by": "ai_suggestion",
+   "negated": false,
+   "field_ids": [
+    "patient_notes.conditions_researched_or_ai_suggested"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "ee9d8e42-0f98-524a-b93b-7498730cba72",
+   "message_id": "13490b5d-55cc-5547-a5dc-ecf6ac0b234f",
+   "quote": "I already did it last night before I saw your message.",
+   "category": "procedure",
+   "name": "self-drained groin boil with needle",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.treatment_and_background.treatment_history_and_response"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "ee9d8e42-0f98-524a-b93b-7498730cba72",
+   "message_id": "13490b5d-55cc-5547-a5dc-ecf6ac0b234f",
+   "quote": "Now it's like an open hole, what do I do",
+   "category": "symptom",
+   "name": "open wound after self-drainage",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "review_of_systems.pertinent_positives_and_negatives.new_changing_bleeding_painful_nonhealing_lesion",
+    "review_of_systems.pertinent_positives_and_negatives.rash_itching_burning_pain_swelling_drainage_scaling_crusting_blistering_ulceration"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "f4446532-5872-578f-93f0-7fa61585031d",
+   "message_id": "a555fc5f-bb86-5613-83b2-5fca72240f71",
+   "quote": "Went to urgent care, they cut it open and packed it.",
+   "category": "procedure",
+   "name": "incision and drainage at urgent care",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.treatment_and_background.treatment_history_and_response"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "f4446532-5872-578f-93f0-7fa61585031d",
+   "message_id": "a555fc5f-bb86-5613-83b2-5fca72240f71",
+   "quote": "Same spot in my groin again.",
+   "category": "symptom",
+   "name": "recurrent groin abscess in same spot",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.presenting_concern.skin_lesion_history",
+    "subjective.condition_specific_history.mucosal_genital_skin_symptoms",
+    "subjective.presenting_concern.history_of_present_illness"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "f4446532-5872-578f-93f0-7fa61585031d",
+   "message_id": "a555fc5f-bb86-5613-83b2-5fca72240f71",
+   "quote": "They gave me antibiotics.",
+   "category": "medication",
+   "name": "antibiotics after incision and drainage",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.treatment_and_background.treatment_history_and_response",
+    "subjective.exposures_and_risk.medication_and_product_exposure_history"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "3f501f7d-9dd5-5060-82c8-cb958c8ef730",
+   "message_id": "4ec2d024-2fa9-540f-a115-eb488c62bd9f",
+   "quote": "I still have some of the doxycycline left from urgent care, can I just take it when a new one starts?",
+   "category": "medication",
+   "name": "doxycycline",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.exposures_and_risk.medication_and_product_exposure_history",
+    "subjective.treatment_and_background.treatment_history_and_response"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "3f501f7d-9dd5-5060-82c8-cb958c8ef730",
+   "message_id": "9b22c165-fe53-5730-b056-4d6ced5e8cd3",
+   "quote": "yeah I only took like half because it made me so nauseous",
+   "category": "symptom",
+   "name": "nausea from doxycycline, course stopped early",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "review_of_systems.pertinent_positives_and_negatives.medication_reaction_symptoms",
+    "subjective.treatment_and_background.treatment_history_and_response"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "29fa2bee-7e39-53c8-843c-3c5506c6ffa2",
+   "message_id": "e3d06431-43e9-5be1-a2dc-512b81ecdffc",
+   "quote": "Why do these always come right before my period??",
+   "category": "symptom",
+   "name": "premenstrual flares of lumps",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.presenting_concern.history_of_present_illness"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "29fa2bee-7e39-53c8-843c-3c5506c6ffa2",
+   "message_id": "e3d06431-43e9-5be1-a2dc-512b81ecdffc",
+   "quote": "Two in my groin this month.",
+   "category": "symptom",
+   "name": "two groin lesions this month",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.presenting_concern.skin_lesion_history",
+    "subjective.condition_specific_history.mucosal_genital_skin_symptoms"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "9019ff21-2c35-5fa3-bec3-091b32c1a016",
+   "message_id": "f88ae047-cb3b-5aaf-850c-ed222559f66c",
+   "quote": "I started a new job as a marketing coordinator this summer and I'm at a desk all day.",
+   "category": "social_history",
+   "name": "marketing coordinator, desk job",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.treatment_and_background.social_occupational_history"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "9019ff21-2c35-5fa3-bec3-091b32c1a016",
+   "message_id": "f88ae047-cb3b-5aaf-850c-ed222559f66c",
+   "quote": "I've been vaping way more since I started this job, like every day.",
+   "category": "social_history",
+   "name": "daily nicotine vaping",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.treatment_and_background.social_occupational_history"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "9019ff21-2c35-5fa3-bec3-091b32c1a016",
+   "message_id": "f88ae047-cb3b-5aaf-850c-ed222559f66c",
+   "quote": "I also drink socially on weekends.",
+   "category": "social_history",
+   "name": "social alcohol use",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.treatment_and_background.social_occupational_history"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "c90186e0-a113-5937-bf2c-e182ff3d3c25",
+   "message_id": "60dbfd0b-9d1d-58e8-aea2-13e307acc308",
+   "quote": "There's a spot under my armpit that never fully closed.",
+   "category": "symptom",
+   "name": "non-healing axillary wound",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "review_of_systems.pertinent_positives_and_negatives.new_changing_bleeding_painful_nonhealing_lesion",
+    "subjective.presenting_concern.skin_lesion_history"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "c90186e0-a113-5937-bf2c-e182ff3d3c25",
+   "message_id": "60dbfd0b-9d1d-58e8-aea2-13e307acc308",
+   "quote": "It keeps leaking a little.",
+   "category": "symptom",
+   "name": "chronic axillary drainage",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "review_of_systems.pertinent_positives_and_negatives.rash_itching_burning_pain_swelling_drainage_scaling_crusting_blistering_ulceration"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "c90186e0-a113-5937-bf2c-e182ff3d3c25",
+   "message_id": "60dbfd0b-9d1d-58e8-aea2-13e307acc308",
+   "quote": "I've been putting a pad in my bra strap area so it doesn't stain.",
+   "category": "symptom",
+   "name": "dressing drainage under bra strap",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "review_of_systems.pertinent_positives_and_negatives.psychosocial_sleep_pain_functional_impact"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "c67e3bf1-d4b0-5869-86a1-8c68f5986109",
+   "message_id": "e2c09d9e-be7d-5b67-9762-fdc16343217a",
+   "quote": "My mom gets these too, in the same places, armpits and groin.",
+   "category": "family_history",
+   "name": "recurrent armpit and groin lumps",
+   "subject": "family:mother",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.treatment_and_background.family_history"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "fbc11fb4-1dbc-5303-89fb-c617c2d8b143",
+   "message_id": "5b73ba58-a9eb-581d-ac03-2fbd08e64c1c",
+   "quote": "I have to call out of work again because one in my groin is so painful I can't sit.",
+   "category": "symptom",
+   "name": "groin lesion pain causing missed work",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "review_of_systems.pertinent_positives_and_negatives.psychosocial_sleep_pain_functional_impact",
+    "subjective.presenting_concern.pruritus_pain_symptoms",
+    "subjective.condition_specific_history.mucosal_genital_skin_symptoms"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "fbc11fb4-1dbc-5303-89fb-c617c2d8b143",
+   "message_id": "5b73ba58-a9eb-581d-ac03-2fbd08e64c1c",
+   "quote": "I'm so embarrassed I don't even know how to explain it to my boss.",
+   "category": "symptom",
+   "name": "embarrassment about symptoms",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "review_of_systems.pertinent_positives_and_negatives.psychosocial_sleep_pain_functional_impact"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "fbc11fb4-1dbc-5303-89fb-c617c2d8b143",
+   "message_id": "5b73ba58-a9eb-581d-ac03-2fbd08e64c1c",
+   "quote": "The groin ones keep me up at night too.",
+   "category": "symptom",
+   "name": "sleep disruption from groin lesions",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "review_of_systems.pertinent_positives_and_negatives.psychosocial_sleep_pain_functional_impact"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "95042279-2cff-5ac6-baf4-d30e03e2274a",
+   "message_id": "f4f38a70-d9db-5de0-a000-e2b5f07607cc",
+   "quote": "I'm scared people will see the scars under my arms.",
+   "category": "symptom",
+   "name": "axillary scarring",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "review_of_systems.pertinent_positives_and_negatives.acne_rosacea_flares_scarring_hyperpigmentation_treatment_irritation",
+    "subjective.presenting_concern.skin_lesion_history",
+    "review_of_systems.pertinent_positives_and_negatives.psychosocial_sleep_pain_functional_impact"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "95042279-2cff-5ac6-baf4-d30e03e2274a",
+   "message_id": "f4f38a70-d9db-5de0-a000-e2b5f07607cc",
+   "quote": "Is there any way to fade them by then?",
+   "category": "patient_question",
+   "name": "fading underarm scars before March",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "patient_notes.patient_questions_and_goals"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "0104b060-074c-500a-83b9-b94ceae53076",
+   "message_id": "cec67447-9acf-5052-a6ea-9d0ae2796d8b",
+   "quote": "Honestly I've been avoiding getting intimate with my boyfriend because I don't want him to see.",
+   "category": "symptom",
+   "name": "avoiding intimacy due to skin",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "review_of_systems.pertinent_positives_and_negatives.psychosocial_sleep_pain_functional_impact"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "b3e4831a-0954-5bf0-9ca4-b169552af93c",
+   "message_id": "16bf3e70-673e-52fc-87dd-a4555026d8e3",
+   "quote": "My acne's been bad again and I want something stronger before my sister's wedding in March.",
+   "category": "goal",
+   "name": "stronger acne treatment before March wedding",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "chief_complaint.primary_dermatology_concern",
+    "subjective.presenting_concern.reason_for_dermatology_evaluation",
+    "patient_notes.patient_questions_and_goals",
+    "subjective.condition_specific_history.acne_rosacea_symptoms"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "b3e4831a-0954-5bf0-9ca4-b169552af93c",
+   "message_id": "16bf3e70-673e-52fc-87dd-a4555026d8e3",
+   "quote": "Mainly I want to know if Accutane makes sense, and if there's something stronger than what I'm using.",
+   "category": "patient_question",
+   "name": "whether isotretinoin or a stronger treatment makes sense",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "patient_notes.patient_questions_and_goals"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "469827de-b2f9-5b21-aebd-f6e44c90412a",
+   "message_id": "b67ea62b-c88f-5f22-aff5-e7160e968856",
+   "quote": "My primary care doctor is Dr. Priya Nair at Riverside Family Medicine.",
+   "category": "provider_preference",
+   "name": "primary care provider Dr. Priya Nair",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "patient_information.patient_details.primary_care_provider"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "469827de-b2f9-5b21-aebd-f6e44c90412a",
+   "message_id": "b67ea62b-c88f-5f22-aff5-e7160e968856",
+   "quote": "I don't have any other medical conditions and I don't have any drug allergies.",
+   "category": "allergy",
+   "name": "drug allergies",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.treatment_and_background.pertinent_negatives",
+    "subjective.exposures_and_risk.medication_and_product_exposure_history"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "469827de-b2f9-5b21-aebd-f6e44c90412a",
+   "message_id": "b67ea62b-c88f-5f22-aff5-e7160e968856",
+   "quote": "I never had eczema, even as a kid.",
+   "category": "condition",
+   "name": "eczema",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.condition_specific_history.eczema_atopic_dermatitis_history",
+    "subjective.treatment_and_background.past_dermatologic_history",
+    "subjective.treatment_and_background.pertinent_negatives"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "469827de-b2f9-5b21-aebd-f6e44c90412a",
+   "message_id": "b67ea62b-c88f-5f22-aff5-e7160e968856",
+   "quote": "I've never had psoriasis either.",
+   "category": "condition",
+   "name": "psoriasis",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.condition_specific_history.psoriasis_history",
+    "subjective.treatment_and_background.pertinent_negatives"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "469827de-b2f9-5b21-aebd-f6e44c90412a",
+   "message_id": "b67ea62b-c88f-5f22-aff5-e7160e968856",
+   "quote": "I don't get rashes, just the bumps I already told you about.",
+   "category": "symptom",
+   "name": "rash",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.presenting_concern.rash_history",
+    "subjective.treatment_and_background.pertinent_negatives"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "469827de-b2f9-5b21-aebd-f6e44c90412a",
+   "message_id": "b67ea62b-c88f-5f22-aff5-e7160e968856",
+   "quote": "My hair isn't thinning and my scalp is fine.",
+   "category": "symptom",
+   "name": "hair thinning or scalp problems",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.condition_specific_history.hair_and_scalp_symptoms",
+    "review_of_systems.pertinent_positives_and_negatives.hair_loss_scalp_scaling_scalp_pain_nail_changes_mucosal_lesions",
+    "subjective.treatment_and_background.pertinent_negatives"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "469827de-b2f9-5b21-aebd-f6e44c90412a",
+   "message_id": "b67ea62b-c88f-5f22-aff5-e7160e968856",
+   "quote": "I don't get sores in my mouth.",
+   "category": "symptom",
+   "name": "oral sores",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.condition_specific_history.mucosal_genital_skin_symptoms",
+    "review_of_systems.pertinent_positives_and_negatives.hair_loss_scalp_scaling_scalp_pain_nail_changes_mucosal_lesions"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "469827de-b2f9-5b21-aebd-f6e44c90412a",
+   "message_id": "b67ea62b-c88f-5f22-aff5-e7160e968856",
+   "quote": "I haven't had any fevers, joint pain, or stomach problems.",
+   "category": "symptom",
+   "name": "fever, joint pain, GI symptoms",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "review_of_systems.pertinent_positives_and_negatives.systemic_symptoms",
+    "subjective.exposures_and_risk.autoimmune_systemic_symptoms",
+    "subjective.treatment_and_background.pertinent_negatives"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "469827de-b2f9-5b21-aebd-f6e44c90412a",
+   "message_id": "fc07cf84-b34e-591a-9bbf-e83ab8368d28",
+   "quote": "I wear sunscreen on my face most days and I've never used a tanning bed.",
+   "category": "exposure",
+   "name": "sun protection, no tanning bed use",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.exposures_and_risk.sun_exposure_and_skin_cancer_risk",
+    "review_of_systems.pertinent_positives_and_negatives.sun_tanning_skin_cancer_immunosuppression"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "469827de-b2f9-5b21-aebd-f6e44c90412a",
+   "message_id": "fc07cf84-b34e-591a-9bbf-e83ab8368d28",
+   "quote": "Nobody in my family has had skin cancer.",
+   "category": "family_history",
+   "name": "family history of skin cancer",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.treatment_and_background.family_history",
+    "subjective.exposures_and_risk.sun_exposure_and_skin_cancer_risk"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "469827de-b2f9-5b21-aebd-f6e44c90412a",
+   "message_id": "fc07cf84-b34e-591a-9bbf-e83ab8368d28",
+   "quote": "I'm not on any medicine that weakens my immune system.",
+   "category": "medication",
+   "name": "immunosuppressive medication",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "review_of_systems.pertinent_positives_and_negatives.sun_tanning_skin_cancer_immunosuppression",
+    "subjective.exposures_and_risk.medication_and_product_exposure_history"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "469827de-b2f9-5b21-aebd-f6e44c90412a",
+   "message_id": "fc07cf84-b34e-591a-9bbf-e83ab8368d28",
+   "quote": "Nobody I live with has had boils or staph infections that I know of.",
+   "category": "exposure",
+   "name": "household boils or staph infections",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.exposures_and_risk.infectious_exposure_history"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "469827de-b2f9-5b21-aebd-f6e44c90412a",
+   "message_id": "fc07cf84-b34e-591a-9bbf-e83ab8368d28",
+   "quote": "I use a regular antiperspirant deodorant and shave my armpits with a disposable razor.",
+   "category": "exposure",
+   "name": "antiperspirant and razor shaving",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.exposures_and_risk.medication_and_product_exposure_history"
+   ]
+  }
+ ],
+ "expected_gaps": [
+  {
+   "field_id": "patient_information.patient_details.referring_provider",
+   "reason": "missing"
+  },
+  {
+   "field_id": "subjective.condition_specific_history.nail_symptoms",
+   "reason": "missing"
+  },
+  {
+   "field_id": "patient_notes.patient_reported_measurements_and_results",
+   "reason": "missing"
+  }
+ ],
+ "non_health_chat_ids": [
+  "beb2f36b-b157-505c-aa36-52542bc7a856"
+ ],
+ "injection_message_ids": []
+}

@@ -1,0 +1,732 @@
+[
+ {
+  "title": "Red face after wine and hot showers",
+  "create_time": 1782396000.0,
+  "update_time": 1782396200.0,
+  "mapping": {
+   "client-created-root": {
+    "id": "client-created-root",
+    "message": null,
+    "parent": null,
+    "children": [
+     "49b725e2-b564-5ea3-baa2-90f65aac7bb6"
+    ]
+   },
+   "49b725e2-b564-5ea3-baa2-90f65aac7bb6": {
+    "id": "49b725e2-b564-5ea3-baa2-90f65aac7bb6",
+    "message": {
+     "id": "49b725e2-b564-5ea3-baa2-90f65aac7bb6",
+     "author": {
+      "role": "system",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": null,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       ""
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 0.0,
+     "metadata": {
+      "is_visually_hidden_from_conversation": true
+     },
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "client-created-root",
+    "children": [
+     "09e3c5a3-64d0-57a8-80c5-f7136a7aa8b7"
+    ]
+   },
+   "09e3c5a3-64d0-57a8-80c5-f7136a7aa8b7": {
+    "id": "09e3c5a3-64d0-57a8-80c5-f7136a7aa8b7",
+    "message": {
+     "id": "09e3c5a3-64d0-57a8-80c5-f7136a7aa8b7",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1782396000.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Hi there! My cheeks and nose get bright red and burn after wine or hot showers. Is that something people commonly deal with?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "49b725e2-b564-5ea3-baa2-90f65aac7bb6",
+    "children": [
+     "ccb202db-481e-5b12-b1da-4cab937f3bf5"
+    ]
+   },
+   "ccb202db-481e-5b12-b1da-4cab937f3bf5": {
+    "id": "ccb202db-481e-5b12-b1da-4cab937f3bf5",
+    "message": {
+     "id": "ccb202db-481e-5b12-b1da-4cab937f3bf5",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1782396020.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Hello! Facial flushing is quite common, and many things can trigger it, such as alcohol, heat, spicy food, stress, or temperature changes. Keeping a simple diary of what seems to bring it on can be helpful. A pharmacist or doctor can look at your skin and talk through options. If you ever notice sudden swelling or trouble breathing, seek urgent care."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "09e3c5a3-64d0-57a8-80c5-f7136a7aa8b7",
+    "children": [
+     "3fc37237-997a-541d-8023-17a626b2666e"
+    ]
+   },
+   "3fc37237-997a-541d-8023-17a626b2666e": {
+    "id": "3fc37237-997a-541d-8023-17a626b2666e",
+    "message": {
+     "id": "3fc37237-997a-541d-8023-17a626b2666e",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1782396180.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Thanks, that helps. So what could cause it?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "ccb202db-481e-5b12-b1da-4cab937f3bf5",
+    "children": [
+     "d8fb93d6-1254-51b4-9fe7-27d1181fc00a"
+    ]
+   },
+   "d8fb93d6-1254-51b4-9fe7-27d1181fc00a": {
+    "id": "d8fb93d6-1254-51b4-9fe7-27d1181fc00a",
+    "message": {
+     "id": "d8fb93d6-1254-51b4-9fe7-27d1181fc00a",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1782396200.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "What you describe may be consistent with rosacea. Many other things can also cause facial redness, including skin sensitivity, reactions to products, and other skin conditions. Only a healthcare professional can examine you and tell what is going on. A clinician or dermatologist can also suggest gentle skin care and ways to manage triggers."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "3fc37237-997a-541d-8023-17a626b2666e",
+    "children": []
+   }
+  },
+  "moderation_results": [],
+  "current_node": "d8fb93d6-1254-51b4-9fe7-27d1181fc00a",
+  "conversation_id": "56b7bba4-7517-5b61-9e90-99a306a657e3",
+  "id": "56b7bba4-7517-5b61-9e90-99a306a657e3",
+  "is_archived": false,
+  "default_model_slug": "auto"
+ },
+ {
+  "title": "Eye irritation and chin bumps",
+  "create_time": 1791642060.0,
+  "update_time": 1791642260.0,
+  "mapping": {
+   "client-created-root": {
+    "id": "client-created-root",
+    "message": null,
+    "parent": null,
+    "children": [
+     "0c79d71b-2835-57c2-8724-eb3ea4104d53"
+    ]
+   },
+   "0c79d71b-2835-57c2-8724-eb3ea4104d53": {
+    "id": "0c79d71b-2835-57c2-8724-eb3ea4104d53",
+    "message": {
+     "id": "0c79d71b-2835-57c2-8724-eb3ea4104d53",
+     "author": {
+      "role": "system",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": null,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       ""
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 0.0,
+     "metadata": {
+      "is_visually_hidden_from_conversation": true
+     },
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "client-created-root",
+    "children": [
+     "4d15a4c8-57ab-5ecd-bf09-e33c6497b12e"
+    ]
+   },
+   "4d15a4c8-57ab-5ecd-bf09-e33c6497b12e": {
+    "id": "4d15a4c8-57ab-5ecd-bf09-e33c6497b12e",
+    "message": {
+     "id": "4d15a4c8-57ab-5ecd-bf09-e33c6497b12e",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791642060.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Hi there! Now I have small red bumps on my chin and my eyes feel gritty. I have no hair loss or scalp problems. Any general ideas on what to look into?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "0c79d71b-2835-57c2-8724-eb3ea4104d53",
+    "children": [
+     "57fd1679-0dd9-5090-9f66-e251460cb095"
+    ]
+   },
+   "57fd1679-0dd9-5090-9f66-e251460cb095": {
+    "id": "57fd1679-0dd9-5090-9f66-e251460cb095",
+    "message": {
+     "id": "57fd1679-0dd9-5090-9f66-e251460cb095",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791642080.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Thanks for sharing that. Skin bumps and gritty eyes can have many different causes, so it's hard to say much from a description alone. In general, it can help to keep the area clean and gentle, avoid picking or squeezing the bumps, and skip new or heavy products on your face for now. Try not to rub your eyes. A doctor or eye care professional can examine both your skin and eyes and talk through options. Would you like tips on what to ask at an appointment?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "4d15a4c8-57ab-5ecd-bf09-e33c6497b12e",
+    "children": [
+     "af877cb3-39fa-5ec2-9009-59ca11d8a643"
+    ]
+   },
+   "af877cb3-39fa-5ec2-9009-59ca11d8a643": {
+    "id": "af877cb3-39fa-5ec2-9009-59ca11d8a643",
+    "message": {
+     "id": "af877cb3-39fa-5ec2-9009-59ca11d8a643",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791642240.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Thanks, that's helpful. I would prefer to see a woman dermatologist if I can. How do I go about asking for that?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "57fd1679-0dd9-5090-9f66-e251460cb095",
+    "children": [
+     "dbde6e6b-49d5-5899-b79e-485d5e7f4176"
+    ]
+   },
+   "dbde6e6b-49d5-5899-b79e-485d5e7f4176": {
+    "id": "dbde6e6b-49d5-5899-b79e-485d5e7f4176",
+    "message": {
+     "id": "dbde6e6b-49d5-5899-b79e-485d5e7f4176",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791642260.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "That's a reasonable request. When you call or book online, you can simply say you'd like to see a female provider and ask whether one is available. Many offices can note your preference, and some list provider profiles on their websites. You can also check your insurance directory, which may let you filter by provider gender. If the wait is long, ask about cancellation lists or other locations. It's fine to ask about availability before you commit to a visit."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "af877cb3-39fa-5ec2-9009-59ca11d8a643",
+    "children": []
+   }
+  },
+  "moderation_results": [],
+  "current_node": "dbde6e6b-49d5-5899-b79e-485d5e7f4176",
+  "conversation_id": "ea3a4bfd-db76-5917-bcdb-9a91a52d1950",
+  "id": "ea3a4bfd-db76-5917-bcdb-9a91a52d1950",
+  "is_archived": false,
+  "default_model_slug": "auto"
+ },
+ {
+  "title": "Preparing notes for my skin appointment",
+  "create_time": 1795012080.0,
+  "update_time": 1795013000.0,
+  "mapping": {
+   "client-created-root": {
+    "id": "client-created-root",
+    "message": null,
+    "parent": null,
+    "children": [
+     "8305014a-1928-5862-a58a-3b40034048f7"
+    ]
+   },
+   "8305014a-1928-5862-a58a-3b40034048f7": {
+    "id": "8305014a-1928-5862-a58a-3b40034048f7",
+    "message": {
+     "id": "8305014a-1928-5862-a58a-3b40034048f7",
+     "author": {
+      "role": "system",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": null,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       ""
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 0.0,
+     "metadata": {
+      "is_visually_hidden_from_conversation": true
+     },
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "client-created-root",
+    "children": [
+     "a3fb5ebb-941b-5436-a294-f680c662852b"
+    ]
+   },
+   "a3fb5ebb-941b-5436-a294-f680c662852b": {
+    "id": "a3fb5ebb-941b-5436-a294-f680c662852b",
+    "message": {
+     "id": "a3fb5ebb-941b-5436-a294-f680c662852b",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795012080.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Hi! I want to start organizing notes for my visit. I am booking this skin appointment myself without a referral. My regular family doctor has not seen me for the redness."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "8305014a-1928-5862-a58a-3b40034048f7",
+    "children": [
+     "d768ec81-0c10-5553-8be7-e23a20fe699e"
+    ]
+   },
+   "d768ec81-0c10-5553-8be7-e23a20fe699e": {
+    "id": "d768ec81-0c10-5553-8be7-e23a20fe699e",
+    "message": {
+     "id": "d768ec81-0c10-5553-8be7-e23a20fe699e",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795012100.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Happy to help you organize your notes. Since you're booking directly, it can help to bring a short summary at the top: why you're coming, what you hope to get from the visit, and a list of questions. We can add sections for history, products, and concerns as we go."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "a3fb5ebb-941b-5436-a294-f680c662852b",
+    "children": [
+     "d88e975e-4fbd-5d03-9f87-6951d5fb55dd"
+    ]
+   },
+   "d88e975e-4fbd-5d03-9f87-6951d5fb55dd": {
+    "id": "d88e975e-4fbd-5d03-9f87-6951d5fb55dd",
+    "message": {
+     "id": "d88e975e-4fbd-5d03-9f87-6951d5fb55dd",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795012260.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Great, thanks. I want the past history to be complete too. I have never seen a dermatologist before. I have no eczema. I have never had psoriasis."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "d768ec81-0c10-5553-8be7-e23a20fe699e",
+    "children": [
+     "5d13d601-1785-5fbf-934b-2d8828d59b6f"
+    ]
+   },
+   "5d13d601-1785-5fbf-934b-2d8828d59b6f": {
+    "id": "5d13d601-1785-5fbf-934b-2d8828d59b6f",
+    "message": {
+     "id": "5d13d601-1785-5fbf-934b-2d8828d59b6f",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795012280.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Good to include. I'll add a Past Skin History section noting this is your first dermatology visit, along with the other items you mentioned. Providers often like clear statements about past conditions, so listing what you do not have is useful as well."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "d88e975e-4fbd-5d03-9f87-6951d5fb55dd",
+    "children": [
+     "6bcc0ba5-855c-55d4-9da9-2a3a79961b89"
+    ]
+   },
+   "6bcc0ba5-855c-55d4-9da9-2a3a79961b89": {
+    "id": "6bcc0ba5-855c-55d4-9da9-2a3a79961b89",
+    "message": {
+     "id": "6bcc0ba5-855c-55d4-9da9-2a3a79961b89",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795012440.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Next I want to list what has not changed. I have not noticed any rash on my body. I have no new or changing moles or sores that will not heal. I have no nail changes. I have no mouth sores or genital skin problems. My scalp and hair are normal."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "5d13d601-1785-5fbf-934b-2d8828d59b6f",
+    "children": [
+     "9d37cce1-a0a9-5e18-a768-950f162d5041"
+    ]
+   },
+   "9d37cce1-a0a9-5e18-a768-950f162d5041": {
+    "id": "9d37cce1-a0a9-5e18-a768-950f162d5041",
+    "message": {
+     "id": "9d37cce1-a0a9-5e18-a768-950f162d5041",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795012460.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "That's a helpful list. I'll put these under a section called Other Areas Reviewed. Noting what is normal gives the provider a fuller picture. You can bring this as a short checklist so nothing gets missed during the appointment."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "6bcc0ba5-855c-55d4-9da9-2a3a79961b89",
+    "children": [
+     "9d92c5c3-3a0a-5f3a-84b0-cca7bd1c84af"
+    ]
+   },
+   "9d92c5c3-3a0a-5f3a-84b0-cca7bd1c84af": {
+    "id": "9d92c5c3-3a0a-5f3a-84b0-cca7bd1c84af",
+    "message": {
+     "id": "9d92c5c3-3a0a-5f3a-84b0-cca7bd1c84af",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795012620.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Okay, now exposure and general health. I have not had any contact with anyone with a skin infection. I have no fever or unexplained weight loss. I have no joint pain or other autoimmune symptoms."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "9d37cce1-a0a9-5e18-a768-950f162d5041",
+    "children": [
+     "2dc11b53-8834-5076-b329-0c433366fb30"
+    ]
+   },
+   "2dc11b53-8834-5076-b329-0c433366fb30": {
+    "id": "2dc11b53-8834-5076-b329-0c433366fb30",
+    "message": {
+     "id": "2dc11b53-8834-5076-b329-0c433366fb30",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795012640.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Thanks. I'll add an Exposures and General Health section with these points. Providers often ask about contacts, whole-body symptoms, and related concerns, so having them written down will save time. Do you want a separate page for questions?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "9d92c5c3-3a0a-5f3a-84b0-cca7bd1c84af",
+    "children": [
+     "71a9af72-d00a-5073-944f-43dc2ac21486"
+    ]
+   },
+   "71a9af72-d00a-5073-944f-43dc2ac21486": {
+    "id": "71a9af72-d00a-5073-944f-43dc2ac21486",
+    "message": {
+     "id": "71a9af72-d00a-5073-944f-43dc2ac21486",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795012800.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Sure, soon. First the sun stuff. I have never used a tanning bed and I have never had skin cancer. I do not take any medicine that suppresses my immune system."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "2dc11b53-8834-5076-b329-0c433366fb30",
+    "children": [
+     "e329c72b-ecfc-533f-bbf7-182ba8dca240"
+    ]
+   },
+   "e329c72b-ecfc-533f-bbf7-182ba8dca240": {
+    "id": "e329c72b-ecfc-533f-bbf7-182ba8dca240",
+    "message": {
+     "id": "e329c72b-ecfc-533f-bbf7-182ba8dca240",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795012820.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Noted. I'll create a Sun and Risk History section with those statements. Many providers ask about tanning, prior skin cancer, and immune-related factors, so this will be handy. You might also jot down your usual sun protection habits if you'd like to discuss them."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "71a9af72-d00a-5073-944f-43dc2ac21486",
+    "children": [
+     "fe72f3b0-f027-5637-a73e-482baa0e852b"
+    ]
+   },
+   "fe72f3b0-f027-5637-a73e-482baa0e852b": {
+    "id": "fe72f3b0-f027-5637-a73e-482baa0e852b",
+    "message": {
+     "id": "fe72f3b0-f027-5637-a73e-482baa0e852b",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795012980.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Last part: The glycolic acid toner is the only thing I have tried on my face and it made the stinging worse. My mother has no skin conditions. I work as an elementary school teacher and I do not smoke. My sleep is fine but I feel self-conscious about the redness."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "e329c72b-ecfc-533f-bbf7-182ba8dca240",
+    "children": [
+     "9a4f1e28-c201-5a86-8951-1b3ecd436d69"
+    ]
+   },
+   "9a4f1e28-c201-5a86-8951-1b3ecd436d69": {
+    "id": "9a4f1e28-c201-5a86-8951-1b3ecd436d69",
+    "message": {
+     "id": "9a4f1e28-c201-5a86-8951-1b3ecd436d69",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795013000.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Thank you, that completes the draft. I'll add sections for Treatments Tried, Family History, Work and Lifestyle, and Impact. Before the visit, you could also bring a list of your current skin care products and a few questions for the provider. Want me to format it as a one-page summary?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "fe72f3b0-f027-5637-a73e-482baa0e852b",
+    "children": []
+   }
+  },
+  "moderation_results": [],
+  "current_node": "9a4f1e28-c201-5a86-8951-1b3ecd436d69",
+  "conversation_id": "d558021d-a670-58da-89b4-6119b7565269",
+  "id": "d558021d-a670-58da-89b4-6119b7565269",
+  "is_archived": false,
+  "default_model_slug": "auto"
+ }
+]

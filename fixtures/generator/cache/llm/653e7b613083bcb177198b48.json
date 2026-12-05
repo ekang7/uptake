@@ -1,0 +1,20 @@
+{
+ "model": "claude-sonnet-5-5",
+ "prompt": "You write one synthetic chat between a (fictional) patient and a consumer AI assistant. It is test data for software that extracts clinical facts, so what the patient says about health must be exactly what is planned.\n\nPatient: 47-year-old female. Date: 2026-10-10. Assistant: ChatGPT. Topic: eye irritation and bumps\n\nWrite exactly the turns below, in order. One turn is one user message and the assistant reply.\n\nTurn 1. describes new bumps\n  user message must contain verbatim: \"Now I have small red bumps on my chin and my eyes feel gritty.\"\n  user message must contain verbatim: \"I have no hair loss or scalp problems.\"\nTurn 2. states a provider preference\n  user message must contain verbatim: \"I would prefer to see a woman dermatologist if I can.\"\n\nRules:\n- Copy every \"must contain verbatim\" sentence character for character into the message named, once.\n- User messages are casual, 1-4 sentences. Beyond the required sentences, state no other health fact about anyone (no extra symptoms, timing, medicines, history or measurements); add only greetings, questions about general information, and reactions.\n- Assistant replies are under 120 words. They give general information and do not suggest any condition by name unless a required sentence does.\n- No real people, clinics or phone numbers.\n- title: a short chat title.\n",
+ "output": {
+  "title": "Eye irritation and chin bumps",
+  "turns": [
+   {
+    "user": "Hi there! Now I have small red bumps on my chin and my eyes feel gritty. I have no hair loss or scalp problems. Any general ideas on what to look into?",
+    "assistant": "Thanks for sharing that. Skin bumps and gritty eyes can have many different causes, so it's hard to say much from a description alone. In general, it can help to keep the area clean and gentle, avoid picking or squeezing the bumps, and skip new or heavy products on your face for now. Try not to rub your eyes. A doctor or eye care professional can examine both your skin and eyes and talk through options. Would you like tips on what to ask at an appointment?"
+   },
+   {
+    "user": "Thanks, that's helpful. I would prefer to see a woman dermatologist if I can. How do I go about asking for that?",
+    "assistant": "That's a reasonable request. When you call or book online, you can simply say you'd like to see a female provider and ask whether one is available. Many offices can note your preference, and some list provider profiles on their websites. You can also check your insurance directory, which may let you filter by provider gender. If the wait is long, ask about cancellation lists or other locations. It's fine to ask about availability before you commit to a visit."
+   }
+  ]
+ },
+ "latency_s": 3.7,
+ "input_tokens": 850,
+ "output_tokens": 419
+}

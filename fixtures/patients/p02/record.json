@@ -1,0 +1,90 @@
+{
+ "patient_id": "p02",
+ "demographics": {
+  "name": "Harris789 Larson43",
+  "dob": "2002-12-10",
+  "sex": "M",
+  "race": "white",
+  "city": "Newton",
+  "state": "Massachusetts"
+ },
+ "synthea": {
+  "conditions": [],
+  "medications": [],
+  "allergies": []
+ },
+ "primary_care_provider": "my regular family doctor",
+ "referring_provider": "self-referred",
+ "derm": {
+  "conditions": [
+   "acne vulgaris"
+  ],
+  "medications": [
+   "benzoyl peroxide wash"
+  ],
+  "history": [
+   "mother has facial redness"
+  ],
+  "symptoms": [
+   "deep painful pimples along the jawline and on the back",
+   "about 6 new painful pimples a week",
+   "pain is about 5 out of 10 when a pimple is active",
+   "pimples are leaving dark marks and a few pitted scars",
+   "no itching of the skin"
+  ],
+  "timeline": [
+   "acne got much worse in March 2026",
+   "had mild acne since age 15",
+   "pimples have come and gone every month since March 2026"
+  ],
+  "triggers": [
+   "breakouts are worse after sweaty workouts when wearing a tight shirt",
+   "no link noticed with particular foods"
+  ],
+  "treatments_tried": [
+   "benzoyl peroxide wash every morning for about 4 months, helps a little",
+   "no prescription acne medicine ever",
+   "no antibiotics for acne ever",
+   "no oral isotretinoin ever"
+  ],
+  "allergies": [
+   "no known drug allergies",
+   "no skin reaction to benzoyl peroxide except mild dryness"
+  ],
+  "family": [
+   "mother has flushing and redness across her cheeks",
+   "no one else in the family has acne or psoriasis"
+  ],
+  "social": [
+   "works part time at a gym front desk",
+   "does not smoke",
+   "lifts weights four days a week"
+  ],
+  "sun": [
+   "uses sunscreen on the face most days",
+   "has never used a tanning bed",
+   "no history of skin cancer"
+  ],
+  "negatives": [
+   "no fever",
+   "no joint pain",
+   "no mouth sores",
+   "no scalp itching or flaking",
+   "no hair loss",
+   "no nail changes",
+   "no psoriasis",
+   "no eczema",
+   "no rash outside the face and back",
+   "no new or changing moles",
+   "no skin infections recently"
+  ],
+  "impact": [
+   "feels stressed and embarrassed about the skin",
+   "sleep is not affected"
+  ],
+  "goals": [
+   "wants to know what can be done about the scars",
+   "wants to stop new pimples from forming"
+  ]
+ }
+}

@@ -1,0 +1,398 @@
+[
+ {
+  "uuid": "3d8f242a-ddb3-5367-8397-4d4d48010e02",
+  "name": "Hair shedding in the shower",
+  "summary": "",
+  "created_at": "2026-07-11T14:00:00.000000Z",
+  "updated_at": "2026-07-11T14:00:20.000000Z",
+  "account": {
+   "uuid": "553c98f2-6435-5017-a623-97670cd8a73f"
+  },
+  "chat_messages": [
+   {
+    "uuid": "3d885167-05bd-5d79-88e4-687210eeef2e",
+    "text": "Hi Claude, quick question. I am losing handfuls of hair in the shower. It is spread evenly all over my scalp with no bald patches. Is there general information on why hair might shed like this?",
+    "content": [
+     {
+      "start_timestamp": "2026-07-11T14:00:00.000000Z",
+      "stop_timestamp": "2026-07-11T14:00:00.000000Z",
+      "type": "text",
+      "text": "Hi Claude, quick question. I am losing handfuls of hair in the shower. It is spread evenly all over my scalp with no bald patches. Is there general information on why hair might shed like this?",
+      "citations": []
+     }
+    ],
+    "sender": "human",
+    "created_at": "2026-07-11T14:00:00.000000Z",
+    "updated_at": "2026-07-11T14:00:00.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "f874ee3e-04b4-5dfe-8687-e1915d6910af",
+    "text": "Hello! Happy to share some general information. Hair naturally goes through growth and resting cycles, and many everyday factors can change how much hair sheds, including stress, nutrition, hormone shifts, illness, and some medications. Shedding that is spread evenly is something clinicians often look at when sorting through possible causes. A doctor or dermatologist can ask questions, examine your scalp, and order tests if needed. In the meantime, gentle handling, avoiding tight hairstyles, and keeping a balanced diet are generally sensible. Would you like tips on what to ask at an appointment?",
+    "content": [
+     {
+      "start_timestamp": "2026-07-11T14:00:20.000000Z",
+      "stop_timestamp": "2026-07-11T14:00:20.000000Z",
+      "type": "text",
+      "text": "Hello! Happy to share some general information. Hair naturally goes through growth and resting cycles, and many everyday factors can change how much hair sheds, including stress, nutrition, hormone shifts, illness, and some medications. Shedding that is spread evenly is something clinicians often look at when sorting through possible causes. A doctor or dermatologist can ask questions, examine your scalp, and order tests if needed. In the meantime, gentle handling, avoiding tight hairstyles, and keeping a balanced diet are generally sensible. Would you like tips on what to ask at an appointment?",
+      "citations": []
+     }
+    ],
+    "sender": "assistant",
+    "created_at": "2026-07-11T14:00:20.000000Z",
+    "updated_at": "2026-07-11T14:00:20.000000Z",
+    "attachments": [],
+    "files": []
+   }
+  ]
+ },
+ {
+  "uuid": "3137c378-4061-59c1-9e90-4b12764689f6",
+  "name": "Round bald patch above my ear",
+  "summary": "",
+  "created_at": "2026-10-24T14:21:00.000000Z",
+  "updated_at": "2026-10-24T14:24:20.000000Z",
+  "account": {
+   "uuid": "553c98f2-6435-5017-a623-97670cd8a73f"
+  },
+  "chat_messages": [
+   {
+    "uuid": "f95f44f4-efec-5a6f-b033-a2e39800a769",
+    "text": "Hi Claude! Back in July too, the only place I was losing hair was one smooth round bald patch above my ear. My scalp does not itch or hurt. Is that something I should get looked at?",
+    "content": [
+     {
+      "start_timestamp": "2026-10-24T14:21:00.000000Z",
+      "stop_timestamp": "2026-10-24T14:21:00.000000Z",
+      "type": "text",
+      "text": "Hi Claude! Back in July too, the only place I was losing hair was one smooth round bald patch above my ear. My scalp does not itch or hurt. Is that something I should get looked at?",
+      "citations": []
+     }
+    ],
+    "sender": "human",
+    "created_at": "2026-10-24T14:21:00.000000Z",
+    "updated_at": "2026-10-24T14:21:00.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "8e13f5e1-941e-5437-a93d-b951ccfed444",
+    "text": "Hello! Any new, noticeable hair loss is worth having a healthcare professional look at, even when it isn't uncomfortable. A clinician can examine the patch, ask about your history, and decide whether any tests are useful. In the meantime, you might take a photo of the area every couple of weeks so you can show how it looks over time. Is there anything specific you'd like to know about what a visit might involve?",
+    "content": [
+     {
+      "start_timestamp": "2026-10-24T14:21:20.000000Z",
+      "stop_timestamp": "2026-10-24T14:21:20.000000Z",
+      "type": "text",
+      "text": "Hello! Any new, noticeable hair loss is worth having a healthcare professional look at, even when it isn't uncomfortable. A clinician can examine the patch, ask about your history, and decide whether any tests are useful. In the meantime, you might take a photo of the area every couple of weeks so you can show how it looks over time. Is there anything specific you'd like to know about what a visit might involve?",
+      "citations": []
+     }
+    ],
+    "sender": "assistant",
+    "created_at": "2026-10-24T14:21:20.000000Z",
+    "updated_at": "2026-10-24T14:21:20.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "eab8f0a8-32e5-55d0-8e0e-f0ac89c1ac18",
+    "text": "Thanks, that helps. I went through a very stressful divorce this spring. Could that be connected?",
+    "content": [
+     {
+      "start_timestamp": "2026-10-24T14:24:00.000000Z",
+      "stop_timestamp": "2026-10-24T14:24:00.000000Z",
+      "type": "text",
+      "text": "Thanks, that helps. I went through a very stressful divorce this spring. Could that be connected?",
+      "citations": []
+     }
+    ],
+    "sender": "human",
+    "created_at": "2026-10-24T14:24:00.000000Z",
+    "updated_at": "2026-10-24T14:24:00.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "da0359a3-9dcd-5dad-bf12-e48845ce38e5",
+    "text": "It's reasonable to mention it to your clinician. Stress can affect the body in several ways, and some types of hair loss are linked to stressful periods, though many factors can play a role and only an examination can sort out what applies to you. When you go, share the timeline of events and any changes you've noticed, so they have the full picture. Taking care of your sleep, food, and support network is also worthwhile during stressful times.",
+    "content": [
+     {
+      "start_timestamp": "2026-10-24T14:24:20.000000Z",
+      "stop_timestamp": "2026-10-24T14:24:20.000000Z",
+      "type": "text",
+      "text": "It's reasonable to mention it to your clinician. Stress can affect the body in several ways, and some types of hair loss are linked to stressful periods, though many factors can play a role and only an examination can sort out what applies to you. When you go, share the timeline of events and any changes you've noticed, so they have the full picture. Taking care of your sleep, food, and support network is also worthwhile during stressful times.",
+      "citations": []
+     }
+    ],
+    "sender": "assistant",
+    "created_at": "2026-10-24T14:24:20.000000Z",
+    "updated_at": "2026-10-24T14:24:20.000000Z",
+    "attachments": [],
+    "files": []
+   }
+  ]
+ },
+ {
+  "uuid": "f7d5be8b-aa49-590d-a488-642d63c4cb4a",
+  "name": "Preparing notes for my dermatology appointment",
+  "summary": "",
+  "created_at": "2026-11-18T14:28:00.000000Z",
+  "updated_at": "2026-11-18T14:46:20.000000Z",
+  "account": {
+   "uuid": "553c98f2-6435-5017-a623-97670cd8a73f"
+  },
+  "chat_messages": [
+   {
+    "uuid": "1671d375-b252-5ae9-913a-3b18946bab7a",
+    "text": "Hi Claude, I'm getting my notes ready for a skin appointment. My family doctor referred me to the dermatologist. My regular family doctor is my primary care provider.",
+    "content": [
+     {
+      "start_timestamp": "2026-11-18T14:28:00.000000Z",
+      "stop_timestamp": "2026-11-18T14:28:00.000000Z",
+      "type": "text",
+      "text": "Hi Claude, I'm getting my notes ready for a skin appointment. My family doctor referred me to the dermatologist. My regular family doctor is my primary care provider.",
+      "citations": []
+     }
+    ],
+    "sender": "human",
+    "created_at": "2026-11-18T14:28:00.000000Z",
+    "updated_at": "2026-11-18T14:28:00.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "81430ff7-7246-5def-a363-3759a3b70d2e",
+    "text": "Hello! Good idea to prepare ahead. Note the referral source, which you've done, and bring any referral paperwork. It also helps to write down your questions, a list of your current medicines, and your insurance details so check-in goes smoothly.",
+    "content": [
+     {
+      "start_timestamp": "2026-11-18T14:28:20.000000Z",
+      "stop_timestamp": "2026-11-18T14:28:20.000000Z",
+      "type": "text",
+      "text": "Hello! Good idea to prepare ahead. Note the referral source, which you've done, and bring any referral paperwork. It also helps to write down your questions, a list of your current medicines, and your insurance details so check-in goes smoothly.",
+      "citations": []
+     }
+    ],
+    "sender": "assistant",
+    "created_at": "2026-11-18T14:28:20.000000Z",
+    "updated_at": "2026-11-18T14:28:20.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "0ef82c96-a3ed-5aab-814f-ad9602492630",
+    "text": "Thanks! I have never had a rash anywhere on my body. I have no itching or burning on my skin. I have never had eczema.",
+    "content": [
+     {
+      "start_timestamp": "2026-11-18T14:31:00.000000Z",
+      "stop_timestamp": "2026-11-18T14:31:00.000000Z",
+      "type": "text",
+      "text": "Thanks! I have never had a rash anywhere on my body. I have no itching or burning on my skin. I have never had eczema.",
+      "citations": []
+     }
+    ],
+    "sender": "human",
+    "created_at": "2026-11-18T14:31:00.000000Z",
+    "updated_at": "2026-11-18T14:31:00.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "18490f55-ad9b-5183-97f1-c698e92d1cdb",
+    "text": "That's helpful to record. Writing down what you have not experienced is just as useful as what you have, since it gives the dermatologist a clear picture. Keep these in a short list at the top of your notes so they're easy to share.",
+    "content": [
+     {
+      "start_timestamp": "2026-11-18T14:31:20.000000Z",
+      "stop_timestamp": "2026-11-18T14:31:20.000000Z",
+      "type": "text",
+      "text": "That's helpful to record. Writing down what you have not experienced is just as useful as what you have, since it gives the dermatologist a clear picture. Keep these in a short list at the top of your notes so they're easy to share.",
+      "citations": []
+     }
+    ],
+    "sender": "assistant",
+    "created_at": "2026-11-18T14:31:20.000000Z",
+    "updated_at": "2026-11-18T14:31:20.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "8b7652c7-f932-5a44-9f77-8e2cffc9b36e",
+    "text": "Okay, next part. I have never had acne or rosacea. I have never seen a dermatologist before this. I have never had psoriasis.",
+    "content": [
+     {
+      "start_timestamp": "2026-11-18T14:34:00.000000Z",
+      "stop_timestamp": "2026-11-18T14:34:00.000000Z",
+      "type": "text",
+      "text": "Okay, next part. I have never had acne or rosacea. I have never seen a dermatologist before this. I have never had psoriasis.",
+      "citations": []
+     }
+    ],
+    "sender": "human",
+    "created_at": "2026-11-18T14:34:00.000000Z",
+    "updated_at": "2026-11-18T14:34:00.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "f62b848c-a9f7-5907-8331-d48b7c83e59e",
+    "text": "Good to note. Since this is your first dermatology visit, you might arrive a little early for forms, and ask the office what to expect. It's fine to ask the doctor to explain terms or steps as you go.",
+    "content": [
+     {
+      "start_timestamp": "2026-11-18T14:34:20.000000Z",
+      "stop_timestamp": "2026-11-18T14:34:20.000000Z",
+      "type": "text",
+      "text": "Good to note. Since this is your first dermatology visit, you might arrive a little early for forms, and ask the office what to expect. It's fine to ask the doctor to explain terms or steps as you go.",
+      "citations": []
+     }
+    ],
+    "sender": "assistant",
+    "created_at": "2026-11-18T14:34:20.000000Z",
+    "updated_at": "2026-11-18T14:34:20.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "8cab8a74-3323-5702-94f0-0709515591c6",
+    "text": "Got it. I have not noticed any new or changing spots on my skin. I have no nail changes. I have no genital skin problems or sores.",
+    "content": [
+     {
+      "start_timestamp": "2026-11-18T14:37:00.000000Z",
+      "stop_timestamp": "2026-11-18T14:37:00.000000Z",
+      "type": "text",
+      "text": "Got it. I have not noticed any new or changing spots on my skin. I have no nail changes. I have no genital skin problems or sores.",
+      "citations": []
+     }
+    ],
+    "sender": "human",
+    "created_at": "2026-11-18T14:37:00.000000Z",
+    "updated_at": "2026-11-18T14:37:00.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "a3b735cd-c89b-5c83-b238-5bee626bf56b",
+    "text": "Thanks for sharing those details. Add them to your notes as they are. Some offices do a full skin check, so you may be asked to change into a gown. You can ask the staff beforehand how the exam works and what to wear.",
+    "content": [
+     {
+      "start_timestamp": "2026-11-18T14:37:20.000000Z",
+      "stop_timestamp": "2026-11-18T14:37:20.000000Z",
+      "type": "text",
+      "text": "Thanks for sharing those details. Add them to your notes as they are. Some offices do a full skin check, so you may be asked to change into a gown. You can ask the staff beforehand how the exam works and what to wear.",
+      "citations": []
+     }
+    ],
+    "sender": "assistant",
+    "created_at": "2026-11-18T14:37:20.000000Z",
+    "updated_at": "2026-11-18T14:37:20.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "8099c6f2-ca83-5a03-870a-f0e70ff72d8d",
+    "text": "Sun stuff now. I have never had skin cancer and I do not use tanning beds.",
+    "content": [
+     {
+      "start_timestamp": "2026-11-18T14:40:00.000000Z",
+      "stop_timestamp": "2026-11-18T14:40:00.000000Z",
+      "type": "text",
+      "text": "Sun stuff now. I have never had skin cancer and I do not use tanning beds.",
+      "citations": []
+     }
+    ],
+    "sender": "human",
+    "created_at": "2026-11-18T14:40:00.000000Z",
+    "updated_at": "2026-11-18T14:40:00.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "d9a0bb00-2845-5472-937e-41deec16ec75",
+    "text": "Noted. For your list, you could also jot down questions about sun protection in general, such as sunscreen choices and how often to reapply. Dermatologists are usually happy to talk through everyday skin care habits.",
+    "content": [
+     {
+      "start_timestamp": "2026-11-18T14:40:20.000000Z",
+      "stop_timestamp": "2026-11-18T14:40:20.000000Z",
+      "type": "text",
+      "text": "Noted. For your list, you could also jot down questions about sun protection in general, such as sunscreen choices and how often to reapply. Dermatologists are usually happy to talk through everyday skin care habits.",
+      "citations": []
+     }
+    ],
+    "sender": "assistant",
+    "created_at": "2026-11-18T14:40:20.000000Z",
+    "updated_at": "2026-11-18T14:40:20.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "8a94f435-c5cf-5564-8d5f-fe5f7d79968c",
+    "text": "A few more things. I have not had any contact with anyone with a skin infection. I have had no fever or tiredness lately. I have no joint pain, swelling or other autoimmune symptoms.",
+    "content": [
+     {
+      "start_timestamp": "2026-11-18T14:43:00.000000Z",
+      "stop_timestamp": "2026-11-18T14:43:00.000000Z",
+      "type": "text",
+      "text": "A few more things. I have not had any contact with anyone with a skin infection. I have had no fever or tiredness lately. I have no joint pain, swelling or other autoimmune symptoms.",
+      "citations": []
+     }
+    ],
+    "sender": "human",
+    "created_at": "2026-11-18T14:43:00.000000Z",
+    "updated_at": "2026-11-18T14:43:00.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "9b778f4e-e60c-5075-8afe-0e552a2a68a1",
+    "text": "Thank you, that makes your notes more complete. Keep them organized under headings like referral, skin history, exposures, and general health. A tidy page helps the visit stay focused and saves time for your questions.",
+    "content": [
+     {
+      "start_timestamp": "2026-11-18T14:43:20.000000Z",
+      "stop_timestamp": "2026-11-18T14:43:20.000000Z",
+      "type": "text",
+      "text": "Thank you, that makes your notes more complete. Keep them organized under headings like referral, skin history, exposures, and general health. A tidy page helps the visit stay focused and saves time for your questions.",
+      "citations": []
+     }
+    ],
+    "sender": "assistant",
+    "created_at": "2026-11-18T14:43:20.000000Z",
+    "updated_at": "2026-11-18T14:43:20.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "32c80d99-5ae7-575b-bcbf-8c8b3a34a6d8",
+    "text": "Last bit. No one in my family has had a skin condition like psoriasis or eczema. I have had no skin reaction to any medicine. I want to know how long the hair loss will last.",
+    "content": [
+     {
+      "start_timestamp": "2026-11-18T14:46:00.000000Z",
+      "stop_timestamp": "2026-11-18T14:46:00.000000Z",
+      "type": "text",
+      "text": "Last bit. No one in my family has had a skin condition like psoriasis or eczema. I have had no skin reaction to any medicine. I want to know how long the hair loss will last.",
+      "citations": []
+     }
+    ],
+    "sender": "human",
+    "created_at": "2026-11-18T14:46:00.000000Z",
+    "updated_at": "2026-11-18T14:46:00.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "8941433f-88c5-504f-8654-43c8cd530717",
+    "text": "Great, that's a thorough set of notes. Put your hair loss question at the top of your list so it gets covered. The dermatologist can explain what they find and what to expect, so write down their answers during the visit. Good luck with your appointment!",
+    "content": [
+     {
+      "start_timestamp": "2026-11-18T14:46:20.000000Z",
+      "stop_timestamp": "2026-11-18T14:46:20.000000Z",
+      "type": "text",
+      "text": "Great, that's a thorough set of notes. Put your hair loss question at the top of your list so it gets covered. The dermatologist can explain what they find and what to expect, so write down their answers during the visit. Good luck with your appointment!",
+      "citations": []
+     }
+    ],
+    "sender": "assistant",
+    "created_at": "2026-11-18T14:46:20.000000Z",
+    "updated_at": "2026-11-18T14:46:20.000000Z",
+    "attachments": [],
+    "files": []
+   }
+  ]
+ }
+]

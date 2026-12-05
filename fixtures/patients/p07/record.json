@@ -1,0 +1,98 @@
+{
+ "patient_id": "p07",
+ "demographics": {
+  "name": "Camellia58 Wunsch504",
+  "dob": "1968-08-03",
+  "sex": "F",
+  "race": "white",
+  "city": "Lawrence",
+  "state": "Massachusetts"
+ },
+ "synthea": {
+  "conditions": [
+   "Body mass index 30+ - obesity (finding)",
+   "Epidermal burn of skin (disorder)",
+   "Prediabetes (finding)"
+  ],
+  "medications": [],
+  "allergies": []
+ },
+ "primary_care_provider": "my regular family doctor",
+ "referring_provider": "my family doctor",
+ "derm": {
+  "conditions": [
+   "diffuse hair shedding",
+   "low ferritin"
+  ],
+  "medications": [
+   "iron supplement"
+  ],
+  "history": [
+   "major stressor in spring 2026"
+  ],
+  "symptoms": [
+   "losing handfuls of hair in the shower",
+   "hair loss is spread evenly over the whole scalp",
+   "no bald patches",
+   "about 150 hairs lost per day on a wash day",
+   "no itching, pain or flaking of the scalp"
+  ],
+  "timeline": [
+   "shedding started in June 2026",
+   "shedding peaked in July 2026",
+   "started iron supplement in mid August 2026"
+  ],
+  "triggers": [
+   "shedding started about 2 months after a major stressor in spring 2026",
+   "no new shampoo or hair products before the shedding"
+  ],
+  "treatments_tried": [
+   "iron supplement once a day since mid August 2026",
+   "no minoxidil or other hair medicine",
+   "no steroid injections in the scalp"
+  ],
+  "allergies": [
+   "no known drug allergies"
+  ],
+  "family": [
+   "mother thinned on top in her sixties",
+   "no one in the family has an autoimmune disease"
+  ],
+  "social": [
+   "works as an office manager",
+   "went through a stressful divorce in spring 2026",
+   "does not smoke"
+  ],
+  "sun": [
+   "uses sunscreen on the face",
+   "has never used a tanning bed",
+   "no history of skin cancer",
+   "does not take immune-suppressing medicine"
+  ],
+  "negatives": [
+   "no rash",
+   "no itching on the skin",
+   "no nail changes",
+   "no mouth sores",
+   "no fever",
+   "no joint pain",
+   "no acne",
+   "no psoriasis",
+   "no eczema",
+   "no new or changing moles",
+   "no recent skin infections",
+   "no reaction to the iron supplement"
+  ],
+  "impact": [
+   "feels anxious about the hair loss",
+   "sleeps about 6 hours a night"
+  ],
+  "goals": [
+   "wants to know if the hair will grow back",
+   "wants to know whether the low ferritin explains the shedding"
+  ],
+  "measurements": [
+   "ferritin was 11 on a blood test in August 2026"
+  ]
+ }
+}

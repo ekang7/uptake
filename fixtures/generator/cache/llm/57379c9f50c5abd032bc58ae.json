@@ -1,0 +1,20 @@
+{
+ "model": "claude-sonnet-5-5",
+ "prompt": "You write one synthetic chat between a (fictional) patient and a consumer AI assistant. It is test data for software that extracts clinical facts, so what the patient says about health must be exactly what is planned.\n\nPatient: 58-year-old female. Date: 2026-09-14. Assistant: ChatGPT. Topic: birthday poem\n\nWrite exactly the turns below, in order. One turn is one user message and the assistant reply.\n\nTurn 1. asks for a short birthday poem for a coworker\nTurn 2. asks for a funnier version\n\nRules:\n- Copy every \"must contain verbatim\" sentence character for character into the message named, once.\n- User messages are casual, 1-4 sentences. Beyond the required sentences, state no other health fact about anyone (no extra symptoms, timing, medicines, history or measurements); add only greetings, questions about general information, and reactions.\n- Assistant replies are under 120 words. They give general information and do not suggest any condition by name unless a required sentence does.\n- No real people, clinics or phone numbers.\n- title: a short chat title.\n",
+ "output": {
+  "title": "Birthday Poem for a Coworker",
+  "turns": [
+   {
+    "user": "Hi! Could you write a short birthday poem for my coworker? She's turning 40 next week and loves gardening.",
+    "assistant": "Happy birthday to you, a gardener so true,\nWhere kindness and laughter grow bright.\nForty years bloom, with joy in the room,\nMay your year be pure sunshine and light!"
+   },
+   {
+    "user": "Love it! Can you make a funnier version?",
+    "assistant": "Happy 40th, you're aging like fine mulch,\nStill growing strong without much fuss!\nYou've got more thyme than we do, it's true,\nSo let's celebrate with cake, no rush!\nMay your year be fertile, your weeds be few,\nAnd your coffee be strong as you!"
+   }
+  ]
+ },
+ "latency_s": 3.2,
+ "input_tokens": 761,
+ "output_tokens": 270
+}

@@ -1,0 +1,334 @@
+[
+ {
+  "title": "Cracked itchy hands from salon work",
+  "create_time": 1785592800.0,
+  "update_time": 1785593000.0,
+  "mapping": {
+   "client-created-root": {
+    "id": "client-created-root",
+    "message": null,
+    "parent": null,
+    "children": [
+     "59d2ba3c-55cd-58e2-b398-9b70122b25d6"
+    ]
+   },
+   "59d2ba3c-55cd-58e2-b398-9b70122b25d6": {
+    "id": "59d2ba3c-55cd-58e2-b398-9b70122b25d6",
+    "message": {
+     "id": "59d2ba3c-55cd-58e2-b398-9b70122b25d6",
+     "author": {
+      "role": "system",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": null,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       ""
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 0.0,
+     "metadata": {
+      "is_visually_hidden_from_conversation": true
+     },
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "client-created-root",
+    "children": [
+     "32f97584-4fb4-552b-b390-3ad57f079df1"
+    ]
+   },
+   "32f97584-4fb4-552b-b390-3ad57f079df1": {
+    "id": "32f97584-4fb4-552b-b390-3ad57f079df1",
+    "message": {
+     "id": "32f97584-4fb4-552b-b390-3ad57f079df1",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1785592800.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Hi there. Both of my hands are cracked, red and itchy. I work as a hairdresser and handle dyes and shampoo all day. Any general ideas on what I can do?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "59d2ba3c-55cd-58e2-b398-9b70122b25d6",
+    "children": [
+     "f3117a6b-11a7-5353-9b23-76025d234646"
+    ]
+   },
+   "f3117a6b-11a7-5353-9b23-76025d234646": {
+    "id": "f3117a6b-11a7-5353-9b23-76025d234646",
+    "message": {
+     "id": "f3117a6b-11a7-5353-9b23-76025d234646",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1785592820.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Sorry your hands are so uncomfortable. In general, it helps to limit contact with harsh products, rinse and dry your hands gently after washing, and use a fragrance-free moisturizer often. Barrier creams can also help. Since your work involves frequent exposure, a doctor or pharmacist can look at your hands and give advice suited to you. Would you like tips on protecting your hands during work?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "32f97584-4fb4-552b-b390-3ad57f079df1",
+    "children": [
+     "cb32a0da-3bdd-5e13-8396-2aa39bf6423d"
+    ]
+   },
+   "cb32a0da-3bdd-5e13-8396-2aa39bf6423d": {
+    "id": "cb32a0da-3bdd-5e13-8396-2aa39bf6423d",
+    "message": {
+     "id": "cb32a0da-3bdd-5e13-8396-2aa39bf6423d",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1785592980.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "That would be great. Do gloves actually help, and what kind should I use?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "f3117a6b-11a7-5353-9b23-76025d234646",
+    "children": [
+     "d57e33df-b523-5377-892f-55806885e741"
+    ]
+   },
+   "d57e33df-b523-5377-892f-55806885e741": {
+    "id": "d57e33df-b523-5377-892f-55806885e741",
+    "message": {
+     "id": "d57e33df-b523-5377-892f-55806885e741",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1785593000.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Yes, gloves can help by keeping dyes and shampoo off your skin. Nitrile gloves are a common choice for hair colour work, and many people find them better than latex. Choose a snug fit, and change them if they tear or get wet inside. For long wet tasks, some people wear thin cotton liners under waterproof gloves. Wash and dry your hands before putting gloves on, and avoid reusing disposable ones."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "cb32a0da-3bdd-5e13-8396-2aa39bf6423d",
+    "children": []
+   }
+  },
+  "moderation_results": [],
+  "current_node": "d57e33df-b523-5377-892f-55806885e741",
+  "conversation_id": "80508375-2946-5425-9f61-b111a5e022eb",
+  "id": "80508375-2946-5425-9f61-b111a5e022eb",
+  "is_archived": false,
+  "default_model_slug": "auto"
+ },
+ {
+  "title": "Fantasy Football Waiver Pickups and Trade Advice",
+  "create_time": 1791468840.0,
+  "update_time": 1791469040.0,
+  "mapping": {
+   "client-created-root": {
+    "id": "client-created-root",
+    "message": null,
+    "parent": null,
+    "children": [
+     "99f19976-dfbb-57d2-a326-888356a2905b"
+    ]
+   },
+   "99f19976-dfbb-57d2-a326-888356a2905b": {
+    "id": "99f19976-dfbb-57d2-a326-888356a2905b",
+    "message": {
+     "id": "99f19976-dfbb-57d2-a326-888356a2905b",
+     "author": {
+      "role": "system",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": null,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       ""
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 0.0,
+     "metadata": {
+      "is_visually_hidden_from_conversation": true
+     },
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "client-created-root",
+    "children": [
+     "c8c4bf51-22a9-5421-afc5-822949510562"
+    ]
+   },
+   "c8c4bf51-22a9-5421-afc5-822949510562": {
+    "id": "c8c4bf51-22a9-5421-afc5-822949510562",
+    "message": {
+     "id": "c8c4bf51-22a9-5421-afc5-822949510562",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791468840.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Hey, how should I rank my waiver wire pickups in fantasy football this week? I always feel like I overthink it."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "99f19976-dfbb-57d2-a326-888356a2905b",
+    "children": [
+     "d0f3b44c-7cfa-5ca2-9a7c-6292dcbd565d"
+    ]
+   },
+   "d0f3b44c-7cfa-5ca2-9a7c-6292dcbd565d": {
+    "id": "d0f3b44c-7cfa-5ca2-9a7c-6292dcbd565d",
+    "message": {
+     "id": "d0f3b44c-7cfa-5ca2-9a7c-6292dcbd565d",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791468860.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Here's a simple way to rank waiver pickups:\n\n1. Opportunity: target players with growing snap counts, targets, or touches.\n2. Injuries: prioritize backups who step into a starting role.\n3. Roster need: fill your weakest positions first.\n4. Schedule: favor players with good upcoming matchups.\n5. Upside vs. floor: early in the season take upside, later favor reliable weekly production.\n\nAlso check your league's waiver budget or priority order so you don't overspend on one player."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "c8c4bf51-22a9-5421-afc5-822949510562",
+    "children": [
+     "452aef03-bebc-5baa-ad14-5ed451739e3a"
+    ]
+   },
+   "452aef03-bebc-5baa-ad14-5ed451739e3a": {
+    "id": "452aef03-bebc-5baa-ad14-5ed451739e3a",
+    "message": {
+     "id": "452aef03-bebc-5baa-ad14-5ed451739e3a",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791469020.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Makes sense, thanks! Now someone offered me a trade: my second-best running back for their WR2. How do I tell if it's a good deal?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "d0f3b44c-7cfa-5ca2-9a7c-6292dcbd565d",
+    "children": [
+     "e1a7ae39-15de-522a-91a8-bd1515f46063"
+    ]
+   },
+   "e1a7ae39-15de-522a-91a8-bd1515f46063": {
+    "id": "e1a7ae39-15de-522a-91a8-bd1515f46063",
+    "message": {
+     "id": "e1a7ae39-15de-522a-91a8-bd1515f46063",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791469040.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Evaluate the trade with these steps:\n\n1. Compare roster fit: will you gain more in your starting lineup than you lose?\n2. Check usage: look at touches, targets, and snap share for both players.\n3. Review the schedule: especially the stretch before playoffs.\n4. Consider depth: running backs are often scarcer than receivers, so make sure you can still fill your RB slots.\n5. Use a trade value chart or calculator as a rough guide.\n\nIf you come out ahead at a position of need without gutting depth, it's likely worth it."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "452aef03-bebc-5baa-ad14-5ed451739e3a",
+    "children": []
+   }
+  },
+  "moderation_results": [],
+  "current_node": "e1a7ae39-15de-522a-91a8-bd1515f46063",
+  "conversation_id": "e82edd8a-2dda-5161-b519-fb9b45849006",
+  "id": "e82edd8a-2dda-5161-b519-fb9b45849006",
+  "is_archived": false,
+  "default_model_slug": "auto"
+ }
+]

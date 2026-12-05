@@ -1,0 +1,20 @@
+{
+ "model": "claude-sonnet-5-5",
+ "prompt": "You write one synthetic chat between a (fictional) patient and a consumer AI assistant. It is test data for software that extracts clinical facts, so what the patient says about health must be exactly what is planned.\n\nPatient: 52-year-old male. Date: 2026-09-26. Assistant: ChatGPT. Topic: dad's nose\n\nWrite exactly the turns below, in order. One turn is one user message and the assistant reply.\n\nTurn 1. asks about their father\n  user message must contain verbatim: \"My father has a sore on his nose that will not heal.\"\nTurn 2. asks how to convince him to get checked\n\nRules:\n- Copy every \"must contain verbatim\" sentence character for character into the message named, once.\n- User messages are casual, 1-4 sentences. Beyond the required sentences, state no other health fact about anyone (no extra symptoms, timing, medicines, history or measurements); add only greetings, questions about general information, and reactions.\n- Assistant replies are under 120 words. They give general information and do not suggest any condition by name unless a required sentence does.\n- No real people, clinics or phone numbers.\n- title: a short chat title.\n",
+ "output": {
+  "title": "Dad's nose sore",
+  "turns": [
+   {
+    "user": "Hi there. My father has a sore on his nose that will not heal. What should I make of that?",
+    "assistant": "I'm sorry you're worried. A sore that doesn't heal over a few weeks is worth having a healthcare professional look at. Skin changes on the face can have many causes, and some need treatment, so an in-person exam is the best way to find out what's going on. I can't diagnose it from a description. It would help to encourage him to book an appointment with his primary care doctor or a dermatologist, who can examine it and decide whether any tests are needed."
+   },
+   {
+    "user": "Thanks, that makes sense. He tends to brush things off, so how can I convince him to get it checked?",
+    "assistant": "Try a calm, private conversation rather than a confrontation. Tell him you care about him and that you're worried, using \"I\" statements like \"I'd feel better if we knew for sure.\" Keep it simple: a quick visit can give peace of mind. Offer practical help, such as finding a doctor, making the appointment, or going with him. If he resists, ask what's holding him back, whether it's fear, cost, or time, and address that directly. Give him space to decide, and gently bring it up again later if needed."
+   }
+  ]
+ },
+ "latency_s": 4.1,
+ "input_tokens": 783,
+ "output_tokens": 409
+}

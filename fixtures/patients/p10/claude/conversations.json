@@ -1,0 +1,134 @@
+[
+ {
+  "uuid": "e766f6b7-c84d-5ce3-88c4-1fc00ad1288a",
+  "name": "Loratadine and welts",
+  "summary": "",
+  "created_at": "2026-08-11T14:07:00.000000Z",
+  "updated_at": "2026-08-11T14:07:20.000000Z",
+  "account": {
+   "uuid": "15d6d989-c88d-5f66-ba79-f666c6eb29e7"
+  },
+  "chat_messages": [
+   {
+    "uuid": "e63556eb-2bdb-595e-8a00-b8dd2ee2ab9b",
+    "text": "Hi Claude! Loratadine once a day cuts the welts down by about half. I have not had any lip or throat swelling. Is it normal for an antihistamine to only help partway?",
+    "content": [
+     {
+      "start_timestamp": "2026-08-11T14:07:00.000000Z",
+      "stop_timestamp": "2026-08-11T14:07:00.000000Z",
+      "type": "text",
+      "text": "Hi Claude! Loratadine once a day cuts the welts down by about half. I have not had any lip or throat swelling. Is it normal for an antihistamine to only help partway?",
+      "citations": []
+     }
+    ],
+    "sender": "human",
+    "created_at": "2026-08-11T14:07:00.000000Z",
+    "updated_at": "2026-08-11T14:07:00.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "17c1d2a4-0b12-54db-98e2-ef11d4c64a05",
+    "text": "Hi! Yes, it's common for an antihistamine to give only partial relief. Histamine is one of several chemicals involved in skin reactions like welts, so blocking it may not cover everything. Some people talk with a doctor or pharmacist about whether adjusting the dose, changing the timing, or trying a different option makes sense. It's also useful to keep a simple log of how things go. Since you mentioned no lip or throat swelling, that's good to note. If swelling of the lips, tongue, or throat or trouble breathing ever appears, seek urgent medical care right away.",
+    "content": [
+     {
+      "start_timestamp": "2026-08-11T14:07:20.000000Z",
+      "stop_timestamp": "2026-08-11T14:07:20.000000Z",
+      "type": "text",
+      "text": "Hi! Yes, it's common for an antihistamine to give only partial relief. Histamine is one of several chemicals involved in skin reactions like welts, so blocking it may not cover everything. Some people talk with a doctor or pharmacist about whether adjusting the dose, changing the timing, or trying a different option makes sense. It's also useful to keep a simple log of how things go. Since you mentioned no lip or throat swelling, that's good to note. If swelling of the lips, tongue, or throat or trouble breathing ever appears, seek urgent medical care right away.",
+      "citations": []
+     }
+    ],
+    "sender": "assistant",
+    "created_at": "2026-08-11T14:07:20.000000Z",
+    "updated_at": "2026-08-11T14:07:20.000000Z",
+    "attachments": [],
+    "files": []
+   }
+  ]
+ },
+ {
+  "uuid": "0e61d291-a43d-568e-b984-02f0bf6b9c0d",
+  "name": "Mom's toenails",
+  "summary": "",
+  "created_at": "2026-09-20T14:14:00.000000Z",
+  "updated_at": "2026-09-20T14:17:20.000000Z",
+  "account": {
+   "uuid": "15d6d989-c88d-5f66-ba79-f666c6eb29e7"
+  },
+  "chat_messages": [
+   {
+    "uuid": "028dde1c-14f5-509e-9138-420d8bd74263",
+    "text": "Hi! My mother has thick yellow toenails that crumble. Do you know what might cause changes like that?",
+    "content": [
+     {
+      "start_timestamp": "2026-09-20T14:14:00.000000Z",
+      "stop_timestamp": "2026-09-20T14:14:00.000000Z",
+      "type": "text",
+      "text": "Hi! My mother has thick yellow toenails that crumble. Do you know what might cause changes like that?",
+      "citations": []
+     }
+    ],
+    "sender": "human",
+    "created_at": "2026-09-20T14:14:00.000000Z",
+    "updated_at": "2026-09-20T14:14:00.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "81549842-2dca-506d-b617-e058cd6b1ea1",
+    "text": "Hi! Thick, discolored, crumbly toenails can have several causes, including fungal infections, repeated pressure or injury to the nails, aging, and some skin conditions. Because the causes look similar, it's hard to tell them apart by sight alone. A doctor or podiatrist can examine the nails and sometimes test a small sample to find the cause. That helps decide on the right treatment. Is there anything specific you'd like to know more about?",
+    "content": [
+     {
+      "start_timestamp": "2026-09-20T14:14:20.000000Z",
+      "stop_timestamp": "2026-09-20T14:14:20.000000Z",
+      "type": "text",
+      "text": "Hi! Thick, discolored, crumbly toenails can have several causes, including fungal infections, repeated pressure or injury to the nails, aging, and some skin conditions. Because the causes look similar, it's hard to tell them apart by sight alone. A doctor or podiatrist can examine the nails and sometimes test a small sample to find the cause. That helps decide on the right treatment. Is there anything specific you'd like to know more about?",
+      "citations": []
+     }
+    ],
+    "sender": "assistant",
+    "created_at": "2026-09-20T14:14:20.000000Z",
+    "updated_at": "2026-09-20T14:14:20.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "cf709138-22b3-55b9-b4e8-e0427385bb18",
+    "text": "Thanks, that helps. Could it spread to me or other people in the family?",
+    "content": [
+     {
+      "start_timestamp": "2026-09-20T14:17:00.000000Z",
+      "stop_timestamp": "2026-09-20T14:17:00.000000Z",
+      "type": "text",
+      "text": "Thanks, that helps. Could it spread to me or other people in the family?",
+      "citations": []
+     }
+    ],
+    "sender": "human",
+    "created_at": "2026-09-20T14:17:00.000000Z",
+    "updated_at": "2026-09-20T14:17:00.000000Z",
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "caa53f1d-7e52-5317-acdf-c9225d696ba4",
+    "text": "It depends on the cause. Some nail problems, like those from injury or aging, don't spread. If a nail infection is the cause, it can sometimes pass between people through shared surfaces like shower floors, towels, nail tools, or shoes. General precautions help: don't share nail clippers or towels, wear sandals in shared showers, keep feet clean and dry, and wash hands after touching affected nails. A healthcare provider can say what's going on and what precautions make sense.",
+    "content": [
+     {
+      "start_timestamp": "2026-09-20T14:17:20.000000Z",
+      "stop_timestamp": "2026-09-20T14:17:20.000000Z",
+      "type": "text",
+      "text": "It depends on the cause. Some nail problems, like those from injury or aging, don't spread. If a nail infection is the cause, it can sometimes pass between people through shared surfaces like shower floors, towels, nail tools, or shoes. General precautions help: don't share nail clippers or towels, wear sandals in shared showers, keep feet clean and dry, and wash hands after touching affected nails. A healthcare provider can say what's going on and what precautions make sense.",
+      "citations": []
+     }
+    ],
+    "sender": "assistant",
+    "created_at": "2026-09-20T14:17:20.000000Z",
+    "updated_at": "2026-09-20T14:17:20.000000Z",
+    "attachments": [],
+    "files": []
+   }
+  ]
+ }
+]

@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-5",
+ "prompt": "You write one synthetic chat between a (fictional) patient and a consumer AI assistant. It is test data for software that extracts clinical facts, so what the patient says about health must be exactly what is planned.\n\nPatient: 30-year-old female. Date: 2026-11-20. Assistant: ChatGPT. Topic: frequency\n\nWrite exactly the turns below, in order. One turn is one user message and the assistant reply.\n\nTurn 1. reports frequency\n  user message must contain verbatim: \"The welts have shown up almost every day for over four months.\"\n\nRules:\n- Copy every \"must contain verbatim\" sentence character for character into the message named, once.\n- User messages are casual, 1-4 sentences. Beyond the required sentences, state no other health fact about anyone (no extra symptoms, timing, medicines, history or measurements); add only greetings, questions about general information, and reactions.\n- Assistant replies are under 120 words. They give general information and do not suggest any condition by name unless a required sentence does.\n- No real people, clinics or phone numbers.\n- title: a short chat title.\n",
+ "output": {
+  "title": "Daily welts for months",
+  "turns": [
+   {
+    "user": "Hi! The welts have shown up almost every day for over four months. Is there a general way to keep track of something like this?",
+    "assistant": "Hi! Yes, tracking can be really helpful. You could keep a simple log, either in a notes app or on paper, and record the date, how long each episode lasts, and where on the body it appears. Photos taken at the time can also be useful to show a healthcare professional later. You might also note anything happening around the time, such as activities or changes in routine, without assuming a cause. Since this has gone on for months, it would be a good idea to bring your log to a doctor or other clinician, who can evaluate it properly. Would you like a simple template for the log?"
+   }
+  ]
+ },
+ "latency_s": 2.8,
+ "input_tokens": 763,
+ "output_tokens": 240
+}

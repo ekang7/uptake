@@ -1,0 +1,50 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "kind": "form_filling",
+      "text": "Can you describe how your elbow rash has gone from the very first time you noticed it until now? For example, when it first started, whether it has cleared up and come back, and whether it is getting better, worse, or staying the same.",
+      "answer_type": "free_text",
+      "choices": null,
+      "target_field_ids": [
+        "subjective.presenting_concern.history_of_present_illness"
+      ],
+      "clinical_rationale": "The patient's onset is inconsistent (about two weeks, since early spring, and 'back' in September), so a clear timeline and course are needed.",
+      "evidence_snippets": [],
+      "sources": [],
+      "priority": 1
+    },
+    {
+      "id": "q2",
+      "kind": "form_filling",
+      "text": "Do you have any measurements or results related to your rash or itching that you could share? For example, photos of the rash over time, test results, or notes you have kept.",
+      "answer_type": "free_text",
+      "choices": null,
+      "target_field_ids": [
+        "patient_notes.patient_reported_measurements_and_results"
+      ],
+      "clinical_rationale": "Collects any patient-held photos, test results or logs that could document the rash's course.",
+      "evidence_snippets": [],
+      "sources": [],
+      "priority": 1
+    },
+    {
+      "id": "q3",
+      "kind": "history_update",
+      "text": "Are you still putting hydrocortisone 1% cream on your elbows? If so, how often, and does it still help only a little?",
+      "answer_type": "free_text",
+      "choices": null,
+      "target_field_ids": [],
+      "clinical_rationale": "Hydrocortisone use was reported in July and its current use and response are unclear.",
+      "evidence_snippets": [],
+      "history_evidence": [
+        {
+          "quote": "I have been putting hydrocortisone 1% on it and it only helps a little.",
+          "message_id": "f9c0cd22-012e-52d6-8e8a-d35f152f7504"
+        }
+      ],
+      "sources": [],
+      "priority": 2
+    }
+  ]
+}

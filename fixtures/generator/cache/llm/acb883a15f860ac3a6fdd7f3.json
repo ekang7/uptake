@@ -1,0 +1,20 @@
+{
+ "model": "claude-sonnet-5-5",
+ "prompt": "You write one synthetic chat between a (fictional) patient and a consumer AI assistant. It is test data for software that extracts clinical facts, so what the patient says about health must be exactly what is planned.\n\nPatient: 47-year-old female. Date: 2026-09-04. Assistant: Claude. Topic: spreadsheet formula\n\nWrite exactly the turns below, in order. One turn is one user message and the assistant reply.\n\nTurn 1. asks for a spreadsheet formula to total expenses by month\nTurn 2. asks how to freeze the header row\n\nRules:\n- Copy every \"must contain verbatim\" sentence character for character into the message named, once.\n- User messages are casual, 1-4 sentences. Beyond the required sentences, state no other health fact about anyone (no extra symptoms, timing, medicines, history or measurements); add only greetings, questions about general information, and reactions.\n- Assistant replies are under 120 words. They give general information and do not suggest any condition by name unless a required sentence does.\n- No real people, clinics or phone numbers.\n- title: a short chat title.\n",
+ "output": {
+  "title": "Monthly expense totals and freezing header row",
+  "turns": [
+   {
+    "user": "Hey! I have a spreadsheet with dates in column A and expense amounts in column B. What formula can I use to total the expenses by month?",
+    "assistant": "Happy to help! Two common options:\n\n1. SUMPRODUCT for a given month and year: =SUMPRODUCT((MONTH(A2:A100)=9)*(YEAR(A2:A100)=2026)*B2:B100)\n\n2. SUMIFS with date boundaries: =SUMIFS(B:B, A:A, \">=\"&DATE(2026,9,1), A:A, \"<=\"&EOMONTH(DATE(2026,9,1),0))\n\nChange the 9 or the dates to get other months. You can also put a month start date in a cell, like D2, and reference it instead of typing dates. A pivot table grouped by month is another easy route."
+   },
+   {
+    "user": "Thanks, that worked great. How do I freeze the header row so it stays visible when I scroll?",
+    "assistant": "Glad it worked! To freeze the top row:\n\nExcel: go to the View tab, choose Freeze Panes, then select Freeze Top Row.\n\nGoogle Sheets: click View, then Freeze, then choose 1 row.\n\nIf your headers sit below the first row, click a cell in the row just under them, then use View > Freeze Panes > Freeze Panes in Excel. In Sheets, select the header row and choose Freeze up to current row."
+   }
+  ]
+ },
+ "latency_s": 4.4,
+ "input_tokens": 767,
+ "output_tokens": 510
+}

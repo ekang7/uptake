@@ -1,0 +1,20 @@
+{
+ "model": "claude-sonnet-5-5",
+ "prompt": "You write one synthetic chat between a (fictional) patient and a consumer AI assistant. It is test data for software that extracts clinical facts, so what the patient says about health must be exactly what is planned.\n\nPatient: 36-year-old male. Date: 2026-10-20. Assistant: Claude. Topic: treatment not working\n\nWrite exactly the turns below, in order. One turn is one user message and the assistant reply.\n\nTurn 1. complains about the cream\n  user message must contain verbatim: \"Honestly the clobetasol has never done anything for me.\"\n  user message must contain verbatim: \"My morning joints have been stiff for about an hour lately.\"\nTurn 2. mentions family\n  user message must contain verbatim: \"My dad had psoriasis too.\"\n\nRules:\n- Copy every \"must contain verbatim\" sentence character for character into the message named, once.\n- User messages are casual, 1-4 sentences. Beyond the required sentences, state no other health fact about anyone (no extra symptoms, timing, medicines, history or measurements); add only greetings, questions about general information, and reactions.\n- Assistant replies are under 120 words. They give general information and do not suggest any condition by name unless a required sentence does.\n- No real people, clinics or phone numbers.\n- title: a short chat title.\n",
+ "output": {
+  "title": "Cream not helping my skin",
+  "turns": [
+   {
+    "user": "Hi Claude. Honestly the clobetasol has never done anything for me. My morning joints have been stiff for about an hour lately. What should I do about all this?",
+    "assistant": "I'm sorry you're dealing with this. When a prescribed cream doesn't seem to help, it's worth telling the clinician who prescribed it, since they can review how it's being used and whether another approach makes sense. Stiffness that lasts a while in the morning is also worth mentioning to them, because it can help guide next steps. It may help to jot down when the stiffness happens and how long it lasts, along with how the cream has gone, so you can share clear details at your appointment."
+   },
+   {
+    "user": "Thanks, that makes sense. My dad had psoriasis too. Does that matter for what I tell the doctor?",
+    "assistant": "Yes, family history is useful information, so it's good to mention it. Clinicians often ask about relatives' health because some conditions can run in families, and it can help them interpret what you're experiencing. Tell them what you know about your dad's history, such as when it started and how it was managed, if you're aware of those details. Bring your questions along too, so you can make the most of the visit and talk through options."
+   }
+  ]
+ },
+ "latency_s": 7.7,
+ "input_tokens": 831,
+ "output_tokens": 405
+}

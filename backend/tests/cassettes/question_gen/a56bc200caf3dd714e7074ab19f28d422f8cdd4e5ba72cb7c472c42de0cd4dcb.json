@@ -1,0 +1,96 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "kind": "form_filling",
+      "text": "When did the deep painful pimples on your jawline and back first start, and how have they changed since then?",
+      "answer_type": "free_text",
+      "choices": null,
+      "target_field_ids": [
+        "subjective.presenting_concern.history_of_present_illness"
+      ],
+      "clinical_rationale": "Onset and course are vague (\"a while ago\"), and the clinician needs a timeline for the history of present illness.",
+      "evidence_snippets": [],
+      "sources": [],
+      "priority": 1
+    },
+    {
+      "id": "q2",
+      "kind": "form_filling",
+      "text": "Have you read or been told anything about what might be causing your skin problems, for example from the internet or an AI chat? If so, what?",
+      "answer_type": "free_text",
+      "choices": null,
+      "target_field_ids": [
+        "patient_notes.conditions_researched_or_ai_suggested"
+      ],
+      "clinical_rationale": "Captures any conditions the patient has researched or that were suggested to them, which shapes the visit discussion.",
+      "evidence_snippets": [],
+      "sources": [],
+      "priority": 1
+    },
+    {
+      "id": "q3",
+      "kind": "history_update",
+      "text": "Are you still using the benzoyl peroxide wash every morning? If not, when did you stop or change how you use it?",
+      "answer_type": "free_text",
+      "choices": null,
+      "target_field_ids": [],
+      "clinical_rationale": "Current use of the over-the-counter wash was last reported in July and its current status is unclear.",
+      "evidence_snippets": [],
+      "history_evidence": [
+        {
+          "quote": "I use a benzoyl peroxide wash every morning.",
+          "message_id": "a75f0640-9e79-567e-9618-eb1b5d3ba187"
+        }
+      ],
+      "sources": [],
+      "priority": 2
+    },
+    {
+      "id": "q4",
+      "kind": "context_enriching",
+      "text": "In the past month, have your back breakouts seemed worse after sweating, or when wearing tight clothing, straps or gear?",
+      "answer_type": "yes_no",
+      "choices": null,
+      "target_field_ids": [],
+      "clinical_rationale": "Sweat and friction are possible aggravating factors on the back, and the patient works at a gym.",
+      "evidence_snippets": [
+        [
+          {
+            "quote": "I work part time at a gym front desk.",
+            "message_id": "e2ab6851-4bf5-50d6-945a-039489417da8"
+          },
+          {
+            "quote": "Backpacks, sweaty shirts or sports equipment can create friction on your back and worsen back acne.",
+            "source_url": "https://my.clevelandclinic.org/health/diseases/22756-back-acne&gsessionid=ykm_bbew3hvpwiw6abjyk0jwa6utszjhwvoj_mf5vjs9qvkjhg-2ja"
+          }
+        ]
+      ],
+      "sources": [],
+      "priority": 3
+    },
+    {
+      "id": "q5",
+      "kind": "context_enriching",
+      "text": "In the past 3 months, have you used any other skin, hair or makeup products, or any pills, creams or supplements, regularly? Please list them.",
+      "answer_type": "free_text",
+      "choices": null,
+      "target_field_ids": [],
+      "clinical_rationale": "Products and medicines can contribute to deep pimples, and the full exposure list is not yet known.",
+      "evidence_snippets": [
+        [
+          {
+            "quote": "I keep getting deep painful pimples along my jawline and back.",
+            "message_id": "a029a8c0-8b46-5cfa-aadc-00486f9d730b"
+          },
+          {
+            "quote": "Some lotions, creams and makeups can clog pores and lead to acne nodules.",
+            "source_url": "https://my.clevelandclinic.org/health/diseases/22888-nodular-acne"
+          }
+        ]
+      ],
+      "sources": [],
+      "priority": 3
+    }
+  ]
+}

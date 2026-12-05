@@ -1,0 +1,20 @@
+{
+ "model": "claude-sonnet-5-5",
+ "prompt": "You write one synthetic chat between a (fictional) patient and a consumer AI assistant. It is test data for software that extracts clinical facts, so what the patient says about health must be exactly what is planned.\n\nPatient: 23-year-old male. Date: 2026-11-12. Assistant: Claude. Topic: acne scars\n\nWrite exactly the turns below, in order. One turn is one user message and the assistant reply.\n\nTurn 1. worries about marks\n  user message must contain verbatim: \"I am really stressed about how my skin looks.\"\n  user message must contain verbatim: \"The pimples are leaving dark marks and a few pitted scars.\"\n  user message must contain verbatim: \"I have never taken any prescription for acne.\"\nTurn 2. asks a question for the visit\n  user message must contain verbatim: \"Can anything be done about the scars?\"\n\nRules:\n- Copy every \"must contain verbatim\" sentence character for character into the message named, once.\n- User messages are casual, 1-4 sentences. Beyond the required sentences, state no other health fact about anyone (no extra symptoms, timing, medicines, history or measurements); add only greetings, questions about general information, and reactions.\n- Assistant replies are under 120 words. They give general information and do not suggest any condition by name unless a required sentence does.\n- No real people, clinics or phone numbers.\n- title: a short chat title.\n",
+ "output": {
+  "title": "Acne scars and dark marks",
+  "turns": [
+   {
+    "user": "Hi Claude. I am really stressed about how my skin looks. The pimples are leaving dark marks and a few pitted scars. I have never taken any prescription for acne.",
+    "assistant": "I'm sorry this is weighing on you. Skin concerns can feel very personal. Dark marks and pitted scars are different things, and they are often approached differently. Marks usually fade gradually over time, while pitted scars tend to be more lasting. A dermatologist can look at your skin in person and explain which options might suit you. Would it help to go over some questions to bring to a visit?"
+   },
+   {
+    "user": "Yes please. Can anything be done about the scars?",
+    "assistant": "Yes, there are several general approaches. Some people use topical products, sun protection, or in-office treatments such as chemical peels, microneedling, laser, or fillers, depending on the type of scar. Results vary, and a dermatologist can recommend what fits your skin. Questions to ask: which treatments suit my scar type, how many sessions might be needed, what are the risks, what is the cost, and how can I protect my skin while healing?"
+   }
+  ]
+ },
+ "latency_s": 3.4,
+ "input_tokens": 859,
+ "output_tokens": 380
+}

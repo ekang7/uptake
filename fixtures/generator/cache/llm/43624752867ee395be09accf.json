@@ -1,0 +1,20 @@
+{
+ "model": "claude-sonnet-5-5",
+ "prompt": "You write one synthetic chat between a (fictional) patient and a consumer AI assistant. It is test data for software that extracts clinical facts, so what the patient says about health must be exactly what is planned.\n\nPatient: 46-year-old male. Date: 2026-08-01. Assistant: ChatGPT. Topic: hand rash\n\nWrite exactly the turns below, in order. One turn is one user message and the assistant reply.\n\nTurn 1. describes hands\n  user message must contain verbatim: \"Both of my hands are cracked, red and itchy.\"\n  user message must contain verbatim: \"I work as a hairdresser and handle dyes and shampoo all day.\"\nTurn 2. asks about gloves\n\nRules:\n- Copy every \"must contain verbatim\" sentence character for character into the message named, once.\n- User messages are casual, 1-4 sentences. Beyond the required sentences, state no other health fact about anyone (no extra symptoms, timing, medicines, history or measurements); add only greetings, questions about general information, and reactions.\n- Assistant replies are under 120 words. They give general information and do not suggest any condition by name unless a required sentence does.\n- No real people, clinics or phone numbers.\n- title: a short chat title.\n",
+ "output": {
+  "title": "Cracked itchy hands from salon work",
+  "turns": [
+   {
+    "user": "Hi there. Both of my hands are cracked, red and itchy. I work as a hairdresser and handle dyes and shampoo all day. Any general ideas on what I can do?",
+    "assistant": "Sorry your hands are so uncomfortable. In general, it helps to limit contact with harsh products, rinse and dry your hands gently after washing, and use a fragrance-free moisturizer often. Barrier creams can also help. Since your work involves frequent exposure, a doctor or pharmacist can look at your hands and give advice suited to you. Would you like tips on protecting your hands during work?"
+   },
+   {
+    "user": "That would be great. Do gloves actually help, and what kind should I use?",
+    "assistant": "Yes, gloves can help by keeping dyes and shampoo off your skin. Nitrile gloves are a common choice for hair colour work, and many people find them better than latex. Choose a snug fit, and change them if they tear or get wet inside. For long wet tasks, some people wear thin cotton liners under waterproof gloves. Wash and dry your hands before putting gloves on, and avoid reusing disposable ones."
+   }
+  ]
+ },
+ "latency_s": 3.7,
+ "input_tokens": 813,
+ "output_tokens": 396
+}

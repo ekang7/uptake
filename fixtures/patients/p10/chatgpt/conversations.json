@@ -1,0 +1,898 @@
+[
+ {
+  "title": "Itchy welts that move around",
+  "create_time": 1782828000.0,
+  "update_time": 1782828200.0,
+  "mapping": {
+   "client-created-root": {
+    "id": "client-created-root",
+    "message": null,
+    "parent": null,
+    "children": [
+     "4a5c95e3-9f4e-5ecb-90fe-3042dc33f0e1"
+    ]
+   },
+   "4a5c95e3-9f4e-5ecb-90fe-3042dc33f0e1": {
+    "id": "4a5c95e3-9f4e-5ecb-90fe-3042dc33f0e1",
+    "message": {
+     "id": "4a5c95e3-9f4e-5ecb-90fe-3042dc33f0e1",
+     "author": {
+      "role": "system",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": null,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       ""
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 0.0,
+     "metadata": {
+      "is_visually_hidden_from_conversation": true
+     },
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "client-created-root",
+    "children": [
+     "994de34e-b1ba-5832-b0c3-af9f1204d7c7"
+    ]
+   },
+   "994de34e-b1ba-5832-b0c3-af9f1204d7c7": {
+    "id": "994de34e-b1ba-5832-b0c3-af9f1204d7c7",
+    "message": {
+     "id": "994de34e-b1ba-5832-b0c3-af9f1204d7c7",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1782828000.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Hi! I get raised itchy welts that move around and fade within a day."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "4a5c95e3-9f4e-5ecb-90fe-3042dc33f0e1",
+    "children": [
+     "453e807d-31cd-5346-ba4d-7737fe84cb8d"
+    ]
+   },
+   "453e807d-31cd-5346-ba4d-7737fe84cb8d": {
+    "id": "453e807d-31cd-5346-ba4d-7737fe84cb8d",
+    "message": {
+     "id": "453e807d-31cd-5346-ba4d-7737fe84cb8d",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1782828020.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Hello! Thanks for describing that. Welts that appear, shift to different areas, and fade fairly quickly are a pattern worth paying attention to. Noting when they show up, how long each one lasts, and anything that seems to come before them can be helpful to track. If you'd like, tell me what you're hoping to understand and I can share general information."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "994de34e-b1ba-5832-b0c3-af9f1204d7c7",
+    "children": [
+     "e5b30c39-5466-5fa3-875c-d0b67bea32fe"
+    ]
+   },
+   "e5b30c39-5466-5fa3-875c-d0b67bea32fe": {
+    "id": "e5b30c39-5466-5fa3-875c-d0b67bea32fe",
+    "message": {
+     "id": "e5b30c39-5466-5fa3-875c-d0b67bea32fe",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1782828180.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Thanks. What do you think it might be?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "453e807d-31cd-5346-ba4d-7737fe84cb8d",
+    "children": [
+     "9d37e8c6-62e4-5678-bc60-562b8be8d1fe"
+    ]
+   },
+   "9d37e8c6-62e4-5678-bc60-562b8be8d1fe": {
+    "id": "9d37e8c6-62e4-5678-bc60-562b8be8d1fe",
+    "message": {
+     "id": "9d37e8c6-62e4-5678-bc60-562b8be8d1fe",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1782828200.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "I can't diagnose you, but I can share general information. These features can be typical of hives, also called urticaria. Hives are raised, itchy areas of skin that can change location and often fade within hours to a day. Many things can be linked to them, and sometimes no cause is found. A healthcare professional can examine you, ask about your history, and advise on next steps. Seek urgent care if you ever have trouble breathing or swelling of the face or throat."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "e5b30c39-5466-5fa3-875c-d0b67bea32fe",
+    "children": []
+   }
+  },
+  "moderation_results": [],
+  "current_node": "9d37e8c6-62e4-5678-bc60-562b8be8d1fe",
+  "conversation_id": "53142f22-d85a-5b57-a65c-e2b63ba53cf8",
+  "id": "53142f22-d85a-5b57-a65c-e2b63ba53cf8",
+  "is_archived": false,
+  "default_model_slug": "auto"
+ },
+ {
+  "title": "Shady Garden Bed Vegetables",
+  "create_time": 1793370060.0,
+  "update_time": 1793370260.0,
+  "mapping": {
+   "client-created-root": {
+    "id": "client-created-root",
+    "message": null,
+    "parent": null,
+    "children": [
+     "05c1230d-a7a9-57b2-9233-64995a90d116"
+    ]
+   },
+   "05c1230d-a7a9-57b2-9233-64995a90d116": {
+    "id": "05c1230d-a7a9-57b2-9233-64995a90d116",
+    "message": {
+     "id": "05c1230d-a7a9-57b2-9233-64995a90d116",
+     "author": {
+      "role": "system",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": null,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       ""
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 0.0,
+     "metadata": {
+      "is_visually_hidden_from_conversation": true
+     },
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "client-created-root",
+    "children": [
+     "20343eb7-e45a-5546-adef-9e9321f503de"
+    ]
+   },
+   "20343eb7-e45a-5546-adef-9e9321f503de": {
+    "id": "20343eb7-e45a-5546-adef-9e9321f503de",
+    "message": {
+     "id": "20343eb7-e45a-5546-adef-9e9321f503de",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1793370060.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Hi! I have a garden bed on the north side of my house that only gets a few hours of sun. Which vegetables should I plant there?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "05c1230d-a7a9-57b2-9233-64995a90d116",
+    "children": [
+     "cec64653-8ed3-5b10-a0ae-8bab9b033c60"
+    ]
+   },
+   "cec64653-8ed3-5b10-a0ae-8bab9b033c60": {
+    "id": "cec64653-8ed3-5b10-a0ae-8bab9b033c60",
+    "message": {
+     "id": "cec64653-8ed3-5b10-a0ae-8bab9b033c60",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1793370080.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Plenty of vegetables tolerate shade. Leafy crops do best: lettuce, spinach, kale, arugula, and Swiss chard. Root vegetables like beets, radishes, and carrots can grow too, though a bit more slowly. Peas and bush beans can manage with 4 to 5 hours of light. Herbs such as parsley, cilantro, chives, and mint also tolerate partial shade. Avoid sun lovers like tomatoes, peppers, and squash, which will struggle with limited light. Amend the soil with compost, since shady beds often stay damp."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "20343eb7-e45a-5546-adef-9e9321f503de",
+    "children": [
+     "72965fc0-a1ad-5326-99d2-fbb7f5f76f0e"
+    ]
+   },
+   "72965fc0-a1ad-5326-99d2-fbb7f5f76f0e": {
+    "id": "72965fc0-a1ad-5326-99d2-fbb7f5f76f0e",
+    "message": {
+     "id": "72965fc0-a1ad-5326-99d2-fbb7f5f76f0e",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1793370240.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Thanks, that's helpful! How far apart should I space them?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "cec64653-8ed3-5b10-a0ae-8bab9b033c60",
+    "children": [
+     "68847b5b-c940-5f1e-8589-64ff0fa2aee3"
+    ]
+   },
+   "68847b5b-c940-5f1e-8589-64ff0fa2aee3": {
+    "id": "68847b5b-c940-5f1e-8589-64ff0fa2aee3",
+    "message": {
+     "id": "68847b5b-c940-5f1e-8589-64ff0fa2aee3",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1793370260.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Here are general spacing guidelines. Lettuce and arugula: 4 to 6 inches apart. Spinach: 3 to 4 inches. Kale and Swiss chard: 8 to 12 inches. Beets: 3 to 4 inches. Radishes: 1 to 2 inches. Carrots: 2 to 3 inches. Peas: 2 inches along a trellis. Parsley and cilantro: 6 to 8 inches. In shade, give plants slightly more room than usual to improve airflow and reduce dampness-related problems like mildew. Check your seed packets for exact recommendations."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "72965fc0-a1ad-5326-99d2-fbb7f5f76f0e",
+    "children": []
+   }
+  },
+  "moderation_results": [],
+  "current_node": "68847b5b-c940-5f1e-8589-64ff0fa2aee3",
+  "conversation_id": "09911c1b-b7ea-538f-ae6a-89318d4e8b7f",
+  "id": "09911c1b-b7ea-538f-ae6a-89318d4e8b7f",
+  "is_archived": false,
+  "default_model_slug": "auto"
+ },
+ {
+  "title": "Daily welts for months",
+  "create_time": 1795184880.0,
+  "update_time": 1795184900.0,
+  "mapping": {
+   "client-created-root": {
+    "id": "client-created-root",
+    "message": null,
+    "parent": null,
+    "children": [
+     "6321f372-04bc-5303-8ba0-0eb2860995af"
+    ]
+   },
+   "6321f372-04bc-5303-8ba0-0eb2860995af": {
+    "id": "6321f372-04bc-5303-8ba0-0eb2860995af",
+    "message": {
+     "id": "6321f372-04bc-5303-8ba0-0eb2860995af",
+     "author": {
+      "role": "system",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": null,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       ""
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 0.0,
+     "metadata": {
+      "is_visually_hidden_from_conversation": true
+     },
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "client-created-root",
+    "children": [
+     "1f6da0ab-3836-5d00-9d98-5bb335e1ce26"
+    ]
+   },
+   "1f6da0ab-3836-5d00-9d98-5bb335e1ce26": {
+    "id": "1f6da0ab-3836-5d00-9d98-5bb335e1ce26",
+    "message": {
+     "id": "1f6da0ab-3836-5d00-9d98-5bb335e1ce26",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795184880.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Hi! The welts have shown up almost every day for over four months. Is there a general way to keep track of something like this?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "6321f372-04bc-5303-8ba0-0eb2860995af",
+    "children": [
+     "f7adedbe-2a0f-507e-a738-74060653dbdb"
+    ]
+   },
+   "f7adedbe-2a0f-507e-a738-74060653dbdb": {
+    "id": "f7adedbe-2a0f-507e-a738-74060653dbdb",
+    "message": {
+     "id": "f7adedbe-2a0f-507e-a738-74060653dbdb",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795184900.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Hi! Yes, tracking can be really helpful. You could keep a simple log, either in a notes app or on paper, and record the date, how long each episode lasts, and where on the body it appears. Photos taken at the time can also be useful to show a healthcare professional later. You might also note anything happening around the time, such as activities or changes in routine, without assuming a cause. Since this has gone on for months, it would be a good idea to bring your log to a doctor or other clinician, who can evaluate it properly. Would you like a simple template for the log?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "1f6da0ab-3836-5d00-9d98-5bb335e1ce26",
+    "children": []
+   }
+  },
+  "moderation_results": [],
+  "current_node": "f7adedbe-2a0f-507e-a738-74060653dbdb",
+  "conversation_id": "e222ab17-5bb5-54e9-a0a8-acff4480f2dc",
+  "id": "e222ab17-5bb5-54e9-a0a8-acff4480f2dc",
+  "is_archived": false,
+  "default_model_slug": "auto"
+ },
+ {
+  "title": "Preparing notes for my skin appointment",
+  "create_time": 1795530900.0,
+  "update_time": 1795532000.0,
+  "mapping": {
+   "client-created-root": {
+    "id": "client-created-root",
+    "message": null,
+    "parent": null,
+    "children": [
+     "a20138d4-8c5b-58f2-9b56-bc8bbee5f3cc"
+    ]
+   },
+   "a20138d4-8c5b-58f2-9b56-bc8bbee5f3cc": {
+    "id": "a20138d4-8c5b-58f2-9b56-bc8bbee5f3cc",
+    "message": {
+     "id": "a20138d4-8c5b-58f2-9b56-bc8bbee5f3cc",
+     "author": {
+      "role": "system",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": null,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       ""
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 0.0,
+     "metadata": {
+      "is_visually_hidden_from_conversation": true
+     },
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "client-created-root",
+    "children": [
+     "753f4110-d777-5729-a9a5-82ccbe4319d8"
+    ]
+   },
+   "753f4110-d777-5729-a9a5-82ccbe4319d8": {
+    "id": "753f4110-d777-5729-a9a5-82ccbe4319d8",
+    "message": {
+     "id": "753f4110-d777-5729-a9a5-82ccbe4319d8",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795530900.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Hi! I want to organize my notes before my visit. My family doctor referred me to a skin specialist for my hives. My regular family doctor is my primary care provider."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "a20138d4-8c5b-58f2-9b56-bc8bbee5f3cc",
+    "children": [
+     "a50b1a86-5a99-51d9-a866-ac6add5a525a"
+    ]
+   },
+   "a50b1a86-5a99-51d9-a866-ac6add5a525a": {
+    "id": "a50b1a86-5a99-51d9-a866-ac6add5a525a",
+    "message": {
+     "id": "a50b1a86-5a99-51d9-a866-ac6add5a525a",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795530920.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Happy to help you get organized. A simple notes page works well: reason for the visit, who referred you, questions you want answered, and a list of anything you want to mention. Bringing a short, clear summary helps the specialist use your appointment time well."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "753f4110-d777-5729-a9a5-82ccbe4319d8",
+    "children": [
+     "ac5d13f7-5d12-5c17-93fd-0cd8fbbac09a"
+    ]
+   },
+   "ac5d13f7-5d12-5c17-93fd-0cd8fbbac09a": {
+    "id": "ac5d13f7-5d12-5c17-93fd-0cd8fbbac09a",
+    "message": {
+     "id": "ac5d13f7-5d12-5c17-93fd-0cd8fbbac09a",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795531080.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Thanks. I work as a dental hygienist, and I do not smoke. The hives are embarrassing at work and itching interrupts my sleep a few nights a week."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "a50b1a86-5a99-51d9-a866-ac6add5a525a",
+    "children": [
+     "0050ff12-2e0d-5093-81c3-d6c0d8c31991"
+    ]
+   },
+   "0050ff12-2e0d-5093-81c3-d6c0d8c31991": {
+    "id": "0050ff12-2e0d-5093-81c3-d6c0d8c31991",
+    "message": {
+     "id": "0050ff12-2e0d-5093-81c3-d6c0d8c31991",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795531100.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Work and lifestyle details are useful context, so add a short section for them. It's also worth noting how the symptoms affect your daily life, including work and sleep. Doctors often ask about that, and it helps them understand how much the problem affects you."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "ac5d13f7-5d12-5c17-93fd-0cd8fbbac09a",
+    "children": [
+     "5622763d-9d5c-543d-b935-ba0d86a41a04"
+    ]
+   },
+   "5622763d-9d5c-543d-b935-ba0d86a41a04": {
+    "id": "5622763d-9d5c-543d-b935-ba0d86a41a04",
+    "message": {
+     "id": "5622763d-9d5c-543d-b935-ba0d86a41a04",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795531260.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Okay, adding that. I have never had psoriasis. I have never had eczema. I have never had acne. Should I list things I haven't had?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "0050ff12-2e0d-5093-81c3-d6c0d8c31991",
+    "children": [
+     "d24a3899-58ab-5e85-a927-981843ed3667"
+    ]
+   },
+   "d24a3899-58ab-5e85-a927-981843ed3667": {
+    "id": "d24a3899-58ab-5e85-a927-981843ed3667",
+    "message": {
+     "id": "d24a3899-58ab-5e85-a927-981843ed3667",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795531280.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Yes, a short list of conditions you have not had can be helpful. It gives the specialist a quick picture of your skin background and saves time during the visit. Keep it brief and put it under a heading like past skin history."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "5622763d-9d5c-543d-b935-ba0d86a41a04",
+    "children": [
+     "c12ad10f-0c4f-5299-8e89-28d6fd9f0381"
+    ]
+   },
+   "c12ad10f-0c4f-5299-8e89-28d6fd9f0381": {
+    "id": "c12ad10f-0c4f-5299-8e89-28d6fd9f0381",
+    "message": {
+     "id": "c12ad10f-0c4f-5299-8e89-28d6fd9f0381",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795531440.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Got it. I have not had any scalp itching, flaking or hair loss. I have not noticed any changes in my own nails. Is that the kind of thing to include?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "d24a3899-58ab-5e85-a927-981843ed3667",
+    "children": [
+     "ee7b1d23-bcfe-57f6-bbcb-93e1b041e7a4"
+    ]
+   },
+   "ee7b1d23-bcfe-57f6-bbcb-93e1b041e7a4": {
+    "id": "ee7b1d23-bcfe-57f6-bbcb-93e1b041e7a4",
+    "message": {
+     "id": "ee7b1d23-bcfe-57f6-bbcb-93e1b041e7a4",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795531460.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Yes, that fits well. Doctors often review the scalp, hair and nails during a skin visit, so noting what you have and haven't noticed gives them a helpful starting point. You could add these under a heading such as hair, scalp and nails."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "c12ad10f-0c4f-5299-8e89-28d6fd9f0381",
+    "children": [
+     "1301ece7-9da7-52c4-8a77-5eceda6396d6"
+    ]
+   },
+   "1301ece7-9da7-52c4-8a77-5eceda6396d6": {
+    "id": "1301ece7-9da7-52c4-8a77-5eceda6396d6",
+    "message": {
+     "id": "1301ece7-9da7-52c4-8a77-5eceda6396d6",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795531620.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Nice. I have had no mouth sores or genital skin problems. I have no new or changing moles and no spots that bleed or will not heal. Does that go in the same section?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "ee7b1d23-bcfe-57f6-bbcb-93e1b041e7a4",
+    "children": [
+     "a917aab1-3b2e-5fa4-ae38-05d9a2e8e90b"
+    ]
+   },
+   "a917aab1-3b2e-5fa4-ae38-05d9a2e8e90b": {
+    "id": "a917aab1-3b2e-5fa4-ae38-05d9a2e8e90b",
+    "message": {
+     "id": "a917aab1-3b2e-5fa4-ae38-05d9a2e8e90b",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795531640.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "You can make a separate section such as other areas and moles. Specialists often ask about the mouth, genital area and moles during a full skin review, so having your answers written down makes the conversation smoother."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "1301ece7-9da7-52c4-8a77-5eceda6396d6",
+    "children": [
+     "4db62ff3-a695-59d8-8c08-c812cb42bd24"
+    ]
+   },
+   "4db62ff3-a695-59d8-8c08-c812cb42bd24": {
+    "id": "4db62ff3-a695-59d8-8c08-c812cb42bd24",
+    "message": {
+     "id": "4db62ff3-a695-59d8-8c08-c812cb42bd24",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795531800.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Perfect. I have never used a tanning bed and have never had skin cancer. I do not take any immune-suppressing medicine. I have had no recent skin infections and no known contact with anyone who has a rash. I have had no reaction to loratadine, such as new rash or stomach upset. Anything else to group these?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "a917aab1-3b2e-5fa4-ae38-05d9a2e8e90b",
+    "children": [
+     "62d73d18-71c2-5b7d-8631-8deca16c2bb5"
+    ]
+   },
+   "62d73d18-71c2-5b7d-8631-8deca16c2bb5": {
+    "id": "62d73d18-71c2-5b7d-8631-8deca16c2bb5",
+    "message": {
+     "id": "62d73d18-71c2-5b7d-8631-8deca16c2bb5",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795531820.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "You could group them under sun exposure, immune health, infections and medicine reactions. Those topics help a specialist understand your overall background. Keep each item to one line so the page stays easy to scan during your appointment."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "4db62ff3-a695-59d8-8c08-c812cb42bd24",
+    "children": [
+     "a659b051-6f8b-5f6d-a99f-b5a582aaa440"
+    ]
+   },
+   "a659b051-6f8b-5f6d-a99f-b5a582aaa440": {
+    "id": "a659b051-6f8b-5f6d-a99f-b5a582aaa440",
+    "message": {
+     "id": "a659b051-6f8b-5f6d-a99f-b5a582aaa440",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795531980.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Last bit. I have had no fever, joint pain or unexplained weight loss. I want to find out why the hives started and get the welts to stop."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "62d73d18-71c2-5b7d-8631-8deca16c2bb5",
+    "children": [
+     "3fa8607c-3d28-5318-ad74-1a7970cc1394"
+    ]
+   },
+   "3fa8607c-3d28-5318-ad74-1a7970cc1394": {
+    "id": "3fa8607c-3d28-5318-ad74-1a7970cc1394",
+    "message": {
+     "id": "3fa8607c-3d28-5318-ad74-1a7970cc1394",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795532000.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Great, add the first sentence under general symptoms and the second under your goals for the visit. Clear goals help the specialist focus on what matters most to you. You might also write a few questions to ask, so you leave the appointment with answers."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "a659b051-6f8b-5f6d-a99f-b5a582aaa440",
+    "children": []
+   }
+  },
+  "moderation_results": [],
+  "current_node": "3fa8607c-3d28-5318-ad74-1a7970cc1394",
+  "conversation_id": "f0a96f38-549a-56c6-81b4-488355c0e9b3",
+  "id": "f0a96f38-549a-56c6-81b4-488355c0e9b3",
+  "is_archived": false,
+  "default_model_slug": "auto"
+ }
+]

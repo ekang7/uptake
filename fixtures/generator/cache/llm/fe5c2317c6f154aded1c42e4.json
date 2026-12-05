@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-5",
+ "prompt": "You write one synthetic chat between a (fictional) patient and a consumer AI assistant. It is test data for software that extracts clinical facts, so what the patient says about health must be exactly what is planned.\n\nPatient: 40-year-old male. Date: 2026-10-05. Assistant: ChatGPT. Topic: cream\n\nWrite exactly the turns below, in order. One turn is one user message and the assistant reply.\n\nTurn 1. reports on treatment\n  user message must contain verbatim: \"I used clotrimazole cream for two weeks and the ring shrank but came back.\"\n  user message must contain verbatim: \"I have not had any fever or swollen glands.\"\n\nRules:\n- Copy every \"must contain verbatim\" sentence character for character into the message named, once.\n- User messages are casual, 1-4 sentences. Beyond the required sentences, state no other health fact about anyone (no extra symptoms, timing, medicines, history or measurements); add only greetings, questions about general information, and reactions.\n- Assistant replies are under 120 words. They give general information and do not suggest any condition by name unless a required sentence does.\n- No real people, clinics or phone numbers.\n- title: a short chat title.\n",
+ "output": {
+  "title": "Clotrimazole cream and recurring ring",
+  "turns": [
+   {
+    "user": "Hi! I used clotrimazole cream for two weeks and the ring shrank but came back. I have not had any fever or swollen glands. What are some general reasons a cream might not fully work?",
+    "assistant": "Thanks for the update. In general, topical treatments can seem to work and then fall short for a few reasons: the course may have been stopped before the skin fully cleared, the cream may not have been applied as directed or over a wide enough area, or the skin may have been exposed again to moist or irritating conditions. Some products also need longer use than people expect. Because it came back, it would be sensible to check with a pharmacist or a healthcare professional, who can look at the skin and advise whether a different approach or a longer course is appropriate. It's good that you aren't noticing fever or swollen glands, and mentioning that to a clinician can help them too."
+   }
+  ]
+ },
+ "latency_s": 3.2,
+ "input_tokens": 800,
+ "output_tokens": 301
+}

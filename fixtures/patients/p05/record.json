@@ -1,0 +1,91 @@
+{
+ "patient_id": "p05",
+ "demographics": {
+  "name": "Dong972 Borer986",
+  "dob": "1974-12-03",
+  "sex": "M",
+  "race": "white",
+  "city": "Northbridge",
+  "state": "Massachusetts"
+ },
+ "synthea": {
+  "conditions": [
+   "Body mass index 30+ - obesity (finding)",
+   "Prediabetes (finding)"
+  ],
+  "medications": [],
+  "allergies": []
+ },
+ "primary_care_provider": "my regular family doctor",
+ "referring_provider": "self-referred",
+ "derm": {
+  "conditions": [
+   "changing mole on left shoulder"
+  ],
+  "medications": [],
+  "history": [
+   "outdoor construction work",
+   "blistering sunburns",
+   "father has a nonhealing spot on his nose"
+  ],
+  "symptoms": [
+   "mole on the left shoulder has gotten darker",
+   "mole is about the size of a pencil eraser",
+   "no new moles elsewhere",
+   "no other spots that look different from the rest"
+  ],
+  "timeline": [
+   "noticed the mole darkening about 3 months before July 2026, around April",
+   "mole has been there since the teen years"
+  ],
+  "triggers": [
+   "mole is on a spot that gets sun through a work shirt"
+  ],
+  "treatments_tried": [
+   "has not tried any treatment for the mole",
+   "no creams or procedures on the mole so far"
+  ],
+  "allergies": [
+   "no known drug allergies"
+  ],
+  "family": [
+   "father has a sore on his nose that will not heal",
+   "no one in the family has had melanoma"
+  ],
+  "social": [
+   "works outdoors in construction all day",
+   "rarely wears sunscreen",
+   "drinks about three beers a week",
+   "does not smoke"
+  ],
+  "sun": [
+   "had several blistering sunburns as a teenager",
+   "has never used a tanning bed",
+   "has never had skin cancer",
+   "does not take immune-suppressing medicine",
+   "wears a cap but not a long-sleeve shirt at work"
+  ],
+  "negatives": [
+   "mole has not bled or hurt",
+   "mole has not itched",
+   "no scab or sore that fails to heal",
+   "no fever",
+   "no unexplained weight loss",
+   "no rash",
+   "no itching",
+   "no hair loss",
+   "no nail changes",
+   "no acne",
+   "no psoriasis",
+   "no eczema",
+   "no mouth sores",
+   "no joint pain"
+  ],
+  "impact": [
+   "worried about the mole but sleep is fine"
+  ],
+  "goals": [
+   "wants to ask about a full body skin check"
+  ]
+ }
+}

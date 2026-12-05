@@ -1,0 +1,20 @@
+{
+ "model": "claude-sonnet-5-5",
+ "prompt": "You write one synthetic chat between a (fictional) patient and a consumer AI assistant. It is test data for software that extracts clinical facts, so what the patient says about health must be exactly what is planned.\n\nPatient: 30-year-old female. Date: 2026-09-20. Assistant: Claude. Topic: mom's toenails\n\nWrite exactly the turns below, in order. One turn is one user message and the assistant reply.\n\nTurn 1. asks about their mother\n  user message must contain verbatim: \"My mother has thick yellow toenails that crumble.\"\nTurn 2. asks whether it spreads\n\nRules:\n- Copy every \"must contain verbatim\" sentence character for character into the message named, once.\n- User messages are casual, 1-4 sentences. Beyond the required sentences, state no other health fact about anyone (no extra symptoms, timing, medicines, history or measurements); add only greetings, questions about general information, and reactions.\n- Assistant replies are under 120 words. They give general information and do not suggest any condition by name unless a required sentence does.\n- No real people, clinics or phone numbers.\n- title: a short chat title.\n",
+ "output": {
+  "title": "Mom's toenails",
+  "turns": [
+   {
+    "user": "Hi! My mother has thick yellow toenails that crumble. Do you know what might cause changes like that?",
+    "assistant": "Hi! Thick, discolored, crumbly toenails can have several causes, including fungal infections, repeated pressure or injury to the nails, aging, and some skin conditions. Because the causes look similar, it's hard to tell them apart by sight alone. A doctor or podiatrist can examine the nails and sometimes test a small sample to find the cause. That helps decide on the right treatment. Is there anything specific you'd like to know more about?"
+   },
+   {
+    "user": "Thanks, that helps. Could it spread to me or other people in the family?",
+    "assistant": "It depends on the cause. Some nail problems, like those from injury or aging, don't spread. If a nail infection is the cause, it can sometimes pass between people through shared surfaces like shower floors, towels, nail tools, or shoes. General precautions help: don't share nail clippers or towels, wear sandals in shared showers, keep feet clean and dry, and wash hands after touching affected nails. A healthcare provider can say what's going on and what precautions make sense."
+   }
+  ]
+ },
+ "latency_s": 3.6,
+ "input_tokens": 780,
+ "output_tokens": 395
+}

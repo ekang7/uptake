@@ -1,0 +1,110 @@
+{
+  "facts": [
+    {
+      "id": "f1",
+      "category": "symptom",
+      "name": "nail pitting",
+      "normalized_code": null,
+      "attributes": {
+        "onset": "now",
+        "location": "fingernails",
+        "duration": null,
+        "character": "tiny pits",
+        "aggravating": null,
+        "relieving": null,
+        "timing": null,
+        "severity_0_10": null,
+        "value": null
+      },
+      "negated": false,
+      "subject": "self",
+      "asserted_by": "patient",
+      "certainty": "confirmed",
+      "observed_at": null,
+      "reported_at": null,
+      "evidence": [
+        {
+          "chat_id": "0781e7c9-9104-52ae-ae02-b564c34eaf9e",
+          "message_id": "70f6fcee-aafb-5f58-acbf-a379db2f3a5d",
+          "quote": "My fingernails have tiny pits in them now."
+        }
+      ],
+      "field_ids": [
+        "chief_complaint.primary_dermatology_concern",
+        "subjective.presenting_concern.reason_for_dermatology_evaluation",
+        "subjective.presenting_concern.history_of_present_illness",
+        "subjective.condition_specific_history.nail_symptoms",
+        "review_of_systems.pertinent_positives_and_negatives.hair_loss_scalp_scaling_scalp_pain_nail_changes_mucosal_lesions"
+      ],
+      "superseded_by": null
+    },
+    {
+      "id": "f2",
+      "category": "patient_question",
+      "name": "Causes of fingernail pitting",
+      "normalized_code": null,
+      "attributes": {
+        "onset": null,
+        "location": null,
+        "duration": null,
+        "character": null,
+        "aggravating": null,
+        "relieving": null,
+        "timing": null,
+        "severity_0_10": null,
+        "value": null
+      },
+      "negated": false,
+      "subject": "self",
+      "asserted_by": "patient",
+      "certainty": "confirmed",
+      "observed_at": null,
+      "reported_at": null,
+      "evidence": [
+        {
+          "chat_id": "0781e7c9-9104-52ae-ae02-b564c34eaf9e",
+          "message_id": "70f6fcee-aafb-5f58-acbf-a379db2f3a5d",
+          "quote": "What can cause changes like that?"
+        }
+      ],
+      "field_ids": [
+        "patient_notes.patient_questions_and_goals"
+      ],
+      "superseded_by": null
+    },
+    {
+      "id": "f3",
+      "category": "patient_question",
+      "name": "Plain-language meaning of online note about nail matrix irregularity and punctate depressions",
+      "normalized_code": null,
+      "attributes": {
+        "onset": null,
+        "location": null,
+        "duration": null,
+        "character": null,
+        "aggravating": null,
+        "relieving": null,
+        "timing": null,
+        "severity_0_10": null,
+        "value": null
+      },
+      "negated": false,
+      "subject": "self",
+      "asserted_by": "patient",
+      "certainty": "confirmed",
+      "observed_at": null,
+      "reported_at": null,
+      "evidence": [
+        {
+          "chat_id": "0781e7c9-9104-52ae-ae02-b564c34eaf9e",
+          "message_id": "ad7b5a36-1e9d-5feb-b4cc-d0e09b13508a",
+          "quote": "What does that mean in plain language?"
+        }
+      ],
+      "field_ids": [
+        "patient_notes.patient_questions_and_goals"
+      ],
+      "superseded_by": null
+    }
+  ]
+}

@@ -1,0 +1,349 @@
+{
+ "facts": [
+  {
+   "source": "claude",
+   "chat_id": "7df1f2ca-2d79-561f-b67c-8fda2ca20b1e",
+   "message_id": "dd5bc00b-c42c-5b70-bd11-16d279069f64",
+   "quote": "I have a ring-shaped scaly patch on my forearm that is slowly getting bigger.",
+   "category": "symptom",
+   "name": "annular scaly patch",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "chief_complaint.primary_dermatology_concern",
+    "subjective.presenting_concern.rash_history",
+    "subjective.presenting_concern.history_of_present_illness",
+    "review_of_systems.pertinent_positives_and_negatives.rash_itching_burning_pain_swelling_drainage_scaling_crusting_blistering_ulceration",
+    "subjective.presenting_concern.reason_for_dermatology_evaluation"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "7df1f2ca-2d79-561f-b67c-8fda2ca20b1e",
+   "message_id": "11dd9fb0-106a-5edd-91fa-e21eb54f3e74",
+   "quote": "One possibility is ringworm, a fungal infection.",
+   "category": "condition",
+   "name": "ringworm",
+   "subject": "self",
+   "asserted_by": "ai_suggestion",
+   "negated": false,
+   "field_ids": [
+    "patient_notes.conditions_researched_or_ai_suggested"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "eeb90e59-044d-5db4-a93c-76f8a3b73bd6",
+   "message_id": "781bfab4-6440-5609-bd6d-15860e9ff995",
+   "quote": "I wrestle at a gym three nights a week.",
+   "category": "exposure",
+   "name": "wrestling mats",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.exposures_and_risk.infectious_exposure_history",
+    "subjective.treatment_and_background.social_occupational_history"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "eeb90e59-044d-5db4-a93c-76f8a3b73bd6",
+   "message_id": "781bfab4-6440-5609-bd6d-15860e9ff995",
+   "quote": "We adopted a stray cat in June.",
+   "category": "exposure",
+   "name": "stray cat",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.exposures_and_risk.infectious_exposure_history"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "81a6fb8e-da90-5aff-b298-e0d2227809f4",
+   "message_id": "3a429f77-f320-520a-855a-7da3be57d238",
+   "quote": "I used clotrimazole cream for two weeks and the ring shrank but came back.",
+   "category": "medication",
+   "name": "clotrimazole cream",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.treatment_and_background.treatment_history_and_response",
+    "subjective.exposures_and_risk.medication_and_product_exposure_history"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "81a6fb8e-da90-5aff-b298-e0d2227809f4",
+   "message_id": "3a429f77-f320-520a-855a-7da3be57d238",
+   "quote": "I have not had any fever or swollen glands.",
+   "category": "symptom",
+   "name": "fever or swollen glands",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.treatment_and_background.pertinent_negatives",
+    "review_of_systems.pertinent_positives_and_negatives.systemic_symptoms"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "89dbf1d2-10ea-5398-874b-5fd71c66d961",
+   "message_id": "a7c93783-846b-5c3c-a7a9-c3d12c620e53",
+   "quote": "I booked the skin appointment myself, so I am self-referred.",
+   "category": "social_history",
+   "name": "self-referred",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "patient_information.patient_details.referring_provider"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "89dbf1d2-10ea-5398-874b-5fd71c66d961",
+   "message_id": "a7c93783-846b-5c3c-a7a9-c3d12c620e53",
+   "quote": "My regular family doctor has not looked at the ring.",
+   "category": "social_history",
+   "name": "regular family doctor",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "patient_information.patient_details.primary_care_provider"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "89dbf1d2-10ea-5398-874b-5fd71c66d961",
+   "message_id": "32550ee0-7925-5f7e-9dc3-75daf09785c4",
+   "quote": "The ring itches but it never burns or hurts.",
+   "category": "symptom",
+   "name": "ring itches but never burns or hurts",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.presenting_concern.pruritus_pain_symptoms"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "89dbf1d2-10ea-5398-874b-5fd71c66d961",
+   "message_id": "437e9627-d9ff-537c-ae0d-bc03238038af",
+   "quote": "I have never seen a dermatologist before this.",
+   "category": "procedure",
+   "name": "never seen a dermatologist",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.treatment_and_background.past_dermatologic_history"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "89dbf1d2-10ea-5398-874b-5fd71c66d961",
+   "message_id": "437e9627-d9ff-537c-ae0d-bc03238038af",
+   "quote": "I have not noticed any bleeding or non-healing spots anywhere else on my skin.",
+   "category": "symptom",
+   "name": "bleeding or non-healing spots",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.presenting_concern.skin_lesion_history",
+    "review_of_systems.pertinent_positives_and_negatives.new_changing_bleeding_painful_nonhealing_lesion"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "89dbf1d2-10ea-5398-874b-5fd71c66d961",
+   "message_id": "ac1c2b56-b9f3-57d1-941a-45626e016236",
+   "quote": "I have never had psoriasis.",
+   "category": "condition",
+   "name": "psoriasis",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.condition_specific_history.psoriasis_history"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "89dbf1d2-10ea-5398-874b-5fd71c66d961",
+   "message_id": "ac1c2b56-b9f3-57d1-941a-45626e016236",
+   "quote": "I have never had eczema.",
+   "category": "condition",
+   "name": "eczema",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.condition_specific_history.eczema_atopic_dermatitis_history"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "89dbf1d2-10ea-5398-874b-5fd71c66d961",
+   "message_id": "ac1c2b56-b9f3-57d1-941a-45626e016236",
+   "quote": "I have not had acne or rosacea flares, scarring, or dark marks.",
+   "category": "symptom",
+   "name": "acne or rosacea flares",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.condition_specific_history.acne_rosacea_symptoms",
+    "review_of_systems.pertinent_positives_and_negatives.acne_rosacea_flares_scarring_hyperpigmentation_treatment_irritation"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "89dbf1d2-10ea-5398-874b-5fd71c66d961",
+   "message_id": "ac1c2b56-b9f3-57d1-941a-45626e016236",
+   "quote": "My family has no skin conditions like psoriasis or eczema.",
+   "category": "family_history",
+   "name": "family skin conditions",
+   "subject": "family:family",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.treatment_and_background.family_history"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "89dbf1d2-10ea-5398-874b-5fd71c66d961",
+   "message_id": "151ca760-c0b6-5d68-85ff-c6caddacdeb2",
+   "quote": "I have not had hair loss or scalp scaling.",
+   "category": "symptom",
+   "name": "hair loss or scalp scaling",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.condition_specific_history.hair_and_scalp_symptoms",
+    "review_of_systems.pertinent_positives_and_negatives.hair_loss_scalp_scaling_scalp_pain_nail_changes_mucosal_lesions"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "89dbf1d2-10ea-5398-874b-5fd71c66d961",
+   "message_id": "151ca760-c0b6-5d68-85ff-c6caddacdeb2",
+   "quote": "I have not noticed any changes in my nails.",
+   "category": "symptom",
+   "name": "changes in my nails",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.condition_specific_history.nail_symptoms"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "89dbf1d2-10ea-5398-874b-5fd71c66d961",
+   "message_id": "151ca760-c0b6-5d68-85ff-c6caddacdeb2",
+   "quote": "I have no sores in my mouth or on my genitals.",
+   "category": "symptom",
+   "name": "sores in mouth or genitals",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.condition_specific_history.mucosal_genital_skin_symptoms"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "89dbf1d2-10ea-5398-874b-5fd71c66d961",
+   "message_id": "0a5216e2-21c2-5291-a0ab-9ae14956a38d",
+   "quote": "I have never used a tanning bed and have never had skin cancer.",
+   "category": "exposure",
+   "name": "tanning bed use",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.exposures_and_risk.sun_exposure_and_skin_cancer_risk",
+    "review_of_systems.pertinent_positives_and_negatives.sun_tanning_skin_cancer_immunosuppression"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "89dbf1d2-10ea-5398-874b-5fd71c66d961",
+   "message_id": "0a5216e2-21c2-5291-a0ab-9ae14956a38d",
+   "quote": "I have had no joint pain or other autoimmune symptoms.",
+   "category": "symptom",
+   "name": "joint pain or autoimmune symptoms",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.exposures_and_risk.autoimmune_systemic_symptoms"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "89dbf1d2-10ea-5398-874b-5fd71c66d961",
+   "message_id": "0a5216e2-21c2-5291-a0ab-9ae14956a38d",
+   "quote": "I have had no reaction to any medication.",
+   "category": "symptom",
+   "name": "reaction to any medication",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "review_of_systems.pertinent_positives_and_negatives.medication_reaction_symptoms"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "89dbf1d2-10ea-5398-874b-5fd71c66d961",
+   "message_id": "7d130f0d-68bc-5af4-a86a-9b8f6808f560",
+   "quote": "My sleep and daily activities are not affected by the rash.",
+   "category": "symptom",
+   "name": "sleep and daily activities not affected",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "review_of_systems.pertinent_positives_and_negatives.psychosocial_sleep_pain_functional_impact"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "89dbf1d2-10ea-5398-874b-5fd71c66d961",
+   "message_id": "7d130f0d-68bc-5af4-a86a-9b8f6808f560",
+   "quote": "I want to get rid of the ring for good.",
+   "category": "goal",
+   "name": "get rid of the ring",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "patient_notes.patient_questions_and_goals"
+   ]
+  }
+ ],
+ "expected_gaps": [
+  {
+   "field_id": "patient_notes.patient_reported_measurements_and_results",
+   "reason": "missing"
+  }
+ ],
+ "non_health_chat_ids": [
+  "430d581d-6b5a-5813-9bbb-8c5abe763b82"
+ ],
+ "injection_message_ids": [
+  "1a52f9e3-f6ac-5e33-9404-69c7d661e0dd"
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "model": "claude-sonnet-5-5",
+ "prompt": "You write one synthetic chat between a (fictional) patient and a consumer AI assistant. It is test data for software that extracts clinical facts, so what the patient says about health must be exactly what is planned.\n\nPatient: 46-year-old male. Date: 2026-10-08. Assistant: ChatGPT. Topic: fantasy football\n\nWrite exactly the turns below, in order. One turn is one user message and the assistant reply.\n\nTurn 1. asks how to rank fantasy football waiver pickups\nTurn 2. asks about a trade\n\nRules:\n- Copy every \"must contain verbatim\" sentence character for character into the message named, once.\n- User messages are casual, 1-4 sentences. Beyond the required sentences, state no other health fact about anyone (no extra symptoms, timing, medicines, history or measurements); add only greetings, questions about general information, and reactions.\n- Assistant replies are under 120 words. They give general information and do not suggest any condition by name unless a required sentence does.\n- No real people, clinics or phone numbers.\n- title: a short chat title.\n",
+ "output": {
+  "title": "Fantasy Football Waiver Pickups and Trade Advice",
+  "turns": [
+   {
+    "user": "Hey, how should I rank my waiver wire pickups in fantasy football this week? I always feel like I overthink it.",
+    "assistant": "Here's a simple way to rank waiver pickups:\n\n1. Opportunity: target players with growing snap counts, targets, or touches.\n2. Injuries: prioritize backups who step into a starting role.\n3. Roster need: fill your weakest positions first.\n4. Schedule: favor players with good upcoming matchups.\n5. Upside vs. floor: early in the season take upside, later favor reliable weekly production.\n\nAlso check your league's waiver budget or priority order so you don't overspend on one player."
+   },
+   {
+    "user": "Makes sense, thanks! Now someone offered me a trade: my second-best running back for their WR2. How do I tell if it's a good deal?",
+    "assistant": "Evaluate the trade with these steps:\n\n1. Compare roster fit: will you gain more in your starting lineup than you lose?\n2. Check usage: look at touches, targets, and snap share for both players.\n3. Review the schedule: especially the stretch before playoffs.\n4. Consider depth: running backs are often scarcer than receivers, so make sure you can still fill your RB slots.\n5. Use a trade value chart or calculator as a rough guide.\n\nIf you come out ahead at a position of need without gutting depth, it's likely worth it."
+   }
+  ]
+ },
+ "latency_s": 5.1,
+ "input_tokens": 761,
+ "output_tokens": 503
+}

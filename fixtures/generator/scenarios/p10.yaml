@@ -1,0 +1,273 @@
+record:
+  conditions:
+  - chronic hives
+  medications:
+  - loratadine
+  history:
+  - mother has thick yellow crumbling toenails
+  symptoms:
+  - raised itchy welts that move around and fade within a day
+  - itch is about 6 out of 10 during a flare
+  - welts are on the arms, legs and trunk
+  - about 5 to 10 welts at a time
+  - no pain in the welts
+  - welts leave no marks or scars
+  timeline:
+  - welts started in mid June 2026
+  - welts have shown up almost every day for over four months
+  triggers:
+  - welts seem worse when stressed
+  - no link noticed with foods or new medicines
+  treatments_tried:
+  - loratadine once a day cuts the welts down by about half
+  - no prescription medicine for the hives
+  - no steroid pills or injections
+  allergies:
+  - no known drug allergies
+  - no reaction to loratadine
+  family:
+  - no one in the family has hives or eczema
+  social:
+  - works as a dental hygienist
+  - does not smoke
+  - drinks alcohol rarely
+  sun:
+  - has never used a tanning bed
+  - no history of skin cancer
+  - does not take immune-suppressing medicine
+  negatives:
+  - no lip or throat swelling
+  - no trouble breathing
+  - no fever
+  - no joint pain
+  - no unexplained weight loss
+  - no mouth sores
+  - no scalp itching or flaking
+  - no hair loss
+  - no own nail changes
+  - no acne
+  - no psoriasis
+  - no eczema
+  - no new or changing moles
+  - no recent skin infections
+  impact:
+  - itching interrupts sleep a few nights a week
+  - hives are embarrassing at work
+  goals:
+  - wants to find out why the hives started
+  - wants the welts to stop
+chats:
+- source: chatgpt
+  date: '2026-06-30'
+  topic: welts
+  turns:
+  - about: describes welts
+    say:
+    - q: I get raised itchy welts that move around and fade within a day.
+      cat: symptom
+      name: migrating welts
+      f:
+      - cc
+      - rash
+      - itch
+      - rosrash
+      - reason
+  - about: asks what it might be
+    ai:
+    - q: These features can be typical of hives, also called urticaria.
+      cat: condition
+      name: urticaria
+      f:
+      - ai
+- source: claude
+  date: '2026-08-11'
+  topic: antihistamine
+  turns:
+  - about: reports medicine use
+    say:
+    - q: Loratadine once a day cuts the welts down by about half.
+      cat: medication
+      name: loratadine
+      f:
+      - treat
+      - meds
+    - q: I have not had any lip or throat swelling.
+      cat: symptom
+      name: lip or throat swelling
+      f:
+      - negs
+      - rossys
+      neg: true
+- source: claude
+  date: '2026-09-20'
+  topic: mom's toenails
+  turns:
+  - about: asks about their mother
+    say:
+    - q: My mother has thick yellow toenails that crumble.
+      cat: family_history
+      name: thick yellow toenails
+      f:
+      - fam
+      subject: family:mother
+  - about: asks whether it spreads
+- source: chatgpt
+  date: '2026-10-30'
+  topic: garden planning
+  nonhealth: true
+  turns:
+  - about: asks which vegetables to plant in a shady bed
+  - about: asks about spacing
+- source: chatgpt
+  date: '2026-11-20'
+  topic: frequency
+  turns:
+  - about: reports frequency
+    say:
+    - q: The welts have shown up almost every day for over four months.
+      cat: symptom
+      name: daily welts
+      f:
+      - hpi
+- source: chatgpt
+  date: '2026-11-24'
+  topic: preparing notes for skin appointment
+  turns:
+  - about: wants to organize notes before the visit and mentions who referred them
+    say:
+    - q: My family doctor referred me to a skin specialist for my hives.
+      cat: social_history
+      name: family doctor referred me
+      f:
+      - referrer
+    - q: My regular family doctor is my primary care provider.
+      cat: social_history
+      name: regular family doctor
+      f:
+      - pcp
+  - about: adds the work and social context for the doctor
+    say:
+    - q: I work as a dental hygienist, and I do not smoke.
+      cat: social_history
+      name: dental hygienist, do not smoke
+      f:
+      - social
+      by: patient
+    - q: The hives are embarrassing at work and itching interrupts my sleep a few
+        nights a week.
+      cat: symptom
+      name: hives embarrassing, itching interrupts sleep
+      f:
+      - rospsych
+      by: patient
+  - about: lists skin conditions she has never had
+    say:
+    - q: I have never had psoriasis.
+      cat: condition
+      name: psoriasis
+      f:
+      - psor
+      - pastderm
+      neg: true
+      by: patient
+    - q: I have never had eczema.
+      cat: condition
+      name: eczema
+      f:
+      - eczema
+      neg: true
+      by: patient
+    - q: I have never had acne.
+      cat: condition
+      name: acne
+      f:
+      - acne
+      - rosacne
+      neg: true
+      by: patient
+  - about: covers hair, scalp and nails
+    say:
+    - q: I have not had any scalp itching, flaking or hair loss.
+      cat: symptom
+      name: scalp itching, flaking or hair loss
+      f:
+      - hair
+      - roshair
+      neg: true
+      by: patient
+    - q: I have not noticed any changes in my own nails.
+      cat: symptom
+      name: changes in my own nails
+      f:
+      - nail
+      - roshair
+      neg: true
+      by: patient
+  - about: mentions mouth and genital symptoms and moles
+    say:
+    - q: I have had no mouth sores or genital skin problems.
+      cat: symptom
+      name: mouth sores or genital skin problems
+      f:
+      - mucosa
+      - roshair
+      neg: true
+      by: patient
+    - q: I have no new or changing moles and no spots that bleed or will not heal.
+      cat: symptom
+      name: new or changing moles
+      f:
+      - lesion
+      - roslesion
+      neg: true
+      by: patient
+  - about: notes sun, immune and infection history and medicine reactions
+    say:
+    - q: I have never used a tanning bed and have never had skin cancer.
+      cat: exposure
+      name: tanning bed use
+      f:
+      - sun
+      - rossun
+      neg: true
+      by: patient
+    - q: I do not take any immune-suppressing medicine.
+      cat: medication
+      name: immune-suppressing medicine
+      f:
+      - rossun
+      neg: true
+      by: patient
+    - q: I have had no recent skin infections and no known contact with anyone who
+        has a rash.
+      cat: exposure
+      name: recent skin infections
+      f:
+      - infect
+      neg: true
+      by: patient
+    - q: I have had no reaction to loratadine, such as new rash or stomach upset.
+      cat: symptom
+      name: reaction to loratadine
+      f:
+      - rosmed
+      neg: true
+      by: patient
+  - about: states systemic review and goals for the visit
+    say:
+    - q: I have had no fever, joint pain or unexplained weight loss.
+      cat: symptom
+      name: fever, joint pain or weight loss
+      f:
+      - systemic
+      neg: true
+      by: patient
+    - q: I want to find out why the hives started and get the welts to stop.
+      cat: goal
+      name: find out why hives started
+      f:
+      - goals
+      by: patient
+expected_gaps:
+- field: measure
+  reason: missing

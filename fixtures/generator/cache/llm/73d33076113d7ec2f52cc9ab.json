@@ -1,0 +1,20 @@
+{
+ "model": "claude-sonnet-5-5",
+ "prompt": "You write one synthetic chat between a (fictional) patient and a consumer AI assistant. It is test data for software that extracts clinical facts, so what the patient says about health must be exactly what is planned.\n\nPatient: 46-year-old male. Date: 2026-11-15. Assistant: Claude. Topic: moisturizer\n\nWrite exactly the turns below, in order. One turn is one user message and the assistant reply.\n\nTurn 1. says what is being used\n  user message must contain verbatim: \"I use a fragrance-free moisturizer at night and it helps some.\"\nTurn 2. asks about testing\n  user message must contain verbatim: \"Can I get tested for allergies to hair dye?\"\n\nRules:\n- Copy every \"must contain verbatim\" sentence character for character into the message named, once.\n- User messages are casual, 1-4 sentences. Beyond the required sentences, state no other health fact about anyone (no extra symptoms, timing, medicines, history or measurements); add only greetings, questions about general information, and reactions.\n- Assistant replies are under 120 words. They give general information and do not suggest any condition by name unless a required sentence does.\n- No real people, clinics or phone numbers.\n- title: a short chat title.\n",
+ "output": {
+  "title": "Night moisturizer and hair dye allergy testing",
+  "turns": [
+   {
+    "user": "Hi! I use a fragrance-free moisturizer at night and it helps some. Is there anything I should look for in a good one?",
+    "assistant": "Hello! Fragrance-free is a sensible choice if you want to limit common irritants. When comparing moisturizers, many people look for ingredients like glycerin, ceramides, or petrolatum, which help hold moisture in the skin. Thicker creams and ointments tend to be more moisturizing than lotions. Applying it soon after washing can help it work better. If you'd like personalized advice, a pharmacist or healthcare provider can help."
+   },
+   {
+    "user": "Thanks, that's useful. Can I get tested for allergies to hair dye?",
+    "assistant": "Yes, testing is available. Typically a dermatologist or allergist can arrange a patch test, where small amounts of substances, including common hair dye ingredients, are placed on the skin and checked after a couple of days. Your regular healthcare provider can tell you who offers it near you and what to expect. Meanwhile, product labels list ingredients, which can be helpful to bring along to an appointment."
+   }
+  ]
+ },
+ "latency_s": 3.5,
+ "input_tokens": 810,
+ "output_tokens": 391
+}

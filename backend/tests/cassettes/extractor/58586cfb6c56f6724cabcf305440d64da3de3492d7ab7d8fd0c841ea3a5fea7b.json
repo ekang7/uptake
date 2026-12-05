@@ -1,0 +1,151 @@
+{
+  "facts": [
+    {
+      "id": "f1",
+      "category": "symptom",
+      "name": "itchy rash",
+      "normalized_code": null,
+      "attributes": {
+        "onset": "two weeks ago",
+        "location": "both elbows",
+        "duration": null,
+        "character": "itchy",
+        "aggravating": null,
+        "relieving": null,
+        "timing": null,
+        "severity_0_10": null,
+        "value": null
+      },
+      "negated": false,
+      "subject": "self",
+      "asserted_by": "patient",
+      "certainty": "confirmed",
+      "observed_at": "2026-02-15",
+      "reported_at": null,
+      "evidence": [
+        {
+          "chat_id": "c1",
+          "message_id": "m1",
+          "quote": "I have an itchy rash on both elbows."
+        },
+        {
+          "chat_id": "c1",
+          "message_id": "m1",
+          "quote": "It started two weeks ago."
+        }
+      ],
+      "field_ids": [
+        "chief_complaint.primary_dermatology_concern",
+        "subjective.presenting_concern.reason_for_dermatology_evaluation",
+        "subjective.presenting_concern.history_of_present_illness",
+        "subjective.presenting_concern.rash_history",
+        "subjective.presenting_concern.pruritus_pain_symptoms",
+        "review_of_systems.pertinent_positives_and_negatives.rash_itching_burning_pain_swelling_drainage_scaling_crusting_blistering_ulceration"
+      ],
+      "superseded_by": null
+    },
+    {
+      "id": "f2",
+      "category": "symptom",
+      "name": "fever",
+      "normalized_code": null,
+      "attributes": {
+        "onset": null,
+        "location": null,
+        "duration": null,
+        "character": null,
+        "aggravating": null,
+        "relieving": null,
+        "timing": null,
+        "severity_0_10": null,
+        "value": null
+      },
+      "negated": true,
+      "subject": "self",
+      "asserted_by": "patient",
+      "certainty": "confirmed",
+      "observed_at": null,
+      "reported_at": null,
+      "evidence": [
+        {
+          "chat_id": "c1",
+          "message_id": "m1",
+          "quote": "I have not had any fever."
+        }
+      ],
+      "field_ids": [
+        "review_of_systems.pertinent_positives_and_negatives.systemic_symptoms",
+        "subjective.treatment_and_background.pertinent_negatives"
+      ],
+      "superseded_by": null
+    },
+    {
+      "id": "f3",
+      "category": "family_history",
+      "name": "psoriasis",
+      "normalized_code": null,
+      "attributes": {
+        "onset": null,
+        "location": null,
+        "duration": null,
+        "character": null,
+        "aggravating": null,
+        "relieving": null,
+        "timing": null,
+        "severity_0_10": null,
+        "value": null
+      },
+      "negated": false,
+      "subject": "family:mother",
+      "asserted_by": "patient",
+      "certainty": "confirmed",
+      "observed_at": null,
+      "reported_at": null,
+      "evidence": [
+        {
+          "chat_id": "c1",
+          "message_id": "m1",
+          "quote": "My mom has psoriasis."
+        }
+      ],
+      "field_ids": [
+        "subjective.treatment_and_background.family_history"
+      ],
+      "superseded_by": null
+    },
+    {
+      "id": "f4",
+      "category": "condition",
+      "name": "atopic dermatitis flare",
+      "normalized_code": null,
+      "attributes": {
+        "onset": null,
+        "location": null,
+        "duration": null,
+        "character": null,
+        "aggravating": null,
+        "relieving": null,
+        "timing": null,
+        "severity_0_10": null,
+        "value": null
+      },
+      "negated": false,
+      "subject": "self",
+      "asserted_by": "ai_suggestion",
+      "certainty": "suspected",
+      "observed_at": null,
+      "reported_at": null,
+      "evidence": [
+        {
+          "chat_id": "c1",
+          "message_id": "m2",
+          "quote": "This could be a flare of atopic dermatitis."
+        }
+      ],
+      "field_ids": [
+        "patient_notes.conditions_researched_or_ai_suggested"
+      ],
+      "superseded_by": null
+    }
+  ]
+}

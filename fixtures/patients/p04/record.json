@@ -1,0 +1,92 @@
+{
+ "patient_id": "p04",
+ "demographics": {
+  "name": "Harry448 Streich926",
+  "dob": "1990-11-16",
+  "sex": "M",
+  "race": "white",
+  "city": "Hudson",
+  "state": "Massachusetts"
+ },
+ "synthea": {
+  "conditions": [
+   "Body mass index 30+ - obesity (finding)"
+  ],
+  "medications": [],
+  "allergies": []
+ },
+ "primary_care_provider": "no regular primary care provider",
+ "referring_provider": "my family doctor",
+ "derm": {
+  "conditions": [
+   "plaque psoriasis"
+  ],
+  "medications": [
+   "clobetasol ointment"
+  ],
+  "history": [
+   "diagnosed by a doctor in 2019",
+   "father had psoriasis"
+  ],
+  "symptoms": [
+   "thick silvery scaly patches on both knees and the scalp",
+   "patches are about 5 cm across on each knee",
+   "itch is about 3 out of 10",
+   "no pain or bleeding from the patches",
+   "fingernails have tiny pits",
+   "morning joint stiffness lasts about an hour"
+  ],
+  "timeline": [
+   "psoriasis first appeared in 2019",
+   "current flare started in May 2026",
+   "nail pitting started in about July 2026"
+  ],
+  "triggers": [
+   "patches flare in winter and when stressed",
+   "no new medicines before this flare"
+  ],
+  "treatments_tried": [
+   "clobetasol ointment clears the patches within about two weeks",
+   "no pills or injections for psoriasis ever",
+   "no light therapy ever"
+  ],
+  "allergies": [
+   "no known drug allergies"
+  ],
+  "family": [
+   "father had psoriasis",
+   "no one else in the family has skin disease"
+  ],
+  "social": [
+   "works as an accountant",
+   "drinks about two beers a week",
+   "does not smoke"
+  ],
+  "sun": [
+   "uses sunscreen on bright days",
+   "has never used a tanning bed",
+   "no history of skin cancer",
+   "does not take immune-suppressing medicine"
+  ],
+  "negatives": [
+   "no fever",
+   "no unexplained weight loss",
+   "no mouth sores",
+   "no eye redness or pain",
+   "no acne",
+   "no eczema",
+   "no blisters or oozing",
+   "no new or changing moles",
+   "no hair loss",
+   "no recent skin infections",
+   "no reaction to clobetasol"
+  ],
+  "impact": [
+   "scalp flaking is noticeable on dark shirts",
+   "sleep is not affected"
+  ],
+  "goals": [
+   "wants better control of the nail pitting and joint stiffness"
+  ]
+ }
+}

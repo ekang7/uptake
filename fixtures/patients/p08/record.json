@@ -1,0 +1,88 @@
+{
+ "patient_id": "p08",
+ "demographics": {
+  "name": "Lewis216 Nolan344",
+  "dob": "1980-06-13",
+  "sex": "M",
+  "race": "white",
+  "city": "Lunenburg",
+  "state": "Massachusetts"
+ },
+ "synthea": {
+  "conditions": [],
+  "medications": [],
+  "allergies": []
+ },
+ "primary_care_provider": "no regular primary care provider",
+ "referring_provider": "self-referred",
+ "derm": {
+  "conditions": [
+   "hand contact dermatitis"
+  ],
+  "medications": [
+   "fragrance-free moisturizer"
+  ],
+  "history": [
+   "works as a hairdresser"
+  ],
+  "symptoms": [
+   "both hands are cracked, red and itchy",
+   "itch is about 6 out of 10 at work",
+   "painful cracks on the fingertips and knuckles",
+   "dry scaly skin on the backs of both hands",
+   "no blisters or oozing"
+  ],
+  "timeline": [
+   "hand rash started in about March 2026",
+   "rash almost went away during a week off in September 2026",
+   "rash came back within days of returning to work"
+  ],
+  "triggers": [
+   "hair dyes and shampoo at work make the hands worse",
+   "hot water makes the hands sting"
+  ],
+  "treatments_tried": [
+   "fragrance-free moisturizer at night helps some",
+   "no prescription creams for the hands",
+   "wears gloves only some of the time"
+  ],
+  "allergies": [
+   "no known drug allergies",
+   "has never been patch tested"
+  ],
+  "family": [
+   "no one in the family has eczema or psoriasis"
+  ],
+  "social": [
+   "works as a hairdresser and handles dyes and shampoo all day",
+   "washes hands about 30 times a day",
+   "does not smoke"
+  ],
+  "sun": [
+   "uses sunscreen on the face only",
+   "has never used a tanning bed",
+   "no history of skin cancer"
+  ],
+  "negatives": [
+   "nobody at home or work has a similar rash",
+   "no rash anywhere except the hands",
+   "no fever",
+   "no joint pain",
+   "no mouth sores",
+   "no scalp itching or flaking",
+   "no hair loss",
+   "no nail changes",
+   "no acne",
+   "no psoriasis",
+   "no new or changing moles",
+   "no recent skin infections"
+  ],
+  "impact": [
+   "cracked fingertips make it painful to work",
+   "sleep is not affected"
+  ],
+  "goals": [
+   "wants to get tested for allergies to hair dye"
+  ]
+ }
+}

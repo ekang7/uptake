@@ -26,13 +26,13 @@ More and more, people use consumer LLMs (ChatGPT, Claude, etc.) to talk about th
 ```
 The orchestrator is a **deterministic state machine** (plain Python), not an LLM. It owns the loop, the budgets, and termination. LLM agents are called as typed functions.
 
-States: `INGESTED → SCREENED → EXTRACTED → CHECKED → (QUESTIONING ⇄ ANSWERED)* → COMPLETE → RENDERED`, plus `ESCALATED` (red flag) as a terminal-for-intake state.
+States: `INGESTED → SELECTED → EXTRACTED → CHECKED → (QUESTIONING ⇄ ANSWERED)* → COMPLETE → RENDERED`.
 
 ## 3. Components
 
 ### [A] Ingestion
 Inputs:
-1. ChatGPT data export (zip containing `conversations.json`; messages form a tree under `mapping`, each with `create_time`).
+1. ChatGPT data export (zip containing `conversations.json`; messages form a tree under `mapping`, each with `create_time`). Keep only the active branch: walk from `current_node` up through `parent` to the root. Edited and regenerated branches are dropped.
 2. Claude data export (`conversations.json`; `chat_messages` with `created_at`).
 3. Pasted text (no timestamps; the user can optionally give a date).
 4. Native Uptake portal chat.
@@ -48,6 +48,9 @@ Pre-filter (health relevance):
 - The patient reviews the result and deselects conversations before processing.
 
 ### [B] Red-flag safety screen
+
+> **Removed 2026-12-05 (user decision): there is no red-flag screening or escalation. See DECISIONS.md.** The text below is kept as history.
+
 Order and scope:
 - Runs after the health-relevance pre-filter and the patient's conversation selection, and before every agent.
 - Screens every message in the selected conversations at ingestion, and every new patient message.
@@ -57,7 +60,7 @@ Triggers if either check hits (OR):
 1. A deterministic keyword/rule list (chest pain with exertion, stroke signs, suicidal ideation, severe allergic reaction, etc.), kept in `schemas/red_flags.yaml`.
 2. An LLM classifier with high recall.
 
-On a hit: show a fixed, pre-written escalation message (call 911 / 988 / go to the ER, as appropriate), flag the session for the provider, and do not continue the normal question flow for that symptom. Historical mentions in old transcripts ("I had chest pain in March") get flagged for the provider, not escalated as an emergency. Use the timestamp plus present-tense detection to tell them apart.
+On a hit: show a fixed, pre-written escalation message (call 911 / 988 / go to the ER, as appropriate), flag the session for the provider, and end the intake (state `ESCALATED`; no further questions). Historical mentions in old transcripts ("I had chest pain in March") get flagged for the provider, not escalated as an emergency, and the intake continues. Use the timestamp plus present-tense detection to tell them apart.
 
 ### [C] Extraction agent
 Input: health-relevant `SourceMessage`s. Output: `ClinicalFact[]`:
@@ -84,7 +87,11 @@ Reads `schemas/intake_form.yaml`.
 
 **Intake form format**
 - One root key per form. The current form is `dermatology_soap_note`, a demo form.
-- Under the root: a nested tree of sections. Leaves are fields of type `str`.
+- Under the root: a nested tree of sections. Each leaf is a field, and its value says how the patient answers it:
+  - `str`: a narrative. A question may use free text, a date, or a 0–10 scale, whichever fits it.
+  - `text`: one free-text answer. `date`: one date.
+  - A list of options: a checklist. The patient ticks any that apply; code adds "None of these" and the opt-outs.
+- A form-filling question takes its input from the fields it targets. Checklist questions get the form's options; a question whose answer type a target field does not allow is discarded.
 - Field id = dotted path from the root, e.g. `subjective.presenting_concern.rash_history`.
 - Top-level `clinician_only`: list of dotted paths (whole sections or single fields). These are filled by the provider or scribe, are excluded from completeness checks, and render blank in outputs.
 - Target fields: every leaf not covered by `clinician_only`.
@@ -97,7 +104,7 @@ Reads `schemas/intake_form.yaml`.
 - "Prefer not to say", "don't know", and "not applicable" are valid terminal answers. Don't re-ask.
 
 ### [E] Research + question generator agent
-Input: gaps, facts so far, chief complaint. Tools (wrap each as a typed tool):
+Input: gaps, facts so far, chief complaint. Tools (wrap each as a typed tool). Search queries hold clinical terms only: the wrapper rejects any query containing a `patient_details` value (name, dob, etc.).
 - **Web search restricted to an allowlist** (nih.gov, cdc.gov, nhs.uk, mayoclinic.org, clevelandclinic.org, jamanetwork.com, specialty society sites)
 - **NLM Clinical Table Search Service:** conditions, ICD-10-CM, RxTerms autocomplete (also used for normalization in [C]).
 
@@ -151,9 +158,11 @@ Deterministic code, not an LLM. A question that fails any check is dropped and l
 Easy, factual questions first; sensitive ones (sexual health, substances, mood) later, with a one-line note that skipping is fine.
 
 ### [F] Question delivery
-- Ask in batches of **≤ 5 questions per round**, highest priority first, and use structured inputs (sliders, chips, date pickers) where possible. Patient fatigue is a real constraint.
-- **Global budget:** default max 4 rounds / 20 questions. Then finish with what we have, and list remaining gaps for the provider.
-- After each answer batch, go back to [B] → [C] (incremental extraction on the new messages only) → [D].
+- Prepare batches of up to **3 questions** and show them one at a time in chat. Use structured inputs and offer the same opt-outs on every question.
+- Ask about open SOAP gaps first. An intake can ask up to **20 form-filling questions** and **6 extra questions**. A field already targeted by a delivered question stays out of later batches. Any remaining gaps appear in the provider summary.
+- Save each answer immediately and extract its facts in the background. While a batch is open, a background job prepares the next one from the latest facts, answers, and gaps available to it.
+- At the end of a batch, check the prepared questions against newly committed facts and answers, previously targeted fields, and duplicate wording. Serve the surviving questions immediately. If they all became stale, prepare another batch from fresh state. The chat polls while it waits.
+- When the budgets are spent or the generator supplies no more eligible questions, tell the patient the intake is done. Finish extraction and render the summary in the background.
 
 ### [G] Outputs
 1. **Pre-visit summary (provider view)**, rendered in the order of the intake form:

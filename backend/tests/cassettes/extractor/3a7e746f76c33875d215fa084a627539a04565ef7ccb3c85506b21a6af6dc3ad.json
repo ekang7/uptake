@@ -1,0 +1,73 @@
+{
+  "facts": [
+    {
+      "id": "f1",
+      "category": "social_history",
+      "name": "wrestling at gym",
+      "normalized_code": null,
+      "attributes": {
+        "onset": null,
+        "location": null,
+        "duration": null,
+        "character": null,
+        "aggravating": null,
+        "relieving": null,
+        "timing": "three nights a week",
+        "severity_0_10": null,
+        "value": null
+      },
+      "negated": false,
+      "subject": "self",
+      "asserted_by": "patient",
+      "certainty": "confirmed",
+      "observed_at": null,
+      "reported_at": null,
+      "evidence": [
+        {
+          "chat_id": "eeb90e59-044d-5db4-a93c-76f8a3b73bd6",
+          "message_id": "781bfab4-6440-5609-bd6d-15860e9ff995",
+          "quote": "I wrestle at a gym three nights a week."
+        }
+      ],
+      "field_ids": [
+        "subjective.treatment_and_background.social_occupational_history",
+        "subjective.exposures_and_risk.infectious_exposure_history"
+      ],
+      "superseded_by": null
+    },
+    {
+      "id": "f2",
+      "category": "exposure",
+      "name": "contact with newly adopted stray cat",
+      "normalized_code": null,
+      "attributes": {
+        "onset": "June",
+        "location": null,
+        "duration": null,
+        "character": null,
+        "aggravating": null,
+        "relieving": null,
+        "timing": null,
+        "severity_0_10": null,
+        "value": null
+      },
+      "negated": false,
+      "subject": "self",
+      "asserted_by": "patient",
+      "certainty": "confirmed",
+      "observed_at": null,
+      "reported_at": null,
+      "evidence": [
+        {
+          "chat_id": "eeb90e59-044d-5db4-a93c-76f8a3b73bd6",
+          "message_id": "781bfab4-6440-5609-bd6d-15860e9ff995",
+          "quote": "We adopted a stray cat in June."
+        }
+      ],
+      "field_ids": [
+        "subjective.exposures_and_risk.infectious_exposure_history"
+      ],
+      "superseded_by": null
+    }
+  ]
+}

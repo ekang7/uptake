@@ -1,0 +1,20 @@
+{
+ "model": "claude-sonnet-5-5",
+ "prompt": "You write one synthetic chat between a (fictional) patient and a consumer AI assistant. It is test data for software that extracts clinical facts, so what the patient says about health must be exactly what is planned.\n\nPatient: 25-year-old female. Date: 2026-08-30. Assistant: Claude. Topic: resume edits\n\nWrite exactly the turns below, in order. One turn is one user message and the assistant reply.\n\nTurn 1. asks to tighten a resume bullet about retail management\nTurn 2. asks for a stronger action verb\n\nRules:\n- Copy every \"must contain verbatim\" sentence character for character into the message named, once.\n- User messages are casual, 1-4 sentences. Beyond the required sentences, state no other health fact about anyone (no extra symptoms, timing, medicines, history or measurements); add only greetings, questions about general information, and reactions.\n- Assistant replies are under 120 words. They give general information and do not suggest any condition by name unless a required sentence does.\n- No real people, clinics or phone numbers.\n- title: a short chat title.\n",
+ "output": {
+  "title": "Tightening a retail management resume bullet",
+  "turns": [
+   {
+    "user": "Hi! Can you help me tighten this resume bullet? It says: \"Responsible for managing a team of 12 employees at a retail store, handling scheduling, training new hires, and making sure that sales goals were met each month.\"",
+    "assistant": "Happy to help! Here's a tighter version:\n\n\"Managed a 12-person retail team, overseeing scheduling, new-hire training, and monthly sales targets.\"\n\nThis cuts filler like \"responsible for\" and \"making sure that,\" and keeps the key details: team size, duties, and results focus. If you have a specific sales figure, such as a percentage increase, adding it would make the bullet even stronger."
+   },
+   {
+    "user": "Nice, that's much shorter. Could you suggest a stronger action verb than \"Managed\"?",
+    "assistant": "Sure! Depending on what you want to emphasize, try:\n\n- **Led**: highlights leadership and direction\n- **Directed**: suggests authority over operations\n- **Spearheaded**: implies you drove initiatives\n- **Supervised**: emphasizes oversight of staff\n- **Mentored**: if training and development were central\n\nFor example: \"Led a 12-person retail team, overseeing scheduling, new-hire training, and monthly sales targets.\" \"Led\" is concise and works well for most management roles."
+   }
+  ]
+ },
+ "latency_s": 7.4,
+ "input_tokens": 760,
+ "output_tokens": 477
+}

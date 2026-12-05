@@ -1,0 +1,95 @@
+{
+ "patient_id": "p06",
+ "demographics": {
+  "name": "Jessica140 Konopelski743",
+  "dob": "1979-11-19",
+  "sex": "F",
+  "race": "white",
+  "city": "Everett",
+  "state": "Massachusetts"
+ },
+ "synthea": {
+  "conditions": [
+   "Body mass index 30+ - obesity (finding)"
+  ],
+  "medications": [],
+  "allergies": []
+ },
+ "primary_care_provider": "my regular family doctor",
+ "referring_provider": "self-referred",
+ "derm": {
+  "conditions": [
+   "rosacea (not yet diagnosed)"
+  ],
+  "medications": [
+   "biotin"
+  ],
+  "history": [
+   "penicillin allergy",
+   "facial flushing triggered by wine and heat"
+  ],
+  "symptoms": [
+   "cheeks and nose get bright red and burn",
+   "small red bumps on the chin",
+   "eyes feel gritty",
+   "burning is about 4 out of 10 during a flush",
+   "flushing lasts about 30 minutes",
+   "no blackheads or whiteheads",
+   "no itching of the face"
+  ],
+  "timeline": [
+   "flushing started about two years ago",
+   "red bumps on the chin started in September 2026",
+   "gritty eyes started in October 2026"
+  ],
+  "triggers": [
+   "wine, hot showers and heat set off the flushing",
+   "glycolic acid toner stings the cheeks"
+  ],
+  "treatments_tried": [
+   "no prescription creams for the face",
+   "glycolic acid toner since July 2026 makes it sting",
+   "no oral antibiotics for the face"
+  ],
+  "allergies": [
+   "allergic to penicillin, it gave hives",
+   "no other drug allergies"
+  ],
+  "family": [
+   "no one in the family has acne or psoriasis",
+   "no one in the family has skin cancer"
+  ],
+  "social": [
+   "works as an elementary school teacher",
+   "drinks about two glasses of wine a week",
+   "does not smoke"
+  ],
+  "sun": [
+   "heat and sun make the face redder",
+   "uses sunscreen on the face daily",
+   "has never used a tanning bed",
+   "no history of skin cancer"
+  ],
+  "negatives": [
+   "no hair loss",
+   "no scalp problems",
+   "no nail changes",
+   "no mouth sores",
+   "no fever",
+   "no joint pain",
+   "no unexplained weight loss",
+   "no psoriasis",
+   "no eczema",
+   "no new or changing moles",
+   "no recent skin infections"
+  ],
+  "impact": [
+   "feels self-conscious about the redness",
+   "sleep is not affected"
+  ],
+  "goals": [
+   "would prefer a woman dermatologist",
+   "wants to know what is causing the flushing"
+  ]
+ }
+}

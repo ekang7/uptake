@@ -1,0 +1,4 @@
+generator/synthea.jar
+generator/output/
+__pycache__/
+.pytest_cache/

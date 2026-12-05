@@ -1,0 +1,674 @@
+[
+ {
+  "title": "Sun protection for outdoor construction work",
+  "create_time": 1787148420.0,
+  "update_time": 1787148440.0,
+  "mapping": {
+   "client-created-root": {
+    "id": "client-created-root",
+    "message": null,
+    "parent": null,
+    "children": [
+     "9807a953-560c-5ac0-8843-e41cb9ccc54f"
+    ]
+   },
+   "9807a953-560c-5ac0-8843-e41cb9ccc54f": {
+    "id": "9807a953-560c-5ac0-8843-e41cb9ccc54f",
+    "message": {
+     "id": "9807a953-560c-5ac0-8843-e41cb9ccc54f",
+     "author": {
+      "role": "system",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": null,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       ""
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 0.0,
+     "metadata": {
+      "is_visually_hidden_from_conversation": true
+     },
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "client-created-root",
+    "children": [
+     "ab40db3b-09ce-5375-a889-c9e43377cd60"
+    ]
+   },
+   "ab40db3b-09ce-5375-a889-c9e43377cd60": {
+    "id": "ab40db3b-09ce-5375-a889-c9e43377cd60",
+    "message": {
+     "id": "ab40db3b-09ce-5375-a889-c9e43377cd60",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1787148420.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Hey there! I work construction outside all day and rarely wear sunscreen. I had several blistering sunburns as a teenager. What general sun protection tips would you give someone in my line of work?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "9807a953-560c-5ac0-8843-e41cb9ccc54f",
+    "children": [
+     "e4c45ba4-2c4d-52d0-a5a9-9ac5a1f4cae4"
+    ]
+   },
+   "e4c45ba4-2c4d-52d0-a5a9-9ac5a1f4cae4": {
+    "id": "e4c45ba4-2c4d-52d0-a5a9-9ac5a1f4cae4",
+    "message": {
+     "id": "e4c45ba4-2c4d-52d0-a5a9-9ac5a1f4cae4",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1787148440.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Thanks for asking. Outdoor workers get a lot of sun exposure, so a few habits help:\n\n- Use broad-spectrum sunscreen with SPF 30 or higher, and reapply about every two hours or after heavy sweating.\n- Wear a wide-brimmed hard hat attachment or a neck flap to shade your ears and neck.\n- Choose long-sleeved, lightweight, breathable clothing, ideally with a UPF rating.\n- Wear UV-blocking sunglasses.\n- Take breaks in shade when you can, especially around midday.\n\nIt can also be worth keeping sunscreen in your truck or toolbox so it's easy to reapply."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "ab40db3b-09ce-5375-a889-c9e43377cd60",
+    "children": []
+   }
+  },
+  "moderation_results": [],
+  "current_node": "e4c45ba4-2c4d-52d0-a5a9-9ac5a1f4cae4",
+  "conversation_id": "aabbc621-c697-5e11-9b1f-5f8e0d3481cd",
+  "id": "aabbc621-c697-5e11-9b1f-5f8e0d3481cd",
+  "is_archived": false,
+  "default_model_slug": "auto"
+ },
+ {
+  "title": "Dad's nose sore",
+  "create_time": 1790432040.0,
+  "update_time": 1790432240.0,
+  "mapping": {
+   "client-created-root": {
+    "id": "client-created-root",
+    "message": null,
+    "parent": null,
+    "children": [
+     "9c3bb4bb-054b-5fbd-a528-599decd3789b"
+    ]
+   },
+   "9c3bb4bb-054b-5fbd-a528-599decd3789b": {
+    "id": "9c3bb4bb-054b-5fbd-a528-599decd3789b",
+    "message": {
+     "id": "9c3bb4bb-054b-5fbd-a528-599decd3789b",
+     "author": {
+      "role": "system",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": null,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       ""
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 0.0,
+     "metadata": {
+      "is_visually_hidden_from_conversation": true
+     },
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "client-created-root",
+    "children": [
+     "17cf63f7-8a9b-5a03-9078-12c563b0e949"
+    ]
+   },
+   "17cf63f7-8a9b-5a03-9078-12c563b0e949": {
+    "id": "17cf63f7-8a9b-5a03-9078-12c563b0e949",
+    "message": {
+     "id": "17cf63f7-8a9b-5a03-9078-12c563b0e949",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1790432040.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Hi there. My father has a sore on his nose that will not heal. What should I make of that?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "9c3bb4bb-054b-5fbd-a528-599decd3789b",
+    "children": [
+     "a9d7ce8d-8ff9-5c68-a583-af4302ab0d58"
+    ]
+   },
+   "a9d7ce8d-8ff9-5c68-a583-af4302ab0d58": {
+    "id": "a9d7ce8d-8ff9-5c68-a583-af4302ab0d58",
+    "message": {
+     "id": "a9d7ce8d-8ff9-5c68-a583-af4302ab0d58",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1790432060.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "I'm sorry you're worried. A sore that doesn't heal over a few weeks is worth having a healthcare professional look at. Skin changes on the face can have many causes, and some need treatment, so an in-person exam is the best way to find out what's going on. I can't diagnose it from a description. It would help to encourage him to book an appointment with his primary care doctor or a dermatologist, who can examine it and decide whether any tests are needed."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "17cf63f7-8a9b-5a03-9078-12c563b0e949",
+    "children": [
+     "edc92ea4-fbe2-587a-b7c7-acf5b8efaa9c"
+    ]
+   },
+   "edc92ea4-fbe2-587a-b7c7-acf5b8efaa9c": {
+    "id": "edc92ea4-fbe2-587a-b7c7-acf5b8efaa9c",
+    "message": {
+     "id": "edc92ea4-fbe2-587a-b7c7-acf5b8efaa9c",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1790432220.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Thanks, that makes sense. He tends to brush things off, so how can I convince him to get it checked?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "a9d7ce8d-8ff9-5c68-a583-af4302ab0d58",
+    "children": [
+     "56de87d7-a00e-5c00-9c88-70c245d3c1da"
+    ]
+   },
+   "56de87d7-a00e-5c00-9c88-70c245d3c1da": {
+    "id": "56de87d7-a00e-5c00-9c88-70c245d3c1da",
+    "message": {
+     "id": "56de87d7-a00e-5c00-9c88-70c245d3c1da",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1790432240.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Try a calm, private conversation rather than a confrontation. Tell him you care about him and that you're worried, using \"I\" statements like \"I'd feel better if we knew for sure.\" Keep it simple: a quick visit can give peace of mind. Offer practical help, such as finding a doctor, making the appointment, or going with him. If he resists, ask what's holding him back, whether it's fear, cost, or time, and address that directly. Give him space to decide, and gently bring it up again later if needed."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "edc92ea4-fbe2-587a-b7c7-acf5b8efaa9c",
+    "children": []
+   }
+  },
+  "moderation_results": [],
+  "current_node": "56de87d7-a00e-5c00-9c88-70c245d3c1da",
+  "conversation_id": "0ddfa371-e5e7-5d4b-af18-b2ee2c00d232",
+  "id": "0ddfa371-e5e7-5d4b-af18-b2ee2c00d232",
+  "is_archived": false,
+  "default_model_slug": "auto"
+ },
+ {
+  "title": "Preparing notes for my skin appointment",
+  "create_time": 1795530900.0,
+  "update_time": 1795531820.0,
+  "mapping": {
+   "client-created-root": {
+    "id": "client-created-root",
+    "message": null,
+    "parent": null,
+    "children": [
+     "f62fdbd3-2f61-5b5e-a9e3-2b3d398f8b7e"
+    ]
+   },
+   "f62fdbd3-2f61-5b5e-a9e3-2b3d398f8b7e": {
+    "id": "f62fdbd3-2f61-5b5e-a9e3-2b3d398f8b7e",
+    "message": {
+     "id": "f62fdbd3-2f61-5b5e-a9e3-2b3d398f8b7e",
+     "author": {
+      "role": "system",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": null,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       ""
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 0.0,
+     "metadata": {
+      "is_visually_hidden_from_conversation": true
+     },
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "client-created-root",
+    "children": [
+     "311b6d55-e3c9-5819-9da8-cd75620a1ba3"
+    ]
+   },
+   "311b6d55-e3c9-5819-9da8-cd75620a1ba3": {
+    "id": "311b6d55-e3c9-5819-9da8-cd75620a1ba3",
+    "message": {
+     "id": "311b6d55-e3c9-5819-9da8-cd75620a1ba3",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795530900.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Hi! I'm putting together notes for a dermatologist visit. I have never had a rash anywhere on my body. I have no itching, burning, scaling or blistering on my skin. What else should I list?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "f62fdbd3-2f61-5b5e-a9e3-2b3d398f8b7e",
+    "children": [
+     "95dcccd2-f920-5d47-8b37-d99d363192bd"
+    ]
+   },
+   "95dcccd2-f920-5d47-8b37-d99d363192bd": {
+    "id": "95dcccd2-f920-5d47-8b37-d99d363192bd",
+    "message": {
+     "id": "95dcccd2-f920-5d47-8b37-d99d363192bd",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795530920.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Good start. Clear notes help a visit go smoothly. Consider listing what brings you in, any skin changes you've noticed, past skin conditions, products you use, and questions you want answered. Bring a list of anything you want the dermatologist to examine, and consider taking clear photos beforehand if helpful."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "311b6d55-e3c9-5819-9da8-cd75620a1ba3",
+    "children": [
+     "16b2c290-23f7-50b4-a462-bb37440d6c13"
+    ]
+   },
+   "16b2c290-23f7-50b4-a462-bb37440d6c13": {
+    "id": "16b2c290-23f7-50b4-a462-bb37440d6c13",
+    "message": {
+     "id": "16b2c290-23f7-50b4-a462-bb37440d6c13",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795531080.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Thanks, that helps. I have never had acne. I have never had eczema. I have never had psoriasis. Should I write those down as past history?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "95dcccd2-f920-5d47-8b37-d99d363192bd",
+    "children": [
+     "fe1d6a59-9784-52c6-8187-b20c2af19cb1"
+    ]
+   },
+   "fe1d6a59-9784-52c6-8187-b20c2af19cb1": {
+    "id": "fe1d6a59-9784-52c6-8187-b20c2af19cb1",
+    "message": {
+     "id": "fe1d6a59-9784-52c6-8187-b20c2af19cb1",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795531100.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Yes, it's useful to note which skin conditions you have and haven't had. A short section titled 'Past skin history' works well. Include a line for each condition, along with any family history of skin conditions you're aware of, since dermatologists often ask about that too."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "16b2c290-23f7-50b4-a462-bb37440d6c13",
+    "children": [
+     "c807041e-8af4-5bbb-94f9-e3f5381eef34"
+    ]
+   },
+   "c807041e-8af4-5bbb-94f9-e3f5381eef34": {
+    "id": "c807041e-8af4-5bbb-94f9-e3f5381eef34",
+    "message": {
+     "id": "c807041e-8af4-5bbb-94f9-e3f5381eef34",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795531260.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Okay, adding more. My hair and scalp are fine with no hair loss or scaling. I have not noticed any changes in my nails. I have no sores in my mouth or on my genitals. Anything else to cover?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "fe1d6a59-9784-52c6-8187-b20c2af19cb1",
+    "children": [
+     "2291597f-72d4-5f54-87c5-221a21187ba3"
+    ]
+   },
+   "2291597f-72d4-5f54-87c5-221a21187ba3": {
+    "id": "2291597f-72d4-5f54-87c5-221a21187ba3",
+    "message": {
+     "id": "2291597f-72d4-5f54-87c5-221a21187ba3",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795531280.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "That's a thorough overview. Dermatologists often examine hair, nails, and mucous membranes, so having those noted is helpful. You could also add a section for questions, such as what to expect during the exam and whether a full-body skin check is part of the visit."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "c807041e-8af4-5bbb-94f9-e3f5381eef34",
+    "children": [
+     "bc62b90a-7764-534d-aad9-573455a55f9b"
+    ]
+   },
+   "bc62b90a-7764-534d-aad9-573455a55f9b": {
+    "id": "bc62b90a-7764-534d-aad9-573455a55f9b",
+    "message": {
+     "id": "bc62b90a-7764-534d-aad9-573455a55f9b",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795531440.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Next part is products and exposures. I have not started any new creams, soaps or medicines recently. I have not had any reaction to a medicine. I have not been around anyone with a skin infection. I have not had any treatment for the mole. Does that look right?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "2291597f-72d4-5f54-87c5-221a21187ba3",
+    "children": [
+     "0c2d0152-e96e-50e9-b21c-b2df887bd7c2"
+    ]
+   },
+   "0c2d0152-e96e-50e9-b21c-b2df887bd7c2": {
+    "id": "0c2d0152-e96e-50e9-b21c-b2df887bd7c2",
+    "message": {
+     "id": "0c2d0152-e96e-50e9-b21c-b2df887bd7c2",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795531460.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "That's a clear summary. Medication and product histories are routinely asked about, so keeping them in your notes is smart. You might also add a list of everyday products, such as laundry detergent or moisturizers, plus any supplements, so you can answer quickly during the appointment."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "bc62b90a-7764-534d-aad9-573455a55f9b",
+    "children": [
+     "46d52057-30b8-586b-9e68-9a553d87f835"
+    ]
+   },
+   "46d52057-30b8-586b-9e68-9a553d87f835": {
+    "id": "46d52057-30b8-586b-9e68-9a553d87f835",
+    "message": {
+     "id": "46d52057-30b8-586b-9e68-9a553d87f835",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795531620.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Got it. I have had no fever, joint pain or unexplained weight loss. My sleep is fine and the skin issue does not limit my daily activities. Is that worth including?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "0c2d0152-e96e-50e9-b21c-b2df887bd7c2",
+    "children": [
+     "62c9216e-1507-5d31-bb45-6bfa45aabfc2"
+    ]
+   },
+   "62c9216e-1507-5d31-bb45-6bfa45aabfc2": {
+    "id": "62c9216e-1507-5d31-bb45-6bfa45aabfc2",
+    "message": {
+     "id": "62c9216e-1507-5d31-bb45-6bfa45aabfc2",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795531640.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Yes, those details help the dermatologist understand the overall picture and how much your skin affects daily life. A short 'General health and impact' section is a good place for them. Keep the notes brief so they're easy to read aloud or hand over during the visit."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "46d52057-30b8-586b-9e68-9a553d87f835",
+    "children": [
+     "a98f9eda-a7e6-589b-9618-8d687c255cc3"
+    ]
+   },
+   "a98f9eda-a7e6-589b-9618-8d687c255cc3": {
+    "id": "a98f9eda-a7e6-589b-9618-8d687c255cc3",
+    "message": {
+     "id": "a98f9eda-a7e6-589b-9618-8d687c255cc3",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795531800.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Last thing, for the paperwork. My regular family doctor is my primary care provider. I am self-referred to the dermatologist. How should I write that?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "62c9216e-1507-5d31-bb45-6bfa45aabfc2",
+    "children": [
+     "c8a10d50-6126-541f-8cfd-1dd206fed00f"
+    ]
+   },
+   "c8a10d50-6126-541f-8cfd-1dd206fed00f": {
+    "id": "c8a10d50-6126-541f-8cfd-1dd206fed00f",
+    "message": {
+     "id": "c8a10d50-6126-541f-8cfd-1dd206fed00f",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795531820.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "You can add a 'Providers' section. List your primary care provider's name and clinic as the regular doctor, and note 'self-referred' for the dermatologist visit. Some offices ask for insurance details and a referral status on forms, so check your card and the intake paperwork beforehand."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "a98f9eda-a7e6-589b-9618-8d687c255cc3",
+    "children": []
+   }
+  },
+  "moderation_results": [],
+  "current_node": "c8a10d50-6126-541f-8cfd-1dd206fed00f",
+  "conversation_id": "c41c27e8-2f31-5642-a649-21029bc49003",
+  "id": "c41c27e8-2f31-5642-a649-21029bc49003",
+  "is_archived": false,
+  "default_model_slug": "auto"
+ }
+]

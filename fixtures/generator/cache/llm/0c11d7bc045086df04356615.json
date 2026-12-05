@@ -1,0 +1,20 @@
+{
+ "model": "claude-sonnet-5-5",
+ "prompt": "You write one synthetic chat between a (fictional) patient and a consumer AI assistant. It is test data for software that extracts clinical facts, so what the patient says about health must be exactly what is planned.\n\nPatient: 40-year-old male. Date: 2026-09-02. Assistant: ChatGPT. Topic: gym and pets\n\nWrite exactly the turns below, in order. One turn is one user message and the assistant reply.\n\nTurn 1. mentions activities\n  user message must contain verbatim: \"I wrestle at a gym three nights a week.\"\n  user message must contain verbatim: \"We adopted a stray cat in June.\"\nTurn 2. pastes a message and asks about it\n\nRules:\n- Copy every \"must contain verbatim\" sentence character for character into the message named, once.\n- User messages are casual, 1-4 sentences. Beyond the required sentences, state no other health fact about anyone (no extra symptoms, timing, medicines, history or measurements); add only greetings, questions about general information, and reactions.\n- Assistant replies are under 120 words. They give general information and do not suggest any condition by name unless a required sentence does.\n- No real people, clinics or phone numbers.\n- title: a short chat title.\n",
+ "output": {
+  "title": "Gym nights and our new cat",
+  "turns": [
+   {
+    "user": "Hey! I wrestle at a gym three nights a week. We adopted a stray cat in June. Any tips for balancing a busy gym schedule with a new pet?",
+    "assistant": "Congrats on the new family member! A few general tips: set a consistent routine for feeding and play so your cat knows what to expect. Spend some quality time with your cat before you head out. Provide toys, a scratching post, and a cozy spot to keep them occupied while you're away. If others in your household can share pet duties on gym nights, that helps too. Cats usually adapt well to predictable schedules."
+   },
+   {
+    "user": "Thanks! My gym buddy texted me this: \"Hey, are we still on for Thursday? Coach wants us to drill takedowns and I'm bringing the new mats.\" Can you help me figure out what he means and how to reply?",
+    "assistant": "Sure! He's asking whether you're still planning to attend Thursday's session. He mentions the coach wants the group to practice takedowns, which are moves for bringing an opponent to the mat, and that he's bringing new mats. You could reply: \"Yep, I'm in for Thursday! Looking forward to drilling takedowns. Thanks for bringing the mats.\" Feel free to adjust the tone to match how you two usually chat."
+   }
+  ]
+ },
+ "latency_s": 4.6,
+ "input_tokens": 806,
+ "output_tokens": 445
+}

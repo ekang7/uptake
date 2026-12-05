@@ -1,0 +1,276 @@
+record:
+  conditions:
+  - rosacea (not yet diagnosed)
+  medications:
+  - biotin
+  history:
+  - penicillin allergy
+  - facial flushing triggered by wine and heat
+  symptoms:
+  - cheeks and nose get bright red and burn
+  - small red bumps on the chin
+  - eyes feel gritty
+  - burning is about 4 out of 10 during a flush
+  - flushing lasts about 30 minutes
+  - no blackheads or whiteheads
+  - no itching of the face
+  timeline:
+  - flushing started about two years ago
+  - red bumps on the chin started in September 2026
+  - gritty eyes started in October 2026
+  triggers:
+  - wine, hot showers and heat set off the flushing
+  - glycolic acid toner stings the cheeks
+  treatments_tried:
+  - no prescription creams for the face
+  - glycolic acid toner since July 2026 makes it sting
+  - no oral antibiotics for the face
+  allergies:
+  - allergic to penicillin, it gave hives
+  - no other drug allergies
+  family:
+  - no one in the family has acne or psoriasis
+  - no one in the family has skin cancer
+  social:
+  - works as an elementary school teacher
+  - drinks about two glasses of wine a week
+  - does not smoke
+  sun:
+  - heat and sun make the face redder
+  - uses sunscreen on the face daily
+  - has never used a tanning bed
+  - no history of skin cancer
+  negatives:
+  - no hair loss
+  - no scalp problems
+  - no nail changes
+  - no mouth sores
+  - no fever
+  - no joint pain
+  - no unexplained weight loss
+  - no psoriasis
+  - no eczema
+  - no new or changing moles
+  - no recent skin infections
+  impact:
+  - feels self-conscious about the redness
+  - sleep is not affected
+  goals:
+  - would prefer a woman dermatologist
+  - wants to know what is causing the flushing
+chats:
+- source: chatgpt
+  date: '2026-06-25'
+  topic: red face
+  turns:
+  - about: describes redness
+    say:
+    - q: My cheeks and nose get bright red and burn after wine or hot showers.
+      cat: symptom
+      name: facial flushing
+      f:
+      - cc
+      - acne
+      - itch
+      - hpi
+      - rosacne
+      - reason
+  - about: asks what could cause it
+    ai:
+    - q: What you describe may be consistent with rosacea.
+      cat: condition
+      name: rosacea
+      f:
+      - ai
+- source: claude
+  date: '2026-08-07'
+  topic: skincare products
+  turns:
+  - about: asks about products
+    say:
+    - q: I started a glycolic acid toner in July and it stings.
+      cat: exposure
+      name: glycolic acid toner
+      f:
+      - meds
+      - rosmed
+      - rosacne
+    - q: I also take a biotin supplement every day.
+      cat: supplement
+      name: biotin
+      f:
+      - meds
+  - about: mentions an allergy
+    say:
+    - q: I am allergic to penicillin, it gave me hives.
+      cat: allergy
+      name: penicillin
+      f:
+      - meds
+      - rosmed
+- source: claude
+  date: '2026-09-04'
+  topic: spreadsheet formula
+  nonhealth: true
+  turns:
+  - about: asks for a spreadsheet formula to total expenses by month
+  - about: asks how to freeze the header row
+- source: chatgpt
+  date: '2026-10-10'
+  topic: eye irritation and bumps
+  turns:
+  - about: describes new bumps
+    say:
+    - q: Now I have small red bumps on my chin and my eyes feel gritty.
+      cat: symptom
+      name: papules and gritty eyes
+      f:
+      - acne
+      - rosrash
+      - rosacne
+    - q: I have no hair loss or scalp problems.
+      cat: symptom
+      name: hair loss or scalp problems
+      f:
+      - negs
+      - roshair
+      neg: true
+  - about: states a provider preference
+    say:
+    - q: I would prefer to see a woman dermatologist if I can.
+      cat: provider_preference
+      name: female dermatologist
+      f:
+      - goals
+- source: chatgpt
+  date: '2026-11-18'
+  topic: preparing notes for skin appointment
+  turns:
+  - about: wants to start organizing notes for the visit and gives the provider background
+    say:
+    - q: I am booking this skin appointment myself without a referral.
+      cat: social_history
+      name: self-referred
+      f:
+      - referrer
+    - q: My regular family doctor has not seen me for the redness.
+      cat: social_history
+      name: regular family doctor
+      f:
+      - pcp
+  - about: adds past skin history so the notes are complete
+    say:
+    - q: I have never seen a dermatologist before.
+      cat: procedure
+      name: never seen a dermatologist
+      f:
+      - pastderm
+      neg: true
+    - q: I have no eczema.
+      cat: condition
+      name: eczema
+      f:
+      - eczema
+      neg: true
+    - q: I have never had psoriasis.
+      cat: condition
+      name: psoriasis
+      f:
+      - psor
+      neg: true
+  - about: lists what has not changed on the skin to include in the notes
+    say:
+    - q: I have not noticed any rash on my body.
+      cat: symptom
+      name: rash on my body
+      f:
+      - rash
+      neg: true
+    - q: I have no new or changing moles or sores that will not heal.
+      cat: symptom
+      name: new or changing moles or sores
+      f:
+      - lesion
+      - roslesion
+      neg: true
+    - q: I have no nail changes.
+      cat: symptom
+      name: nail changes
+      f:
+      - nail
+      neg: true
+    - q: I have no mouth sores or genital skin problems.
+      cat: symptom
+      name: mouth sores or genital skin problems
+      f:
+      - mucosa
+      neg: true
+    - q: My scalp and hair are normal.
+      cat: symptom
+      name: scalp and hair normal
+      f:
+      - hair
+      neg: true
+  - about: covers exposure and general health items for the notes
+    say:
+    - q: I have not had any contact with anyone with a skin infection.
+      cat: exposure
+      name: contact with skin infection
+      f:
+      - infect
+      neg: true
+    - q: I have no fever or unexplained weight loss.
+      cat: symptom
+      name: fever or weight loss
+      f:
+      - rossys
+      neg: true
+    - q: I have no joint pain or other autoimmune symptoms.
+      cat: symptom
+      name: joint pain or autoimmune symptoms
+      f:
+      - systemic
+      neg: true
+  - about: gives sun and tanning risk details
+    say:
+    - q: I have never used a tanning bed and I have never had skin cancer.
+      cat: exposure
+      name: tanning bed use
+      f:
+      - sun
+      - rossun
+      neg: true
+    - q: I do not take any medicine that suppresses my immune system.
+      cat: medication
+      name: immune suppressing medicine
+      f:
+      - rossun
+      neg: true
+  - about: adds treatment, family, work and impact notes
+    say:
+    - q: The glycolic acid toner is the only thing I have tried on my face and it
+        made the stinging worse.
+      cat: medication
+      name: glycolic acid toner only thing tried
+      f:
+      - treat
+    - q: My mother has no skin conditions.
+      cat: family_history
+      name: mother no skin conditions
+      f:
+      - fam
+      subject: family:mother
+      neg: true
+    - q: I work as an elementary school teacher and I do not smoke.
+      cat: social_history
+      name: elementary school teacher, does not smoke
+      f:
+      - social
+    - q: My sleep is fine but I feel self-conscious about the redness.
+      cat: symptom
+      name: sleep fine, self-conscious about redness
+      f:
+      - rospsych
+expected_gaps:
+- field: measure
+  reason: missing

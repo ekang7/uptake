@@ -1,0 +1,20 @@
+{
+ "model": "claude-sonnet-5-5",
+ "prompt": "You write one synthetic chat between a (fictional) patient and a consumer AI assistant. It is test data for software that extracts clinical facts, so what the patient says about health must be exactly what is planned.\n\nPatient: 47-year-old female. Date: 2026-06-25. Assistant: ChatGPT. Topic: red face\n\nWrite exactly the turns below, in order. One turn is one user message and the assistant reply.\n\nTurn 1. describes redness\n  user message must contain verbatim: \"My cheeks and nose get bright red and burn after wine or hot showers.\"\nTurn 2. asks what could cause it\n  assistant message must contain verbatim: \"What you describe may be consistent with rosacea.\"\n\nRules:\n- Copy every \"must contain verbatim\" sentence character for character into the message named, once.\n- User messages are casual, 1-4 sentences. Beyond the required sentences, state no other health fact about anyone (no extra symptoms, timing, medicines, history or measurements); add only greetings, questions about general information, and reactions.\n- Assistant replies are under 120 words. They give general information and do not suggest any condition by name unless a required sentence does.\n- No real people, clinics or phone numbers.\n- title: a short chat title.\n",
+ "output": {
+  "title": "Red face after wine and hot showers",
+  "turns": [
+   {
+    "user": "Hi there! My cheeks and nose get bright red and burn after wine or hot showers. Is that something people commonly deal with?",
+    "assistant": "Hello! Facial flushing is quite common, and many things can trigger it, such as alcohol, heat, spicy food, stress, or temperature changes. Keeping a simple diary of what seems to bring it on can be helpful. A pharmacist or doctor can look at your skin and talk through options. If you ever notice sudden swelling or trouble breathing, seek urgent care."
+   },
+   {
+    "user": "Thanks, that helps. So what could cause it?",
+    "assistant": "What you describe may be consistent with rosacea. Many other things can also cause facial redness, including skin sensitivity, reactions to products, and other skin conditions. Only a healthcare professional can examine you and tell what is going on. A clinician or dermatologist can also suggest gentle skin care and ways to manage triggers."
+   }
+  ]
+ },
+ "latency_s": 2.9,
+ "input_tokens": 813,
+ "output_tokens": 331
+}

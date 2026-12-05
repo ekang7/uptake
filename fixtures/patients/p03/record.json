@@ -1,0 +1,98 @@
+{
+ "patient_id": "p03",
+ "demographics": {
+  "name": "Zina602 Parisian75",
+  "dob": "2001-06-09",
+  "sex": "F",
+  "race": "black",
+  "city": "Springfield",
+  "state": "Massachusetts"
+ },
+ "synthea": {
+  "conditions": [
+   "Perennial allergic rhinitis (disorder)"
+  ],
+  "medications": [],
+  "allergies": [
+   "Allergic disposition (finding)"
+  ]
+ },
+ "primary_care_provider": "my regular family doctor",
+ "referring_provider": "self-referred",
+ "derm": {
+  "conditions": [
+   "hidradenitis suppurativa (undiagnosed; patient believes these are boils)"
+  ],
+  "medications": [
+   "ibuprofen"
+  ],
+  "history": [
+   "recurrent draining nodules in armpits and groin for about a year",
+   "smokes"
+  ],
+  "symptoms": [
+   "painful lump in the right armpit that first appeared in June 2026",
+   "painful lumps that drain pus in the armpits and groin",
+   "thinks these lumps are just boils",
+   "draining nodule in the groin with smelly pus since July 2026",
+   "pain is about 8 out of 10 when a lump is active",
+   "rope-like scars and little holes under the skin in the armpit",
+   "lumps return in the same spots in the armpits and groin",
+   "no itching in the affected spots"
+  ],
+  "timeline": [
+   "first lump appeared in June 2026",
+   "about five or six lumps in the past year",
+   "each lump takes about two to three weeks to settle"
+  ],
+  "triggers": [
+   "lumps seem worse in hot weather and after shaving"
+  ],
+  "treatments_tried": [
+   "warm compresses and ibuprofen 400 mg when the pain is bad",
+   "no antibiotics prescribed so far",
+   "has never had a lump drained by a doctor"
+  ],
+  "allergies": [
+   "no known drug allergies",
+   "no reaction to ibuprofen"
+  ],
+  "family": [
+   "older sister gets boils like this too",
+   "no one in the family has psoriasis"
+  ],
+  "social": [
+   "works in retail management",
+   "smokes about half a pack of cigarettes a day",
+   "weighs 212 pounds",
+   "does not drink alcohol"
+  ],
+  "sun": [
+   "uses sunscreen at the beach only",
+   "has never used a tanning bed",
+   "no history of skin cancer"
+  ],
+  "negatives": [
+   "no fever",
+   "no rash anywhere else",
+   "no acne on the face or back",
+   "no hair loss",
+   "no scalp itching or flaking",
+   "no nail changes",
+   "no mouth sores",
+   "no joint pain",
+   "no psoriasis",
+   "no eczema",
+   "no new or changing moles"
+  ],
+  "impact": [
+   "pain makes it hard to lift the right arm at work",
+   "feels embarrassed about the smell and scars",
+   "pain wakes me up on bad nights"
+  ],
+  "goals": [
+   "wants the lumps to stop coming back",
+   "wants to know why they keep coming back in the same spots"
+  ]
+ }
+}

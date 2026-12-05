@@ -1,0 +1,732 @@
+[
+ {
+  "title": "Another boil in a new spot",
+  "create_time": 1785334020.0,
+  "update_time": 1785334040.0,
+  "mapping": {
+   "client-created-root": {
+    "id": "client-created-root",
+    "message": null,
+    "parent": null,
+    "children": [
+     "6f4541d5-f01f-5836-9353-211cdac6bda1"
+    ]
+   },
+   "6f4541d5-f01f-5836-9353-211cdac6bda1": {
+    "id": "6f4541d5-f01f-5836-9353-211cdac6bda1",
+    "message": {
+     "id": "6f4541d5-f01f-5836-9353-211cdac6bda1",
+     "author": {
+      "role": "system",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": null,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       ""
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 0.0,
+     "metadata": {
+      "is_visually_hidden_from_conversation": true
+     },
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "client-created-root",
+    "children": [
+     "101c85d5-eea0-59a6-9d59-9d1f4ae2c3c8"
+    ]
+   },
+   "101c85d5-eea0-59a6-9d59-9d1f4ae2c3c8": {
+    "id": "101c85d5-eea0-59a6-9d59-9d1f4ae2c3c8",
+    "message": {
+     "id": "101c85d5-eea0-59a6-9d59-9d1f4ae2c3c8",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1785334020.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Hi, I'm back with the boil thing. Now there is another one in my groin and it is draining smelly pus. This keeps happening in the same spots, maybe five or six times in the past year. Is there anything general I should know?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "6f4541d5-f01f-5836-9353-211cdac6bda1",
+    "children": [
+     "528a8326-377e-581c-a1f1-cd8769512525"
+    ]
+   },
+   "528a8326-377e-581c-a1f1-cd8769512525": {
+    "id": "528a8326-377e-581c-a1f1-cd8769512525",
+    "message": {
+     "id": "528a8326-377e-581c-a1f1-cd8769512525",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1785334040.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "I'm sorry you're dealing with this again. Skin lumps that drain pus can have several causes, and repeated ones in the same areas are worth having a healthcare professional look at. In general, it helps to keep the area clean, wash your hands after touching it, avoid squeezing or picking at it, and cover any drainage with a clean dry dressing. Wash towels and bedding that touch it in hot water. A clinician can examine the area, discuss possible causes, and talk about testing or treatment options. If you notice rapid spreading, severe pain, or you feel very unwell, seek urgent care."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "101c85d5-eea0-59a6-9d59-9d1f4ae2c3c8",
+    "children": []
+   }
+  },
+  "moderation_results": [],
+  "current_node": "528a8326-377e-581c-a1f1-cd8769512525",
+  "conversation_id": "a507bbc0-4c50-5ae5-bf08-1c4f7b54f722",
+  "id": "a507bbc0-4c50-5ae5-bf08-1c4f7b54f722",
+  "is_archived": false,
+  "default_model_slug": "auto"
+ },
+ {
+  "title": "Armpit scars and smoking",
+  "create_time": 1790086860.0,
+  "update_time": 1790087060.0,
+  "mapping": {
+   "client-created-root": {
+    "id": "client-created-root",
+    "message": null,
+    "parent": null,
+    "children": [
+     "2ef9bf70-6fca-577a-8315-91f1830346e8"
+    ]
+   },
+   "2ef9bf70-6fca-577a-8315-91f1830346e8": {
+    "id": "2ef9bf70-6fca-577a-8315-91f1830346e8",
+    "message": {
+     "id": "2ef9bf70-6fca-577a-8315-91f1830346e8",
+     "author": {
+      "role": "system",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": null,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       ""
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 0.0,
+     "metadata": {
+      "is_visually_hidden_from_conversation": true
+     },
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "client-created-root",
+    "children": [
+     "f46f877e-16d2-5d16-9562-c5e8aafdef3d"
+    ]
+   },
+   "f46f877e-16d2-5d16-9562-c5e8aafdef3d": {
+    "id": "f46f877e-16d2-5d16-9562-c5e8aafdef3d",
+    "message": {
+     "id": "f46f877e-16d2-5d16-9562-c5e8aafdef3d",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1790086860.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Hi! My armpit has rope-like scars and little holes that connect under the skin. I smoke about half a pack of cigarettes a day. Can you tell me in general how skin healing works?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "2ef9bf70-6fca-577a-8315-91f1830346e8",
+    "children": [
+     "72fff685-93cb-5849-a195-974eb6d8a41e"
+    ]
+   },
+   "72fff685-93cb-5849-a195-974eb6d8a41e": {
+    "id": "72fff685-93cb-5849-a195-974eb6d8a41e",
+    "message": {
+     "id": "72fff685-93cb-5849-a195-974eb6d8a41e",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1790086880.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Hello! In general, skin heals in stages: the body first closes the area, then calms inflammation, builds new tissue, and finally remodels it over months. Scar tissue is made of collagen and often looks different from the surrounding skin. Smoking can reduce oxygen delivery to tissues, which may slow healing. A healthcare professional, such as a primary care clinician or dermatologist, can examine the area in person and talk through options for care and for cutting back on smoking."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "f46f877e-16d2-5d16-9562-c5e8aafdef3d",
+    "children": [
+     "cdb03d26-6c26-5a4b-a02f-45bba58657e2"
+    ]
+   },
+   "cdb03d26-6c26-5a4b-a02f-45bba58657e2": {
+    "id": "cdb03d26-6c26-5a4b-a02f-45bba58657e2",
+    "message": {
+     "id": "cdb03d26-6c26-5a4b-a02f-45bba58657e2",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1790087040.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Thanks, that makes sense. I weighed 212 pounds this morning. Does body weight matter for skin and healing in general?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "72fff685-93cb-5849-a195-974eb6d8a41e",
+    "children": [
+     "ec75942d-919a-5fe4-a8eb-f0d98c3a2987"
+    ]
+   },
+   "ec75942d-919a-5fe4-a8eb-f0d98c3a2987": {
+    "id": "ec75942d-919a-5fe4-a8eb-f0d98c3a2987",
+    "message": {
+     "id": "ec75942d-919a-5fe4-a8eb-f0d98c3a2987",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1790087060.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "In general, body weight can play a role in skin health. Extra friction and moisture in skin folds can irritate skin, and weight can influence inflammation and circulation, which are part of healing. Many factors matter too, including nutrition, sleep, and activity. Gentle skin care, breathable clothing, and keeping a record of questions can help your visit with a clinician. They can give advice that fits you personally rather than general information."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "cdb03d26-6c26-5a4b-a02f-45bba58657e2",
+    "children": []
+   }
+  },
+  "moderation_results": [],
+  "current_node": "ec75942d-919a-5fe4-a8eb-f0d98c3a2987",
+  "conversation_id": "27a4b6c6-b746-54de-af7c-a856ff51611f",
+  "id": "27a4b6c6-b746-54de-af7c-a856ff51611f",
+  "is_archived": false,
+  "default_model_slug": "auto"
+ },
+ {
+  "title": "Preparing notes for a skin appointment",
+  "create_time": 1795012500.0,
+  "update_time": 1795013600.0,
+  "mapping": {
+   "client-created-root": {
+    "id": "client-created-root",
+    "message": null,
+    "parent": null,
+    "children": [
+     "d586643f-81cf-5a21-a4ab-63a312bf927e"
+    ]
+   },
+   "d586643f-81cf-5a21-a4ab-63a312bf927e": {
+    "id": "d586643f-81cf-5a21-a4ab-63a312bf927e",
+    "message": {
+     "id": "d586643f-81cf-5a21-a4ab-63a312bf927e",
+     "author": {
+      "role": "system",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": null,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       ""
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 0.0,
+     "metadata": {
+      "is_visually_hidden_from_conversation": true
+     },
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "client-created-root",
+    "children": [
+     "ea793b38-301d-5126-828a-096bd9eba1e4"
+    ]
+   },
+   "ea793b38-301d-5126-828a-096bd9eba1e4": {
+    "id": "ea793b38-301d-5126-828a-096bd9eba1e4",
+    "message": {
+     "id": "ea793b38-301d-5126-828a-096bd9eba1e4",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795012500.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Hi! I am getting notes ready for a skin appointment and I referred myself. Where should I start?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "d586643f-81cf-5a21-a4ab-63a312bf927e",
+    "children": [
+     "714b3c4b-9fe0-57a6-9009-908eb6d81c77"
+    ]
+   },
+   "714b3c4b-9fe0-57a6-9009-908eb6d81c77": {
+    "id": "714b3c4b-9fe0-57a6-9009-908eb6d81c77",
+    "message": {
+     "id": "714b3c4b-9fe0-57a6-9009-908eb6d81c77",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795012520.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Happy to help! Start with a simple outline: the main reason for the visit, your questions, and any relevant background. Keeping the notes brief and organized helps you use appointment time well. Would you like a template to fill in?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "ea793b38-301d-5126-828a-096bd9eba1e4",
+    "children": [
+     "9699a411-6015-5103-a0ba-5e76d4dc4919"
+    ]
+   },
+   "9699a411-6015-5103-a0ba-5e76d4dc4919": {
+    "id": "9699a411-6015-5103-a0ba-5e76d4dc4919",
+    "message": {
+     "id": "9699a411-6015-5103-a0ba-5e76d4dc4919",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795012680.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Yes please. My regular family doctor is my primary care provider. Should that go in the notes?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "714b3c4b-9fe0-57a6-9009-908eb6d81c77",
+    "children": [
+     "ec39106f-d975-5639-90df-b2e897269aa7"
+    ]
+   },
+   "ec39106f-d975-5639-90df-b2e897269aa7": {
+    "id": "ec39106f-d975-5639-90df-b2e897269aa7",
+    "message": {
+     "id": "ec39106f-d975-5639-90df-b2e897269aa7",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795012700.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Yes, it's helpful to list your primary care provider's name in your notes, since the skin clinic may want to share information with them. Add a section for care team contacts. You can also note which pharmacy you use, if you like."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "9699a411-6015-5103-a0ba-5e76d4dc4919",
+    "children": [
+     "da4b7c08-3ceb-51e3-a465-727e2b1015ab"
+    ]
+   },
+   "da4b7c08-3ceb-51e3-a465-727e2b1015ab": {
+    "id": "da4b7c08-3ceb-51e3-a465-727e2b1015ab",
+    "message": {
+     "id": "da4b7c08-3ceb-51e3-a465-727e2b1015ab",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795012860.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Okay, adding that. I have never had acne on my face or back. I have never had eczema. I have never had psoriasis. Does that belong in a skin history section?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "ec39106f-d975-5639-90df-b2e897269aa7",
+    "children": [
+     "6795b1b6-f919-5527-88f8-f96eb28c88ec"
+    ]
+   },
+   "6795b1b6-f919-5527-88f8-f96eb28c88ec": {
+    "id": "6795b1b6-f919-5527-88f8-f96eb28c88ec",
+    "message": {
+     "id": "6795b1b6-f919-5527-88f8-f96eb28c88ec",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795012880.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Yes, a skin history section is a good place for that. Listing past and absent skin conditions gives the clinician a clear picture. You can write them as short bullet points under a heading like 'Past skin history.'"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "da4b7c08-3ceb-51e3-a465-727e2b1015ab",
+    "children": [
+     "792679ff-8260-53fc-8f24-256ba6314978"
+    ]
+   },
+   "792679ff-8260-53fc-8f24-256ba6314978": {
+    "id": "792679ff-8260-53fc-8f24-256ba6314978",
+    "message": {
+     "id": "792679ff-8260-53fc-8f24-256ba6314978",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795013040.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Got it. I have not noticed any hair loss or scalp flaking. I have not noticed any changes in my nails. I have no sores in my mouth or on my genital skin. Is it useful to include these?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "6795b1b6-f919-5527-88f8-f96eb28c88ec",
+    "children": [
+     "8937b637-d8f4-5bd3-bac3-64704e6da24c"
+    ]
+   },
+   "8937b637-d8f4-5bd3-bac3-64704e6da24c": {
+    "id": "8937b637-d8f4-5bd3-bac3-64704e6da24c",
+    "message": {
+     "id": "8937b637-d8f4-5bd3-bac3-64704e6da24c",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795013060.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "It can be. Clinicians often review hair, nails, and mucous membranes as part of a full skin review, so noting what's normal is useful. Put these under a 'Hair, nails, and mouth' heading in your notes."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "792679ff-8260-53fc-8f24-256ba6314978",
+    "children": [
+     "d4ddc642-e4ee-5580-ae12-bdcf0e723d52"
+    ]
+   },
+   "d4ddc642-e4ee-5580-ae12-bdcf0e723d52": {
+    "id": "d4ddc642-e4ee-5580-ae12-bdcf0e723d52",
+    "message": {
+     "id": "d4ddc642-e4ee-5580-ae12-bdcf0e723d52",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795013220.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Thanks! I have never used a tanning bed and I have never had skin cancer. What else about sun stuff do people usually write down?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "8937b637-d8f4-5bd3-bac3-64704e6da24c",
+    "children": [
+     "604b54c3-e559-59a3-8874-c43d1d41da90"
+    ]
+   },
+   "604b54c3-e559-59a3-8874-c43d1d41da90": {
+    "id": "604b54c3-e559-59a3-8874-c43d1d41da90",
+    "message": {
+     "id": "604b54c3-e559-59a3-8874-c43d1d41da90",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795013240.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "People often note general sun habits, such as how often they use sunscreen, protective clothing, and time outdoors. Clinicians may also ask about family history of skin cancer. Add a short 'Sun exposure' section so you can answer quickly at the visit."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "d4ddc642-e4ee-5580-ae12-bdcf0e723d52",
+    "children": [
+     "b3a03ca4-0df3-5f57-83dd-0e964e984670"
+    ]
+   },
+   "b3a03ca4-0df3-5f57-83dd-0e964e984670": {
+    "id": "b3a03ca4-0df3-5f57-83dd-0e964e984670",
+    "message": {
+     "id": "b3a03ca4-0df3-5f57-83dd-0e964e984670",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795013400.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Nice. I have no rash on any other part of my body. I have had no fever, chills or joint pain. I have not been around anyone with a skin infection. I have not had any reaction to a medication or skin product. Can all that go in one section?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "604b54c3-e559-59a3-8874-c43d1d41da90",
+    "children": [
+     "00a39a6f-23d5-5481-b1cb-0009c4a60da6"
+    ]
+   },
+   "00a39a6f-23d5-5481-b1cb-0009c4a60da6": {
+    "id": "00a39a6f-23d5-5481-b1cb-0009c4a60da6",
+    "message": {
+     "id": "00a39a6f-23d5-5481-b1cb-0009c4a60da6",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795013420.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Yes, you can combine them into a section like 'Other symptoms and exposures.' Grouping rash elsewhere, general symptoms, contact with others, and past reactions keeps things tidy and easy for a clinician to scan."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "b3a03ca4-0df3-5f57-83dd-0e964e984670",
+    "children": [
+     "01982120-8f96-5a56-87f6-91d040d05c38"
+    ]
+   },
+   "01982120-8f96-5a56-87f6-91d040d05c38": {
+    "id": "01982120-8f96-5a56-87f6-91d040d05c38",
+    "message": {
+     "id": "01982120-8f96-5a56-87f6-91d040d05c38",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795013580.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Perfect. I want to find out why the lumps keep coming back in the same spots. Can I put that at the top as my main goal?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "00a39a6f-23d5-5481-b1cb-0009c4a60da6",
+    "children": [
+     "b70e8d9c-e33c-5581-8312-8d0cf07a7a2d"
+    ]
+   },
+   "b70e8d9c-e33c-5581-8312-8d0cf07a7a2d": {
+    "id": "b70e8d9c-e33c-5581-8312-8d0cf07a7a2d",
+    "message": {
+     "id": "b70e8d9c-e33c-5581-8312-8d0cf07a7a2d",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795013600.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Absolutely. Putting your main goal at the top helps the visit stay focused. You might write it as a clear question, then add a few other questions below it. Bringing a printed or phone copy of your notes is a good idea."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "01982120-8f96-5a56-87f6-91d040d05c38",
+    "children": []
+   }
+  },
+  "moderation_results": [],
+  "current_node": "b70e8d9c-e33c-5581-8312-8d0cf07a7a2d",
+  "conversation_id": "c230160d-8581-5deb-b836-92e5fa1c1906",
+  "id": "c230160d-8581-5deb-b836-92e5fa1c1906",
+  "is_archived": false,
+  "default_model_slug": "auto"
+ }
+]

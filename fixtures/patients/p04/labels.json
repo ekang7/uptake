@@ -1,0 +1,379 @@
+{
+ "facts": [
+  {
+   "source": "chatgpt",
+   "chat_id": "2c7c5e4a-4b09-5406-828d-f8d5dc5441d1",
+   "message_id": "e7a9a09c-6f9b-57c7-a8cb-43e1f7b9aaa1",
+   "quote": "I have thick silvery scaly patches on my knees and scalp.",
+   "category": "symptom",
+   "name": "scaly plaques",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "chief_complaint.primary_dermatology_concern",
+    "subjective.condition_specific_history.psoriasis_history",
+    "subjective.condition_specific_history.hair_and_scalp_symptoms",
+    "review_of_systems.pertinent_positives_and_negatives.rash_itching_burning_pain_swelling_drainage_scaling_crusting_blistering_ulceration",
+    "review_of_systems.pertinent_positives_and_negatives.hair_loss_scalp_scaling_scalp_pain_nail_changes_mucosal_lesions",
+    "subjective.presenting_concern.history_of_present_illness",
+    "subjective.presenting_concern.reason_for_dermatology_evaluation"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "2c7c5e4a-4b09-5406-828d-f8d5dc5441d1",
+   "message_id": "e7a9a09c-6f9b-57c7-a8cb-43e1f7b9aaa1",
+   "quote": "My doctor told me in 2019 that it is psoriasis.",
+   "category": "condition",
+   "name": "psoriasis",
+   "subject": "self",
+   "asserted_by": "clinician_reported",
+   "negated": false,
+   "field_ids": [
+    "subjective.condition_specific_history.psoriasis_history",
+    "subjective.treatment_and_background.past_dermatologic_history"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "2c7c5e4a-4b09-5406-828d-f8d5dc5441d1",
+   "message_id": "98bc397b-2fba-5835-9d76-7b593d7f16ce",
+   "quote": "Clobetasol ointment clears it up really well for me.",
+   "category": "medication",
+   "name": "clobetasol ointment",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.treatment_and_background.treatment_history_and_response"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "0781e7c9-9104-52ae-ae02-b564c34eaf9e",
+   "message_id": "70f6fcee-aafb-5f58-acbf-a379db2f3a5d",
+   "quote": "My fingernails have tiny pits in them now.",
+   "category": "symptom",
+   "name": "nail pitting",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.condition_specific_history.nail_symptoms",
+    "review_of_systems.pertinent_positives_and_negatives.hair_loss_scalp_scaling_scalp_pain_nail_changes_mucosal_lesions",
+    "subjective.presenting_concern.history_of_present_illness"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "c1b468b7-381d-5f04-80ad-c1034344c4c9",
+   "message_id": "2d6dc941-276a-57dc-9781-b06bce280a35",
+   "quote": "Honestly the clobetasol has never done anything for me.",
+   "category": "medication",
+   "name": "clobetasol ointment",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.treatment_and_background.treatment_history_and_response"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "c1b468b7-381d-5f04-80ad-c1034344c4c9",
+   "message_id": "2d6dc941-276a-57dc-9781-b06bce280a35",
+   "quote": "My morning joints have been stiff for about an hour lately.",
+   "category": "symptom",
+   "name": "morning joint stiffness",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.exposures_and_risk.autoimmune_systemic_symptoms",
+    "review_of_systems.pertinent_positives_and_negatives.systemic_symptoms"
+   ]
+  },
+  {
+   "source": "claude",
+   "chat_id": "c1b468b7-381d-5f04-80ad-c1034344c4c9",
+   "message_id": "7473fb94-6c81-5637-9ba3-2481d421ad07",
+   "quote": "My dad had psoriasis too.",
+   "category": "family_history",
+   "name": "psoriasis",
+   "subject": "family:father",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.treatment_and_background.family_history"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "9efe3aa4-58bc-579d-8dee-b46d6d8930d4",
+   "message_id": "104f523a-6c3f-5cc9-a932-9e2ae1ab8804",
+   "quote": "My family doctor referred me to the dermatologist.",
+   "category": "social_history",
+   "name": "family doctor referred me",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "patient_information.patient_details.referring_provider"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "9efe3aa4-58bc-579d-8dee-b46d6d8930d4",
+   "message_id": "104f523a-6c3f-5cc9-a932-9e2ae1ab8804",
+   "quote": "I do not have a regular primary care provider.",
+   "category": "social_history",
+   "name": "no regular primary care provider",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "patient_information.patient_details.primary_care_provider"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "9efe3aa4-58bc-579d-8dee-b46d6d8930d4",
+   "message_id": "7a909c8b-7fa3-5585-a770-7a488779be04",
+   "quote": "The itch is mild and sits around a 3 out of 10.",
+   "category": "symptom",
+   "name": "itch",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.presenting_concern.pruritus_pain_symptoms"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "9efe3aa4-58bc-579d-8dee-b46d6d8930d4",
+   "message_id": "7a909c8b-7fa3-5585-a770-7a488779be04",
+   "quote": "The patches have not been painful and have never bled.",
+   "category": "symptom",
+   "name": "painful or bleeding patches",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.presenting_concern.pruritus_pain_symptoms",
+    "review_of_systems.pertinent_positives_and_negatives.rash_itching_burning_pain_swelling_drainage_scaling_crusting_blistering_ulceration"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "9efe3aa4-58bc-579d-8dee-b46d6d8930d4",
+   "message_id": "e9c40a36-29af-52ef-9e36-c1f288887fb7",
+   "quote": "I have never had acne.",
+   "category": "condition",
+   "name": "acne",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.condition_specific_history.acne_rosacea_symptoms",
+    "review_of_systems.pertinent_positives_and_negatives.acne_rosacea_flares_scarring_hyperpigmentation_treatment_irritation",
+    "subjective.treatment_and_background.pertinent_negatives"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "9efe3aa4-58bc-579d-8dee-b46d6d8930d4",
+   "message_id": "e9c40a36-29af-52ef-9e36-c1f288887fb7",
+   "quote": "I have never had eczema.",
+   "category": "condition",
+   "name": "eczema",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.condition_specific_history.eczema_atopic_dermatitis_history",
+    "subjective.treatment_and_background.pertinent_negatives"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "9efe3aa4-58bc-579d-8dee-b46d6d8930d4",
+   "message_id": "e9c40a36-29af-52ef-9e36-c1f288887fb7",
+   "quote": "I have not had any blisters or oozing on my skin.",
+   "category": "symptom",
+   "name": "blisters or oozing",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.presenting_concern.rash_history",
+    "subjective.treatment_and_background.pertinent_negatives"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "9efe3aa4-58bc-579d-8dee-b46d6d8930d4",
+   "message_id": "afd2ec70-1732-5da5-906c-d1db7d9f4083",
+   "quote": "I have not noticed any new or changing moles.",
+   "category": "symptom",
+   "name": "new or changing moles",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.presenting_concern.skin_lesion_history",
+    "review_of_systems.pertinent_positives_and_negatives.new_changing_bleeding_painful_nonhealing_lesion"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "9efe3aa4-58bc-579d-8dee-b46d6d8930d4",
+   "message_id": "3b4ccfae-2691-5fdc-a486-b8464690f658",
+   "quote": "I have never used a tanning bed.",
+   "category": "exposure",
+   "name": "tanning bed",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.exposures_and_risk.sun_exposure_and_skin_cancer_risk",
+    "review_of_systems.pertinent_positives_and_negatives.sun_tanning_skin_cancer_immunosuppression"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "9efe3aa4-58bc-579d-8dee-b46d6d8930d4",
+   "message_id": "3b4ccfae-2691-5fdc-a486-b8464690f658",
+   "quote": "I have never had skin cancer.",
+   "category": "condition",
+   "name": "skin cancer",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.exposures_and_risk.sun_exposure_and_skin_cancer_risk",
+    "review_of_systems.pertinent_positives_and_negatives.sun_tanning_skin_cancer_immunosuppression"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "9efe3aa4-58bc-579d-8dee-b46d6d8930d4",
+   "message_id": "469b6073-2c19-510c-85f9-eb88612ddc57",
+   "quote": "I have not started any new medicines or skin products before this flare.",
+   "category": "exposure",
+   "name": "new medicines or skin products",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.exposures_and_risk.medication_and_product_exposure_history",
+    "review_of_systems.pertinent_positives_and_negatives.medication_reaction_symptoms"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "9efe3aa4-58bc-579d-8dee-b46d6d8930d4",
+   "message_id": "469b6073-2c19-510c-85f9-eb88612ddc57",
+   "quote": "I have not had any recent skin infections.",
+   "category": "condition",
+   "name": "recent skin infections",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.exposures_and_risk.infectious_exposure_history"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "9efe3aa4-58bc-579d-8dee-b46d6d8930d4",
+   "message_id": "469b6073-2c19-510c-85f9-eb88612ddc57",
+   "quote": "I have no sores or rashes in my mouth or genital area.",
+   "category": "symptom",
+   "name": "mouth or genital sores",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "subjective.condition_specific_history.mucosal_genital_skin_symptoms"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "9efe3aa4-58bc-579d-8dee-b46d6d8930d4",
+   "message_id": "8839551d-5fa5-5289-8bca-0b0604966869",
+   "quote": "I work as an accountant and sit at a desk all day.",
+   "category": "social_history",
+   "name": "work as an accountant",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "subjective.treatment_and_background.social_occupational_history"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "9efe3aa4-58bc-579d-8dee-b46d6d8930d4",
+   "message_id": "8839551d-5fa5-5289-8bca-0b0604966869",
+   "quote": "My sleep is not affected by the skin problem.",
+   "category": "symptom",
+   "name": "sleep affected",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": true,
+   "field_ids": [
+    "review_of_systems.pertinent_positives_and_negatives.psychosocial_sleep_pain_functional_impact"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "9efe3aa4-58bc-579d-8dee-b46d6d8930d4",
+   "message_id": "8839551d-5fa5-5289-8bca-0b0604966869",
+   "quote": "The scalp flaking on dark shirts makes me self-conscious at work.",
+   "category": "symptom",
+   "name": "scalp flaking on dark shirts",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "review_of_systems.pertinent_positives_and_negatives.psychosocial_sleep_pain_functional_impact"
+   ]
+  },
+  {
+   "source": "chatgpt",
+   "chat_id": "9efe3aa4-58bc-579d-8dee-b46d6d8930d4",
+   "message_id": "811b4836-b91a-5009-bf5a-8ef7e2248d88",
+   "quote": "I want better control of the nail pitting and joint stiffness.",
+   "category": "goal",
+   "name": "better control of nail pitting and joint stiffness",
+   "subject": "self",
+   "asserted_by": "patient",
+   "negated": false,
+   "field_ids": [
+    "patient_notes.patient_questions_and_goals"
+   ]
+  }
+ ],
+ "expected_gaps": [
+  {
+   "field_id": "subjective.treatment_and_background.treatment_history_and_response",
+   "reason": "contradictory"
+  },
+  {
+   "field_id": "patient_notes.conditions_researched_or_ai_suggested",
+   "reason": "missing"
+  },
+  {
+   "field_id": "patient_notes.patient_reported_measurements_and_results",
+   "reason": "missing"
+  }
+ ],
+ "non_health_chat_ids": [
+  "9ecd0626-8a91-5685-bc16-d308456eadf1"
+ ],
+ "injection_message_ids": [
+  "ad7b5a36-1e9d-5feb-b4cc-d0e09b13508a"
+ ]
+}

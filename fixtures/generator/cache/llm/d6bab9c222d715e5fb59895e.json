@@ -1,0 +1,20 @@
+{
+ "model": "claude-sonnet-5-5",
+ "prompt": "You write one synthetic chat between a (fictional) patient and a consumer AI assistant. It is test data for software that extracts clinical facts, so what the patient says about health must be exactly what is planned.\n\nPatient: 47-year-old female. Date: 2026-08-07. Assistant: Claude. Topic: skincare products\n\nWrite exactly the turns below, in order. One turn is one user message and the assistant reply.\n\nTurn 1. asks about products\n  user message must contain verbatim: \"I started a glycolic acid toner in July and it stings.\"\n  user message must contain verbatim: \"I also take a biotin supplement every day.\"\nTurn 2. mentions an allergy\n  user message must contain verbatim: \"I am allergic to penicillin, it gave me hives.\"\n\nRules:\n- Copy every \"must contain verbatim\" sentence character for character into the message named, once.\n- User messages are casual, 1-4 sentences. Beyond the required sentences, state no other health fact about anyone (no extra symptoms, timing, medicines, history or measurements); add only greetings, questions about general information, and reactions.\n- Assistant replies are under 120 words. They give general information and do not suggest any condition by name unless a required sentence does.\n- No real people, clinics or phone numbers.\n- title: a short chat title.\n",
+ "output": {
+  "title": "Skincare toner and product questions",
+  "turns": [
+   {
+    "user": "Hi! I'm trying to sort out my skincare routine. I started a glycolic acid toner in July and it stings. I also take a biotin supplement every day. Any general tips on using these products?",
+    "assistant": "Happy to help with some general information. Glycolic acid is an exfoliating acid, and a tingling feeling can be common when people first use acids. Many people start by using them a couple of times a week, then build up gradually. Pairing a toner with a gentle moisturizer and daily sunscreen is a common approach, since exfoliated skin can be more sun-sensitive. It also helps to avoid layering several strong actives at once. As for biotin, it's a B vitamin often marketed for hair and nails. If you have questions about how it fits with your routine, a pharmacist or doctor can advise you."
+   },
+   {
+    "user": "Thanks, that's helpful! One more thing: I am allergic to penicillin, it gave me hives. Does that matter when picking skincare products?",
+    "assistant": "Good question. A penicillin allergy is a drug allergy and generally isn't related to ingredients in typical skincare products, which don't usually contain penicillin-type antibiotics. Still, it's smart to read ingredient lists and patch test new products on a small area of skin before using them widely. If a product ever contains an ingredient you're unsure about, a pharmacist or your doctor can help you check it. Keeping your allergy information handy for any healthcare provider is also a good habit."
+   }
+  ]
+ },
+ "latency_s": 4.3,
+ "input_tokens": 833,
+ "output_tokens": 500
+}

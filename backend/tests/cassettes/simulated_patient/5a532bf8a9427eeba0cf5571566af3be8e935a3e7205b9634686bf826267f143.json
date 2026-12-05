@@ -1,0 +1,35 @@
+{
+  "answers": [
+    {
+      "question_id": "q0",
+      "value": "I use hydrocortisone 1% cream and cetirizine. The cream only helps a little, and the cetirizine at night helps the itching slightly.",
+      "terminal": null,
+      "quotes": [
+        "hydrocortisone 1% cream",
+        "cetirizine",
+        "hydrocortisone 1% cream twice a day for about 3 weeks only helps a little",
+        "cetirizine at night helps the itching slightly"
+      ]
+    },
+    {
+      "question_id": "q1",
+      "value": true,
+      "terminal": null,
+      "quotes": [
+        "atopic dermatitis since childhood"
+      ]
+    },
+    {
+      "question_id": "q2",
+      "value": null,
+      "terminal": "dont_know",
+      "quotes": []
+    },
+    {
+      "question_id": "q3",
+      "value": null,
+      "terminal": "dont_know",
+      "quotes": []
+    }
+  ]
+}

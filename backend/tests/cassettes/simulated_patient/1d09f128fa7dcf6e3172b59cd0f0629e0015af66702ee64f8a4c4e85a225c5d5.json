@@ -1,0 +1,26 @@
+{
+  "answers": [
+    {
+      "question_id": "q0",
+      "value": false,
+      "terminal": null,
+      "quotes": [
+        "no own nail changes"
+      ]
+    },
+    {
+      "question_id": "q1",
+      "value": true,
+      "terminal": null,
+      "quotes": [
+        "mother has thick yellow crumbling toenails"
+      ]
+    },
+    {
+      "question_id": "q2",
+      "value": null,
+      "terminal": "dont_know",
+      "quotes": []
+    }
+  ]
+}

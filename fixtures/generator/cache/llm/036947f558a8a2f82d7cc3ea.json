@@ -1,0 +1,24 @@
+{
+ "model": "claude-sonnet-5-5",
+ "prompt": "You write one synthetic chat between a (fictional) patient and a consumer AI assistant. It is test data for software that extracts clinical facts, so what the patient says about health must be exactly what is planned.\n\nPatient: 26-year-old female. Date: 2026-07-14. Assistant: ChatGPT. Topic: itchy elbows\n\nWrite exactly the turns below, in order. One turn is one user message and the assistant reply.\n\nTurn 1. describes the itchy rash and asks what helps\n  user message must contain verbatim: \"I have an itchy red rash in the creases of both elbows.\"\n  user message must contain verbatim: \"It started about two weeks ago.\"\nTurn 2. asks what it might be\n  assistant message must contain verbatim: \"This could be a flare of atopic dermatitis.\"\nTurn 3. mentions what was tried\n  user message must contain verbatim: \"I have been putting hydrocortisone 1% on it and it only helps a little.\"\n\nRules:\n- Copy every \"must contain verbatim\" sentence character for character into the message named, once.\n- User messages are casual, 1-4 sentences. Beyond the required sentences, state no other health fact about anyone (no extra symptoms, timing, medicines, history or measurements); add only greetings, questions about general information, and reactions.\n- Assistant replies are under 120 words. They give general information and do not suggest any condition by name unless a required sentence does.\n- No real people, clinics or phone numbers.\n- title: a short chat title.\n",
+ "output": {
+  "title": "Itchy elbows",
+  "turns": [
+   {
+    "user": "Hi! I have an itchy red rash in the creases of both elbows. It started about two weeks ago. What usually helps with this kind of itch?",
+    "assistant": "Hi! For general itch relief, you can try gentle measures: keep the skin moisturized with a fragrance-free cream or ointment, use lukewarm rather than hot showers, wear soft breathable fabrics, and try to avoid scratching. A cool compress can also calm the itch. If it persists or worsens, a healthcare professional can take a look and advise you."
+   },
+   {
+    "user": "Thanks, that's helpful. Do you have any idea what it might be?",
+    "assistant": "I can't diagnose this, but I can share general information. This could be a flare of atopic dermatitis. Rashes in the elbow creases are commonly seen with it, though other skin conditions can look similar. A clinician can examine the skin and tell you for sure, and they can suggest treatments suited to you."
+   },
+   {
+    "user": "Okay, good to know. I have been putting hydrocortisone 1% on it and it only helps a little. Is there anything else I should know?",
+    "assistant": "Over-the-counter hydrocortisone is usually meant for short-term use, so it's reasonable to check in with a pharmacist or clinician if it's not helping enough. They can discuss other options, such as stronger prescription treatments. Keep moisturizing regularly, and avoid known irritants like harsh soaps or fragranced products."
+   }
+  ]
+ },
+ "latency_s": 5.1,
+ "input_tokens": 897,
+ "output_tokens": 492
+}

@@ -1,0 +1,91 @@
+{
+ "patient_id": "p10",
+ "demographics": {
+  "name": "Yuk263 Turner526",
+  "dob": "1996-09-17",
+  "sex": "F",
+  "race": "white",
+  "city": "Springfield",
+  "state": "Massachusetts"
+ },
+ "synthea": {
+  "conditions": [],
+  "medications": [],
+  "allergies": []
+ },
+ "primary_care_provider": "my regular family doctor",
+ "referring_provider": "my family doctor",
+ "derm": {
+  "conditions": [
+   "chronic hives"
+  ],
+  "medications": [
+   "loratadine"
+  ],
+  "history": [
+   "mother has thick yellow crumbling toenails"
+  ],
+  "symptoms": [
+   "raised itchy welts that move around and fade within a day",
+   "itch is about 6 out of 10 during a flare",
+   "welts are on the arms, legs and trunk",
+   "about 5 to 10 welts at a time",
+   "no pain in the welts",
+   "welts leave no marks or scars"
+  ],
+  "timeline": [
+   "welts started in mid June 2026",
+   "welts have shown up almost every day for over four months"
+  ],
+  "triggers": [
+   "welts seem worse when stressed",
+   "no link noticed with foods or new medicines"
+  ],
+  "treatments_tried": [
+   "loratadine once a day cuts the welts down by about half",
+   "no prescription medicine for the hives",
+   "no steroid pills or injections"
+  ],
+  "allergies": [
+   "no known drug allergies",
+   "no reaction to loratadine"
+  ],
+  "family": [
+   "no one in the family has hives or eczema"
+  ],
+  "social": [
+   "works as a dental hygienist",
+   "does not smoke",
+   "drinks alcohol rarely"
+  ],
+  "sun": [
+   "has never used a tanning bed",
+   "no history of skin cancer",
+   "does not take immune-suppressing medicine"
+  ],
+  "negatives": [
+   "no lip or throat swelling",
+   "no trouble breathing",
+   "no fever",
+   "no joint pain",
+   "no unexplained weight loss",
+   "no mouth sores",
+   "no scalp itching or flaking",
+   "no hair loss",
+   "no own nail changes",
+   "no acne",
+   "no psoriasis",
+   "no eczema",
+   "no new or changing moles",
+   "no recent skin infections"
+  ],
+  "impact": [
+   "itching interrupts sleep a few nights a week",
+   "hives are embarrassing at work"
+  ],
+  "goals": [
+   "wants to find out why the hives started",
+   "wants the welts to stop"
+  ]
+ }
+}

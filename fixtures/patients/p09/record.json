@@ -1,0 +1,90 @@
+{
+ "patient_id": "p09",
+ "demographics": {
+  "name": "Jesse626 Wolf938",
+  "dob": "1986-08-15",
+  "sex": "M",
+  "race": "white",
+  "city": "Chelmsford",
+  "state": "Massachusetts"
+ },
+ "synthea": {
+  "conditions": [
+   "Asthma (disorder)",
+   "Body mass index 40+ - severely obese (finding)"
+  ],
+  "medications": [],
+  "allergies": []
+ },
+ "primary_care_provider": "my regular family doctor",
+ "referring_provider": "self-referred",
+ "derm": {
+  "conditions": [
+   "tinea corporis"
+  ],
+  "medications": [
+   "clotrimazole cream"
+  ],
+  "history": [
+   "wrestles at a gym",
+   "has a cat"
+  ],
+  "symptoms": [
+   "ring-shaped scaly patch on the right forearm",
+   "patch is about 4 cm across and slowly getting bigger",
+   "edge of the ring is red and scaly with clearer skin in the middle",
+   "itch is about 4 out of 10",
+   "no pain or oozing"
+  ],
+  "timeline": [
+   "ring first appeared in early July 2026",
+   "ring shrank during two weeks of clotrimazole in September 2026 and then came back"
+  ],
+  "triggers": [
+   "rash gets itchier after sweaty wrestling practice"
+  ],
+  "treatments_tried": [
+   "clotrimazole cream twice a day for two weeks, the ring shrank but came back",
+   "no prescription antifungal pills",
+   "no steroid creams on the ring"
+  ],
+  "allergies": [
+   "no known drug allergies",
+   "no reaction to clotrimazole"
+  ],
+  "family": [
+   "no one in the family has psoriasis or eczema"
+  ],
+  "social": [
+   "works as a warehouse worker",
+   "wrestles at a gym three nights a week",
+   "does not smoke"
+  ],
+  "sun": [
+   "uses sunscreen at the beach only",
+   "has never used a tanning bed",
+   "no history of skin cancer"
+  ],
+  "negatives": [
+   "no fever",
+   "no swollen glands",
+   "no rash on the scalp",
+   "no hair loss",
+   "no nail changes",
+   "no mouth sores",
+   "no joint pain",
+   "no acne",
+   "no psoriasis",
+   "no eczema",
+   "no new or changing moles",
+   "nobody at home has a similar rash"
+  ],
+  "impact": [
+   "worried about passing it to teammates",
+   "sleep is not affected"
+  ],
+  "goals": [
+   "wants to get rid of the ring for good"
+  ]
+ }
+}

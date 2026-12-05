@@ -1,0 +1,9 @@
+.env
+.fleet/
+.worktrees/
+runs/
+node_modules/
+.venv/
+evals/results/
+__pycache__/
+.next/

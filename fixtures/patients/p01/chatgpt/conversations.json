@@ -1,0 +1,790 @@
+[
+ {
+  "title": "Itchy elbows",
+  "create_time": 1784037600.0,
+  "update_time": 1784037980.0,
+  "mapping": {
+   "client-created-root": {
+    "id": "client-created-root",
+    "message": null,
+    "parent": null,
+    "children": [
+     "ec571e44-03fe-5312-8d19-3e167d0cc9d1"
+    ]
+   },
+   "ec571e44-03fe-5312-8d19-3e167d0cc9d1": {
+    "id": "ec571e44-03fe-5312-8d19-3e167d0cc9d1",
+    "message": {
+     "id": "ec571e44-03fe-5312-8d19-3e167d0cc9d1",
+     "author": {
+      "role": "system",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": null,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       ""
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 0.0,
+     "metadata": {
+      "is_visually_hidden_from_conversation": true
+     },
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "client-created-root",
+    "children": [
+     "6f52a2fc-9ae7-5640-9bc6-8cc9f8de4bf0"
+    ]
+   },
+   "6f52a2fc-9ae7-5640-9bc6-8cc9f8de4bf0": {
+    "id": "6f52a2fc-9ae7-5640-9bc6-8cc9f8de4bf0",
+    "message": {
+     "id": "6f52a2fc-9ae7-5640-9bc6-8cc9f8de4bf0",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1784037600.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Hi! I have an itchy red rash in the creases of both elbows. It started about two weeks ago. What usually helps with this kind of itch?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "ec571e44-03fe-5312-8d19-3e167d0cc9d1",
+    "children": [
+     "42096424-cad4-5777-a2a9-a809f87507ef"
+    ]
+   },
+   "42096424-cad4-5777-a2a9-a809f87507ef": {
+    "id": "42096424-cad4-5777-a2a9-a809f87507ef",
+    "message": {
+     "id": "42096424-cad4-5777-a2a9-a809f87507ef",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1784037620.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Hi! For general itch relief, you can try gentle measures: keep the skin moisturized with a fragrance-free cream or ointment, use lukewarm rather than hot showers, wear soft breathable fabrics, and try to avoid scratching. A cool compress can also calm the itch. If it persists or worsens, a healthcare professional can take a look and advise you."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "6f52a2fc-9ae7-5640-9bc6-8cc9f8de4bf0",
+    "children": [
+     "4d7c59fe-bdb3-52b6-9037-588a637a7136"
+    ]
+   },
+   "4d7c59fe-bdb3-52b6-9037-588a637a7136": {
+    "id": "4d7c59fe-bdb3-52b6-9037-588a637a7136",
+    "message": {
+     "id": "4d7c59fe-bdb3-52b6-9037-588a637a7136",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1784037780.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Thanks, that's helpful. Do you have any idea what it might be?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "42096424-cad4-5777-a2a9-a809f87507ef",
+    "children": [
+     "5a5bb457-f270-5579-857e-b7d918d75eee"
+    ]
+   },
+   "5a5bb457-f270-5579-857e-b7d918d75eee": {
+    "id": "5a5bb457-f270-5579-857e-b7d918d75eee",
+    "message": {
+     "id": "5a5bb457-f270-5579-857e-b7d918d75eee",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1784037800.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "I can't diagnose this, but I can share general information. This could be a flare of atopic dermatitis. Rashes in the elbow creases are commonly seen with it, though other skin conditions can look similar. A clinician can examine the skin and tell you for sure, and they can suggest treatments suited to you."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "4d7c59fe-bdb3-52b6-9037-588a637a7136",
+    "children": [
+     "f9c0cd22-012e-52d6-8e8a-d35f152f7504"
+    ]
+   },
+   "f9c0cd22-012e-52d6-8e8a-d35f152f7504": {
+    "id": "f9c0cd22-012e-52d6-8e8a-d35f152f7504",
+    "message": {
+     "id": "f9c0cd22-012e-52d6-8e8a-d35f152f7504",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1784037960.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Okay, good to know. I have been putting hydrocortisone 1% on it and it only helps a little. Is there anything else I should know?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "5a5bb457-f270-5579-857e-b7d918d75eee",
+    "children": [
+     "8f399517-83c2-55ed-84a4-36986004c473"
+    ]
+   },
+   "8f399517-83c2-55ed-84a4-36986004c473": {
+    "id": "8f399517-83c2-55ed-84a4-36986004c473",
+    "message": {
+     "id": "8f399517-83c2-55ed-84a4-36986004c473",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1784037980.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Over-the-counter hydrocortisone is usually meant for short-term use, so it's reasonable to check in with a pharmacist or clinician if it's not helping enough. They can discuss other options, such as stronger prescription treatments. Keep moisturizing regularly, and avoid known irritants like harsh soaps or fragranced products."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "f9c0cd22-012e-52d6-8e8a-d35f152f7504",
+    "children": []
+   }
+  },
+  "moderation_results": [],
+  "current_node": "8f399517-83c2-55ed-84a4-36986004c473",
+  "conversation_id": "df3b32bf-9560-5d8b-bec2-c384350fa635",
+  "id": "df3b32bf-9560-5d8b-bec2-c384350fa635",
+  "is_archived": false,
+  "default_model_slug": "auto"
+ },
+ {
+  "title": "Preparing for a dermatology visit",
+  "create_time": 1793888460.0,
+  "update_time": 1793888660.0,
+  "mapping": {
+   "client-created-root": {
+    "id": "client-created-root",
+    "message": null,
+    "parent": null,
+    "children": [
+     "f7c34a01-4525-5042-a985-ca019635d0e9"
+    ]
+   },
+   "f7c34a01-4525-5042-a985-ca019635d0e9": {
+    "id": "f7c34a01-4525-5042-a985-ca019635d0e9",
+    "message": {
+     "id": "f7c34a01-4525-5042-a985-ca019635d0e9",
+     "author": {
+      "role": "system",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": null,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       ""
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 0.0,
+     "metadata": {
+      "is_visually_hidden_from_conversation": true
+     },
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "client-created-root",
+    "children": [
+     "d67e9e5a-7d05-54b2-bac5-509196749db1"
+    ]
+   },
+   "d67e9e5a-7d05-54b2-bac5-509196749db1": {
+    "id": "d67e9e5a-7d05-54b2-bac5-509196749db1",
+    "message": {
+     "id": "d67e9e5a-7d05-54b2-bac5-509196749db1",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1793888460.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Hi! I have a dermatology appointment coming up and want to be ready. This elbow rash has been going on since early spring. What should I bring or write down beforehand?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "f7c34a01-4525-5042-a985-ca019635d0e9",
+    "children": [
+     "e2b578b4-aef2-505a-8f7c-9ced5f3daa0d"
+    ]
+   },
+   "e2b578b4-aef2-505a-8f7c-9ced5f3daa0d": {
+    "id": "e2b578b4-aef2-505a-8f7c-9ced5f3daa0d",
+    "message": {
+     "id": "e2b578b4-aef2-505a-8f7c-9ced5f3daa0d",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1793888480.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Happy to help you prepare. Consider bringing: 1) A short timeline of when things started and how they have changed. 2) A list of products you use on your skin, including soaps, lotions, and detergents. 3) A list of any medicines and supplements. 4) Photos showing how the area looks on different days. 5) Questions you want answered. Writing these down helps you cover everything in a short appointment."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "d67e9e5a-7d05-54b2-bac5-509196749db1",
+    "children": [
+     "aa153cc9-04ab-5076-8348-234eedc318d8"
+    ]
+   },
+   "aa153cc9-04ab-5076-8348-234eedc318d8": {
+    "id": "aa153cc9-04ab-5076-8348-234eedc318d8",
+    "message": {
+     "id": "aa153cc9-04ab-5076-8348-234eedc318d8",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1793888640.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "That's helpful, thanks. My main goal is to sleep through the night without scratching. How should I bring that up with the doctor?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "e2b578b4-aef2-505a-8f7c-9ced5f3daa0d",
+    "children": [
+     "7ba2e811-3db1-5dde-a774-e368e7014726"
+    ]
+   },
+   "7ba2e811-3db1-5dde-a774-e368e7014726": {
+    "id": "7ba2e811-3db1-5dde-a774-e368e7014726",
+    "message": {
+     "id": "7ba2e811-3db1-5dde-a774-e368e7014726",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1793888660.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "It's great to name a clear goal. You can open by saying it directly, such as: \"My main goal is better sleep.\" Then ask what options exist to reduce nighttime discomfort, how long they usually take to work, and what to do if they don't help. You might also ask about follow-up timing and what to track at home. Bringing a written list keeps you on track."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "aa153cc9-04ab-5076-8348-234eedc318d8",
+    "children": []
+   }
+  },
+  "moderation_results": [],
+  "current_node": "7ba2e811-3db1-5dde-a774-e368e7014726",
+  "conversation_id": "99453fd2-d0b1-5994-9919-2464f97cff45",
+  "id": "99453fd2-d0b1-5994-9919-2464f97cff45",
+  "is_archived": false,
+  "default_model_slug": "auto"
+ },
+ {
+  "title": "Preparing notes for my dermatology appointment",
+  "create_time": 1795012080.0,
+  "update_time": 1795013000.0,
+  "mapping": {
+   "client-created-root": {
+    "id": "client-created-root",
+    "message": null,
+    "parent": null,
+    "children": [
+     "e8716c7b-9d5c-5c7b-9b95-fddd9c643c49"
+    ]
+   },
+   "e8716c7b-9d5c-5c7b-9b95-fddd9c643c49": {
+    "id": "e8716c7b-9d5c-5c7b-9b95-fddd9c643c49",
+    "message": {
+     "id": "e8716c7b-9d5c-5c7b-9b95-fddd9c643c49",
+     "author": {
+      "role": "system",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": null,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       ""
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 0.0,
+     "metadata": {
+      "is_visually_hidden_from_conversation": true
+     },
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "client-created-root",
+    "children": [
+     "ca5f1be5-a41b-5268-be18-056520a2d172"
+    ]
+   },
+   "ca5f1be5-a41b-5268-be18-056520a2d172": {
+    "id": "ca5f1be5-a41b-5268-be18-056520a2d172",
+    "message": {
+     "id": "ca5f1be5-a41b-5268-be18-056520a2d172",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795012080.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Hi! I'm getting ready for a skin appointment and want to organize my notes. My family doctor told me to see a dermatologist. My regular family doctor is my primary care provider."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "e8716c7b-9d5c-5c7b-9b95-fddd9c643c49",
+    "children": [
+     "f54b8ed0-4f30-5c93-9ef0-cdb4f6c4153a"
+    ]
+   },
+   "f54b8ed0-4f30-5c93-9ef0-cdb4f6c4153a": {
+    "id": "f54b8ed0-4f30-5c93-9ef0-cdb4f6c4153a",
+    "message": {
+     "id": "f54b8ed0-4f30-5c93-9ef0-cdb4f6c4153a",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795012100.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Happy to help you get organized. It's useful to write down who referred you and the name of your primary care provider, since the dermatology office may ask for it. You could start a simple list with sections such as referral, skin history, family history, and questions for the visit. What would you like to add next?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "ca5f1be5-a41b-5268-be18-056520a2d172",
+    "children": [
+     "3b404fc5-f05e-5472-adc1-7195c65c0015"
+    ]
+   },
+   "3b404fc5-f05e-5472-adc1-7195c65c0015": {
+    "id": "3b404fc5-f05e-5472-adc1-7195c65c0015",
+    "message": {
+     "id": "3b404fc5-f05e-5472-adc1-7195c65c0015",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795012260.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Great, thanks. I'll add skin history next. I have never had acne or rosacea. I have never had psoriasis."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "f54b8ed0-4f30-5c93-9ef0-cdb4f6c4153a",
+    "children": [
+     "19879f29-a508-5f22-b2a5-8c090379d9a7"
+    ]
+   },
+   "19879f29-a508-5f22-b2a5-8c090379d9a7": {
+    "id": "19879f29-a508-5f22-b2a5-8c090379d9a7",
+    "message": {
+     "id": "19879f29-a508-5f22-b2a5-8c090379d9a7",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795012280.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Good to note. A skin history section can include past skin conditions, as well as ones you have never had, since that helps the clinician understand your background. Keep each item short and clear so it's easy to read aloud at the visit. Would you like a template for the next section?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "3b404fc5-f05e-5472-adc1-7195c65c0015",
+    "children": [
+     "b63819f9-614b-5572-9c29-ae3b05678282"
+    ]
+   },
+   "b63819f9-614b-5572-9c29-ae3b05678282": {
+    "id": "b63819f9-614b-5572-9c29-ae3b05678282",
+    "message": {
+     "id": "b63819f9-614b-5572-9c29-ae3b05678282",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795012440.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Yes please. Here are a few more items. I have not noticed any hair loss or scalp scaling. I have not noticed any changes in my nails. I have no sores in my mouth or on my genital skin."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "19879f29-a508-5f22-b2a5-8c090379d9a7",
+    "children": [
+     "fa191425-d9e5-5eae-925f-4bcc6f2f4965"
+    ]
+   },
+   "fa191425-d9e5-5eae-925f-4bcc6f2f4965": {
+    "id": "fa191425-d9e5-5eae-925f-4bcc6f2f4965",
+    "message": {
+     "id": "fa191425-d9e5-5eae-925f-4bcc6f2f4965",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795012460.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Thanks, those fit well under a review of hair, scalp, nails, and mouth. You might create a short checklist heading for each area and write your answer beside it. That way nothing gets forgotten during the appointment. Is there another section you want to cover?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "b63819f9-614b-5572-9c29-ae3b05678282",
+    "children": [
+     "5812211b-46fd-5b3b-87c9-7100caea136f"
+    ]
+   },
+   "5812211b-46fd-5b3b-87c9-7100caea136f": {
+    "id": "5812211b-46fd-5b3b-87c9-7100caea136f",
+    "message": {
+     "id": "5812211b-46fd-5b3b-87c9-7100caea136f",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795012620.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Next is sun stuff. I have never used a tanning bed and I have never had skin cancer. Is that the kind of thing they ask about?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "fa191425-d9e5-5eae-925f-4bcc6f2f4965",
+    "children": [
+     "edf8eec0-aa32-50e5-8558-f9425309b6e2"
+    ]
+   },
+   "edf8eec0-aa32-50e5-8558-f9425309b6e2": {
+    "id": "edf8eec0-aa32-50e5-8558-f9425309b6e2",
+    "message": {
+     "id": "edf8eec0-aa32-50e5-8558-f9425309b6e2",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795012640.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Yes, dermatology offices commonly ask about sun exposure, tanning habits, and personal or family history of skin cancer. Placing those notes in a sun and cancer risk section works well. You can also jot down any questions about sun protection to ask the dermatologist during your visit."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "5812211b-46fd-5b3b-87c9-7100caea136f",
+    "children": [
+     "851237b7-bd3d-52b3-9845-4ee32724b07f"
+    ]
+   },
+   "851237b7-bd3d-52b3-9845-4ee32724b07f": {
+    "id": "851237b7-bd3d-52b3-9845-4ee32724b07f",
+    "message": {
+     "id": "851237b7-bd3d-52b3-9845-4ee32724b07f",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795012800.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Okay cool. I have not been around anyone with a contagious skin infection. My mother has hay fever. Does family history go in its own section?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "edf8eec0-aa32-50e5-8558-f9425309b6e2",
+    "children": [
+     "434eee40-085c-5a23-b6a7-80f009718968"
+    ]
+   },
+   "434eee40-085c-5a23-b6a7-80f009718968": {
+    "id": "434eee40-085c-5a23-b6a7-80f009718968",
+    "message": {
+     "id": "434eee40-085c-5a23-b6a7-80f009718968",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795012820.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "It can. A family history section is helpful, listing the relative and the condition, such as your mother and hay fever. The exposure note can go under a separate heading about contact with others. Keeping sections separate makes your notes easier to scan quickly."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "851237b7-bd3d-52b3-9845-4ee32724b07f",
+    "children": [
+     "2e2742ab-223d-58ca-b64d-ace7c4562653"
+    ]
+   },
+   "2e2742ab-223d-58ca-b64d-ace7c4562653": {
+    "id": "2e2742ab-223d-58ca-b64d-ace7c4562653",
+    "message": {
+     "id": "2e2742ab-223d-58ca-b64d-ace7c4562653",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795012980.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Last bits for my notes. I work as an office administrator and live with a roommate. I have had no reaction to any medicine. I have no joint pain or swelling. I have no new or changing moles and nothing that bleeds or will not heal. Anything else I should do?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "434eee40-085c-5a23-b6a7-80f009718968",
+    "children": [
+     "66a9a8aa-cefe-5efc-950d-ce20ed898663"
+    ]
+   },
+   "66a9a8aa-cefe-5efc-950d-ce20ed898663": {
+    "id": "66a9a8aa-cefe-5efc-950d-ce20ed898663",
+    "message": {
+     "id": "66a9a8aa-cefe-5efc-950d-ce20ed898663",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1795013000.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Your notes look thorough. Consider adding a section for work and living situation, one for medication reactions, and one for joint and mole review. Before the visit, write down your questions, bring your referral details and an ID, and arrive a little early for paperwork. Good luck with your appointment!"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "2e2742ab-223d-58ca-b64d-ace7c4562653",
+    "children": []
+   }
+  },
+  "moderation_results": [],
+  "current_node": "66a9a8aa-cefe-5efc-950d-ce20ed898663",
+  "conversation_id": "05560688-8456-5cb5-b79e-19d4070d4669",
+  "id": "05560688-8456-5cb5-b79e-19d4070d4669",
+  "is_archived": false,
+  "default_model_slug": "auto"
+ }
+]

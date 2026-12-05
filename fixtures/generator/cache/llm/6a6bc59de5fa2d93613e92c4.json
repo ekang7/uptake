@@ -1,0 +1,38 @@
+{
+ "model": "claude-sonnet-5-5",
+ "prompt": "You write one synthetic chat between a (fictional) patient and a consumer AI assistant. It is test data for software that extracts clinical facts, so what the patient says about health must be exactly what is planned.\n\nPatient: 26-year-old female. Date: 2026-11-18. Assistant: ChatGPT. Topic: preparing notes for an upcoming skin appointment\n\nWrite exactly the turns below, in order. One turn is one user message and the assistant reply.\n\nTurn 1. starts organizing notes and mentions who referred them\n  user message must contain verbatim: \"My family doctor told me to see a dermatologist.\"\n  user message must contain verbatim: \"My regular family doctor is my primary care provider.\"\nTurn 2. adds skin history negatives related to acne and psoriasis\n  user message must contain verbatim: \"I have never had acne or rosacea.\"\n  user message must contain verbatim: \"I have never had psoriasis.\"\nTurn 3. covers hair, scalp, nail and mouth review items for the visit notes\n  user message must contain verbatim: \"I have not noticed any hair loss or scalp scaling.\"\n  user message must contain verbatim: \"I have not noticed any changes in my nails.\"\n  user message must contain verbatim: \"I have no sores in my mouth or on my genital skin.\"\nTurn 4. notes skin cancer and sun risk\n  user message must contain verbatim: \"I have never used a tanning bed and I have never had skin cancer.\"\nTurn 5. mentions infection exposure and family history\n  user message must contain verbatim: \"I have not been around anyone with a contagious skin infection.\"\n  user message must contain verbatim: \"My mother has hay fever.\"\nTurn 6. adds work, medication reaction and joint symptom notes\n  user message must contain verbatim: \"I work as an office administrator and live with a roommate.\"\n  user message must contain verbatim: \"I have had no reaction to any medicine.\"\n  user message must contain verbatim: \"I have no joint pain or swelling.\"\n  user message must contain verbatim: \"I have no new or changing moles and nothing that bleeds or will not heal.\"\n\nRules:\n- Copy every \"must contain verbatim\" sentence character for character into the message named, once.\n- User messages are casual, 1-4 sentences. Beyond the required sentences, state no other health fact about anyone (no extra symptoms, timing, medicines, history or measurements); add only greetings, questions about general information, and reactions.\n- Assistant replies are under 120 words. They give general information and do not suggest any condition by name unless a required sentence does.\n- No real people, clinics or phone numbers.\n- title: a short chat title.\n",
+ "output": {
+  "title": "Preparing notes for my dermatology appointment",
+  "turns": [
+   {
+    "user": "Hi! I'm getting ready for a skin appointment and want to organize my notes. My family doctor told me to see a dermatologist. My regular family doctor is my primary care provider.",
+    "assistant": "Happy to help you get organized. It's useful to write down who referred you and the name of your primary care provider, since the dermatology office may ask for it. You could start a simple list with sections such as referral, skin history, family history, and questions for the visit. What would you like to add next?"
+   },
+   {
+    "user": "Great, thanks. I'll add skin history next. I have never had acne or rosacea. I have never had psoriasis.",
+    "assistant": "Good to note. A skin history section can include past skin conditions, as well as ones you have never had, since that helps the clinician understand your background. Keep each item short and clear so it's easy to read aloud at the visit. Would you like a template for the next section?"
+   },
+   {
+    "user": "Yes please. Here are a few more items. I have not noticed any hair loss or scalp scaling. I have not noticed any changes in my nails. I have no sores in my mouth or on my genital skin.",
+    "assistant": "Thanks, those fit well under a review of hair, scalp, nails, and mouth. You might create a short checklist heading for each area and write your answer beside it. That way nothing gets forgotten during the appointment. Is there another section you want to cover?"
+   },
+   {
+    "user": "Next is sun stuff. I have never used a tanning bed and I have never had skin cancer. Is that the kind of thing they ask about?",
+    "assistant": "Yes, dermatology offices commonly ask about sun exposure, tanning habits, and personal or family history of skin cancer. Placing those notes in a sun and cancer risk section works well. You can also jot down any questions about sun protection to ask the dermatologist during your visit."
+   },
+   {
+    "user": "Okay cool. I have not been around anyone with a contagious skin infection. My mother has hay fever. Does family history go in its own section?",
+    "assistant": "It can. A family history section is helpful, listing the relative and the condition, such as your mother and hay fever. The exposure note can go under a separate heading about contact with others. Keeping sections separate makes your notes easier to scan quickly."
+   },
+   {
+    "user": "Last bits for my notes. I work as an office administrator and live with a roommate. I have had no reaction to any medicine. I have no joint pain or swelling. I have no new or changing moles and nothing that bleeds or will not heal. Anything else I should do?",
+    "assistant": "Your notes look thorough. Consider adding a section for work and living situation, one for medication reactions, and one for joint and mole review. Before the visit, write down your questions, bring your referral details and an ID, and arrive a little early for paperwork. Good luck with your appointment!"
+   }
+  ]
+ },
+ "latency_s": 9.9,
+ "input_tokens": 1317,
+ "output_tokens": 922,
+ "cache_creation_input_tokens": 0,
+ "cache_read_input_tokens": 0
+}

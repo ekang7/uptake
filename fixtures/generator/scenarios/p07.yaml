@@ -1,0 +1,271 @@
+record:
+  conditions:
+  - diffuse hair shedding
+  - low ferritin
+  medications:
+  - iron supplement
+  history:
+  - major stressor in spring 2026
+  symptoms:
+  - losing handfuls of hair in the shower
+  - hair loss is spread evenly over the whole scalp
+  - no bald patches
+  - about 150 hairs lost per day on a wash day
+  - no itching, pain or flaking of the scalp
+  timeline:
+  - shedding started in June 2026
+  - shedding peaked in July 2026
+  - started iron supplement in mid August 2026
+  triggers:
+  - shedding started about 2 months after a major stressor in spring 2026
+  - no new shampoo or hair products before the shedding
+  treatments_tried:
+  - iron supplement once a day since mid August 2026
+  - no minoxidil or other hair medicine
+  - no steroid injections in the scalp
+  allergies:
+  - no known drug allergies
+  family:
+  - mother thinned on top in her sixties
+  - no one in the family has an autoimmune disease
+  social:
+  - works as an office manager
+  - went through a stressful divorce in spring 2026
+  - does not smoke
+  sun:
+  - uses sunscreen on the face
+  - has never used a tanning bed
+  - no history of skin cancer
+  - does not take immune-suppressing medicine
+  negatives:
+  - no rash
+  - no itching on the skin
+  - no nail changes
+  - no mouth sores
+  - no fever
+  - no joint pain
+  - no acne
+  - no psoriasis
+  - no eczema
+  - no new or changing moles
+  - no recent skin infections
+  - no reaction to the iron supplement
+  impact:
+  - feels anxious about the hair loss
+  - sleeps about 6 hours a night
+  goals:
+  - wants to know if the hair will grow back
+  - wants to know whether the low ferritin explains the shedding
+  measurements:
+  - ferritin was 11 on a blood test in August 2026
+chats:
+- source: claude
+  date: '2026-07-11'
+  topic: hair shedding
+  turns:
+  - about: describes shedding
+    say:
+    - q: I am losing handfuls of hair in the shower.
+      cat: symptom
+      name: hair shedding
+      f:
+      - cc
+      - hair
+      - roshair
+      - hpi
+      - reason
+    - q: It is spread evenly all over my scalp with no bald patches.
+      cat: symptom
+      name: diffuse pattern
+      f:
+      - hair
+      - roshair
+      - hpi
+- source: chatgpt
+  date: '2026-08-23'
+  topic: lab results
+  turns:
+  - about: shares a lab result
+    say:
+    - q: My ferritin came back at 11 on a blood test.
+      cat: reported_result
+      name: ferritin
+      f:
+      - measure
+    - q: I started an iron supplement last week.
+      cat: supplement
+      name: iron
+      f:
+      - treat
+      - meds
+- source: chatgpt
+  date: '2026-09-14'
+  topic: birthday poem
+  nonhealth: true
+  turns:
+  - about: asks for a short birthday poem for a coworker
+  - about: asks for a funnier version
+- source: claude
+  date: '2026-10-24'
+  topic: patch
+  turns:
+  - about: describes the scalp now
+    say:
+    - q: Back in July too, the only place I was losing hair was one smooth round bald
+        patch above my ear.
+      cat: symptom
+      name: focal bald patch
+      f:
+      - hair
+      - roshair
+    - q: My scalp does not itch or hurt.
+      cat: symptom
+      name: scalp itch or pain
+      f:
+      - negs
+      - roshair
+      neg: true
+  - about: mentions stress
+    say:
+    - q: I went through a very stressful divorce this spring.
+      cat: social_history
+      name: major stressor
+      f:
+      - social
+      - rospsych
+- source: claude
+  date: '2026-11-18'
+  topic: preparing notes for my skin appointment
+  turns:
+  - about: starts organizing notes and says who sent them to the appointment
+    say:
+    - q: My family doctor referred me to the dermatologist.
+      cat: social_history
+      name: family doctor referred
+      f:
+      - referrer
+    - q: My regular family doctor is my primary care provider.
+      cat: social_history
+      name: regular family doctor
+      f:
+      - pcp
+  - about: lists skin conditions they have never had
+    say:
+    - q: I have never had a rash anywhere on my body.
+      cat: symptom
+      name: rash
+      f:
+      - rash
+      - rosrash
+      neg: true
+    - q: I have no itching or burning on my skin.
+      cat: symptom
+      name: itching or burning
+      f:
+      - itch
+      - rosrash
+      neg: true
+    - q: I have never had eczema.
+      cat: condition
+      name: eczema
+      f:
+      - eczema
+      neg: true
+  - about: covers other skin history to bring up
+    say:
+    - q: I have never had acne or rosacea.
+      cat: condition
+      name: acne or rosacea
+      f:
+      - acne
+      - rosacne
+      neg: true
+    - q: I have never seen a dermatologist before this.
+      cat: procedure
+      name: seen a dermatologist
+      f:
+      - pastderm
+      neg: true
+    - q: I have never had psoriasis.
+      cat: condition
+      name: psoriasis
+      f:
+      - psor
+      neg: true
+  - about: notes skin spots and nails and mouth
+    say:
+    - q: I have not noticed any new or changing spots on my skin.
+      cat: symptom
+      name: new or changing spots
+      f:
+      - lesion
+      - roslesion
+      neg: true
+    - q: I have no nail changes.
+      cat: symptom
+      name: nail changes
+      f:
+      - nail
+      neg: true
+    - q: I have no genital skin problems or sores.
+      cat: symptom
+      name: genital skin problems
+      f:
+      - mucosa
+      neg: true
+  - about: records sun and tanning risk
+    say:
+    - q: I have never had skin cancer and I do not use tanning beds.
+      cat: exposure
+      name: skin cancer and tanning beds
+      f:
+      - sun
+      - rossun
+      neg: true
+  - about: mentions exposures and general symptoms
+    say:
+    - q: I have not had any contact with anyone with a skin infection.
+      cat: exposure
+      name: contact with skin infection
+      f:
+      - infect
+      neg: true
+    - q: I have had no fever or tiredness lately.
+      cat: symptom
+      name: fever or tiredness
+      f:
+      - rossys
+      neg: true
+    - q: I have no joint pain, swelling or other autoimmune symptoms.
+      cat: symptom
+      name: autoimmune symptoms
+      f:
+      - systemic
+      neg: true
+  - about: adds family history and medication reactions
+    say:
+    - q: No one in my family has had a skin condition like psoriasis or eczema.
+      cat: family_history
+      name: family skin condition
+      f:
+      - fam
+      subject: family:relatives
+      neg: true
+    - q: I have had no skin reaction to any medicine.
+      cat: symptom
+      name: skin reaction to medicine
+      f:
+      - rosmed
+      neg: true
+    - q: I want to know how long the hair loss will last.
+      cat: goal
+      name: how long hair loss will last
+      f:
+      - goals
+expected_gaps:
+- field: ai
+  reason: missing
+- field: hair
+  reason: contradictory
+contradictory:
+- hair
