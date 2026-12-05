@@ -1,3 +1,5 @@
+import { useState } from "react";
+import { exportSummary, MOCK } from "@/lib/api";
 import { day, fieldLabel } from "@/lib/format";
 import type { ClinicalFact, ProviderSessionView, SummaryField } from "@/lib/types";
 import { Timeline } from "./Timeline";
@@ -32,6 +34,11 @@ function Fields({ fields, facts }: { fields: SummaryField[]; facts: Map<string, 
 
 export function ProviderView({ view }: { view: ProviderSessionView }) {
   const { summary, escalation } = view;
+  const [exportError, setExportError] = useState("");
+  const download = (kind: "pdf" | "json") => {
+    setExportError("");
+    exportSummary(view.session_id, kind).catch((e: Error) => setExportError(e.message));
+  };
   const facts = new Map(view.facts.map((f) => [f.id, f]));
   // One flag per message; emergencies are written last so they win over historical.
   const redFlags = [...new Map(
@@ -49,10 +56,13 @@ export function ProviderView({ view }: { view: ProviderSessionView }) {
         </p>
       )}
       <div className="flex gap-2">
-        {/* Stubbed until the export endpoint exists. */}
-        <button className={button} disabled>Export PDF (not yet available)</button>
-        <button className={button} disabled>Export JSON (not yet available)</button>
+        {(["pdf", "json"] as const).map((kind) => (
+          <button key={kind} type="button" className={button} disabled={MOCK || !summary} onClick={() => download(kind)}>
+            Export {kind.toUpperCase()}
+          </button>
+        ))}
       </div>
+      {exportError && <p role="alert" className="text-red-700">{exportError}</p>}
 
       <Section title="Red flags">
         {redFlags.length ? (

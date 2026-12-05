@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import * as api from "@/lib/api";
 import type { ConversationInfo, EscalationState, QuestionBatch, SummaryResponse } from "@/lib/types";
 import { Escalation } from "./Escalation";
@@ -7,6 +7,10 @@ import { Picker } from "./Picker";
 import { PlainSummary } from "./PlainSummary";
 import { Questions } from "./Questions";
 import { Upload } from "./Upload";
+import { button } from "./ui";
+
+// Only the id is kept in the browser; everything else is re-read from the API.
+const SESSION_KEY = "uptake.session";
 
 type Step =
   | { name: "upload" }
@@ -15,7 +19,6 @@ type Step =
   | { name: "summary"; data: SummaryResponse }
   | { name: "escalated"; escalation: EscalationState };
 
-// shortcut: state lives in memory, so a reload restarts the flow; persist the session id once the API exists (D2).
 export function PatientFlow() {
   const [step, setStep] = useState<Step>({ name: "upload" });
   const [busy, setBusy] = useState(false);
@@ -33,13 +36,32 @@ export function PatientFlow() {
     }
   };
 
-  // Every response that carries escalation state goes through this check before the flow moves on.
-  const next = async (sessionId: string): Promise<Step> => {
+  // Where the session stands, read from the API. Used after every transition and after a reload.
+  const next = async (sessionId: string, resume = true): Promise<Step> => {
     const batch = await api.getQuestions(sessionId);
     if (batch.escalation.escalated) return { name: "escalated", escalation: batch.escalation };
     if (batch.questions.length) return { name: "questions", batch };
-    return { name: "summary", data: await api.getSummary(sessionId) };
+    if (batch.state === "RENDERED") return { name: "summary", data: await api.getSummary(sessionId) };
+    const { conversations } = await api.getConversations(sessionId);
+    if (batch.state === "INGESTED") return { name: "pick", sessionId, conversations };
+    if (!resume) throw new Error("The intake has not finished");
+    // A step failed part way: sending the same selection again continues it.
+    const chat_ids = conversations.filter((c) => c.selected).map((c) => c.chat_id);
+    await api.setSelection(sessionId, { chat_ids });
+    return next(sessionId, false);
   };
+
+  const restored = useRef(false);
+  useEffect(() => {
+    const id = localStorage.getItem(SESSION_KEY);
+    if (!id || api.MOCK || restored.current) return;
+    restored.current = true; // development mode runs effects twice
+    void run(() => next(id).catch((err) => {
+      if (!(err instanceof api.ApiError && err.status === 404)) throw err;
+      localStorage.removeItem(SESSION_KEY);
+      return { name: "upload" };
+    }));
+  });
 
   if (step.name === "escalated") return <Escalation message={step.escalation.message} />;
 
@@ -51,9 +73,8 @@ export function PatientFlow() {
           busy={busy}
           onUpload={(req, file) => run(async () => {
             const { session_id, escalation } = await api.upload(req, file);
-            if (escalation.escalated) return { name: "escalated", escalation };
-            const { conversations } = await api.getConversations(session_id);
-            return { name: "pick", sessionId: session_id, conversations };
+            localStorage.setItem(SESSION_KEY, session_id);
+            return escalation.escalated ? { name: "escalated", escalation } : next(session_id);
           })}
         />
       )}
@@ -79,7 +100,17 @@ export function PatientFlow() {
           })}
         />
       )}
-      {step.name === "summary" && <PlainSummary {...step.data} />}
+      {step.name === "summary" && (
+        <>
+          <PlainSummary {...step.data} />
+          <button
+            type="button" className={button}
+            onClick={() => { localStorage.removeItem(SESSION_KEY); setStep({ name: "upload" }); }}
+          >
+            Start a new upload
+          </button>
+        </>
+      )}
       {busy && <p role="status">Working…</p>}
     </div>
   );
