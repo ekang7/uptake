@@ -1,0 +1,31 @@
+from pathlib import Path
+
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+# Repo root locally; "/" in the container, where compose supplies the environment instead.
+ROOT = Path(__file__).resolve().parents[2]
+SONNET = "claude-sonnet-5-5"
+HAIKU = "claude-haiku-5-5"
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=ROOT / ".env", extra="ignore")
+
+    anthropic_api_key: str = ""
+    supabase_url: str = ""
+    supabase_publishable_key: str = ""
+    supabase_secret_key: str = ""
+    supabase_db_url: str = ""
+    db_schema: str = "claude"
+
+    budget_usd: float = 100
+    spend_ledger_path: Path = ROOT / "runs" / "spend.json"
+
+    relevance_classifier_model: str = HAIKU
+    safety_model: str = HAIKU
+    extractor_model: str = SONNET
+    reconciler_model: str = SONNET
+    completeness_model: str = SONNET
+    question_gen_model: str = SONNET
+    summarizer_model: str = SONNET
+    simulated_patient_model: str = SONNET

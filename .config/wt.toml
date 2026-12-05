@@ -1,0 +1,5 @@
+[pre-start]
+setup = "wt step copy-ignored && cd backend && uv sync && cd ../frontend && npm ci"
+
+[pre-merge]
+test = "make test"
