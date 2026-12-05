@@ -74,6 +74,9 @@ def test_search_returns_verifiable_cached_recorded_pages(env):
         "headache born 1990-03-04",
         "headache 3/4/1990",
         "headache March 4, 1990",
+        "headache 1990-03-04T00:00:00Z",
+        "headache 19900304T0000",
+        "headache 3/4/1990x",
     ],
 )
 def test_phi_query_rejected_before_any_request(env, query):
@@ -108,16 +111,40 @@ def test_off_allowlist_url_rejected(env, url):
     assert env.requests == []
 
 
-def test_redirect_off_allowlist_is_not_followed():
+@pytest.mark.parametrize("follow", [False, True])
+def test_redirect_off_allowlist_is_not_followed(follow):
     seen = []
 
     def handler(request):
         seen.append(request.url.host)
         return httpx.Response(302, headers={"location": "https://example.com/"})
 
+    client = httpx.Client(transport=httpx.MockTransport(handler), follow_redirects=follow)
     with pytest.raises(ValueError, match="allowlist"):
-        ws.fetch("https://www.cdc.gov/x", httpx.Client(transport=httpx.MockTransport(handler)))
+        ws.fetch("https://www.cdc.gov/x", client)
     assert seen == ["www.cdc.gov"]
+
+
+def test_one_snapshot_per_url_and_punctuation_kept_in_cache_key(env):
+    version = iter(("first", "second"))
+    client = httpx.Client(
+        transport=httpx.MockTransport(
+            lambda r: httpx.Response(200, html=f"<p>{next(version)}</p>")
+            if str(r.url) == PAGE_URL
+            else httpx.Response(403)
+        )
+    )
+    web = ws.WebSearch([], client)
+    first, second = web.search("Rh+ pregnancy"), web.search("Rh- pregnancy")
+    assert len(env.searches) == 2
+    assert first == second == web.pages
+    assert second[0].text == "first"
+
+
+def test_log_has_query_hash_not_query(env):
+    ws.WebSearch([], env.client).search("zebra symptom")
+    line = (llm.RUNS / "web_search.jsonl").read_text()
+    assert "zebra" not in line and len(json.loads(line)["input_hash"]) == 64
 
 
 def test_spend_cap_blocks_search(env):

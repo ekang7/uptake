@@ -4,6 +4,7 @@ The server search tool returns encrypted page content, so it only supplies URLs.
 here, and the extracted text is both what the model reads and what quotes are verified against.
 """
 
+import hashlib
 import json
 import re
 import unicodedata
@@ -35,12 +36,19 @@ def _words(s: str) -> str:
     return f" {' '.join(re.findall(r'[^\W_]+', s))} "
 
 
+def _is_date(value: str) -> bool:
+    try:
+        date.fromisoformat(value.strip())
+    except ValueError:
+        return False
+    return True
+
+
 def _variants(value: str) -> set[str]:
     """The value, each word of a name, and the usual spellings of an ISO date."""
-    try:
-        d = date.fromisoformat(value.strip())
-    except ValueError:
+    if not _is_date(value):
         return {value, *(w for w in re.findall(r"[^\W\d_]+", value) if len(w) > 2)}
+    d = date.fromisoformat(value.strip())
     forms = {value, d.strftime("%Y%m%d"), f"{d:%B} {d.day} {d.year}", f"{d.day} {d:%B} {d.year}"}
     for m, day in ((f"{d.month:02}", f"{d.day:02}"), (str(d.month), str(d.day))):
         forms |= {f"{m}/{day}/{d.year}", f"{day}/{m}/{d.year}"}
@@ -93,7 +101,7 @@ def fetch(url: str, client: httpx.Client) -> FetchedPage:
     for _ in range(5):
         if not allowed(target):
             raise ValueError(f"URL not on the allowlist: {target}")
-        with client.stream("GET", target) as response:
+        with client.stream("GET", target, follow_redirects=False) as response:
             if response.is_redirect:
                 target = str(response.url.join(response.headers["location"]))
                 continue
@@ -149,7 +157,7 @@ def _search_urls(query: str) -> list[str]:
     line = {
         "at": datetime.now(UTC).isoformat(),
         "model": model,
-        "query": query,
+        "input_hash": hashlib.sha256(query.encode()).hexdigest(),  # never the raw query
         "urls": urls,
         "input_tokens": usage.input_tokens,
         "output_tokens": usage.output_tokens,
@@ -167,23 +175,37 @@ class SearchIn(BaseModel):
 class WebSearch:
     """One per run. `pages` holds every page returned, for the grounding validator."""
 
-    def __init__(self, patient_details: Mapping[str, object] | Iterable[object], client: httpx.Client | None = None):
+    def __init__(
+        self,
+        patient_details: Mapping[str, object] | Iterable[object],
+        client: httpx.Client | None = None,
+    ):
         if isinstance(patient_details, Mapping):
             patient_details = patient_details.values()  # iterating a mapping would ban its keys
-        self._banned = {
-            w for v in patient_details if v for x in _variants(str(v)) if (w := _words(x)).strip()
-        }
+        self._banned = set()
+        for value in (str(v) for v in patient_details if v):
+            forms = _variants(value)
+            full = forms if _is_date(value) else {value}  # name words match whole words only
+            self._banned |= {w for x in forms if (w := _words(x)).strip()}
+            # Full values also match inside a longer token ("1990-03-04T00:00"). Very short ones
+            # would match almost any query, so they stay whole-word.
+            self._banned |= {w for x in full if len(w := _words(x).strip()) >= 4}
         self._client = client or httpx.Client(
             timeout=15, headers={"User-Agent": "Mozilla/5.0 (compatible; research-fetcher/1.0)"}
         )
         self._cache: dict[str, list[FetchedPage]] = {}
-        self.pages: list[FetchedPage] = []
+        self._snapshots: dict[str, FetchedPage] = {}
+
+    @property
+    def pages(self) -> list[FetchedPage]:
+        return list(self._snapshots.values())
 
     def search(self, query: str) -> list[FetchedPage]:
         words = _words(query)
         if any(banned in words for banned in self._banned):
             raise PHIQueryError("query contains patient details; use clinical terms only")
-        if words not in self._cache:
+        key = " ".join(query.casefold().split())  # keeps punctuation: "Rh+" is not "Rh-"
+        if key not in self._cache:
             found: dict[str, FetchedPage] = {}
             for url in _search_urls(query):
                 try:
@@ -191,14 +213,14 @@ class WebSearch:
                 except (httpx.HTTPError, httpx.InvalidURL, ValueError, LookupError):
                     continue  # blocked, off-allowlist or unreadable: try the next result
                 if page.text:
-                    found[page.url] = page
+                    # One snapshot per URL per run, so every quote checks against the same text.
+                    found[page.url] = self._snapshots.setdefault(page.url, page)
                 if len(found) == MAX_PAGES:
                     break
-            self.pages += found.values()
             if not found:
                 return []  # not cached: a retry may succeed
-            self._cache[words] = list(found.values())
-        return self._cache[words]
+            self._cache[key] = list(found.values())
+        return self._cache[key]
 
     @property
     def tool(self) -> llm.Tool:
