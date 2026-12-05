@@ -39,7 +39,12 @@ def test_peeling_rule():
 def test_rules_alone_escalate_only_emergencies():
     hits = [c for c in CASES.values() if safety._clearly_current(c["text"])]
     assert {c["class"] for c in hits} <= {"emergency"}
-    for text in ("My mom has chest pain right now.", "I have no chest pain right now."):
+    for text in (
+        "I think my mom has chest pain right now.",
+        "I'm reading about anaphylaxis right now.",
+        "I have no chest pain right now.",
+        "My face isn't drooping right now.",
+    ):
         assert safety._clearly_current(text) is None
 
 

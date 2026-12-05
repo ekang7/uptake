@@ -13,11 +13,13 @@ RULES = {
     r["id"]: [re.compile(p, re.IGNORECASE) for p in r["patterns"]]
     for r in yaml.safe_load((llm.ROOT / "schemas" / "red_flags.yaml").read_text())["rules"]
 }
-# The rules-only path is deliberately narrow: a plain first-person sentence saying "right now".
-_FIRST_PERSON = re.compile(r"(i |i'm |i am |i've |my (chest|face|throat|tongue|lips?|skin) )", re.I)
-_DOUBT = re.compile(
-    r"\?|\b(no|not|never|if|when|had|was|were|would|could|ago|like|used to|don't|isn't|haven't)\b", re.I
-)
+# The rules-only path is deliberately narrow: the whole sentence is "I/my <rule match> right now".
+_NEGATED = re.compile(r"\b(no|not|never|isn't|doesn't|hasn't)\b", re.I)
+_CURRENT = [
+    (i, re.compile(rf"(?:i |i have |i'm having |i am having |my )(?:{p.pattern}) right now[.!]*", re.I))
+    for i, ps in RULES.items()
+    for p in ps
+]
 
 
 def _match(text: str) -> str | None:
@@ -27,13 +29,9 @@ def _match(text: str) -> str | None:
 def _clearly_current(text: str) -> str | None:
     for sentence in re.split(r"(?<=[.!?])\s+|\n", text):
         sentence = sentence.strip()
-        if (
-            _FIRST_PERSON.match(sentence)
-            and "right now" in sentence.lower()
-            and not _DOUBT.search(sentence)
-            and (rule := _match(sentence))
-        ):
-            return rule
+        if not _NEGATED.search(sentence):
+            if rule := next((i for i, p in _CURRENT if p.fullmatch(sentence)), None):
+                return rule
     return None
 
 
