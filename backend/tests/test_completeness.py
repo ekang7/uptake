@@ -4,7 +4,7 @@ import pytest
 
 from app import llm
 from app.agents.completeness import (
-    CompletenessInput, FieldCandidates, IndexedEvidence, IndexedField,
+    AnsweredSpecificityInput, CompletenessInput, FieldCandidates, IndexedEvidence, IndexedField,
     IndexedSpecificityInput, IndexedSpecificityResult, MappedFact, MappedSpecificityResult,
     SpecificityInput, SpecificityResult, run_completeness,
 )
@@ -388,17 +388,23 @@ def test_extend_only_unambiguous_neighboring_patient_citations(monkeypatch, sour
     assert [cite.quote for cite in evidence[HPI]] == selected + joined
 
 
-def test_replay_uses_original_scoped_interactive_payload(tmp_path, monkeypatch):
-    q = question("wrist", HPI)
+@pytest.mark.parametrize(("prompt_name", "with_wording"), [
+    ("completeness_map", False), ("completeness_scope", False), ("completeness_scope", True),
+])
+@pytest.mark.parametrize("field_id", [HPI, "patient_notes.patient_reported_measurements_and_results"])
+def test_replay_uses_original_interactive_payload(tmp_path, monkeypatch, prompt_name, with_wording, field_id):
+    q = question("wrist", field_id)
     answer = Answer(question_id=q.id, message_id="reply", value="No")
     request = CompletenessInput(facts=[], questions=[q], answers=[answer], messages=[message("reply", "No")])
-    field = IndexedField(index=0, field_id=HPI, facts=[], answers=[
+    field = IndexedField(index=0, field_id=field_id, facts=[], answers=[
         {"answer": answer, "evidence": {"chat_id": "follow-up", "message_id": "reply", "quote": "No"}},
     ])
     original = IndexedSpecificityInput(fields=[field], evidence=[
         IndexedEvidence(index=0, quote="No", role="user", timestamp=None),
     ])
-    prompt = (llm.ROOT / "prompts/completeness_scope.md").read_text()
+    if with_wording:
+        original = AnsweredSpecificityInput(**original.model_dump(), question_wording_for_answer_context_only={q.id: q.text})
+    prompt = (llm.ROOT / "prompts" / f"{prompt_name}.md").read_text()
     key = llm._replay_key("completeness", llm._hash(prompt), llm._hash(llm._json(original.model_dump(mode="json"))),
                           MappedSpecificityResult.model_json_schema())
     (tmp_path / f"{key}.json").write_text(json.dumps({"model": "synthetic", "output": {"fields": {
@@ -407,7 +413,7 @@ def test_replay_uses_original_scoped_interactive_payload(tmp_path, monkeypatch):
     monkeypatch.setattr(llm, "Anthropic", lambda **_: pytest.fail("Replay called a provider"))
     evidence = {}
     run_completeness(request, replay=tmp_path, sufficient_evidence=evidence)
-    assert [cite.quote for cite in evidence[HPI]] == ["No"]
+    assert [cite.quote for cite in evidence[field_id]] == ["No"]
 
 
 @pytest.mark.parametrize(("text", "basis", "item", "value", "supported"), [
@@ -418,6 +424,11 @@ def test_replay_uses_original_scoped_interactive_payload(tmp_path, monkeypatch):
     ("My exercise habits are regular.", "named_test_result", "exercise habits", "regular", False),
     ("My exercise routine is three times a week.", "quantity", "exercise routine", "three", False),
     ("The temperature reading was 138 degrees.", "quantity", "temperature", "38", False),
+    ("I walk three times a week.", "quantity", "walk", "three", False),
+    ("I shower twice a day.", "quantity", "shower", "twice a day", False),
+    ("My diary shows my visits are regular.", "named_test_result", "visits", "regular", False),
+    ("The monitor detected skipped beats twice a day.", "quantity", "skipped beats", "twice", True),
+    ("I counted three new blisters a week.", "quantity", "new blisters", "three", True),
     ("I usually walk after lunch.", "quantity", "walk", "usually", False),
     ("The clinic ordered a throat culture.", "named_test_result", "throat culture", "normal flora", False),
 ])
@@ -454,6 +465,9 @@ def test_direct_measurement_value_uses_linked_question_for_item_only(monkeypatch
     q = question("reading", field_id).model_copy(update={"text": "What was the thermometer reading?"})
 
     def complete(agent, request, output, **kwargs):
+        assert kwargs["prompt_name"] == "completeness_measurements"
+        assert request.question_wording_for_answer_context_only == {q.id: q.text}
+        assert [e.quote for e in request.evidence] == ["37.4"]
         return output(fields={"0": {"s": 1, "e": [0], "basis": "quantity", "item": "thermometer", "value": "37.4"}})
     monkeypatch.setattr(llm, "complete", complete)
     evidence = {}
@@ -463,11 +477,11 @@ def test_direct_measurement_value_uses_linked_question_for_item_only(monkeypatch
     assert [cite.quote for cite in evidence[field_id]] == ["37.4"]
 
 
-@pytest.mark.parametrize("separate", [False, True])
-def test_measurement_anchors_in_adjacent_patient_sentences(monkeypatch, separate):
+@pytest.mark.parametrize(("separate", "role"), [(False, "user"), (True, "user"), (True, "assistant")])
+def test_measurement_anchors_in_adjacent_patient_sentences(monkeypatch, separate, role):
     field_id = "patient_notes.patient_reported_measurements_and_results"
     first, second = "I checked my glucose.", "The reading was 91."
-    transcript = [message("a", first), message("b", second)] if separate else [message("a", first + " " + second)]
+    transcript = [message("a", first, role=role), message("b", second)] if separate else [message("a", first + " " + second)]
 
     def complete(agent, request, output, **options):
         return output(fields={
@@ -486,6 +500,8 @@ def test_measurement_anchors_in_adjacent_patient_sentences(monkeypatch, separate
     ("self_reported_measurement", {}, "pulse rate at rest", "My watch showed 72 bpm.", "pulse rate", "72 bpm", False, False),
     ("self_reported_measurement", {}, "pulse rate at rest", "My watch showed 72 bpm.", "pulse rate", "70 bpm", True, False),
     ("symptom", {"severity_0_10": 3}, "headache", "I rate my headache 3/10.", "headache", "3/10", True, False),
+    ("symptom", {"timing": "twice a day"}, "ringing", "I hear ringing twice a day.", "ringing", "twice", True, True),
+    ("symptom", {"timing": "twice a day"}, "ringing", "I shower twice a day.", "shower", "twice", False, False),
     ("symptom", {"duration": "3 weeks"}, "stiffness", "My stiffness lasted 3 weeks.", "stiffness", "3 weeks", True, False),
     ("medication", {"dose": "20 mg"}, "tablet", "I take a 20 mg tablet.", "tablet", "20 mg", True, False),
 ])

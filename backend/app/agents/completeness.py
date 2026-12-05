@@ -42,8 +42,10 @@ _NUMBER = re.compile(
 _REGULARITY = re.compile(r"(?:irregular(?:ly)?|regular(?:ly)?|usually|often|sometimes|always|"
                          r"daily|weekly|monthly|yearly|annually)", re.I)
 _SEVERITY_SCORE = re.compile(r"(\d+(?:\.\d+)?)\s*(?:/|out of)\s*10", re.I)
+_CALENDAR_RATE = re.compile(r"(?:times?\s+)?(?:a|an|each|every|per|/)\s*(?:hour|day|week|month|year)\b", re.I)
+_OBSERVED_COUNT = re.compile(r"\b(?:counted|measured|detected)\b", re.I)
 _HABIT = re.compile(r"\b(?:habits?|routines?|schedules?)\b", re.I)
-_RESULT_CONTEXT = re.compile(r"\b(?:tests?|results?|readings?|measured|showed|shows|tracing|recorded)\b", re.I)
+_RESULT_CONTEXT = re.compile(r"\b(?:tests?|tested|readings?|measured|tracing)\b", re.I)
 
 
 class CompletenessInput(Contract):
@@ -165,7 +167,8 @@ def _measurement_citations(
     rating = _SEVERITY_SCORE.fullmatch(value)
     matched = []
     for cite in evidence:
-        if not value_anchor.search(cite.quote):
+        occurrences = list(value_anchor.finditer(cite.quote))
+        if not occurrences:
             continue
         if verdict.basis == "quantity" and any(
             _is_history_value(fact, cite, item_anchor, value, rating) for fact in facts
@@ -174,7 +177,8 @@ def _measurement_citations(
         # An extracted measurement can name the item using the same original citation.
         mapped_item = verdict.basis == "quantity" and any(
             mapped.mapping_key == "self_reported_measurement" and not mapped.fact.negated
-            and mapped.fact.certainty == "confirmed" and cite in mapped.fact.evidence and item_anchor.search(mapped.fact.name) for mapped in field.facts
+            and mapped.fact.certainty == "confirmed" and cite in mapped.fact.evidence
+            and item_anchor.search(mapped.fact.name) for mapped in field.facts
         )
         context = cite.quote
         if not (item_anchor.search(context) or mapped_item):
@@ -185,6 +189,18 @@ def _measurement_citations(
         # Routine histories can be regular or numbered without reporting a measured result.
         if (_REGULARITY.fullmatch(value) or _HABIT.search(item)) and not _RESULT_CONTEXT.search(context):
             continue
+        # A calendar rate alone describes how often something happens. Accept a counted
+        # observation or a frequency attributed to the same clinical item and source.
+        if verdict.basis == "quantity" and (
+            _CALENDAR_RATE.search(value)
+            or all(_CALENDAR_RATE.match(cite.quote[pos.end():].lstrip()) for pos in occurrences)
+        ):
+            clinical_item = mapped_item or any(
+                fact.category == "symptom" and fact.subject == "self" and fact.asserted_by != AssertedBy.AI_SUGGESTION
+                and not fact.negated and cite in fact.evidence and item_anchor.search(fact.name) for fact in facts
+            )
+            if not (clinical_item or _OBSERVED_COUNT.search(context)):
+                continue
         matched.append(cite)
     return matched
 
