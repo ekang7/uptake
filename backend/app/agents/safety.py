@@ -128,14 +128,18 @@ def run_safety(
             if not recovered or retry_mismatches:
                 raise llm.CompletionError(evidence_error)
             retry_statuses = {(finding.category, finding.status) for finding in recovered}
-            previous_statuses = {(flag.category, flag.status) for flag in previous_flags}
             for finding in mismatches:
                 category_status = (finding.category, finding.status)
                 if category_status in retry_statuses:
                     continue
-                if (
-                    category_status not in previous_statuses
-                    or _source_quote(previous_message.text, finding.quote) is None
+                prior_quote = _source_quote(previous_message.text, finding.quote)
+                if prior_quote is None or not any(
+                    category_status == (flag.category, flag.status)
+                    and (
+                        _source_quote(flag.evidence.quote, prior_quote) is not None
+                        or _source_quote(prior_quote, flag.evidence.quote) is not None
+                    )
+                    for flag in previous_flags
                 ):
                     raise llm.CompletionError(evidence_error)
             matches.extend(recovered)

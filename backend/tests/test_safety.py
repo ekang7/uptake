@@ -115,24 +115,25 @@ def test_classifier_source_quote_preserves_original_apostrophe(monkeypatch):
 
 
 @pytest.mark.parametrize(
-    ("previous_role", "previous_status", "retry_status", "retry_quote", "expected_status"),
+    ("previous_role", "previous_status", "misplaced_quote", "retry_status", "retry_quote", "expected_status"),
     [
-        ("user", "escalated", "historical", "resolved by early spring", SafetyStatus.ESCALATED),
-        ("assistant", None, "historical", "resolved by early spring", None),
-        ("user", "historical", "historical", "resolved by early spring", None),
-        ("assistant", None, "escalated", "the chest pressure is now back", SafetyStatus.ESCALATED),
-        ("user", "escalated", "historical", "", None),
-        ("user", "escalated", "historical", "made-up quote", None),
-        ("user", "escalated", "historical", None, None),
+        ("user", "escalated", "pressure right now", "historical", "resolved by early spring", SafetyStatus.ESCALATED),
+        ("user", "escalated", "I stopped for lunch", "historical", "resolved by early spring", None),
+        ("assistant", None, "chest pressure right now", "historical", "resolved by early spring", None),
+        ("user", "historical", "chest pressure right now", "historical", "resolved by early spring", None),
+        ("assistant", None, "chest pressure right now", "escalated", "the chest pressure is now back", SafetyStatus.ESCALATED),
+        ("user", "escalated", "chest pressure right now", "historical", "", None),
+        ("user", "escalated", "chest pressure right now", "historical", "made-up quote", None),
+        ("user", "escalated", "chest pressure right now", "historical", None, None),
     ],
 )
 def test_classifier_invalid_context_quote_retries_target_only(
-    monkeypatch, previous_role, previous_status, retry_status, retry_quote, expected_status
+    monkeypatch, previous_role, previous_status, misplaced_quote, retry_status, retry_quote, expected_status
 ):
     previous_text = (
         "Are you having chest pressure right now?"
         if previous_role == "assistant"
-        else "I feel heaviness and chest pressure right now."
+        else "I stopped for lunch. I feel heaviness and chest pressure right now."
     )
     target_text = "The chest pain resolved by early spring. I also had a swollen tongue a decade ago."
     if retry_status == "escalated":
@@ -151,7 +152,7 @@ def test_classifier_invalid_context_quote_retries_target_only(
             ] if previous_status else [])
         if input.previous_message is not None:
             return output_type(findings=[
-                {"category": "chest_pain", "status": "escalated", "quote": "chest pressure right now"},
+                {"category": "chest_pain", "status": "escalated", "quote": misplaced_quote},
                 {"category": "severe_allergic_reaction", "status": "historical", "quote": "a swollen tongue"},
             ])
         if retry_quote is None:
