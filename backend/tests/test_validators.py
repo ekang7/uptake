@@ -95,6 +95,39 @@ def test_context_question_needs_evidence_pair():
     assert "needs at least one evidence pair" in check(ctx_question(evidence_snippets=[]))[0]
 
 
+@pytest.mark.parametrize(
+    "message, evidence, error",
+    [
+        ({"timestamp": NOW}, [("m1", "itchy rash")], None),
+        ({"timestamp": NOW}, [], "needs at least one history quote"),
+        ({}, [("m1", "itchy rash")], "must cite a dated patient message"),
+        ({"timestamp": NOW, "role": "assistant"}, [("m1", "itchy rash")], "must cite a dated patient message"),
+        ({"timestamp": NOW}, [("missing", "itchy rash")], "must cite a dated patient message"),
+        ({"timestamp": NOW}, [("m1", "itchy rash"), ("m1", "sore knee")], "quote not in message"),
+    ],
+)
+def test_history_question_grounding(message, evidence, error):
+    q = FollowUpQuestion(
+        id="q3", kind="history_update", text="Do you still get an itchy rash?",
+        answer_type="yes_no", clinical_rationale="Checks whether the symptom persists.", priority=2,
+        history_evidence=[PatientTranscriptSnippet(message_id=id, quote=quote) for id, quote in evidence],
+    )
+    errors = v.check_question(q, OPEN, {"m1": MSG.model_copy(update=message)}, [])
+    if error is None:
+        assert errors == []
+    else:
+        assert len(errors) == 1 and error in errors[0]
+
+
+def test_history_question_rejects_external_citations_and_diagnoses():
+    q = ctx_question(kind="history_update", text="Do you still have eczema?", history_evidence=[
+        PatientTranscriptSnippet(message_id="m1", quote="itchy rash"),
+    ])
+    assert v.check_question(q, OPEN, {"m1": MSG.model_copy(update={"timestamp": NOW})}, [PAGE]) == [
+        "q1: history_update cannot cite external sources", "q1: names a diagnosis",
+    ]
+
+
 def test_rationale_required():
     assert "clinical_rationale is empty" in check(ctx_question(clinical_rationale=" "))[0]
 

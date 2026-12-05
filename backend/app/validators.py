@@ -62,10 +62,23 @@ def check_question(
         for field in q.target_field_ids:
             if field not in open_gap_ids:
                 err(f"target {field!r} is not an open gap")
+    elif q.kind == "history_update":
+        if not q.history_evidence:
+            err("history_update needs at least one history quote")
+        if q.evidence_snippets or q.sources:
+            err("history_update cannot cite external sources")
     elif not q.evidence_snippets:
         err("context_enriching needs at least one evidence pair")
+    if q.kind != "history_update" and q.history_evidence:
+        err("history_evidence is only for history_update")
     if not q.clinical_rationale.strip():
         err("clinical_rationale is empty")
+    for transcript in q.history_evidence:
+        msg = messages_by_id.get(transcript.message_id)
+        if msg is None or msg.role != "user" or msg.timestamp is None:
+            err(f"history quote must cite a dated patient message {transcript.message_id!r}")
+        elif not quote_in(msg.text, transcript.quote):
+            err(f"history quote not in message {transcript.message_id!r}")
     for transcript, external in q.evidence_snippets:
         msg = messages_by_id.get(transcript.message_id)
         if msg is None or not quote_in(msg.text, transcript.quote):
