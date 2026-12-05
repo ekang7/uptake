@@ -1,0 +1,133 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "kind": "context_enriching",
+      "text": "In the past 3 months, have your deep pimples tended to get worse at a certain time, such as just before your period?",
+      "answer_type": "choice",
+      "choices": [
+        "Yes, around my period",
+        "Yes, at other regular times",
+        "No pattern",
+        "I don't have periods",
+        "Not sure",
+        "Prefer not to say"
+      ],
+      "target_field_ids": [],
+      "clinical_rationale": "Cyclical flares of deep jawline lesions point toward hormonal contribution and shape the evaluation and treatment options.",
+      "evidence_snippets": [
+        [
+          {
+            "quote": "I keep getting deep painful pimples along my jawline and back.",
+            "message_id": "a029a8c0-8b46-5cfa-aadc-00486f9d730b"
+          },
+          {
+            "quote": "Premenstrual acne flares may be associated with edema of the pilosebaceous duct and occur in up to 70% of patients with a menstrual cycle.",
+            "source_url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK459173/"
+          }
+        ]
+      ],
+      "sources": [],
+      "priority": 1
+    },
+    {
+      "id": "q2",
+      "kind": "context_enriching",
+      "text": "Does anything rub on or cover the areas where you get pimples, like backpack straps, sports gear, tight clothing, or oily hair or skin products?",
+      "answer_type": "free_text",
+      "choices": null,
+      "target_field_ids": [],
+      "clinical_rationale": "Friction, occlusion and oil-based products can aggravate back and jawline breakouts and are modifiable.",
+      "evidence_snippets": [
+        [
+          {
+            "quote": "I keep getting deep painful pimples along my jawline and back.",
+            "message_id": "a029a8c0-8b46-5cfa-aadc-00486f9d730b"
+          },
+          {
+            "quote": "Occlusive clothing or equipment, such as shoulder pads, headbands, backpacks, and underwire brassieres, may predispose the high-contact areas to acne.",
+            "source_url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK459173/"
+          }
+        ]
+      ],
+      "sources": [],
+      "priority": 2
+    },
+    {
+      "id": "q3",
+      "kind": "form_filling",
+      "text": "About when did the deep pimples first start, and since then have they stayed about the same, come and gone, or gotten worse?",
+      "answer_type": "free_text",
+      "choices": null,
+      "target_field_ids": [
+        "subjective.presenting_concern.history_of_present_illness",
+        "subjective.presenting_concern.rash_history"
+      ],
+      "clinical_rationale": "Onset and course are vague (\"a while ago\") and needed for the history of present illness and rash history.",
+      "evidence_snippets": [],
+      "sources": [],
+      "priority": 1
+    },
+    {
+      "id": "q4",
+      "kind": "form_filling",
+      "text": "Have you ever had dry, itchy patches or thick, scaly patches of skin anywhere on your body?",
+      "answer_type": "yes_no",
+      "choices": null,
+      "target_field_ids": [
+        "subjective.condition_specific_history.eczema_atopic_dermatitis_history",
+        "subjective.condition_specific_history.psoriasis_history"
+      ],
+      "clinical_rationale": "Screens for other inflammatory skin conditions history that are not yet documented.",
+      "evidence_snippets": [],
+      "sources": [],
+      "priority": 3
+    },
+    {
+      "id": "q5",
+      "kind": "form_filling",
+      "text": "Have you noticed any of these: hair thinning or hair loss, a flaky or sore scalp, changes to your nails, or sores in your mouth or genital area?",
+      "answer_type": "free_text",
+      "choices": null,
+      "target_field_ids": [
+        "subjective.condition_specific_history.hair_and_scalp_symptoms",
+        "subjective.condition_specific_history.nail_symptoms",
+        "subjective.condition_specific_history.mucosal_genital_skin_symptoms",
+        "review_of_systems.pertinent_positives_and_negatives.hair_loss_scalp_scaling_scalp_pain_nail_changes_mucosal_lesions"
+      ],
+      "clinical_rationale": "Fills hair, scalp, nail and mucosal review fields to screen for other skin or systemic involvement.",
+      "evidence_snippets": [],
+      "sources": [],
+      "priority": 3
+    },
+    {
+      "id": "q6",
+      "kind": "form_filling",
+      "text": "In the past month, have you had any fevers, unusual tiredness, joint pain, or unplanned weight change?",
+      "answer_type": "free_text",
+      "choices": null,
+      "target_field_ids": [
+        "review_of_systems.pertinent_positives_and_negatives.systemic_symptoms",
+        "subjective.exposures_and_risk.autoimmune_systemic_symptoms"
+      ],
+      "clinical_rationale": "Screens for systemic or autoimmune-type symptoms accompanying the skin complaint.",
+      "evidence_snippets": [],
+      "sources": [],
+      "priority": 4
+    },
+    {
+      "id": "q7",
+      "kind": "form_filling",
+      "text": "Since you started using the wash or any other new product or medicine, have you had burning, peeling, swelling, or a new rash?",
+      "answer_type": "free_text",
+      "choices": null,
+      "target_field_ids": [
+        "review_of_systems.pertinent_positives_and_negatives.medication_reaction_symptoms"
+      ],
+      "clinical_rationale": "Assesses irritation or reaction to the benzoyl peroxide wash or other products and medications.",
+      "evidence_snippets": [],
+      "sources": [],
+      "priority": 3
+    }
+  ]
+}

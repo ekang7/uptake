@@ -2,17 +2,18 @@ import json
 import sys
 from datetime import UTC, datetime
 from pathlib import Path
-from types import ModuleType
 
 import pytest
 
-import app
 from app import llm
 from app.agents.question_gen import generate, run_question_gen
 from app.models import FetchedPage, FollowUpQuestion, Gap, QuestionGenIn, QuestionGenOut, SourceMessage
-from evals.metrics_questions import question_input
+from app.tools import clinical_tables, web_search
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.append(str(ROOT))  # for evals/
+
+from evals.metrics_questions import question_input  # noqa: E402
 
 
 @pytest.mark.parametrize("pid", ["p01", "p02"])
@@ -23,50 +24,25 @@ def test_recorded_run_passes_the_real_validators(pid):
     assert any(q.kind == "context_enriching" for q in out.questions)
 
 
-def question(priority, targets=(), text="ok", kind="form_filling"):
-    return FollowUpQuestion(id="x", kind=kind, text=text, answer_type="free_text",
+def question(priority, targets=(), text="ok"):
+    return FollowUpQuestion(id="x", kind="form_filling", text=text, answer_type="free_text",
                             target_field_ids=list(targets), clinical_rationale="r", priority=priority)
 
 
 @pytest.fixture
-def stubs(monkeypatch, tmp_path):
-    """Stands in for B5, B6, B7 and the model."""
-    state = {"pages": [FetchedPage(url="https://nih.gov/a", text="t", fetched_at=datetime.now(UTC))]}
-
-    class WebSearch:
-        def __init__(self, details):
-            state["details"] = details
-            self._banned = {" jane "}
-            self.pages = state["pages"]
-            self.tool = llm.Tool("web_search", "d", Gap, lambda a: [])
-
-    class PHIQueryError(ValueError):
-        pass
-
-    def check_question(q, open_gaps, messages, pages):
-        state["checked_pages"], state["quotable"] = pages, set(messages)
-        return ["bad"] if q.text == "bad" else []
+def fake(monkeypatch, tmp_path):
+    """Fakes only the model and the network."""
+    state = {"questions": [], "pages": [FetchedPage(url="https://nih.gov/a", text="t", fetched_at=datetime.now(UTC))]}
 
     def complete(agent, input, out, tools):
         state["tools"] = {t.name: t for t in tools}
         state["sent"] = input
         return QuestionGenOut(questions=state["questions"])
 
-    def module(name, parent, **attrs):
-        mod = ModuleType(name)
-        mod.__dict__.update(attrs)
-        monkeypatch.setitem(sys.modules, name, mod)
-        monkeypatch.setattr(parent, name.rsplit(".", 1)[1], mod, raising=False)
-        return mod
-
-    tools = module("app.tools", app)
-    module("app.tools.web_search", tools, WebSearch=WebSearch, PHIQueryError=PHIQueryError,
-           _words=lambda s: f" {s.lower()} ")
-    module("app.tools.clinical_tables", tools, search=lambda table, term: [(None, term)])
-    module("app.validators", app, check_question=check_question,
-           order_batch=lambda qs: sorted(qs, key=lambda q: (q.text == "sensitive", q.priority)))
     monkeypatch.setattr(llm, "complete", complete)
     monkeypatch.setattr(llm, "CASSETTES", tmp_path)
+    monkeypatch.setattr(web_search.WebSearch, "pages", property(lambda self: state["pages"]))
+    monkeypatch.setattr(clinical_tables, "search", lambda table, term: [(None, term)])
     monkeypatch.setenv("UPTAKE_LLM_MODE", "live")
     return state
 
@@ -76,40 +52,47 @@ def message(id, role):
                          timestamp=None, text="hi")
 
 
-INPUT = QuestionGenIn(gaps=[], facts=[], chief_complaint="rash",
-                      messages=[message("u", "user"), message("a", "assistant")])
+INPUT = QuestionGenIn(gaps=[Gap(field_id=f, reason="missing") for f in "abcdefg"], facts=[],
+                      chief_complaint="rash", messages=[message("u", "user"), message("a", "assistant")])
 
 
-def test_filters_then_caps_by_priority_then_orders(stubs):
-    stubs["questions"] = [
-        question(5, ["f"]), question(1, ["a"], "sensitive"), question(1, ["z"], "bad"),
+def test_filters_then_caps_by_priority_then_orders(fake):
+    fake["questions"] = [
+        question(5, ["f"]), question(1, ["a"], "Do you smoke?"), question(1, ["z"]),
         question(2, ["b"]), question(3, ["a", "c"]), question(2, ["d"]), question(3, ["e"]),
         question(4, ["g"]),
     ]
-    out, passed, proposed = generate(INPUT, ["Jane"])
-    # "bad" fails validation, ["a", "c"] repeats a gap, priority 5 misses the cap.
+    out, passed, proposed = generate(INPUT)
+    # "z" is not an open gap, ["a", "c"] repeats a gap, priority 5 misses the cap, smoking goes last.
     assert (passed, proposed) == (6, 8)
     assert [q.target_field_ids for q in out.questions] == [["b"], ["d"], ["e"], ["g"], ["a"]]
     assert len({q.id for q in out.questions}) == 5
-    assert stubs["details"] == ["Jane"]
-    assert stubs["quotable"] == {"u"} and [m.id for m in stubs["sent"].messages] == ["u"]
+    assert [m.id for m in fake["sent"].messages] == ["u"]
 
 
-def test_clinical_tables_rejects_patient_details(stubs):
-    stubs["questions"] = []
+def test_both_tools_reject_patient_details(fake):
     run_question_gen(INPUT, patient_details=["Jane"])
-    tool = stubs["tools"]["clinical_tables"]
-    assert tool.run(tool.input_model(table="rxterms", term="cetirizine"))
-    with pytest.raises(ValueError):
-        tool.run(tool.input_model(table="conditions", term="jane rash"))
+    lookup = fake["tools"]["clinical_tables"]
+    assert lookup.run(lookup.input_model(table="rxterms", term="cetirizine"))
+    with pytest.raises(web_search.PHIQueryError):
+        lookup.run(lookup.input_model(table="conditions", term="jane rash"))
+    search = fake["tools"]["web_search"]
+    with pytest.raises(web_search.PHIQueryError):
+        search.run(search.input_model(query="jane rash"))
 
 
-def test_replay_reloads_recorded_pages(stubs, monkeypatch):
-    stubs["questions"] = [question(1)]
-    recorded = stubs["pages"]
+def test_replay_reloads_recorded_pages(fake, monkeypatch, tmp_path):
+    recorded = fake["pages"]
     monkeypatch.setenv("UPTAKE_LLM_MODE", "record")
     run_question_gen(INPUT)
-    stubs["pages"] = []  # replay runs no tools
+    (saved,) = (tmp_path / "question_gen").glob("*.pages.json")
+    assert json.loads(saved.read_text()) == [p.model_dump(mode="json") for p in recorded]
+    fake["pages"] = []  # replay runs no tools
+    q = FollowUpQuestion(
+        id="x", kind="context_enriching", text="ok", answer_type="free_text", clinical_rationale="r",
+        priority=1, evidence_snippets=[({"quote": "hi", "message_id": "u"},
+                                        {"quote": "t", "source_url": recorded[0].url})],
+    )
+    fake["questions"] = [q]
     monkeypatch.setenv("UPTAKE_LLM_MODE", "replay")
-    run_question_gen(INPUT)
-    assert stubs["checked_pages"] == recorded
+    assert run_question_gen(INPUT).questions[0].sources == [recorded[0].url]
