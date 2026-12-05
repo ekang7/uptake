@@ -1,18 +1,29 @@
-// The only module that talks to the backend. D2: set MOCK = false, check the paths against api.py, add auth.
+// The only module that talks to the backend (backend/app/api.py). NEXT_PUBLIC_MOCK=1 serves lib/mock.ts instead.
 import * as mock from "./mock";
 import type {
   ConversationList, PostAnswersRequest, ProviderSessionView, QuestionBatch, SessionStatus,
   SetSelectionRequest, SummaryResponse, UploadRequest,
 } from "./types";
 
-export const MOCK = true;
+export const MOCK = process.env.NEXT_PUBLIC_MOCK === "1";
 const BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8100";
+// shortcut: one shared token, readable in the browser bundle; demo only, replace with user sign-in before real data.
+const TOKEN = process.env.NEXT_PUBLIC_API_TOKEN ?? "";
 
-async function http<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(BASE + path, { cache: "no-store", ...init });
-  if (!res.ok) throw new Error(`Request failed (${res.status})`);
-  return res.json() as Promise<T>;
+export class ApiError extends Error {
+  constructor(readonly status: number) {
+    super(`Request failed (${status})`);
+  }
 }
+
+async function send(path: string, init?: RequestInit): Promise<Response> {
+  const res = await fetch(BASE + path, {
+    cache: "no-store", ...init, headers: { ...init?.headers, Authorization: `Bearer ${TOKEN}` },
+  });
+  if (!res.ok) throw new ApiError(res.status);
+  return res;
+}
+const http = async <T>(path: string, init?: RequestInit) => (await send(path, init)).json() as Promise<T>;
 const post = <T>(path: string, body: unknown) =>
   http<T>(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
 const at = (id: string) => `/sessions/${encodeURIComponent(id)}`;
@@ -84,4 +95,10 @@ export async function getSummary(id: string): Promise<SummaryResponse> {
 export async function getProviderView(id: string): Promise<ProviderSessionView> {
   if (MOCK) return id === "escalated" ? mock.escalatedView : { ...mock.providerView, session_id: id };
   return http(`${at(id)}/provider`);
+}
+
+export async function exportSummary(id: string, kind: "pdf" | "json"): Promise<void> {
+  const url = URL.createObjectURL(await (await send(`${at(id)}/export/${kind}`)).blob());
+  Object.assign(document.createElement("a"), { href: url, download: `summary.${kind}` }).click();
+  URL.revokeObjectURL(url);
 }
