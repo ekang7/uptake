@@ -1,9 +1,19 @@
+import re
 from collections import defaultdict
+from collections.abc import Iterator
 from typing import Any
 
 from pydantic import ValidationError
 
 from app.models import ClinicalFact, SourceMessage
+
+
+def source_spans(text: str) -> Iterator[str]:
+    # shortcut: punctuation splitting also splits abbreviations, use sentence tokenization if this obscures evidence.
+    for segment in re.split(r"[\r\n]+|(?<=[.!?])[^\S\r\n]+", text):
+        quote = segment.strip()
+        if quote:
+            yield quote
 
 
 def validate_facts(

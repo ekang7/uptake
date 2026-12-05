@@ -24,7 +24,7 @@ from ..models import (
     SourceMessage,
 )
 from ..tools import clinical_tables
-from ..validators.evidence import validate_facts
+from ..validators.evidence import source_spans, validate_facts
 
 
 class ExtractionInput(Contract):
@@ -93,10 +93,8 @@ def _span_input(
     for message in messages:
         spans = {}
         seen_quotes = set()
-        # shortcut: punctuation splitting also splits abbreviations, use sentence tokenization if this obscures evidence.
-        for segment in re.split(r"[\r\n]+|(?<=[.!?])[^\S\r\n]+", message.text):
-            quote = segment.strip()
-            if not quote or (deduplicate and quote in seen_quotes):
+        for quote in source_spans(message.text):
+            if deduplicate and quote in seen_quotes:
                 continue
             seen_quotes.add(quote)
             span_id = f"s{next_id}"

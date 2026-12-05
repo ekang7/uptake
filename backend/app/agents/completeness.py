@@ -3,9 +3,9 @@
 import logging
 from collections import defaultdict
 from pathlib import Path
-from typing import Literal
+from typing import Any, Literal
 
-from pydantic import Field
+from pydantic import AwareDatetime, Field, StrictInt
 
 from .. import llm
 from ..config import Settings
@@ -26,6 +26,7 @@ from ..models import (
     Role,
     SourceMessage,
 )
+from ..validators.evidence import source_spans
 
 
 logger = logging.getLogger(__name__)
@@ -70,6 +71,84 @@ class FieldVerdict(Contract):
 
 class SpecificityResult(Contract):
     fields: list[FieldVerdict]
+
+
+class IndexedField(FieldCandidates):
+    index: int
+
+
+class IndexedEvidence(Contract):
+    index: int
+    quote: str
+    role: Role | None
+    timestamp: AwareDatetime | None
+
+
+class IndexedSpecificityInput(Contract):
+    fields: list[IndexedField]
+    evidence: list[IndexedEvidence]
+
+
+class IndexedVerdict(Contract):
+    i: StrictInt
+    s: Literal[0, 1, 2, 3]
+    e: list[StrictInt]
+
+
+class IndexedSpecificityResult(Contract):
+    fields: list[IndexedVerdict]
+
+
+def _specificity_result(
+    request: SpecificityInput, *, replay: Path | None, **options: Any,
+) -> SpecificityResult:
+    if replay is not None and llm.has_replay_fixture("completeness", request, SpecificityResult, replay):
+        return llm.complete("completeness", request, SpecificityResult, replay=replay, **options)
+
+    sources = {(msg.chat_id, msg.id): msg for msg in request.transcript}
+    offered = dict.fromkeys(
+        (msg.chat_id, msg.id, quote) for msg in request.transcript for quote in source_spans(msg.text)
+    )
+    for field in request.fields:
+        offered.update(dict.fromkeys(
+            (item.chat_id, item.message_id, item.quote) for mapped in field.facts for item in mapped.fact.evidence
+        ))
+        offered.update(dict.fromkeys(
+            (answer.evidence.chat_id, answer.evidence.message_id, answer.evidence.quote) for answer in field.answers
+        ))
+    refs = list(offered)
+    evidence = []
+    for index, (chat_id, message_id, quote) in enumerate(refs):
+        source = sources.get((chat_id, message_id))
+        evidence.append(IndexedEvidence(
+            index=index, quote=quote, role=source.role if source else None, timestamp=source.timestamp if source else None,
+        ))
+    wire = IndexedSpecificityInput(
+        fields=[IndexedField(index=index, **field.model_dump()) for index, field in enumerate(request.fields)],
+        evidence=evidence,
+    )
+    result = llm.complete(
+        "completeness", wire, IndexedSpecificityResult, replay=replay, prompt_name="completeness_indexed", **options,
+    )
+    if sorted(verdict.i for verdict in result.fields) != list(range(len(request.fields))):
+        raise llm.CompletionError("Specificity result must cover each submitted field exactly once")
+    statuses = ("missing", "sufficient", "vague", "contradictory")
+    verdicts = []
+    for verdict in result.fields:
+        field_id = request.fields[verdict.i].field_id
+        valid_ids = [
+            evidence_id for evidence_id in verdict.e
+            if 0 <= evidence_id < len(refs)
+            and (evidence[evidence_id].role != Role.ASSISTANT or field_id == _AI_CONTEXT_FIELD)
+        ]
+        status_name = statuses[verdict.s] if valid_ids and len(set(valid_ids)) == len(verdict.e) else "missing"
+        verdicts.append(FieldVerdict(
+            field_id=field_id, status=status_name, evidence=[
+                FactEvidence(chat_id=chat_id, message_id=message_id, quote=quote)
+                for chat_id, message_id, quote in (refs[evidence_id] for evidence_id in valid_ids)
+            ],
+        ))
+    return SpecificityResult(fields=verdicts)
 
 
 def run_completeness(
@@ -172,8 +251,8 @@ def run_completeness(
             reasons[field_id] = GapReason.MISSING
 
     if pending:
-        result = llm.complete(
-            "completeness", SpecificityInput(fields=pending, transcript=transcript), SpecificityResult,
+        result = _specificity_result(
+            SpecificityInput(fields=pending, transcript=transcript),
             settings=settings, replay=replay, record=record, synthetic=synthetic,
             budget=budget, max_input_tokens=max_input_tokens, max_output_tokens=max_output_tokens,
         )
