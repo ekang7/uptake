@@ -15,12 +15,15 @@ Read this every session. Then read `docs/SPEC.md` (what we're building) and `doc
 - **Never diagnose or recommend treatment.** The system collects and organizes. Assessment and Plan stay empty for the clinician. Patient questions, goals, and AI-suggested conditions go in the Patient notes section (SPEC §3[G]).
 - **Red-flag screening runs on every patient message**, and it runs before any other agent. See SPEC §3[B].
 - **All LLM inputs and outputs go through typed schemas** (Pydantic). No free-text parsing of model output.
-- **Prompts live in `prompts/*.md`**, one file per agent, versioned in git. They are never inlined in code.
+- **Prompts live in `prompts/*.md`**, one file per agent or LLM-backed classifier, versioned in git. They are never inlined in code.
 - **The intake form is data, not code.** `schemas/intake_form.yaml` is the single source of truth for intake fields and which ones are `clinician_only`. The completeness checker reads it.
 
 ## Conventions
-- Backend: Python 3.12, FastAPI, Pydantic v2, Supabase (managed Postgres), pytest. Frontend: Next.js (TypeScript, App Router), Tailwind. Use hosted Supabase as the shared/deployed database; local Postgres is optional for offline development, and must stay aligned through migrations. Local dev via `docker compose up`.
-- LLM: Anthropic API via the official Python SDK. Model names live in config, not code.
+- Backend: Python 3.12, FastAPI, Pydantic v2, pytest. Frontend: Next.js (TypeScript, App Router), Tailwind.
+- Database: hosted Supabase only. No local Postgres, no migrations.
+- Local dev: `docker compose up` runs the backend and frontend.
+- Config: `pydantic-settings`. `backend/app/config.py` defines `Settings`, read from environment variables / `.env`. `.env.example` is committed; `.env` is not.
+- LLM: Anthropic API via the official Python SDK. Model names are per-agent fields in `Settings`, never hardcoded.
 - Every agent is a plain function: `run_<agent>(input: InModel) -> OutModel`. The orchestrator calls these functions. Agents never call each other directly.
 - Every agent call is logged with prompt version, model, input hash, output, latency, and token counts (to `runs/` locally).
 - Test LLM-dependent code two ways: unit tests with recorded responses (fast, deterministic), and `make eval` against live models (slow, scored).

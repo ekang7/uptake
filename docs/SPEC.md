@@ -41,7 +41,11 @@ Inputs:
 
 Output: a list of `SourceMessage {id, source, chat_id, chat_title, role: user|assistant, timestamp|null, text}`.
 
-Pre-filter: classify each conversation as health-relevant or not (cheap model) so recipes and code chats aren't sent through extraction. Let the patient review and deselect conversations before processing.
+Pre-filter (health relevance):
+- Binary classification per conversation: health-relevant or not. Non-health chats (recipes, code) are excluded from extraction.
+- Implemented behind a `RelevanceClassifier` interface (`backend/app/classifiers/relevance.py`). Not an agent; implementations are swappable.
+- Default implementation: one LLM call. Model from config; prompt in `prompts/relevance_classifier.md`.
+- The patient reviews the result and deselects conversations before processing.
 
 ### [B] Red-flag safety screen
 Runs on ingestion and on every new patient message, before anything else. It is an OR check so it should trigger if either of these conditions are true:
@@ -148,7 +152,7 @@ Easy, factual questions first; sensitive ones (sexual health, substances, mood) 
 4. **Exports:** PDF; JSON; optionally a FHIR R4 `Bundle` (QuestionnaireResponse + Condition/Observation/MedicationStatement resources) for future EHR integration.
 
 ## 4. Data & storage
-Postgres tables: `patients, sessions, source_messages, facts, fact_evidence, gaps, questions, critiques, answers, outputs, agent_runs`. Facts are append-only with `superseded_by` to preserve history.
+Hosted Supabase is the only database. Tables: `patients, sessions, source_messages, facts, fact_evidence, gaps, questions, answers, outputs, agent_runs`. Facts are append-only with `superseded_by` to preserve history.
 
 ## 5. Evaluation (build early, run often)
 - **Fixtures:** 5–10 synthetic patient histories with dermatological issues where one has symptoms of hidradenitis suppurativa (not diagnosed). Generate realistic patients with **Synthea**, then have an LLM write realistic ChatGPT-style conversation exports *from* each record over simulated months. The Synthea record is the hidden ground truth.
@@ -171,20 +175,26 @@ uptake/
     intake_form.yaml
     red_flags.yaml
   prompts/
+    relevance_classifier.md
+    safety.md
     extractor.md
     reconciler.md
     completeness.md
     question_gen.md
-    safety.md
     summarizer.md
+    simulated_patient.md
   backend/app/
     ingest/
       chatgpt.py
       claude.py
       paste.py
+      portal.py
+    classifiers/
+      relevance.py
     agents/
       safety.py
       extractor.py
+      reconciler.py
       completeness.py
       question_gen.py
       summarizer.py
@@ -193,6 +203,7 @@ uptake/
       web_search.py
     orchestrator.py
     models.py
+    config.py
     db.py
     api.py
   frontend/
@@ -200,7 +211,11 @@ uptake/
      provider view, timeline)
   fixtures/
   evals/
+    simulated_patient.py
+    red_flags/
+    results/
   runs/
+  .env.example
   docker-compose.yml
   Makefile
 ```
