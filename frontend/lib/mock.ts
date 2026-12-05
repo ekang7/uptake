@@ -419,6 +419,9 @@ const rounds: FollowUpQuestion[][] = [
     question("q3", "yes_no", "Has anyone in your family had eczema, asthma or hay fever?", "subjective.treatment_and_background.family_history"),
   ],
   [
+    { ...question("q6", "choice", "In the past month, have you had any of these?", ROS + ".systemic_symptoms",
+      ["Fever or chills", "Feeling very tired", "Losing weight without trying", "Joint pain or swelling", "Night sweats",
+        "None of these", "Not sure", "Prefer not to say"]), multiple: true },
     question("q4", "choice", "How often do you use a moisturizer?", "subjective.exposures_and_risk.medication_and_product_exposure_history", ["Daily", "A few times a week", "Rarely", "Not sure", "Prefer not to say"]),
     question("q5", "free_text", "Is there anything that makes the rash worse?", HPI),
   ],
@@ -455,8 +458,8 @@ export function chatBatch(id: string): QuestionBatch {
   return {
     session_id: id, state, round: selected ? Math.min(round + 1, rounds.length) : 0,
     working, remaining_in_batch: questions.length, history,
-    questions: questions.map(({ id, kind, text, answer_type, choices, priority }) => ({
-      id, kind, text, answer_type, choices, priority,
+    questions: questions.map(({ id, kind, text, answer_type, choices, multiple, priority }) => ({
+      id, kind, text, answer_type, choices, multiple, priority,
     })),
   };
 }

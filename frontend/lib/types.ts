@@ -61,6 +61,7 @@ export interface FollowUpQuestion {
   text: string;
   answer_type: AnswerType;
   choices?: string[] | null;
+  multiple?: boolean; // choice only: the patient may pick several
   target_field_ids: string[];
   clinical_rationale: string;
   evidence_snippets: [{ quote: string; message_id: string }, { quote: string; source_url: string }][];
@@ -68,7 +69,7 @@ export interface FollowUpQuestion {
   sources: string[];
   priority: number;
 }
-export type PatientQuestion = Pick<FollowUpQuestion, "id" | "kind" | "text" | "answer_type" | "choices" | "priority">;
+export type PatientQuestion = Pick<FollowUpQuestion, "id" | "kind" | "text" | "answer_type" | "choices" | "multiple" | "priority">;
 export type AnswerValue = boolean | number | string | string[];
 // Exactly one of value, terminal.
 export type AnswerSubmission =

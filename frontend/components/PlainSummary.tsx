@@ -11,19 +11,30 @@ export function PlainSummary({ summary }: SummaryResponse) {
         : "Measurements and results you reported",
       f.sentences.map((s) => s.text),
     ]),
-    ["Things your clinician may still ask about", [...new Set(summary.open_gaps.map((g) => fieldLabel(g.field_id)))]],
+    ["Your clinician may still ask about", [...new Set(summary.open_gaps.map((g) => fieldLabel(g.field_id)))]],
   ];
 
   return (
-    <section className="space-y-4">
-      <h2 className="text-xl font-semibold">Your visit summary</h2>
-      <p>This is what will be shared with your clinician. It is not a diagnosis or advice.</p>
-      {sections.filter(([, items]) => items.length).map(([title, items]) => (
-        <div key={title}>
-          <h3 className="font-medium">{title}</h3>
-          <ul className="list-disc pl-5">{items.map((item) => <li key={item}>{item}</li>)}</ul>
-        </div>
-      ))}
-    </section>
+    <article className="mt-3 overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm dark:border-stone-700 dark:bg-stone-900">
+      <header className="border-b border-stone-100 bg-gradient-to-r from-teal-50 to-cyan-50 px-5 py-4 dark:border-stone-800 dark:from-teal-950 dark:to-cyan-950">
+        <h2 className="font-semibold">Your visit summary</h2>
+        <p className="text-sm text-stone-600 dark:text-stone-400">Shared with your clinician. Not a diagnosis or medical advice.</p>
+      </header>
+      <div className="space-y-5 px-5 py-4">
+        {sections.filter(([, items]) => items.length).map(([title, items]) => (
+          <section key={title}>
+            <h3 className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-teal-800 dark:text-teal-300">{title}</h3>
+            <ul className="space-y-1.5">
+              {items.map((item) => (
+                <li key={item} className="flex gap-2.5 leading-6">
+                  <span aria-hidden className="mt-2.5 size-1.5 shrink-0 rounded-full bg-teal-600/60" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </article>
   );
 }

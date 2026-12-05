@@ -79,6 +79,7 @@ A milestone starts once every milestone in its `Depends on:` line meets its acce
 - [x] Polling for the next question and final summary, with interrupted background work retried on request
 - [x] Simulated-patient loop uses one answer per request and reports each category's question count
 - [ ] Measure between-batch latency and verify the chat flow in Docker with a synthetic upload and in mock mode
+- [x] Answer inputs come from the intake form (narrative, text, date, checklist); chat-style patient UI with quick replies and a pinned composer
 **Accept:** `make test` and `make eval SMOKE=1` pass. When the next batch is ready, serve its first question without waiting for an LLM call.
 
 ## M7 — Provider view, exports
