@@ -24,7 +24,8 @@ def test_recorded_run_passes_the_real_validators(pid):
     assert any(q.kind == "context_enriching" for q in out.questions)
 
 
-def question(priority, targets=(), text="ok"):
+def question(priority, targets=(), text=None):
+    text = text or f"About {' '.join(targets)}?"
     return FollowUpQuestion(id="x", kind="form_filling", text=text, answer_type="free_text",
                             target_field_ids=list(targets), clinical_rationale="r", priority=priority)
 
@@ -68,6 +69,31 @@ def test_filters_then_caps_by_priority_then_orders(fake):
     assert [q.target_field_ids for q in out.questions] == [["b"], ["d"], ["e"], ["g"], ["a"]]
     assert len({q.id for q in out.questions}) == 5
     assert [m.id for m in fake["sent"].messages] == ["u"]
+
+
+def test_repeats_are_rejected_before_the_cap(fake):
+    asked = [question(1, text=f"Old question {f}?") for f in "abcde"]
+    fake["questions"] = [question(1, [f], f"old  QUESTION {f}") for f in "abcde"]
+    fake["questions"] += [question(2, ["f"], "Fresh?"), question(3, ["g"], "fresh")]
+    out = run_question_gen(INPUT.model_copy(update={"asked": asked}))
+    assert [q.target_field_ids for q in out.questions] == [["f"]]
+
+
+def test_context_question_cannot_target_an_unknown_field(fake):
+    evidence = [({"quote": "hi", "message_id": "u"}, {"quote": "t", "source_url": "https://nih.gov/a"})]
+    fake["questions"] = [FollowUpQuestion.model_validate(
+        question(1, ["z"]).model_dump() | {"kind": "context_enriching", "evidence_snippets": evidence}
+    )]
+    assert run_question_gen(INPUT).questions == []
+
+
+def test_drop_log_holds_no_model_text(fake, caplog):
+    bad = question(1, ["SECRET-field"], "SECRET text").model_dump()
+    bad["evidence_snippets"] = [({"quote": "SECRET", "message_id": "SECRET"},
+                                 {"quote": "SECRET", "source_url": "https://SECRET.example"})]
+    fake["questions"] = [FollowUpQuestion.model_validate(bad)]
+    run_question_gen(INPUT)
+    assert "q1" in caplog.text and "SECRET" not in caplog.text
 
 
 def test_both_tools_reject_patient_details(fake):

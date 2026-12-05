@@ -3,6 +3,7 @@ import hashlib
 import json
 import logging
 import os
+import re
 from collections.abc import Iterable, Mapping
 from typing import Literal
 
@@ -62,6 +63,11 @@ def _ask_model(input: QuestionGenIn, patient_details) -> tuple[list[FollowUpQues
     return out.questions, web.pages
 
 
+def _words(text: str) -> str:
+    """The orchestrator's re-ask normalization."""
+    return " ".join(re.findall(r"\w+", text.lower()))
+
+
 def generate(
     input: QuestionGenIn, patient_details: Mapping[str, object] | Iterable[object] = ()
 ) -> tuple[QuestionGenOut, int, int]:
@@ -75,18 +81,29 @@ def generate(
     open_gaps = {g.field_id for g in input.gaps}
 
     valid, targeted = [], set()
+    seen = {_words(q.text) for q in input.asked}
     for n, q in enumerate(sorted(candidates, key=lambda q: q.priority), len(input.asked) + 1):
         q = q.model_copy(update={
             "id": f"q{n}",
             "sources": list(dict.fromkeys(ext.source_url for _, ext in q.evidence_snippets)),
         })
-        errors = validators.check_question(q, open_gaps, messages, pages)
-        if targeted & set(q.target_field_ids):
-            errors.append(f"{q.id}: gap already targeted this round")
-        if errors:
-            log.warning("dropped %s question: %s", q.kind, "; ".join(errors))
+        fields = set(q.target_field_ids)
+        # Reasons are fixed strings: validator errors quote model output, which must not reach logs.
+        if validators.check_question(q, open_gaps, messages, pages):
+            reason = "failed grounding or wording checks"
+        elif not fields <= open_gaps:
+            reason = "target is not an open gap"
+        elif fields & targeted:
+            reason = "gap already targeted this round"
+        elif _words(q.text) in seen:
+            reason = "repeats an earlier question"
+        else:
+            reason = None
+        if reason:
+            log.warning("dropped %s (%s): %s", q.id, q.kind, reason)
             continue
-        targeted |= set(q.target_field_ids)
+        targeted |= fields
+        seen.add(_words(q.text))
         valid.append(q)
 
     log.info("question_gen pre-filter: %d/%d passed", len(valid), len(candidates))
