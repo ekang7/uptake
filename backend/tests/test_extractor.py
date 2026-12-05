@@ -168,15 +168,17 @@ def test_source_spans_preserve_literal_case_and_count_all_invalid_selectors(monk
             candidate = fact("rash", first).model_dump()
             candidate["evidence"] = [{"chat_id": chat_id, "message_id": message_id, "span_id": span_id}]
             records.append(candidate)
+        records.append(fact("rash", first, evidence=[]).model_dump())
         return output_type(facts=records)
 
     monkeypatch.setattr(extractor.llm, "complete", complete)
     result = extractor.run_extraction(extractor.ExtractionInput(messages=[first, second]), replay=Path("unused"))
 
     assert [item.evidence[0].quote for item in result.facts] == ["It's red."]
-    assert [record["evidence"][0]["span_id"] for record in result.raw_records[1:]] == ["unknown", "s4", "s2"]
+    assert [record["evidence"][0]["span_id"] for record in result.raw_records[1:4]] == ["unknown", "s4", "s2"]
+    assert result.raw_records[4]["evidence"] == []
     assert score_raw(result.raw_records, [first, second]) == {
-        "raw_facts": 4, "raw_facts_with_invalid_evidence": 3,
+        "raw_facts": 5, "raw_facts_with_invalid_evidence": 4,
     }
 
 

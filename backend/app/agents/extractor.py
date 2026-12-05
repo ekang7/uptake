@@ -58,6 +58,7 @@ class SpanCitation(Contract):
 
 
 class SpanCandidateFact(ClinicalFact):
+    # Keep empty candidates visible so raw evidence validation counts them as invalid.
     evidence: list[SpanCitation]
 
 
@@ -73,6 +74,7 @@ def _span_input(
     next_id = 1
     for message in messages:
         spans = {}
+        # shortcut: punctuation splitting also splits abbreviations, use sentence tokenization if this obscures evidence.
         for segment in re.split(r"[\r\n]+|(?<=[.!?])[^\S\r\n]+", message.text):
             quote = segment.strip()
             if not quote:
