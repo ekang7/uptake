@@ -1,0 +1,28 @@
+{
+  "sentences": [
+    {
+      "text": "Patient reports welts that have shown up almost every day for over four months.",
+      "fact_ids": [
+        "p10-f5"
+      ]
+    },
+    {
+      "text": "Patient describes raised, itchy welts that move around and fade within a day.",
+      "fact_ids": [
+        "p10-f0"
+      ]
+    },
+    {
+      "text": "Patient reports loratadine once a day reduces the welts by about half.",
+      "fact_ids": [
+        "p10-f2"
+      ]
+    },
+    {
+      "text": "Patient denies any lip or throat swelling.",
+      "fact_ids": [
+        "p10-f3"
+      ]
+    }
+  ]
+}

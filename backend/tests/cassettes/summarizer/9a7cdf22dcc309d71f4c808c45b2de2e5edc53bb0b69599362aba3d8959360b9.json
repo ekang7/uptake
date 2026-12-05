@@ -1,0 +1,40 @@
+{
+  "sentences": [
+    {
+      "text": "Patient reports recurrent deep, painful pimples along the jawline and back.",
+      "fact_ids": [
+        "p02-f0"
+      ]
+    },
+    {
+      "text": "Patient states it \"got bad a while ago,\" with no more specific onset given.",
+      "fact_ids": [
+        "p02-f1"
+      ]
+    },
+    {
+      "text": "Patient reports the pimples are leaving dark marks and a few pitted scars.",
+      "fact_ids": [
+        "p02-f5"
+      ]
+    },
+    {
+      "text": "Patient uses a benzoyl peroxide wash every morning.",
+      "fact_ids": [
+        "p02-f2"
+      ]
+    },
+    {
+      "text": "Patient has never taken a prescription medication for acne.",
+      "fact_ids": [
+        "p02-f6"
+      ]
+    },
+    {
+      "text": "Patient reports being really stressed about how the skin looks.",
+      "fact_ids": [
+        "p02-f4"
+      ]
+    }
+  ]
+}

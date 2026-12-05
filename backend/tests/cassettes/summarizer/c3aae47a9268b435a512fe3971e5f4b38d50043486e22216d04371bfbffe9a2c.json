@@ -1,0 +1,34 @@
+{
+  "sentences": [
+    {
+      "text": "Patient reports both hands are cracked, red and itchy.",
+      "fact_ids": [
+        "p08-f0"
+      ]
+    },
+    {
+      "text": "Patient works as a hairdresser and handles dyes and shampoo all day.",
+      "fact_ids": [
+        "p08-f1"
+      ]
+    },
+    {
+      "text": "Patient reports the rash almost went away during a week off work.",
+      "fact_ids": [
+        "p08-f2"
+      ]
+    },
+    {
+      "text": "Patient uses a fragrance-free moisturizer at night, which helps some.",
+      "fact_ids": [
+        "p08-f4"
+      ]
+    },
+    {
+      "text": "Denies anyone at home or work having a similar rash.",
+      "fact_ids": [
+        "p08-f3"
+      ]
+    }
+  ]
+}
