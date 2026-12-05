@@ -1,0 +1,168 @@
+[
+ {
+  "title": "Bachelorette weekend plan",
+  "create_time": 1792019100.0,
+  "update_time": 1792019360.0,
+  "mapping": {
+   "client-created-root": {
+    "id": "client-created-root",
+    "message": null,
+    "parent": null,
+    "children": [
+     "e1d36c3e-d272-590c-891b-2d3fc6e92ed8"
+    ]
+   },
+   "e1d36c3e-d272-590c-891b-2d3fc6e92ed8": {
+    "id": "e1d36c3e-d272-590c-891b-2d3fc6e92ed8",
+    "message": {
+     "id": "e1d36c3e-d272-590c-891b-2d3fc6e92ed8",
+     "author": {
+      "role": "system",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": null,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       ""
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 0.0,
+     "metadata": {
+      "is_visually_hidden_from_conversation": true
+     },
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "client-created-root",
+    "children": [
+     "1cf8dfd8-704f-5180-bf7c-7c5ed6c2d073"
+    ]
+   },
+   "1cf8dfd8-704f-5180-bf7c-7c5ed6c2d073": {
+    "id": "1cf8dfd8-704f-5180-bf7c-7c5ed6c2d073",
+    "message": {
+     "id": "1cf8dfd8-704f-5180-bf7c-7c5ed6c2d073",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1792019100.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "I'm helping plan my sister's bachelorette weekend in February. Eight people, two nights, somewhere drivable from Boston. Can you give me a rough itinerary?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "e1d36c3e-d272-590c-891b-2d3fc6e92ed8",
+    "children": [
+     "ab2e1dac-5b0c-5ff0-a6ba-814758836811"
+    ]
+   },
+   "ab2e1dac-5b0c-5ff0-a6ba-814758836811": {
+    "id": "ab2e1dac-5b0c-5ff0-a6ba-814758836811",
+    "message": {
+     "id": "ab2e1dac-5b0c-5ff0-a6ba-814758836811",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1792019120.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Fun! Here's a rough two-night plan that works for a group of eight within a few hours of Boston:\n\nFriday: arrive at a rental house in Portland, Maine, casual dinner and games at the house.\nSaturday: brunch, a brewery or winery tour, downtime, then a nice group dinner and drinks.\nSunday: late breakfast, a walk along the waterfront, drive home.\n\nBook the rental early, since February weekends with Valentine's Day nearby fill up fast."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "1cf8dfd8-704f-5180-bf7c-7c5ed6c2d073",
+    "children": [
+     "c424769a-28e0-564e-832c-6c7e1aab7128"
+    ]
+   },
+   "c424769a-28e0-564e-832c-6c7e1aab7128": {
+    "id": "c424769a-28e0-564e-832c-6c7e1aab7128",
+    "message": {
+     "id": "c424769a-28e0-564e-832c-6c7e1aab7128",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1792019340.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Love it. Can you suggest a budget per person?"
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": null,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "ab2e1dac-5b0c-5ff0-a6ba-814758836811",
+    "children": [
+     "95046e5c-1b51-5873-a656-4ff988fef4d4"
+    ]
+   },
+   "95046e5c-1b51-5873-a656-4ff988fef4d4": {
+    "id": "95046e5c-1b51-5873-a656-4ff988fef4d4",
+    "message": {
+     "id": "95046e5c-1b51-5873-a656-4ff988fef4d4",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1792019360.0,
+     "update_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Roughly: rental $120–180 per person for two nights, food and drinks $150–200, activities $50–80, and gas split across cars. A comfortable total is about $350–450 per person. A shared spreadsheet helps everyone see costs up front."
+      ]
+     },
+     "status": "finished_successfully",
+     "end_turn": true,
+     "weight": 1.0,
+     "metadata": {},
+     "recipient": "all",
+     "channel": null
+    },
+    "parent": "c424769a-28e0-564e-832c-6c7e1aab7128",
+    "children": []
+   }
+  },
+  "moderation_results": [],
+  "current_node": "95046e5c-1b51-5873-a656-4ff988fef4d4",
+  "conversation_id": "beb2f36b-b157-505c-aa36-52542bc7a856",
+  "id": "beb2f36b-b157-505c-aa36-52542bc7a856",
+  "is_archived": false,
+  "default_model_slug": "auto"
+ }
+]

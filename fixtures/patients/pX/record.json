@@ -1,0 +1,108 @@
+{
+ "patient_id": "pX",
+ "demographics": {
+  "name": "Maya R.",
+  "dob": "2002-04-17",
+  "sex": "F",
+  "race": "unknown",
+  "city": "Worcester",
+  "state": "Massachusetts"
+ },
+ "synthea": {
+  "conditions": [],
+  "medications": [],
+  "allergies": []
+ },
+ "primary_care_provider": "Dr. Priya Nair at Riverside Family Medicine",
+ "referring_provider": "self-referred",
+ "derm": {
+  "conditions": [
+   "hidradenitis suppurativa (undiagnosed; patient frames the lumps as ingrown hairs from shaving)",
+   "acne since high school, worse over the past year"
+  ],
+  "medications": [
+   "adapalene gel from the drugstore every night",
+   "benzoyl peroxide wash in the morning",
+   "combined birth control pill"
+  ],
+  "history": [
+   "recurrent painful draining lumps in the left armpit and groin since February 2026",
+   "an antibiotic for acne for a few months in college"
+  ],
+  "symptoms": [
+   "red bumps on the jawline, chin and upper back, with some deep painful ones on the chin",
+   "painful lumps in the left armpit that come back in almost the same spot",
+   "painful lumps in the groin near the bikini line",
+   "lumps drain smelly pus when they open",
+   "a spot under the left armpit that never fully closed and keeps leaking a little",
+   "scars under both arms",
+   "acne does not itch"
+  ],
+  "timeline": [
+   "acne on and off since high school, worse over the past year",
+   "each acne breakout lasts one to two weeks",
+   "first armpit lump in February 2026",
+   "second armpit lump in March 2026",
+   "groin lump in April 2026, drained at home with a needle",
+   "groin lump cut open and packed at urgent care in May 2026",
+   "two groin lumps in August 2026",
+   "non-healing armpit spot since September 2026"
+  ],
+  "triggers": [
+   "acne flares every month around her period, and with stress or poor sleep",
+   "lumps come right before her period"
+  ],
+  "treatments_tried": [
+   "adapalene and benzoyl peroxide; nothing works for long",
+   "an antibiotic for acne in college helped only while she took it",
+   "doxycycline from urgent care in May 2026, stopped halfway because of nausea",
+   "warm compresses on the lumps"
+  ],
+  "allergies": [
+   "no known drug allergies"
+  ],
+  "family": [
+   "mother gets the same lumps in her armpits and groin and never saw a doctor",
+   "no one in the family has had skin cancer"
+  ],
+  "social": [
+   "marketing coordinator at a desk job",
+   "vapes nicotine every day",
+   "drinks socially on weekends",
+   "has a boyfriend"
+  ],
+  "sun": [
+   "sunscreen on her face most days",
+   "never used a tanning bed",
+   "not on any medicine that weakens the immune system"
+  ],
+  "negatives": [
+   "no nail changes: no pits, ridges, color changes or lifting",
+   "no eczema or psoriasis",
+   "no rashes",
+   "no hair thinning or scalp problems",
+   "no mouth sores",
+   "no fevers, joint pain or stomach problems"
+  ],
+  "impact": [
+   "missed work because a groin lump made sitting too painful",
+   "groin lumps keep her up at night",
+   "avoids intimacy with her boyfriend",
+   "embarrassed to talk about the lumps"
+  ],
+  "goals": [
+   "something stronger for acne before her sister's wedding in March",
+   "wants to know if Accutane makes sense",
+   "wants to fade the underarm scars before the wedding"
+  ],
+  "measurements": [
+   "weighed 174 pounds and was 5 feet 5 inches at her primary care visit in June 2026",
+   "no recent lab tests or swab results that she knows of"
+  ],
+  "exposures": [
+   "shaves her armpits about every other day with a disposable razor",
+   "uses a regular antiperspirant deodorant",
+   "no one she lives with has had boils or staph infections"
+  ]
+ }
+}
