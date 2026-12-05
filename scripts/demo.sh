@@ -4,7 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-API_TOKEN=${API_TOKEN:-$(sed -n 's/^API_TOKEN=//p' .env 2>/dev/null | tail -1 | tr -d "\"'\r")}
+API_TOKEN=${API_TOKEN:-$(sed -n 's/^API_TOKEN=//p' .env 2>/dev/null | tail -1 | tr -d "\"'\r" || true)}
 [[ -n $API_TOKEN ]] || { echo "Set API_TOKEN in .env (any long random string)." >&2; exit 1; }
 export API_TOKEN
 API=http://localhost:${BACKEND_PORT:-8100}

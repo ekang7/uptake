@@ -53,15 +53,20 @@ export function PatientFlow() {
 
   const restored = useRef(false);
   useEffect(() => {
-    const id = localStorage.getItem(SESSION_KEY);
-    if (!id || api.MOCK || restored.current) return;
-    restored.current = true; // development mode runs effects twice
-    void run(() => next(id).catch((err) => {
-      if (!(err instanceof api.ApiError && err.status === 404)) throw err;
-      localStorage.removeItem(SESSION_KEY);
-      return { name: "upload" };
-    }));
-  });
+    // Deferred so the effect itself sets no state.
+    queueMicrotask(() => {
+      const id = localStorage.getItem(SESSION_KEY);
+      if (restored.current) return;
+      restored.current = true; // once per page load; development mode runs effects twice
+      if (!id || api.MOCK) return;
+      void run(() => next(id).catch((err) => {
+        if (!(err instanceof api.ApiError && err.status === 404)) throw err;
+        localStorage.removeItem(SESSION_KEY);
+        return { name: "upload" };
+      }));
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once per page load
+  }, []);
 
   if (step.name === "escalated") return <Escalation message={step.escalation.message} />;
 
@@ -74,7 +79,9 @@ export function PatientFlow() {
           onUpload={(req, file) => run(async () => {
             const { session_id, escalation } = await api.upload(req, file);
             localStorage.setItem(SESSION_KEY, session_id);
-            return escalation.escalated ? { name: "escalated", escalation } : next(session_id);
+            if (escalation.escalated) return { name: "escalated", escalation };
+            const { conversations } = await api.getConversations(session_id);
+            return { name: "pick", sessionId: session_id, conversations };
           })}
         />
       )}
