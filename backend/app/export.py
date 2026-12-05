@@ -26,6 +26,7 @@ def _title(key: str) -> str:
 
 
 def export_pdf(summary: Summary, facts: list[ClinicalFact], timeline: list[TimelineRow]) -> bytes:
+    """Readable summary only: quotes, fact ids and message ids live in the provider view and JSON export."""
     # shortcut: built-in Helvetica only covers Latin-1; register a TTF font when non-Latin text must render.
     styles = getSampleStyleSheet()
     story = []
@@ -42,7 +43,7 @@ def export_pdf(summary: Summary, facts: list[ClinicalFact], timeline: list[Timel
             return add(f"{label}: {BLANK}")
         add(f"{label}:")
         for s in sentences:
-            add(f"{s.text} [{', '.join(s.fact_ids)}]")
+            add(s.text)
 
     def section(node: dict, prefix: str, level: int):
         for key, child in node.items():
@@ -61,7 +62,7 @@ def export_pdf(summary: Summary, facts: list[ClinicalFact], timeline: list[Timel
     section(notes, "patient_notes.", 2)
 
     for heading, lines in (
-        ("Contradictions", [f"{c.description} [{', '.join(c.fact_ids)}]" for c in summary.contradictions]),
+        ("Contradictions", [c.description for c in summary.contradictions]),
         ("Open gaps", [f"{g.field_id}: {g.reason}" for g in summary.open_gaps]),
     ):
         add(heading, "Heading2")
@@ -70,14 +71,14 @@ def export_pdf(summary: Summary, facts: list[ClinicalFact], timeline: list[Timel
 
     add("Symptom timeline", "Heading2")
     if timeline:
-        cells = [["Date", "Symptom", "Attribute", "Value", "Severity", "Source message"]] + [
+        cells = [["Date", "Symptom", "Attribute", "Value", "Severity"]] + [
             [str(r.date or "undated"), r.symptom, r.attribute, r.value,
-             "" if r.severity is None else str(r.severity), r.message_id]
+             "" if r.severity is None else str(r.severity)]
             for r in timeline
         ]
         story.append(Table(
             [[Paragraph(escape(c), styles["BodyText"]) for c in row] for row in cells],
-            colWidths=[62, 100, 70, 90, 48, 98], repeatRows=1, splitInRow=1, style=[("GRID", (0, 0), (-1, -1), 0.5, colors.grey), ("VALIGN", (0, 0), (-1, -1), "TOP")],
+            colWidths=[70, 130, 90, 120, 58], repeatRows=1, splitInRow=1, style=[("GRID", (0, 0), (-1, -1), 0.5, colors.grey), ("VALIGN", (0, 0), (-1, -1), "TOP")],
         ))
 
     add("Data provenance", "Heading2")
@@ -85,13 +86,7 @@ def export_pdf(summary: Summary, facts: list[ClinicalFact], timeline: list[Timel
     if p.date_from and p.date_to:
         add(f"{p.date_from.date()} to {p.date_to.date()}")
     for chat in p.chats:
-        add(f"{chat.source}: {chat.chat_title} ({chat.chat_id})")
-    cited = {i for f in content.values() for s in f for i in s.fact_ids}
-    cited |= {i for c in summary.contradictions for i in c.fact_ids}
-    for f in facts:
-        if f.id in cited:
-            for e in f.evidence:
-                add(f'[{f.id}] "{e.quote}" (message {e.message_id})')
+        add(f"{chat.source}: {chat.chat_title}")
 
     out = BytesIO()
     SimpleDocTemplate(out, title="Pre-visit summary").build(story)
