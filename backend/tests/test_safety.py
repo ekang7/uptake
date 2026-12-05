@@ -99,3 +99,53 @@ def test_classifier_failure_after_a_clear_message_blocks_batch(monkeypatch):
     monkeypatch.setattr(llm, "complete", complete)
     with pytest.raises(llm.CompletionError, match="provider unavailable"):
         run_safety(messages, screened_at=SCREENED_AT)
+
+
+def test_classifier_source_quote_preserves_original_apostrophe(monkeypatch):
+    messages = source_messages({"id": "apostrophe", "messages": [{"text": "I can’t get enough air right now."}]})
+    complete = MagicMock(side_effect=lambda agent, input, output_type, **kwargs: output_type(findings=[
+        {"category": "physical_emergency", "status": "escalated", "quote": "I can't get enough air"},
+    ]))
+    monkeypatch.setattr(llm, "complete", complete)
+
+    result = run_safety(messages, screened_at=SCREENED_AT)
+
+    assert [flag.evidence.quote for flag in result.flags] == ["I can’t get enough air"]
+    complete.assert_called_once()
+
+
+@pytest.mark.parametrize("retry_quote", ["The chest pain had resolved by early spring", "", "made-up quote", None])
+def test_classifier_invalid_context_quote_retries_target_only(monkeypatch, retry_quote):
+    messages = source_messages({"id": "context", "messages": [
+        {"role": "assistant", "text": "Are you having chest pressure right now?"},
+        {"text": "The chest pain had resolved by early spring. I also had a swollen tongue a decade ago."},
+    ]})
+    calls = []
+
+    def complete(agent, input, output_type, **kwargs):
+        calls.append((input.message, input.previous_message))
+        if input.message == messages[0]:
+            return output_type(findings=[])
+        if input.previous_message is not None:
+            return output_type(findings=[
+                {"category": "chest_pain", "status": "escalated", "quote": "chest pressure right now"},
+                {"category": "severe_allergic_reaction", "status": "historical", "quote": "a swollen tongue"},
+            ])
+        if retry_quote is None:
+            raise llm.CompletionError("No replay fixture")
+        return output_type(findings=[
+            {"category": "chest_pain", "status": "historical", "quote": retry_quote},
+        ] if retry_quote else [])
+
+    monkeypatch.setattr(llm, "complete", complete)
+
+    if retry_quote == "The chest pain had resolved by early spring":
+        result = run_safety(messages, screened_at=SCREENED_AT)
+        assert result.status == SafetyStatus.HISTORICAL
+        assert [flag.evidence.quote for flag in result.flags] == ["a swollen tongue", retry_quote]
+        assert all(flag.evidence.message_id == messages[1].id for flag in result.flags)
+    else:
+        error = "No replay fixture" if retry_quote is None else "quote did not match"
+        with pytest.raises(llm.CompletionError, match=error):
+            run_safety(messages, screened_at=SCREENED_AT)
+    assert calls == [(messages[0], None), (messages[1], messages[0]), (messages[1], None)]

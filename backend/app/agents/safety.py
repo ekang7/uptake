@@ -74,6 +74,23 @@ def _rule_matches(case: SafetyInput) -> Iterator[SafetyFinding]:
             yield SafetyFinding(category=rule.category, status=SafetyStatus.ESCALATED, quote=message.text)
 
 
+def _source_quote(text: str, quote: str) -> str | None:
+    if quote in text:
+        return quote
+    start = text.replace("’", "'").find(quote.replace("’", "'"))
+    if start == -1:
+        return None
+    return text[start:start + len(quote)]
+
+
+def _literal_findings(message: SourceMessage, classification: SafetyClassification) -> list[SafetyFinding]:
+    return [
+        finding.model_copy(update={"quote": quote})
+        for finding in classification.findings
+        if (quote := _source_quote(message.text, finding.quote)) is not None
+    ]
+
+
 def run_safety(
     messages: Iterable[SourceMessage],
     *,
@@ -90,15 +107,23 @@ def run_safety(
         chat = (message.source, message.chat_id)
         case = SafetyInput(message=message, previous_message=previous.get(chat), screened_at=screened_at)
         previous[chat] = message
-        classification = llm.complete(
-            "safety", case, SafetyClassification, settings=settings, replay=replay, budget=budget
-        )
+        options = dict(settings=settings, replay=replay, budget=budget)
+        classification = llm.complete("safety", case, SafetyClassification, **options)
+        if classification.findings and message.role != Role.USER:
+            raise llm.CompletionError("Safety finding cited an assistant message")
+        matches = _literal_findings(message, classification)
+        if len(matches) != len(classification.findings):
+            evidence_error = "Safety evidence quote did not match the screened message"
+            if case.previous_message is None:
+                raise llm.CompletionError(evidence_error)
+            target_only = case.model_copy(update={"previous_message": None})
+            retry = llm.complete("safety", target_only, SafetyClassification, **options)
+            recovered = _literal_findings(message, retry)
+            if not recovered or len(recovered) != len(retry.findings):
+                raise llm.CompletionError(evidence_error)
+            matches.extend(recovered)
         seen = set()
-        for finding in [*_rule_matches(case), *classification.findings]:
-            if finding.quote not in message.text:
-                raise llm.CompletionError("Safety evidence quote did not match the screened message")
-            if message.role != Role.USER:
-                raise llm.CompletionError("Safety finding cited an assistant message")
+        for finding in [*_rule_matches(case), *matches]:
             key = (finding.category, finding.status, finding.quote)
             if key in seen:
                 continue
