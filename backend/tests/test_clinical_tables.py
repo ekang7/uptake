@@ -56,7 +56,7 @@ def test_icd10_returns_code_and_display_separately():
 def test_rxterms_rxnorm_identifiers_and_strengths_are_distinct():
     fetch, _ = recorded([
         1, ["Drug A (Oral)"] ,
-        {"STRENGTHS_AND_FORMS": [["10 mg Tab"]], "RXCUIS": [[["111"]]], "SXDG_RXCUI": ["222"]},
+        {"STRENGTHS_AND_FORMS": [["10 mg Tab"]], "RXCUIS": [["111"]], "SXDG_RXCUI": ["222"]},
         [["Drug A (Oral)"]],
     ])
 
@@ -65,7 +65,7 @@ def test_rxterms_rxnorm_identifiers_and_strengths_are_distinct():
     assert result.key == result.display == "Drug A (Oral)"
     assert result.code is None
     assert result.strengths_and_forms == ("10 mg Tab",)
-    assert result.rxcuis == (("111",),)
+    assert result.rxcuis == ("111",)
     assert result.rxnorm_id == "222"
 
 
@@ -98,7 +98,7 @@ def test_malformed_result_raises_and_is_not_cached(payload):
     ("conditions", [1, ["C123"], {"icd10cm": [[{"code": 1, "name": "bad"}]]}, [["Eczema"]]]),
     ("conditions", [1, ["C123"], {"icd10cm": []}, [["Eczema"]]]),
     ("rxterms", [1, ["Drug A"], {"SXDG_RXCUI": [1]}, [["Drug A"]]]),
-    ("rxterms", [1, ["Drug A"], {"RXCUIS": [[[1]]]}, [["Drug A"]]]),
+    ("rxterms", [1, ["Drug A"], {"RXCUIS": [[1]]}, [["Drug A"]]]),
     ("rxterms", [1, ["Drug A"], {"RXCUIS": [False]}, [["Drug A"]]]),
 ])
 def test_malformed_optional_fields_still_raise(table, payload):

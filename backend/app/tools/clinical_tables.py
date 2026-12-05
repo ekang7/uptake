@@ -25,7 +25,7 @@ class ClinicalTableResult:
     code: str | None = None
     suggested_icd10cm_codes: tuple[tuple[str, str], ...] = ()
     strengths_and_forms: tuple[str, ...] = ()
-    rxcuis: tuple[tuple[str, ...], ...] = ()
+    rxcuis: tuple[str, ...] = ()
     rxnorm_id: str | None = None
 
 
@@ -95,15 +95,13 @@ def _parse_response(payload: object, table: str) -> tuple[ClinicalTableResult, .
             rxcuis = [] if rxcuis is None else rxcuis
             if not isinstance(strengths, list) or not all(isinstance(item, str) for item in strengths):
                 raise ClinicalTableError("Malformed Clinical Tables response")
-            if not isinstance(rxcuis, list) or not all(
-                isinstance(item, list) and all(isinstance(code, str) for code in item) for item in rxcuis
-            ):
+            if not isinstance(rxcuis, list) or not all(isinstance(code, str) for code in rxcuis):
                 raise ClinicalTableError("Malformed Clinical Tables response")
             if rxnorm_id is not None and not isinstance(rxnorm_id, str):
                 raise ClinicalTableError("Malformed Clinical Tables response")
             result.append(ClinicalTableResult(
                 key=key, display=row[0], strengths_and_forms=tuple(strengths),
-                rxcuis=tuple(tuple(item) for item in rxcuis), rxnorm_id=rxnorm_id,
+                rxcuis=tuple(rxcuis), rxnorm_id=rxnorm_id,
             ))
     return tuple(result)
 
