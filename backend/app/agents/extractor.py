@@ -271,7 +271,7 @@ def run_extraction(
     synthetic: bool = False,
     budget: llm.Budget | None = None,
     max_input_tokens: int | None = None,
-    max_output_tokens: int = 8192,
+    max_output_tokens: int | None = None,
 ) -> ExtractionResult:
     conversations: dict[tuple[Source, str], list[SourceMessage]] = {}
     identities = Counter((message.chat_id, message.id) for message in input.messages)
@@ -282,7 +282,8 @@ def run_extraction(
     for messages in conversations.values():
         options = dict(
             settings=settings, replay=replay, record=record, synthetic=synthetic,
-            budget=budget, max_input_tokens=max_input_tokens, max_output_tokens=max_output_tokens,
+            budget=budget, max_input_tokens=max_input_tokens,
+            max_output_tokens=8192 if max_output_tokens is None else max_output_tokens,
         )
         legacy_input = ExtractionInput(messages=messages)
         legacy_replay = replay is not None and llm.has_replay_fixture(
@@ -293,7 +294,14 @@ def run_extraction(
             records = [fact.model_dump(mode="json") for fact in legacy.facts]
             role_bound = False
         else:
-            records, role_bound = _span_records(messages, identities, **options)
+            try:
+                records, role_bound = _span_records(messages, identities, **options)
+            except llm.CompletionError as error:
+                if replay is not None or max_output_tokens is not None or error.kind != llm.FailureKind.OUTPUT_LIMIT:
+                    raise
+                # The provider confirmed truncation and its usage is settled. Repeat only this conversation.
+                options["max_output_tokens"] = 12_288
+                records, role_bound = _span_records(messages, identities, **options)
         raw_records.extend(records)
         # Citations omit the provider, so identity must also be unique across conversations.
         unambiguous = [message for message in messages if identities[message.chat_id, message.id] == 1]

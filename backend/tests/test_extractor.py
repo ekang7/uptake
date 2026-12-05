@@ -1,5 +1,6 @@
 import json
 from collections import Counter
+from decimal import Decimal
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import MagicMock
@@ -380,3 +381,68 @@ def test_role_bound_categories_keep_suggestions_and_family_procedures_visible(mo
     ]
     assert [record["category"] for record in result.raw_records] == ["symptom", "procedure", "procedure", "symptom"]
     assert score_raw(result.raw_records, [patient, assistant])["raw_facts_with_invalid_evidence"] == 0
+
+@pytest.mark.parametrize("outcome", ["success", "truncated_again", "budget"])
+def test_truncated_default_extraction_keeps_both_charges_and_only_records_success(monkeypatch, tmp_path, outcome):
+    source = message("a", "My wrist itches.")
+    request = extractor.ExtractionInput(messages=[source])
+    llm = extractor.llm
+    budget = llm.Budget(Decimal("0.012" if outcome == "budget" else "1"), Decimal(1), Decimal(1))
+    provider = MagicMock()
+    client = provider.return_value.__enter__.return_value.messages
+    client.count_tokens.return_value = SimpleNamespace(input_tokens=25)
+    partial = SimpleNamespace(stop_reason="max_tokens", content=[], usage=SimpleNamespace(input_tokens=25, output_tokens=8192))
+    complete = SimpleNamespace(
+        stop_reason="tool_use", usage=SimpleNamespace(input_tokens=25, output_tokens=73),
+        content=[SimpleNamespace(type="tool_use", name="submit_result",
+                                 input={"facts": [with_spans(fact("itch", source).model_dump(mode="json"), "s1")]})],
+    )
+
+    def respond(**params):
+        assert list(tmp_path.iterdir()) == []
+        if params["max_tokens"] == 8192:
+            return partial
+        if outcome == "truncated_again":
+            return SimpleNamespace(stop_reason="max_tokens", content=[], usage=SimpleNamespace(input_tokens=25, output_tokens=12288))
+        return complete
+
+    client.create.side_effect = respond
+    monkeypatch.setattr(llm, "Anthropic", provider)
+    runs = []
+    monkeypatch.setattr(llm, "write_run_metadata", lambda metadata, started: runs.append(metadata))
+    options = dict(settings=Settings(_env_file=None, anthropic_api_key="synthetic", extraction_model="test-model"),
+                   budget=budget, record=tmp_path, synthetic=True)
+    if outcome == "success":
+        result = extractor.run_extraction(request, **options)
+        assert [f.evidence[0].quote for f in result.facts] == [source.text]
+        assert len(list(tmp_path.glob("*.json"))) == 1
+        assert extractor.run_extraction(request, replay=tmp_path).raw_records == result.raw_records
+    else:
+        with pytest.raises(llm.CompletionError) as exc:
+            extractor.run_extraction(request, **options)
+        expected = llm.FailureKind.BUDGET if outcome == "budget" else llm.FailureKind.OUTPUT_LIMIT
+        assert exc.value.kind == expected
+        assert list(tmp_path.iterdir()) == []
+    assert [c.kwargs["max_tokens"] for c in client.create.call_args_list] == ([8192] if outcome == "budget" else [8192, 12288])
+    assert runs[0]["failure_kind"] == llm.FailureKind.OUTPUT_LIMIT
+    assert runs[0]["output_tokens"] == 8192
+    assert runs[1]["input_hash"] == runs[0]["input_hash"]
+    assert len([r for r in runs if r["mode"] == "live"]) == 2
+    expected_charge = budget.cost(25, 8192)
+    if outcome != "budget":
+        expected_charge += budget.cost(25, 12288 if outcome == "truncated_again" else 73)
+    assert budget.spent_usd == expected_charge
+
+
+@pytest.mark.parametrize(("kind", "options"), [
+    *((kind, {}) for kind in extractor.llm.FailureKind if kind != extractor.llm.FailureKind.OUTPUT_LIMIT),
+    (extractor.llm.FailureKind.OUTPUT_LIMIT, {"max_output_tokens": 8192}),
+    (extractor.llm.FailureKind.OUTPUT_LIMIT, {"replay": Path("unused")}),
+])
+def test_extraction_never_retries_ambiguous_failures_explicit_caps_or_replays(monkeypatch, kind, options):
+    complete = MagicMock(side_effect=extractor.llm.CompletionError("synthetic failure", kind))
+    monkeypatch.setattr(extractor.llm, "complete", complete)
+    with pytest.raises(extractor.llm.CompletionError) as exc:
+        extractor.run_extraction(extractor.ExtractionInput(messages=[message("a", "My wrist itches.")]), **options)
+    assert exc.value.kind == kind
+    assert complete.call_count == 1
